@@ -30,12 +30,17 @@ jobs:
       - name: Tests de la simulation
         run: npm test
       - name: Vérification des textes
-        run: npm run verifier
+        shell: bash
+        run: node outils/verifier.mjs | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Assemblage du site
         run: npm run assembler
       - uses: actions/configure-pages@v6
+        id: pages
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
       - id: publication
         uses: actions/deploy-pages@v5
+      - name: Aide
+        if: failure() && steps.pages.conclusion == 'failure'
+        run: echo "Active GitHub Pages une fois pour toutes. Settings, puis Pages, puis Source, et choisis « GitHub Actions ». Reviens ici et touche « Re-run all jobs »." >> "$GITHUB_STEP_SUMMARY"

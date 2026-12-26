@@ -15,6 +15,14 @@ rmSync(SITE, { recursive: true, force: true });
 mkdirSync(SITE);
 for (const nom of CONTENU) cpSync(join(RACINE, nom), join(SITE, nom), { recursive: true, filter: (f) => !/\.(md|DS_Store)$/i.test(f) });
 
+// Annonce tous les modules d'un coup : la première ouverture ne les découvre plus un par un.
+const page = join(SITE, 'index.html');
+const modules = ['js', 'core'].flatMap((d) => readdirSync(join(SITE, d), { recursive: true }).map((f) => `${d}/${String(f).split(sep).join('/')}`))
+  .filter((f) => f.endsWith('.js') && !f.endsWith('atelier.js')).sort();
+const texte = readFileSync(page, 'utf8');
+if (!texte.includes('</head>')) throw new Error('index.html : </head> introuvable');
+writeFileSync(page, texte.replace('</head>', () => `${modules.map((m) => `<link rel="modulepreload" href="${m}">`).join('\n')}\n</head>`));
+
 const lister = (dossier) => readdirSync(dossier).flatMap((nom) => {
   const chemin = join(dossier, nom);
   return statSync(chemin).isDirectory() ? lister(chemin) : [chemin];

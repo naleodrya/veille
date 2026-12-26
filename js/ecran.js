@@ -102,7 +102,8 @@ export function construireEcran() {
     el.soins.append(el.soin[s.cle]);
   }
   el.messages = h('div.messages', { 'aria-live': 'polite' });
-  app.append(el.entete, el.jauges, el.parole, el.annonce, el.soins, el.messages);
+  app.append(el.entete, el.jauges, el.parole, el.annonce, el.soins, el.messages,
+    h('div.tourner', {}, h('p', {}, 'Remets ton téléphone à la verticale.'), h('small', {}, 'Elle glisse.')));
 }
 
 /** Montre ou cache les groupes permanents. */

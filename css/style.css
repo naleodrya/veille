@@ -315,3 +315,13 @@ textarea { min-height: 96px; resize: none; word-break: break-all; font-size: 16p
 .atelier input[type=range] { width: 100%; accent-color: var(--cyan); }
 .atelier pre { white-space: pre-wrap; word-break: break-word; font: 12.5px/1.5 ui-monospace, Menlo, Consolas, monospace; color: var(--doux); user-select: text; -webkit-user-select: text; }
 .drapeau-temps { position: absolute; top: calc(var(--haut) + 60px); left: 22px; max-width: 132px; font: 500 12px/1.3 Jura, sans-serif; color: var(--rose); pointer-events: none !important; }
+
+/* Téléphone couché : tout est pensé pour la verticale. */
+.tourner { display: none; }
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+  .tourner {
+    position: fixed; inset: 0; z-index: 50; display: grid; place-content: center; gap: 6px; text-align: center;
+    background: var(--fond); color: var(--vif); font: 400 21px/1.4 Jura, sans-serif; pointer-events: auto;
+  }
+  .tourner small { font: 400 16px/1.4 Outfit, sans-serif; color: var(--doux); }
+}
