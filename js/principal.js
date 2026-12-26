@@ -206,7 +206,7 @@ function redimensionner(force) {
   if (nouvelle === taille && force !== true) return;
   taille = nouvelle;
   app.scene.redimensionner(m.l, m.h, devicePixelRatio, m.haut);
-  const vue = { libre: 'refuge', choix: 'refuge', discussion: 'discussion', arrivee: 'arrivee', recharge: 'recharge', sommeil: 'veille', hibernation: 'veille', bascule: 'veille', reparation: 'reparation' }[app.mode] ?? 'refuge';
+  const vue = { libre: 'refuge', choix: 'choix', discussion: 'discussion', arrivee: 'arrivee', recharge: 'recharge', sommeil: 'veille', hibernation: 'veille', bascule: 'veille', reparation: 'reparation' }[app.mode] ?? 'refuge';
   disposer(app.scene, vue, true);
 }
 

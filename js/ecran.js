@@ -113,9 +113,10 @@ export function disposer(scene, vue, net = false) {
   const vues = {
     refuge: { cy: refuge, R, sol: solSous(refuge, anneau + 82), solForce: 1, parole: refuge + anneau + 82 + 46 },
     discussion: { cy: haut + 62 + R * 1.2 * 1.45, R: R * 1.2, solForce: 0.22 },
-    recharge: { cy: haut + utile * 0.44, R: R * 1.1, solForce: 0.8 },
+    choix: { cy: refuge, R, sol: solSous(refuge, anneau + 82), solForce: 0.25 },
+    recharge: { cy: haut + utile * 0.42, R: R * 1.1, sol: haut + utile * 0.42 + R * 1.1 * 1.9 + 108, solForce: 0.7, parole: haut + utile * 0.42 + R * 1.1 * 1.52 + 30 },
     reparation: { cy: haut + 40 + R * 0.62 * 1.4, R: R * 0.62, solForce: 0.12 },
-    veille: { cy: haut + utile * 0.42, R: R * 1.06, solForce: 0.8 },
+    veille: { cy: haut + utile * 0.42, R: R * 1.06, solForce: 0.7, parole: haut + utile * 0.42 + R * 1.06 * 1.5 + 36 },
     arrivee: { cy: haut + utile * 0.43, R: R * 1.12, solForce: 0.55 },
   };
   const v = vues[vue] ?? vues.refuge;
@@ -124,7 +125,7 @@ export function disposer(scene, vue, net = false) {
   scene.placer({ cx, cy: v.cy, R: v.R, sol: v.sol, solForce: v.solForce }, net);
   document.documentElement.style.setProperty('--parole-haut', `${Math.round(v.parole)}px`);
 
-  if (vue === 'refuge') {
+  if (vue === 'refuge' || vue === 'choix') {
     const r = anneau + 23;
     JAUGES_ANNEAU.forEach((j, i) => {
       const a = ((i - 2) * 62 * Math.PI) / 180;

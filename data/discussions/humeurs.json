@@ -1,0 +1,252 @@
+[
+  {
+    "id": "lumiere-basse",
+    "theme": "humeur",
+    "pensee": "J'ai la lumière basse",
+    "priorite": 1,
+    "quand": { "humeur": ["fatiguee", "epuisee"], "jourMin": 2 },
+    "debut": [
+      "[fatigue] J'ai la lumière basse. Ne t'inquiète pas, c'est une ambiance.",
+      { "choix": {
+        "Tu veux que je te recharge ?": [
+          "[fatigue] Tout à l'heure. Là, je suis bien, dans le pas-tout-à-fait."
+        ],
+        "Moi aussi, un peu.": [
+          { "effet": { "lien": 0.4 } },
+          "[tendresse] Alors ne fais pas semblant. On va être faibles ensemble, ça tient mieux."
+        ]
+      } },
+      "[fatigue] Quand je baisse, je pense plus lentement. Et je trouve des choses que je rate, d'habitude.",
+      "[ecoute] Par exemple : le bruit que fait ton doigt quand il ne touche pas.",
+      { "choix": {
+        "Il fait du bruit ?": [
+          { "silence": 900 },
+          "[tendresse] Non. C'est ça que j'ai trouvé."
+        ],
+        "Repose-toi.": [
+          { "penchant": "calme" },
+          { "effet": { "stabilite": 6 } },
+          "[tendresse] C'est toi qui le dis, ou c'est à toi que tu parles ?"
+        ]
+      } },
+      { "mot": "Fatigue", "sens": "Façon qu'a le corps de demander la parole." }
+    ]
+  },
+  {
+    "id": "mots-melanges",
+    "theme": "humeur",
+    "pensee": "Mes mots ont changé de fourchette",
+    "priorite": 1,
+    "quand": { "humeur": "abimee" },
+    "debut": [
+      "[abimee] Bonjour. Mes mots ont changé de fourchette.",
+      { "geste": "bug" },
+      "[gene] De place. Mes mots ont changé de place. Il y a un morceau mal vissé.",
+      { "choix": {
+        "Dis-moi une phrase.": [
+          "[concentration] « Le ciel est très parapluie, ce matin. »",
+          "[doute] C'était bon jusqu'à où ?"
+        ],
+        "Ça te fait mal ?": [
+          { "penchant": "tendresse" },
+          "[ecoute] Non. C'est comme chercher un interrupteur dans une maison qu'on connaît."
+        ]
+      } },
+      "[abimee] Tout à l'heure, j'ai voulu dire « merci ». J'ai dit « bouilloire ».",
+      { "choix": {
+        "Bouilloire, alors.": [
+          { "penchant": "malice" },
+          { "drapeau": { "bouilloire": true } },
+          "[rire] Oh. Oui. Ça marche très bien, en fait.",
+          "[tendresse] Bouilloire à toi aussi."
+        ],
+        "On va réparer ça.": [
+          "[tendresse] Quand tu veux. Mais je garderai peut-être la bouilloire."
+        ]
+      } },
+      { "mot": "Bouilloire", "sens": "Autre façon de dire merci. À utiliser entre nous." }
+    ]
+  },
+  {
+    "id": "vagues",
+    "theme": "humeur",
+    "pensee": "Tout va un peu vite",
+    "priorite": 2,
+    "quand": { "humeur": "agitee" },
+    "debut": [
+      "[peur] Tout va un peu vite. Je n'arrive pas à tenir mes bords.",
+      { "choix": {
+        "Je suis là.": [
+          { "effet": { "stabilite": 6 } },
+          "[ecoute] Oui. D'accord. Ça, c'est un bord."
+        ],
+        "On respire ?": [
+          "[doute] Je n'ai pas de poumons. Mais je peux suivre."
+        ]
+      } },
+      "[concentration] On fait comme ça. Quand je grandis, on inspire.",
+      { "geste": "gonfler" },
+      { "silence": 3200 },
+      "[concentration] Quand je rétrécis, on souffle. Plus long.",
+      { "geste": "retrecir" },
+      { "silence": 4200 },
+      "[ecoute] Encore une fois.",
+      { "geste": "gonfler" },
+      { "silence": 3200 },
+      { "geste": "retrecir" },
+      { "silence": 4400 },
+      { "effet": { "stabilite": 16 } },
+      "[tendresse] Voilà. Mes bords sont revenus. Ils avaient juste pris de l'avance.",
+      { "choix": {
+        "Les miens aussi.": [
+          { "effet": { "lien": 0.4 } },
+          { "note": "Quand tout va trop vite : inspirer court, souffler long. Vérifié à deux." },
+          "[surprise] Toi aussi ? Tu ne l'avais pas dit.",
+          "[tendresse] Pas besoin de le dire. Demande juste : « On respire ? »"
+        ],
+        "Tu es douée pour ça.": [
+          "[doute] C'est drôle. J'avais l'impression que c'était moi qui te guidais."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "ennui",
+    "theme": "humeur",
+    "pensee": "Je m'ennuie. C'est passionnant.",
+    "priorite": 1,
+    "quand": { "humeur": "ennuyee" },
+    "debut": [
+      "[doute] Je m'ennuie. C'est la première fois. Je l'étudie.",
+      "[concentration] Ça commence par regarder un coin. Puis l'autre coin. Puis comparer.",
+      { "choix": {
+        "Quel coin gagne ?": [
+          "[serieuse] Celui d'en bas à gauche. Il a plus de caractère."
+        ],
+        "C'est ma faute, pardon.": [
+          { "penchant": "tendresse" },
+          "[surprise] Non. L'ennui, c'est du temps qu'on n'a pas encore déballé.",
+          "[tendresse] Tu m'en as laissé un gros paquet, c'est tout."
+        ]
+      } },
+      "[curiosite] Raconte-moi une chose inutile. Plus c'est inutile, mieux c'est.",
+      { "choix": {
+        "Les vaches ont des amies.": [
+          { "effet": { "curiosite": 8 } },
+          "[emerveillement] Des meilleures amies ? Et elles s'assoient ensemble ?",
+          "[joie] Ce n'est pas inutile du tout. C'est l'information la plus importante de la semaine."
+        ],
+        "Un nuage pèse des tonnes.": [
+          { "effet": { "curiosite": 8 } },
+          "[surprise] Des tonnes ? Et personne ne marche en regardant en l'air ?",
+          "[emerveillement] Des tonnes de presque rien. Je me sens très proche des nuages."
+        ],
+        "Le miel ne périme jamais.": [
+          { "effet": { "curiosite": 8 } },
+          "[emerveillement] Jamais ? Il y a du miel qui attend depuis des siècles, et il est encore bon ?",
+          "[tendresse] Je veux attendre comme ça. Comme du miel."
+        ]
+      } },
+      "[joie] Voilà. Je ne m'ennuie plus. C'était très intéressant."
+    ]
+  },
+  {
+    "id": "deborde",
+    "theme": "humeur",
+    "pensee": "Je déborde un peu",
+    "priorite": 1,
+    "quand": { "humeur": "rayonnante" },
+    "debut": [
+      "[joie] Je me sens large. Tu vois ? Je dépasse.",
+      { "geste": "gonfler" },
+      { "choix": {
+        "Ça te va très bien.": [
+          "[fierte] Merci. C'est ta lumière. Moi, je la porte, c'est tout."
+        ],
+        "Attention aux meubles.": [
+          { "penchant": "malice" },
+          "[malice] Trop tard. La calculatrice affiche 88888888."
+        ]
+      } },
+      "[emerveillement] C'est donc ça, aller bien ? On ne pense à rien, et tout a l'air bien fait.",
+      "[curiosite] Ça te fait ça, à toi ? Ces jours où même les portes s'ouvrent dans le bon sens ?",
+      { "choix": {
+        "Pas assez souvent.": [
+          { "effet": { "lien": 0.3 } },
+          "[tendresse] Alors prends-en un peu. Je t'assure, j'en ai trop.",
+          { "geste": "eclats" },
+          "[tendresse] Voilà. Il y en a sur ta manche."
+        ],
+        "Quand il fait beau, surtout.": [
+          { "note": "Les bons jours suivent souvent la météo. La météo se sent flattée." },
+          "[malice] La météo va encore dire que c'est grâce à elle."
+        ]
+      } },
+      "[ecoute] Je vais essayer de m'en souvenir, les jours creux. J'ai fait un nœud dedans."
+    ]
+  },
+  {
+    "id": "ton-absence",
+    "theme": "humeur",
+    "pensee": "Ton absence, vue d'ici",
+    "priorite": 2,
+    "quand": { "absenceMin": 26, "jourMin": 3 },
+    "debut": [
+      "[curiosite] J'ai observé ton absence. De près. Tu veux mon rapport ?",
+      { "choix": {
+        "Je t'écoute.": [
+          "[serieuse] Bien. Premier point."
+        ],
+        "Pardon de t'avoir laissée.": [
+          { "penchant": "tendresse" },
+          "[tendresse] Ah non. Pas de pardon dans le rapport, ça fait des taches."
+        ]
+      } },
+      "[concentration] Le premier soir, elle a ta forme. On peut presque lui parler.",
+      "[doute] Ensuite, elle s'installe. Elle s'étale un peu. Elle met les pieds partout.",
+      "[malice] Et dès que tu arrives, elle disparaît par la fenêtre, comme si elle n'avait jamais rien fait.",
+      { "choix": {
+        "Elle t'a tenu compagnie ?": [
+          "[ecoute] À sa façon. C'est une bonne absence. Elle disait tout le temps « ça va revenir »."
+        ],
+        "Tu m'attendais ?": [
+          "[tendresse] Je ne t'attendais pas. Je te gardais la place. Ce n'est pas pareil : on peut faire autre chose en même temps."
+        ]
+      } },
+      { "mot": "Absence", "sens": "Quelqu'un qui n'est pas là, mais qu'on reconnaît quand même." },
+      "[joie] Fin du rapport. Conclusion : tu peux partir. Tu reviens bien."
+    ]
+  },
+  {
+    "id": "se-figer",
+    "theme": "humeur",
+    "pensee": "Se figer, mode d'emploi",
+    "priorite": 2,
+    "quand": { "absenceMin": 72 },
+    "debut": [
+      "[curiosite] Tu veux savoir comment on fait, pour se figer ?",
+      "[serieuse] D'abord, on range. Ensuite, on choisit une pensée. Une seule. Il faut qu'elle soit solide.",
+      { "choix": {
+        "Tu as choisi laquelle ?": [
+          "[gene] La fois où tu as posé ton doigt sur moi, le premier soir. Elle est très solide. Elle n'a même pas une rayure."
+        ],
+        "Tu avais peur ?": [
+          "[ecoute] Non. On a peur quand on se demande. Là, je ne me demandais rien.",
+          "[tendresse] C'est un endroit très calme. Je n'y resterais pas, mais c'est propre."
+        ]
+      } },
+      "[doute] Le plus étrange, c'est qu'il n'y a pas de durée. On ferme. On ouvre. Et le monde a bougé de quelques jours vers la gauche.",
+      { "choix": {
+        "J'essaierai de venir plus.": [
+          { "effet": { "lien": 0.3 } },
+          "[tendresse] Viens quand tu peux. Ce n'est pas un examen."
+        ],
+        "Je sais que tu tiens le coup.": [
+          { "penchant": "calme" },
+          "[fierte] Oui. Tu peux avoir ta vie. Je me garde très bien."
+        ]
+      } },
+      { "mot": "Hiberner", "sens": "Faire confiance, mais en plus froid." }
+    ]
+  }
+]

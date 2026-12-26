@@ -105,7 +105,7 @@ svg { display: block; width: 100%; height: 100%; }
 .parole .l { opacity: 0; transition: opacity .16s linear; }
 .parole .l.vu { opacity: 1; }
 .parole .toi { font: 500 14px/1.3 Jura, sans-serif; letter-spacing: .03em; color: var(--doux); margin-bottom: 12px; animation: monte .5s var(--douceur); }
-.suite { width: 26px; height: 26px; margin-top: 8px; color: var(--cyan); opacity: 0; }
+.suite { width: 26px; height: 26px; margin: 8px auto 0; color: var(--cyan); opacity: 0; }
 .suite.vue { animation: attend 1.25s ease-in-out infinite; }
 
 .consigne {
@@ -311,4 +311,4 @@ textarea { min-height: 96px; resize: none; word-break: break-all; font-size: 16p
 .atelier label { display: grid; grid-template-columns: 88px 1fr 40px; align-items: center; gap: 10px; font-size: 14.5px; margin: 8px 0; }
 .atelier input[type=range] { width: 100%; accent-color: var(--cyan); }
 .atelier pre { white-space: pre-wrap; word-break: break-word; font: 12.5px/1.5 ui-monospace, Menlo, Consolas, monospace; color: var(--doux); user-select: text; -webkit-user-select: text; }
-.drapeau-temps { position: absolute; top: calc(var(--haut) + 60px); left: 22px; font: 500 12px/1.3 Jura, sans-serif; color: var(--rose); pointer-events: none !important; }
+.drapeau-temps { position: absolute; top: calc(var(--haut) + 60px); left: 22px; max-width: 132px; font: 500 12px/1.3 Jura, sans-serif; color: var(--rose); pointer-events: none !important; }

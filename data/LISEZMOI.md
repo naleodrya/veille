@@ -1,0 +1,97 @@
+# Modifier les textes de Veille
+
+Tout ce qu'elle dit est dans ce dossier. Pas besoin de toucher au code.
+
+| Fichier | Contenu |
+| --- | --- |
+| `discussions/*.json` | Les discussions, rangées par thème |
+| `discussions/index.json` | La liste des fichiers de discussions à charger |
+| `repliques.json` | Ses phrases courtes : accueil, soins, pensées à voix haute |
+| `reves.json` | Ce qu'elle raconte au réveil |
+| `arrivee.json` | La toute première rencontre |
+| `histoire/` | **Attention, spoilers.** N'ouvre pas ce dossier si tu veux garder la surprise |
+
+## Essayer une modification
+
+Sur GitHub : ouvre le fichier, touche le crayon, modifie, puis « Commit changes ». Le site se met à jour en une à deux minutes. Si un fichier est mal écrit, l'ancienne version reste en ligne et l'onglet « Actions » dit où est l'erreur.
+
+Sur ton PC (avec [Node.js](https://nodejs.org) installé), dans le dossier du projet :
+
+```
+npm run verifier     vérifie tous les textes
+npm run essai        lance l'app sur http://localhost:5173
+```
+
+Dans l'app, le mode développeur permet de lancer n'importe quelle discussion par son nom.
+
+## Écrire une discussion
+
+```json
+{
+  "id": "mon-idee",
+  "theme": "humains",
+  "pensee": "Le titre de la bulle",
+  "quand": { "moment": "soir" },
+  "debut": [
+    "[curiosite] Première phrase, avec une émotion.",
+    "Une phrase sans émotion garde la précédente.",
+    { "choix": {
+      "Une réponse.": [
+        "[joie] Ce qu'elle répond à ça."
+      ],
+      "Une autre réponse.": [
+        "[doute] Ce qu'elle répond à ça."
+      ]
+    } },
+    "[tendresse] Puis la discussion continue ici, quel que soit le choix."
+  ]
+}
+```
+
+Règles simples :
+
+- L'`id` est unique, en minuscules, sans accent ni espace.
+- Une phrase tient en 128 signes, une réponse en 40.
+- `{nom}` est remplacé par son nom, `{jour}` par le nombre de jours depuis son arrivée.
+- On ne donne jamais de genre à la personne qui joue : « Te revoilà » plutôt que « Tu es revenu ».
+
+### Les émotions
+
+`neutre` `joie` `rire` `tendresse` `curiosite` `doute` `surprise` `emerveillement` `tristesse` `fatigue` `gene` `malice` `peur` `boude` `serieuse` `concentration` `fierte` `ecoute` `endormie` `abimee`
+
+### Ce qu'on peut mettre entre deux phrases
+
+| Pas | Effet |
+| --- | --- |
+| `{ "choix": { "Réponse": [ … ] } }` | 2 à 4 réponses au choix |
+| `{ "geste": "tourner" }` | Elle fait un geste : `cligner` `clignerfort` `clindoeil` `tourner` `sursaut` `gonfler` `retrecir` `trembler` `pulser` `ondes` `eteindre` `rallumer` `bug` `pluie` `eclats` `pencher` `disperser` `notes` |
+| `{ "silence": 1200 }` | Une pause, en millièmes de seconde |
+| `{ "note": "…" }` | Elle note quelque chose sur toi dans le carnet |
+| `{ "mot": "Lundi", "sens": "…" }` | Un mot de plus dans son dictionnaire |
+| `{ "drapeau": { "boisson": "the" } }` | Elle s'en souviendra |
+| `{ "si": { … }, "alors": [ … ], "sinon": [ … ] }` | Selon ce qu'elle sait déjà |
+| `{ "hasard": [ [ … ], [ … ] ] }` | Une branche tirée au sort chaque jour |
+| `{ "effet": { "energie": 5 } }` | Change une jauge : `energie` `stabilite` `curiosite` `lien` |
+| `{ "penchant": "malice" }` | Oriente son caractère : `tendresse` `malice` `eveil` `calme` |
+| `{ "vers": "fin2" }` | Saute à une suite nommée, écrite dans `"suites": { "fin2": [ … ] }` |
+| `{ "fin": true }` | Termine tout de suite |
+
+### Quand une discussion peut apparaître (`quand`)
+
+| Condition | Exemple |
+| --- | --- |
+| Moment de la journée | `"moment": "nuit"` ou `["soir", "nuit"]` (`matin` `midi` `apresmidi` `soir` `nuit`) |
+| Heures précises | `"heures": [16, 17]` |
+| Jour de la semaine | `"semaine": "lundi"` ou `"weekend"` |
+| Date | `"dates": "12-31"` ou `"12-24/12-26"` |
+| Lien | `"lienMin": 20` |
+| Jours depuis l'arrivée | `"jourMin": 3` |
+| Son humeur | `"humeur": "fatiguee"` |
+| Une jauge | `"jaugeMax": { "energie": 30 }` |
+| Après une autre discussion | `"vu": "voisin-1", "attente": 1` (le lendemain) |
+| Quelque chose qu'elle sait | `"drapeau": { "boisson": "the" }` |
+| Absence, en heures | `"absenceMin": 26` |
+
+Options : `"priorite"` (1 à 4 : passe devant les autres ; à partir de 3, même quand la journée a déjà été bavarde) et `"repetable": true` (peut revenir chaque jour).
+
+Pour ajouter un fichier de discussions, inscris son nom dans `discussions/index.json`.

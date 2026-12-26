@@ -5,7 +5,7 @@ import { numeroJour, heureLocale, momentDe, dateLocale } from './temps.js';
 import { copier, gagnerLien, gagner, changerJauge } from './etat.js';
 import { humeur, jourDepuisArrivee } from './simulation.js';
 import { appliquerEffet } from './soins.js';
-import { empreinte, melanger } from './hasard.js';
+import { empreinte, melanger, choisir } from './hasard.js';
 
 const enListe = (v) => (v == null ? [] : Array.isArray(v) ? v : [v]);
 
@@ -150,6 +150,10 @@ export function creerLecteur(discussion, etat, maintenant, extra) {
   const bilan = { effets: [], notes: [], mots: [], drapeaux: {}, penchants: {}, choix: [] };
   let file = [...discussion.debut];
   let options = null;
+  // Les tirages au sort ne changent pas si on relance la même discussion au même moment.
+  let tirage = empreinte(discussion.id)
+    + numeroJour(maintenant, etat.decalage) * 31
+    + (etat.discussions[discussion.id]?.fois ?? 0) * 977;
 
   const deplier = (suite) => {
     if (suite == null || suite === '') return [];
@@ -169,6 +173,11 @@ export function creerLecteur(discussion, etat, maintenant, extra) {
       }
       if ('si' in pas) {
         file = [...deplier(verifie(pas.si, c) ? pas.alors : pas.sinon), ...file];
+      } else if (pas.hasard) {
+        tirage += 104729;
+        // Un mot déjà dans son carnet ne ressort que s'il n'en reste aucun nouveau.
+        const neuves = pas.hasard.filter((b) => !b.some((p) => p?.mot && c.etat.carnet.mots.some((m) => m.mot === p.mot)));
+        file = [...deplier(choisir(neuves.length ? neuves : pas.hasard, melanger(tirage))), ...file];
       } else if ('vers' in pas) {
         file = [...deplier(pas.vers)];
       } else if (pas.fin) {
@@ -182,10 +191,10 @@ export function creerLecteur(discussion, etat, maintenant, extra) {
         bilan.penchants[pas.penchant] = (bilan.penchants[pas.penchant] || 0) + 1;
       } else if (pas.note) {
         bilan.notes.push(pas.note);
-        return { type: 'note', texte: pas.note };
+        return { type: 'note', texte: pas.note, nouveau: !c.etat.carnet.notes.some((n) => n.texte === pas.note) };
       } else if (pas.mot) {
         bilan.mots.push({ mot: pas.mot, sens: pas.sens });
-        return { type: 'mot', mot: pas.mot, sens: pas.sens };
+        return { type: 'mot', mot: pas.mot, sens: pas.sens, nouveau: !c.etat.carnet.mots.some((m) => m.mot === pas.mot) };
       } else if (pas.demande) {
         return { type: 'demande', quoi: pas.demande };
       } else if (pas.geste) {

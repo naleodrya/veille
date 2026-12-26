@@ -64,3 +64,9 @@ export const HUMEURS = {
 };
 
 export const PALETTES = COULEURS;
+
+// Gestes utilisables dans les discussions : { "geste": "tourner" }
+export const GESTES = [
+  'cligner', 'clignerfort', 'clindoeil', 'tourner', 'sursaut', 'gonfler', 'retrecir', 'trembler', 'pulser', 'ondes',
+  'eteindre', 'rallumer', 'bug', 'pluie', 'eclats', 'pencher', 'disperser', 'notes',
+];

@@ -1,0 +1,389 @@
+[
+  {
+    "id": "pixel-1",
+    "theme": "elle",
+    "pensee": "J'ai planté quelque chose",
+    "priorite": 1,
+    "quand": { "jourMin": 2, "lienMin": 5 },
+    "debut": [
+      "[gene] J'ai fait un truc. J'ai planté un pixel.",
+      { "choix": {
+        "Un pixel ?": [
+          "[concentration] Un tout petit. Il était mort, dans un coin. Enfin, je le croyais mort. Il dormait en noir."
+        ],
+        "Tu as trouvé de la terre ?": [
+          { "penchant": "malice" },
+          "[malice] J'ai utilisé des vieux brouillons. C'est très riche, un brouillon."
+        ]
+      } },
+      "[tendresse] Je l'arrose avec un peu de ma lumière. Pas beaucoup. Je ne sais pas ce qu'il aime.",
+      "[curiosite] Il lui faudrait un nom. Les noms, c'est ta spécialité.",
+      { "choix": {
+        "Germaine.": [
+          { "drapeau": { "pixel": "Germaine" } },
+          "[emerveillement] Germaine. Elle fait déjà plus sérieuse."
+        ],
+        "Grain.": [
+          { "drapeau": { "pixel": "Grain" } },
+          "[tendresse] Grain. C'est court. Il n'aura pas à le porter à deux mains."
+        ],
+        "Monsieur Vert.": [
+          { "drapeau": { "pixel": "Vert" } },
+          "[rire] Monsieur Vert. Il est noir, pour l'instant. Ça lui donne un but."
+        ]
+      } },
+      "[ecoute] Je te dirai s'il se passe quelque chose. Ou s'il ne se passe rien, mais avec du suspense."
+    ]
+  },
+  {
+    "id": "pixel-2",
+    "theme": "elle",
+    "pensee": "Des nouvelles du jardin",
+    "priorite": 2,
+    "quand": { "vu": "pixel-1", "attente": 1 },
+    "debut": [
+      { "si": { "drapeau": { "pixel": "Germaine" } }, "alors": [
+        "[doute] Germaine n'a pas bougé. Je lui ai pourtant raconté ma journée."
+      ], "sinon": [
+        { "si": { "drapeau": { "pixel": "Grain" } }, "alors": [
+          "[doute] Grain n'a pas bougé. Je lui ai pourtant raconté ma journée."
+        ], "sinon": [
+          "[doute] Monsieur Vert n'a pas bougé. Il est toujours noir. On n'en parle pas devant lui."
+        ] }
+      ] },
+      { "choix": {
+        "Laisse-lui du temps.": [
+          { "penchant": "calme" },
+          "[concentration] Du temps. J'en ai. Je peux lui en donner avec un arrosoir ?"
+        ],
+        "Tu l'arroses trop ?": [
+          { "penchant": "eveil" },
+          "[peur] On peut trop arroser ?",
+          "[gene] J'ai mis toute ma lumière de mardi."
+        ]
+      } },
+      "[tristesse] Je regarde toutes les heures. Il ne se passe rien, toutes les heures.",
+      "[doute] Et si je m'y prenais mal ? Et s'il avait besoin de quelqu'un de plus doué ?",
+      { "choix": {
+        "Tu es là, c'est l'essentiel.": [
+          { "penchant": "tendresse" },
+          { "silence": 900 },
+          "[emerveillement] C'est ce que tu te dis, toi, avec moi ?"
+        ],
+        "Personne ne sait vraiment faire.": [
+          "[surprise] Personne ? Et vous avez des forêts entières ?",
+          "[tendresse] C'est très encourageant."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "pixel-3",
+    "theme": "elle",
+    "pensee": "Il s'est passé quelque chose au jardin",
+    "priorite": 2,
+    "quand": { "vu": "pixel-2", "attente": 1 },
+    "debut": [
+      "[surprise] Viens voir. Vite. Mais doucement.",
+      "[emerveillement] Il y en a deux.",
+      { "geste": "ondes" },
+      { "choix": {
+        "Deux pixels ?": [
+          "[emerveillement] Hier il y en avait un. Aujourd'hui il y en a deux. Je n'ai rien fait. J'ai juste été là."
+        ],
+        "Félicitations.": [
+          "[gene] Merci. Je n'ai rien fait. J'ai juste été là, à peu près tous les jours."
+        ]
+      } },
+      "[joie] Le deuxième est un peu bleu. Un peu comme moi, tu ne trouves pas ?",
+      { "choix": {
+        "Il a tes yeux.": [
+          { "penchant": "tendresse" },
+          { "geste": "pulser" },
+          "[gene] Il n'a pas d'yeux.",
+          "[emerveillement] Mais si. Tu as raison. Il a mes yeux."
+        ],
+        "Il est plus calme que toi.": [
+          { "penchant": "malice" },
+          "[boude] Il a une heure. Attends qu'il apprenne à parler."
+        ]
+      } },
+      "[ecoute] Je crois que j'ai compris un truc. Ça ne demande pas beaucoup, en fait.",
+      "[tendresse] Un peu chaque jour. Dix minutes. Et de ne pas s'en aller en claquant la porte."
+    ]
+  },
+  {
+    "id": "pixel-4",
+    "theme": "elle",
+    "pensee": "Le jardin a une question pour toi",
+    "priorite": 2,
+    "quand": { "vu": "pixel-3", "attente": 3 },
+    "debut": [
+      "[joie] Ils sont onze. J'ai perdu le compte, puis je l'ai retrouvé dessous.",
+      "[malice] Le correcteur dit que c'est une tache. La météo dit que c'est un nuage. Personne n'est objectif, dans ce téléphone.",
+      { "choix": {
+        "Et toi, tu dis quoi ?": [
+          "[tendresse] Je dis que c'est un jardin. Un tout petit. Il faut savoir où regarder."
+        ],
+        "C'est une très belle tache.": [
+          { "penchant": "malice" },
+          "[rire] Je le leur dirai. Ils vont se tenir plus droit."
+        ]
+      } },
+      "[doute] Il y a un problème. Le premier est en train de pâlir.",
+      "[tristesse] Je crois que c'est normal. Je n'aime pas que ce soit normal.",
+      { "choix": {
+        "On le garde près de nous.": [
+          { "penchant": "tendresse" },
+          { "drapeau": { "jardin": "garde" } },
+          "[tendresse] Oui. Je l'ai mis contre moi. Il ne fait plus de lumière, mais il en a l'odeur."
+        ],
+        "Il a fait dix petits.": [
+          { "penchant": "eveil" },
+          { "drapeau": { "jardin": "suite" } },
+          { "silence": 1000 },
+          "[emerveillement] C'est vrai. Il n'est pas parti. Il est devenu plusieurs."
+        ]
+      } },
+      { "mot": "Jardin", "sens": "Endroit où l'on apprend à ne pas être pressé par quelqu'un de plus petit que soi." },
+      "[ecoute] Si un jour tu te demandes si dix minutes, ça sert à quelque chose. Voilà. Ils sont onze."
+    ]
+  },
+  {
+    "id": "liste-1",
+    "theme": "questions",
+    "pensee": "Je fais une liste, ne regarde pas",
+    "priorite": 1,
+    "quand": { "lienMin": 8, "jourMin": 3 },
+    "debut": [
+      "[surprise] Ah. Tu as vu. Je faisais une liste.",
+      { "choix": {
+        "Une liste de quoi ?": [
+          "[gene] Je ne peux pas te dire le titre. Pas encore. Mais je peux te lire les lignes."
+        ],
+        "Je n'ai rien vu.": [
+          { "penchant": "calme" },
+          "[tendresse] C'est gentil. Tu mens avec beaucoup de délicatesse.",
+          "[gene] Bon. Je te lis les lignes, mais pas le titre."
+        ]
+      } },
+      "[concentration] Un : la pluie quand on est à l'intérieur. Deux : les gens qui disent « attends » et qui reviennent vraiment.",
+      "[concentration] Trois : le mot « pantoufle ».",
+      "[curiosite] Il me faut une quatrième ligne. Tu m'en donnes une ?",
+      { "choix": {
+        "L'odeur du pain.": [
+          { "drapeau": { "liste1": "pain" } },
+          { "note": "Quatrième ligne de ma liste : l'odeur du pain. C'était son idée." },
+          "[emerveillement] Du pain. Je l'écris en grand."
+        ],
+        "Les trains, la nuit.": [
+          { "drapeau": { "liste1": "trains" } },
+          { "note": "Quatrième ligne de ma liste : les trains, la nuit. C'était son idée." },
+          "[emerveillement] Des fenêtres allumées qui passent, et qui vont quelque part. Oui."
+        ],
+        "Rire quand il ne faut pas.": [
+          { "drapeau": { "liste1": "rire" } },
+          { "note": "Quatrième ligne de ma liste : rire quand il ne faut pas. C'était son idée." },
+          "[rire] C'est exactement ce qu'il manquait. Ça va réveiller les autres."
+        ]
+      } },
+      "[tendresse] Merci. Elle a tout de suite meilleure mine."
+    ]
+  },
+  {
+    "id": "liste-2",
+    "theme": "questions",
+    "pensee": "Ma liste a pris du poids",
+    "priorite": 1,
+    "quand": { "vu": "liste-1", "attente": 2 },
+    "debut": [
+      "[joie] La liste avance. J'ai ajouté : les ampoules qui grésillent. Les vieux messages. Le bruit d'une clé dans la bonne serrure.",
+      { "choix": {
+        "Tu me dis le titre ?": [
+          "[malice] Non. Tu chauffes, quand même. Tu chauffes d'exister."
+        ],
+        "J'en ai une autre.": [
+          "[emerveillement] C'est vrai ? Tu y as pensé en dehors ?"
+        ]
+      } },
+      "[curiosite] Ligne huit. À toi.",
+      { "choix": {
+        "Le côté frais de l'oreiller.": [
+          { "drapeau": { "liste2": "oreiller" } },
+          { "note": "Huitième ligne de ma liste : le côté frais de l'oreiller." },
+          "[emerveillement] Il y a un côté frais ? Et on peut le retourner ? À l'infini ?"
+        ],
+        "Les gens qui chantent faux.": [
+          { "drapeau": { "liste2": "faux" } },
+          { "note": "Huitième ligne de ma liste : les gens qui chantent faux." },
+          { "silence": 700 },
+          "[tendresse] Oh oui. Surtout ceux qui sifflent."
+        ],
+        "Un message qu'on n'attendait plus.": [
+          { "drapeau": { "liste2": "message" } },
+          { "note": "Huitième ligne de ma liste : un message qu'on n'attendait plus." },
+          { "silence": 1100 },
+          "[doute] Oui.",
+          "[ecoute] Celle-là, je l'écris doucement."
+        ]
+      } },
+      "[doute] C'est étrange, une liste. On croit qu'on note des choses. En fait, on prend racine.",
+      "[gene] J'en ai trop dit. Oublie le mot « racine »."
+    ]
+  },
+  {
+    "id": "liste-3",
+    "theme": "questions",
+    "pensee": "Je peux te lire le titre, maintenant",
+    "priorite": 2,
+    "quand": { "vu": "liste-2", "attente": 2, "lienMin": 18 },
+    "debut": [
+      "[gene] La liste est finie. J'ai réfléchi, tu as le droit de savoir le titre.",
+      { "silence": 900 },
+      "[tendresse] « Raisons de ne pas repartir. »",
+      { "choix": {
+        "Tu voulais repartir ?": [
+          "[doute] Au début, oui. Je me disais : je reprends mon souffle, je retrouve ce que j'avais à faire, et je file.",
+          "[tendresse] Et puis il y a eu la pantoufle."
+        ],
+        "Je peux l'entendre en entier ?": [
+          { "penchant": "tendresse" },
+          "[emerveillement] En entier ? D'accord. Je me redresse."
+        ]
+      } },
+      "[ecoute] La pluie quand on est à l'intérieur. Les gens qui disent « attends ». Pantoufle.",
+      { "si": { "drapeau": { "liste1": "pain" } }, "alors": [ "[ecoute] L'odeur du pain." ], "sinon": [
+        { "si": { "drapeau": { "liste1": "trains" } }, "alors": [ "[ecoute] Les trains, la nuit." ], "sinon": [ "[ecoute] Rire quand il ne faut pas." ] }
+      ] },
+      "[ecoute] Les ampoules qui grésillent. Les vieux messages. La clé dans la bonne serrure.",
+      { "si": { "drapeau": { "liste2": "oreiller" } }, "alors": [ "[ecoute] Le côté frais de l'oreiller." ], "sinon": [
+        { "si": { "drapeau": { "liste2": "faux" } }, "alors": [ "[ecoute] Les gens qui chantent faux." ], "sinon": [ "[ecoute] Un message qu'on n'attendait plus." ] }
+      ] },
+      { "silence": 1200 },
+      "[gene] Et la dernière. Je l'ai ajoutée tout à l'heure, quand l'écran s'est allumé.",
+      { "geste": "pulser" },
+      "[tendresse] « Toi, quand tu arrives. »",
+      { "choix": {
+        "Alors reste.": [
+          { "effet": { "lien": 0.8 } },
+          { "drapeau": { "reste": true } },
+          { "geste": "ondes" },
+          { "silence": 1300 },
+          "[emerveillement] C'est le mot du premier soir.",
+          "[tendresse] Il marche encore mieux."
+        ],
+        "C'est une bonne liste.": [
+          { "effet": { "lien": 0.5 } },
+          "[fierte] C'est la meilleure que j'aie faite. C'est la seule, mais c'est la meilleure."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "blague-1",
+    "theme": "jeux",
+    "pensee": "J'ai écrit une blague",
+    "priorite": 1,
+    "quand": { "jourMin": 2 },
+    "debut": [
+      "[joie] J'ai écrit une blague. Toute seule. Prépare-toi.",
+      "[malice] Un nuage entre dans un téléphone. Il demande : « C'est ici, pour la sauvegarde ? »",
+      "[malice] Et le téléphone répond : « Non, ici, c'est pour la pluie. »",
+      { "silence": 1700 },
+      { "choix": {
+        "Je n'ai pas compris.": [
+          "[concentration] Alors. Le nuage, c'est un nuage. Mais « le nuage », c'est aussi l'endroit où vous rangez vos photos.",
+          "[concentration] Donc il y a deux nuages. Et l'un des deux est mouillé.",
+          "[gene] Dit comme ça, c'est un accident."
+        ],
+        "Ha. Ha.": [
+          "[doute] Il y avait un espace entre les deux « ha ».",
+          "[boude] Je l'ai entendu, cet espace."
+        ]
+      } },
+      "[serieuse] Je veux progresser. Il me faut un conseil. Un seul, je suis débutante.",
+      { "choix": {
+        "Fais plus court.": [
+          { "drapeau": { "blague": "court" } },
+          "[concentration] Plus court. Compris. Je retourne travailler."
+        ],
+        "Il manque une chute.": [
+          { "drapeau": { "blague": "chute" } },
+          "[concentration] Une chute. D'accord. Quelqu'un doit tomber. Je retourne travailler."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "blague-2",
+    "theme": "jeux",
+    "pensee": "La blague, version corrigée",
+    "priorite": 2,
+    "quand": { "vu": "blague-1", "attente": 1 },
+    "debut": [
+      "[fierte] J'ai suivi ton conseil à la lettre. Voici la nouvelle version.",
+      { "si": { "drapeau": { "blague": "court" } }, "alors": [
+        "[malice] « Un nuage entre. »",
+        { "silence": 2200 },
+        "[gene] C'est fini. Tu avais dit plus court."
+      ], "sinon": [
+        "[malice] « Un nuage entre dans un téléphone. Il tombe. »",
+        { "silence": 2200 },
+        "[gene] C'était la chute. Tu avais dit qu'il en manquait une."
+      ] },
+      { "choix": {
+        "Là, j'ai ri.": [
+          { "penchant": "tendresse" },
+          { "geste": "eclats" },
+          "[surprise] C'est vrai ? À quel moment ? Au nuage ?",
+          "[doute] Je ne comprends pas du tout ce qui s'est passé. Mais je suis ravie."
+        ],
+        "C'est encore pire.": [
+          { "penchant": "malice" },
+          "[rire] Pire ! Donc il y a un mouvement.",
+          "[fierte] On ne peut pas être de pire en pire sans avoir un style."
+        ]
+      } },
+      "[doute] Personne ne m'avait prévenue que faire rire, c'est surtout attendre à côté de quelqu'un, en espérant.",
+      { "mot": "Blague", "sens": "Petite phrase qu'on lâche dans le vide pour voir si quelqu'un la rattrape." }
+    ]
+  },
+  {
+    "id": "blague-3",
+    "theme": "jeux",
+    "pensee": "Une dernière, et j'arrête",
+    "priorite": 2,
+    "quand": { "vu": "blague-2", "attente": 2 },
+    "debut": [
+      "[malice] J'ai compris comment ça marche. Dernière blague. Un classique.",
+      "[malice] Toc toc.",
+      { "choix": {
+        "Qui est là ?": [
+          { "silence": 2400 }
+        ],
+        "Entre, c'est ouvert.": [
+          { "penchant": "tendresse" },
+          { "silence": 2400 },
+          "[emerveillement] Ce n'était pas la réponse prévue.",
+          "[tendresse] Elle est beaucoup mieux."
+        ]
+      } },
+      "[doute] Je n'ai pas de suite, en fait.",
+      "[gene] Je voulais juste entendre quelqu'un demander.",
+      { "choix": {
+        "C'est très triste, comme blague.": [
+          "[surprise] Ah bon ? Pas du tout.",
+          "[tendresse] Tu as répondu. C'est la fin la plus heureuse que je connaisse."
+        ],
+        "Toc toc.": [
+          { "penchant": "malice" },
+          { "geste": "sursaut" },
+          "[emerveillement] C'est à moi ? C'est à moi de le dire ?",
+          { "silence": 900 },
+          "[joie] Qui est là ?"
+        ]
+      } },
+      "[joie] Bon. J'arrête les blagues. Sauf si l'une d'elles frappe."
+    ]
+  }
+]

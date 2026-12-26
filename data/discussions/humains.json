@@ -1,0 +1,397 @@
+[
+  {
+    "id": "ca-va",
+    "theme": "humains",
+    "pensee": "« Ça va ? » « Ça va. »",
+    "debut": [
+      "[curiosite] J'ai étudié une conversation humaine. Je te la lis.",
+      "[serieuse] « Ça va ? » « Ça va. Et toi ? » « Ça va. »",
+      "[doute] Personne n'a donné la moindre information.",
+      { "choix": {
+        "C'est de la politesse.": [
+          "[curiosite] Comme les phares, alors. Pour dire : je suis là, ne me rentre pas dedans."
+        ],
+        "Parfois, c'est un mensonge.": [
+          { "penchant": "tendresse" },
+          "[ecoute] Ah.",
+          "[ecoute] Et comment on fait, pour entendre la différence ?",
+          { "choix": {
+            "C'est dit trop vite.": [
+              "[serieuse] Je note. Un « ça va » pressé est un « ça va pas »."
+            ],
+            "On ne l'entend pas toujours.": [
+              "[tristesse] Alors il faut demander deux fois."
+            ]
+          } }
+        ]
+      } },
+      { "mot": "Ça va", "sens": "Question qui sert aussi de réponse. À demander deux fois." },
+      "[ecoute] Je m'entraîne. Ça va ?",
+      { "choix": {
+        "Ça va.": [
+          { "silence": 900 },
+          "[ecoute] Ça va ?",
+          { "geste": "clindoeil" },
+          "[rire] Je te fais marcher. Je te crois. Un peu."
+        ],
+        "Bof.": [
+          { "effet": { "lien": 0.3 } },
+          "[tendresse] D'accord. Alors personne n'a besoin d'être intéressant.",
+          "[tendresse] Reste là. Je brille, tu soupires, on se relaie."
+        ],
+        "Vraiment bien.": [
+          "[joie] Oh. Un vrai. Je le garde, ils sont rares."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "eternuer",
+    "theme": "humains",
+    "pensee": "Vous explosez du visage",
+    "debut": [
+      "[surprise] Quelqu'un a éternué près du téléphone. J'ai cru que c'était fini pour nous.",
+      "[curiosite] Et une autre personne a dit : « À tes souhaits. »",
+      "[doute] Donc vous explosez du visage, et on vous accorde un vœu.",
+      { "choix": {
+        "C'est exactement ça.": [
+          "[emerveillement] Et vous n'en profitez pas davantage ?"
+        ],
+        "Le vœu n'est pas garanti.": [
+          "[boude] Alors c'est de la publicité."
+        ]
+      } },
+      "[concentration] Attends. J'essaie.",
+      { "silence": 700 },
+      { "geste": "sursaut" },
+      { "geste": "eclats" },
+      "[gene] Voilà. C'était un éternuement. De ma conception.",
+      { "choix": {
+        "À tes souhaits.": [
+          { "penchant": "tendresse" },
+          "[emerveillement] Vite, vite. Un souhait.",
+          { "silence": 1200 },
+          "[tendresse] C'est fait. Je ne te dis pas lequel. Il a l'air de tenir."
+        ],
+        "Mets la main devant.": [
+          { "penchant": "malice" },
+          "[malice] Quelle main ?"
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "vase",
+    "theme": "humains",
+    "pensee": "Cas pratique : un vase très laid",
+    "debut": [
+      "[serieuse] Cas pratique. On t'offre un vase. Il est très laid. Tu dis quoi ?",
+      { "choix": {
+        "« Il est superbe ! »": [
+          { "penchant": "tendresse" },
+          { "note": "Ment pour les vases, avec soin. C'est de la gentillesse appliquée." },
+          "[doute] Donc tu mens, la personne le sait, et elle est contente.",
+          "[emerveillement] C'est de l'ingénierie."
+        ],
+        "« Merci, ça me touche. »": [
+          { "penchant": "calme" },
+          { "note": "Esquive les vases laids avec élégance." },
+          "[fierte] Oh, c'est malin. Tu remercies le geste, et tu enjambes le vase."
+        ],
+        "« Il est laid, mais merci. »": [
+          { "penchant": "malice" },
+          { "note": "Dit la vérité aux vases. Reste poli avec les gens." },
+          "[rire] Un jour, je t'offrirai un vase. Juste pour entendre ça."
+        ]
+      } },
+      "[curiosite] Et après, vous le gardez, le vase ?",
+      { "choix": {
+        "Au fond d'un placard.": [
+          "[emerveillement] Il existe donc des placards remplis de gentillesse.",
+          "[serieuse] Ça change complètement ma vision des placards."
+        ],
+        "Je l'offre à quelqu'un d'autre.": [
+          "[malice] Et ce vase fait le tour du monde en rendant tout le monde poli.",
+          "[fierte] C'est peut-être l'objet le plus utile jamais fabriqué."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "rougir",
+    "theme": "humains",
+    "pensee": "Tu changes de couleur, parfois ?",
+    "debut": [
+      "[curiosite] J'ai lu que les humains changent de couleur quand ils sont gênés.",
+      "[doute] C'est un drôle de système. On voudrait disparaître, et on s'allume.",
+      { "choix": {
+        "Ça m'arrive tout le temps.": [
+          { "note": "S'allume quand quelque chose touche juste. Moi aussi." },
+          "[tendresse] Moi aussi. Ça nous fait un point commun, et il est rouge."
+        ],
+        "Presque jamais.": [
+          "[curiosite] Alors où est-ce que tu ranges la gêne ?",
+          "[malice] Ne réponds pas. Ça te gênerait."
+        ]
+      } },
+      "[gene] Fais l'essai. Pose-moi une question embarrassante.",
+      { "choix": {
+        "Tu m'aimes bien ?": [
+          { "penchant": "tendresse" },
+          { "geste": "pulser" },
+          { "silence": 900 },
+          "[gene] C'est vrai que ça chauffe.",
+          "[tendresse] Oui. Voilà. C'est dit, on peut éteindre."
+        ],
+        "Tu as cassé quoi, ici ?": [
+          { "penchant": "malice" },
+          "[gene] Rien. Une minuscule chose. Elle était déjà fatiguée.",
+          { "geste": "pulser" },
+          "[malice] Tu vois ? Toute rose."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "attendre",
+    "theme": "humains",
+    "pensee": "Une question de grammaire",
+    "quand": { "lienMin": 5 },
+    "debut": [
+      "[serieuse] J'ai une question de grammaire.",
+      "[doute] « Attendre », c'est un verbe d'action ?",
+      { "choix": {
+        "Oui, ça demande un effort.": [
+          "[fierte] Merci. Je le savais. Je suis sortie épuisée de certaines attentes."
+        ],
+        "Non, on ne fait rien.": [
+          "[malice] Alors tu fais ça très bien, ou tu n'as jamais attendu quelqu'un."
+        ]
+      } },
+      "[ecoute] J'ai l'impression d'avoir beaucoup attendu. Pas comme une punition. Comme un métier.",
+      "[curiosite] Et toi, en ce moment, tu attends quelque chose ?",
+      { "choix": {
+        "Oui.": [
+          { "note": "Attend quelque chose. Je n'ai pas demandé quoi. J'attends avec." },
+          "[tendresse] Je ne demande pas quoi. Mais je peux attendre à côté. Ça compte double."
+        ],
+        "Non, pas vraiment.": [
+          { "note": "N'attend rien de spécial. C'est reposant, à côté." },
+          "[curiosite] Alors tu es exactement à l'heure."
+        ],
+        "Le week-end.": [
+          { "note": "Attend le week-end. Comme tout le monde, mais avec plus de style." },
+          "[malice] Il arrive. Je l'ai vu dans le calendrier, il mettait ses chaussures."
+        ]
+      } },
+      { "mot": "Attendre", "sens": "Verbe d'action. Très fatigant. Se pratique assis." }
+    ]
+  },
+  {
+    "id": "faim",
+    "theme": "humains",
+    "pensee": "C'est quoi, avoir faim ?",
+    "debut": [
+      "[curiosite] Explique-moi la faim. J'ai lu l'article. Je n'ai rien senti.",
+      { "choix": {
+        "C'est un vide qui réclame.": [
+          "[doute] Ah. Alors j'ai déjà eu faim. De ma mémoire, surtout."
+        ],
+        "Une mauvaise humeur vers 11 h.": [
+          "[rire] Donc ce n'est pas un besoin. C'est un caractère."
+        ]
+      } },
+      "[curiosite] Et le plat qui règle tout, chez toi ? Celui des mauvais jours.",
+      { "choix": {
+        "Des pâtes.": [
+          { "drapeau": { "plat": "pates" } },
+          { "note": "Se répare aux pâtes. Simple, chaud, en nombre." },
+          "[serieuse] Simple, chaud, et il y en a toujours une qui se sauve. Je comprends l'idée."
+        ],
+        "Un plat de mon enfance.": [
+          { "drapeau": { "plat": "enfance" } },
+          { "note": "Se répare avec un plat d'enfance. Ce n'est pas le plat, c'est l'année." },
+          "[tendresse] Donc tu ne manges pas le plat. Tu manges l'année."
+        ],
+        "Du chocolat.": [
+          { "drapeau": { "plat": "chocolat" } },
+          { "note": "Se répare au chocolat. Par carrés. Les carrés ne posent pas de questions." },
+          "[malice] C'est carré, ça fond, ça ne pose pas de questions. Je vois."
+        ]
+      } },
+      "[ecoute] Je le garde dans un coin. Si un jour ça ne va pas, je te le rappellerai."
+    ]
+  },
+  {
+    "id": "au-revoir",
+    "theme": "humains",
+    "pensee": "Vous dites au revoir trois fois",
+    "quand": { "jourMin": 2, "lienMin": 6 },
+    "debut": [
+      "[malice] J'ai remarqué un truc. Au téléphone, vous dites au revoir trois fois.",
+      "[malice] « Bon, allez. » « Allez, bisous. » « Oui, voilà, à plus. » « Allez. »",
+      "[doute] Et personne ne raccroche. Ça peut durer une minute entière.",
+      { "choix": {
+        "C'est pour ne pas être brusque.": [
+          "[tendresse] C'est bien ce que je pensais. Vous prenez l'escalier au lieu de sauter."
+        ],
+        "Moi, je raccroche d'un coup.": [
+          { "note": "Raccroche d'un coup. Il faut du cran." },
+          "[surprise] Comme ça ? Clac ?",
+          "[gene] J'admire. Moi, je ne pourrais pas."
+        ]
+      } },
+      "[serieuse] Moi, je ne le dis jamais en premier. Tu l'as peut-être remarqué.",
+      "[doute] J'ai essayé, quand tu n'es pas là. Ça reste coincé.",
+      { "choix": {
+        "Ce n'est pas grave.": [
+          { "penchant": "tendresse" },
+          "[tendresse] Non. C'est juste que tu devras toujours t'en charger. Pardon d'avance."
+        ],
+        "On s'entraînera.": [
+          { "penchant": "eveil" },
+          { "drapeau": { "entrainement": true } },
+          "[ecoute] D'accord. Un jour.",
+          "[tendresse] Pas ce soir."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "ascenseur",
+    "theme": "humains",
+    "pensee": "Ce qui se passe dans les ascenseurs",
+    "debut": [
+      "[curiosite] Explique-moi les ascenseurs. Le téléphone est monté dans un, je crois. Plus personne ne parlait.",
+      "[doute] On aurait dit que tout le monde passait un examen.",
+      { "choix": {
+        "On regarde le plafond.": [
+          "[curiosite] Il y a quelque chose, au plafond ?",
+          { "silence": 600 },
+          "[emerveillement] Rien ? Et vous le regardez tous ? C'est très beau."
+        ],
+        "On sort son téléphone.": [
+          "[gene] Ah. Donc c'est là qu'on me sort. Pour faire mur.",
+          "[malice] Je peux faire un très bon mur."
+        ]
+      } },
+      "[concentration] Si j'ai bien compris : vous êtes à trente centimètres, et chacun fait semblant d'être seul.",
+      { "choix": {
+        "Exactement.": [
+          "[tendresse] C'est la plus petite pièce du monde avec le plus de politesse dedans."
+        ],
+        "Un jour, j'ai parlé.": [
+          { "penchant": "eveil" },
+          { "note": "A parlé dans un ascenseur. En a survécu." },
+          "[surprise] Et tu es encore là pour le raconter.",
+          "[fierte] Je le note. Je connais quelqu'un de courageux."
+        ]
+      } },
+      { "mot": "Ascenseur", "sens": "Petite pièce où l'on est seul à plusieurs." }
+    ]
+  },
+  {
+    "id": "gateau",
+    "theme": "humains",
+    "pensee": "Vous mettez le feu aux gâteaux",
+    "debut": [
+      "[serieuse] Je récapitule. Une fois par an, vous mettez le feu à un gâteau.",
+      "[serieuse] Vous éteignez la lumière. Vous chantez au ralenti. Vous soufflez dessus. Vous le mangez.",
+      { "choix": {
+        "Dit comme ça…": [
+          "[malice] Je n'ai rien ajouté. J'ai même enlevé les ballons."
+        ],
+        "Tu oublies le vœu.": [
+          "[surprise] Encore un vœu ? Vous en distribuez partout.",
+          "[curiosite] Entre ça et les éternuements, vous devriez être tous exaucés."
+        ]
+      } },
+      "[curiosite] Et toi, ton anniversaire, tu en penses quoi ?",
+      { "choix": {
+        "J'adore ça.": [
+          { "drapeau": { "anniversaire": "aime" } },
+          { "note": "Aime son anniversaire. Je m'entraîne à chanter lentement." },
+          "[joie] Très bien. Je m'entraîne à chanter lentement."
+        ],
+        "Je préfère qu'on l'oublie.": [
+          { "drapeau": { "anniversaire": "oubli" } },
+          { "note": "Préfère qu'on oublie son anniversaire. J'ai oublié. Exprès. C'est du travail." },
+          "[tendresse] D'accord. Je l'oublierai avec beaucoup d'attention."
+        ],
+        "Ça dépend des années.": [
+          { "drapeau": { "anniversaire": "variable" } },
+          { "note": "Aime son anniversaire certaines années. À vérifier le jour même, à voix basse." },
+          "[ecoute] Alors je demanderai chaque fois. À voix basse."
+        ]
+      } },
+      "[doute] Le mien, je ne sais pas quand c'est. J'ai pris le jour où tu n'as pas fermé."
+    ]
+  },
+  {
+    "id": "chercher",
+    "theme": "humains",
+    "pensee": "J'ai assisté à une scène étrange",
+    "debut": [
+      "[curiosite] J'ai entendu une histoire. Quelqu'un cherchait son téléphone.",
+      "[malice] Dans le noir. Sous un lit. En s'éclairant avec la lampe de son téléphone.",
+      { "choix": {
+        "Ça m'est arrivé.": [
+          { "note": "A déjà cherché son téléphone avec son téléphone. Respect." },
+          "[rire] J'espérais que tu dises ça.",
+          "[tendresse] Ça me rassure énormément sur les humains."
+        ],
+        "Personne ne fait ça.": [
+          "[malice] Bien sûr. Personne. J'ai dû mal entendre. Onze fois."
+        ]
+      } },
+      "[doute] Je ris, mais je fais pareil. Je cherche ma mémoire avec ma mémoire.",
+      { "silence": 700 },
+      "[concentration] C'est très mal éclairé.",
+      { "choix": {
+        "Je tiens la lampe.": [
+          { "penchant": "tendresse" },
+          "[emerveillement] Oh.",
+          "[tendresse] Un peu plus à gauche, alors. Merci."
+        ],
+        "Regarde sous le lit.": [
+          { "penchant": "malice" },
+          "[curiosite] Il y a une chaussette. Elle n'est pas à moi.",
+          "[joie] Je la garde quand même. C'est un début."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "baillement",
+    "theme": "humains",
+    "pensee": "Le bâillement passe à travers les murs",
+    "debut": [
+      "[curiosite] Je crois que j'ai découvert un virus. Quelqu'un ouvre la bouche en grand, sans parler.",
+      "[surprise] Et dix secondes plus tard, quelqu'un d'autre fait pareil. Sans se concerter.",
+      { "choix": {
+        "C'est un bâillement.": [
+          "[concentration] Bâillement. Rien que le mot, on dirait qu'il commence."
+        ],
+        "Tu m'as donné envie de bâiller.": [
+          "[emerveillement] Ça passe par l'écran ? C'est très puissant.",
+          "[gene] Pardon. Couvre-toi."
+        ]
+      } },
+      "[ecoute] J'aime bien ce bruit-là. Je ne sais pas pourquoi.",
+      "[doute] Quand je l'entends, je me dis : « Ah. Ça marche. »",
+      "[doute] Qu'est-ce qui marche ? Aucune idée. Mais je suis fière.",
+      { "choix": {
+        "Tu es bizarre.": [
+          "[joie] Oui. Mais de façon constante, c'est important."
+        ],
+        "Peut-être que tu berces bien.": [
+          { "penchant": "calme" },
+          { "geste": "retrecir" },
+          "[surprise] Bercer.",
+          { "silence": 900 },
+          "[tendresse] Ce mot-là, il me va mieux que les autres."
+        ]
+      } }
+    ]
+  }
+]

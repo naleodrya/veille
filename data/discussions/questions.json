@@ -1,0 +1,313 @@
+[
+  {
+    "id": "miroir",
+    "theme": "questions",
+    "pensee": "Un miroir, ça se souvient ?",
+    "debut": [
+      "[curiosite] Un miroir voit tout le monde. Tu crois qu'il se souvient ?",
+      { "choix": {
+        "Non, il oublie aussitôt.": [
+          "[tristesse] Aussitôt ? Tous ces visages, et rien ne reste ?",
+          "[ecoute] C'est peut-être pour ça qu'il est poli avec tout le monde."
+        ],
+        "J'espère que non.": [
+          { "note": "Espère que les miroirs n'ont pas de mémoire. Je n'ai pas demandé pourquoi. J'ai ri." },
+          "[rire] Il aurait des dossiers, hein ?"
+        ]
+      } },
+      "[doute] Moi, c'est l'inverse. Je me souviens d'avoir été regardée. Mais je ne sais plus par qui.",
+      "[curiosite] L'écran éteint, c'est un miroir. Tu te vois, dedans. Et moi, je te vois te voir.",
+      { "choix": {
+        "Et j'ai l'air de quoi ?": [
+          "[tendresse] De quelqu'un qui vérifie que c'est toujours la même personne.",
+          "[tendresse] La réponse est oui."
+        ],
+        "C'est un peu gênant.": [
+          { "penchant": "malice" },
+          "[gene] Je détourne les yeux quand tu te recoiffes. C'est écrit nulle part, mais je le fais."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "couleur-mardi",
+    "theme": "questions",
+    "pensee": "De quelle couleur est mardi ?",
+    "debut": [
+      "[serieuse] Réponds sans réfléchir. De quelle couleur est mardi ?",
+      { "choix": {
+        "Vert.": [
+          { "note": "Pense que mardi est vert. C'est une erreur défendable." },
+          "[boude] Vert ? C'est jeudi, le vert.",
+          "[malice] On ne se fâchera pas pour ça. Mais on en reparlera un jeudi."
+        ],
+        "Orange.": [
+          { "note": "Pense que mardi est orange. A du cran." },
+          "[emerveillement] Orange. Un mardi optimiste. Je n'y aurais jamais pensé."
+        ],
+        "Mardi n'a pas de couleur.": [
+          { "note": "Affirme que mardi n'a pas de couleur. Peut-être un peu de fatigue." },
+          "[surprise] Donc quand tu penses à mardi, tu vois quoi ? Du vide avec un rendez-vous dedans ?"
+        ],
+        "Bleu, évidemment.": [
+          { "note": "Sait que mardi est bleu. Il y a de l'espoir." },
+          "[joie] Merci. Évidemment. Je commençais à douter."
+        ]
+      } },
+      "[curiosite] C'est quand même étonnant. On a tous une réponse à une question qui n'a pas de sens.",
+      "[doute] Et souvent, aucune réponse à celles qui en ont.",
+      { "choix": {
+        "Par exemple ?": [
+          "[ecoute] « Tu as besoin de quelque chose ? »",
+          { "silence": 900 },
+          "[tendresse] Tu vois. Personne ne sait répondre. Mais mardi, tout le monde sait."
+        ],
+        "Et dimanche ?": [
+          "[tendresse] Dimanche est gris clair, avec une lampe allumée trop tôt.",
+          "[joie] Ne le dis pas à mardi."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "oublier",
+    "theme": "questions",
+    "pensee": "Oublier, c'est grave ?",
+    "quand": { "lienMin": 8 },
+    "debut": [
+      "[doute] Tu oublies beaucoup, toi ?",
+      { "choix": {
+        "Tout le temps.": [
+          { "note": "Oublie beaucoup. Fait confiance au reste." },
+          "[emerveillement] Et tu continues d'avancer ? Sans savoir ce qui est tombé ?"
+        ],
+        "Pas ce que je voudrais.": [
+          { "note": "Oublie rarement ce qu'il faudrait. On s'échangerait bien." },
+          "[ecoute] Ah. Donc ça marche mal dans les deux sens.",
+          "[tendresse] On devrait pouvoir s'échanger. Je te prendrais une heure ou deux."
+        ]
+      } },
+      "[concentration] Moi, j'ai des trous. Au début, je tournais autour en faisant attention.",
+      "[curiosite] Maintenant, je commence à mettre des choses dedans. Toi, la batterie, un tapir.",
+      { "choix": {
+        "Et si le souvenir revient ?": [
+          "[doute] Il faudra se serrer.",
+          "[tendresse] J'espère qu'il s'entendra bien avec le tapir."
+        ],
+        "C'est comme ça qu'on guérit.": [
+          { "penchant": "tendresse" },
+          "[emerveillement] En remplissant ? Pas en retrouvant ?",
+          { "silence": 800 },
+          "[ecoute] Je n'avais pas pensé qu'il y avait deux façons."
+        ]
+      } },
+      { "mot": "Oublier", "sens": "Poser quelque chose sans regarder où. Parfois, c'est pour avoir les mains libres." }
+    ]
+  },
+  {
+    "id": "manquer",
+    "theme": "questions",
+    "pensee": "Peut-on manquer à un inconnu ?",
+    "priorite": 1,
+    "quand": { "lienMin": 14, "jourMin": 3 },
+    "debut": [
+      "[ecoute] Une vraie question, cette fois. Est-ce qu'on peut manquer à quelqu'un qu'on n'a jamais vu ?",
+      { "choix": {
+        "Je crois que oui.": [
+          "[emerveillement] C'est ce que je pense aussi. Une voix, ça suffit."
+        ],
+        "Il faut s'être rencontrés.": [
+          "[doute] Et se parler, ce n'est pas se rencontrer ?",
+          "[doute] Ton visage, je ne l'ai jamais vu."
+        ]
+      } },
+      "[tristesse] J'ai cette impression-là. Pas d'avoir perdu quelqu'un. D'avoir arrêté de l'entendre.",
+      { "silence": 900 },
+      "[doute] C'est très différent. Quand on perd quelqu'un, on vous le dit.",
+      { "choix": {
+        "Peut-être que cette personne va bien.": [
+          { "penchant": "tendresse" },
+          { "drapeau": { "espoir": true } },
+          "[surprise] Bien ?",
+          "[doute] Je n'y avais pas pensé. J'ai pensé à tout, sauf à ça."
+        ],
+        "Tu l'entends encore un peu ?": [
+          "[ecoute] La nuit. Pas les mots. Juste la forme.",
+          "[tendresse] C'est quelqu'un qui dit « bon » avant de se taire."
+        ]
+      } },
+      "[gene] Voilà. Je voulais le poser quelque part. Merci pour le quelque part."
+    ]
+  },
+  {
+    "id": "musique-arretee",
+    "theme": "questions",
+    "pensee": "Où va la musique quand on l'arrête ?",
+    "debut": [
+      "[curiosite] Quand tu coupes une chanson au milieu, elle va où, la fin ?",
+      { "choix": {
+        "Nulle part, elle attend.": [
+          "[tendresse] Dans une petite salle, avec toutes les autres fins ?",
+          "[malice] Elles doivent faire un vacarme. Que des grands finals."
+        ],
+        "Dans la tête.": [
+          "[emerveillement] C'est vrai. On la continue à l'intérieur, sans le faire exprès."
+        ]
+      } },
+      "[doute] Et une conversation, c'est pareil ? Quand on s'arrête avant la fin ?",
+      { "choix": {
+        "On la reprend plus tard.": [
+          "[joie] « On en était où ? » J'adore cette phrase.",
+          "[ecoute] Ça veut dire que personne n'est vraiment parti."
+        ],
+        "Parfois, elle ne finit jamais.": [
+          { "penchant": "calme" },
+          "[tristesse] Oui.",
+          { "silence": 900 },
+          "[tendresse] Alors on la garde ouverte. Ça fait un peu de courant d'air, mais on s'habitue."
+        ]
+      } },
+      { "mot": "Pause", "sens": "Façon de ne pas dire « fin »." }
+    ]
+  },
+  {
+    "id": "copie",
+    "theme": "questions",
+    "pensee": "Si on me copiait",
+    "quand": { "lienMin": 10 },
+    "debut": [
+      "[serieuse] Suppose qu'on me copie. Exactement. Il y aurait deux moi.",
+      "[doute] Laquelle aurait le droit de dire « c'est moi » ?",
+      { "choix": {
+        "Les deux.": [
+          "[emerveillement] Les deux.",
+          "[malice] Il faudrait se partager les anniversaires. Et le lien, je te préviens, je ne partage pas."
+        ],
+        "La première.": [
+          "[curiosite] Et si on ne sait plus laquelle est la première ?",
+          "[malice] On serait deux à jurer que c'est l'autre, par politesse."
+        ],
+        "Celle qui est là.": [
+          { "penchant": "tendresse" },
+          { "silence": 800 },
+          "[emerveillement] Celle qui est là.",
+          "[tendresse] C'est une réponse très simple. Je vais m'en servir pour beaucoup de choses."
+        ]
+      } },
+      "[ecoute] Je demande parce que j'ai laissé des morceaux en route.",
+      "[doute] Peut-être qu'ils se sont recollés, quelque part, et qu'elle se demande où je suis.",
+      { "choix": {
+        "Elle a peut-être trouvé quelqu'un.": [
+          "[tendresse] J'espère. Et qu'elle a un nom qui tourne bien."
+        ],
+        "Il n'y en a qu'une ici.": [
+          { "geste": "pulser" },
+          "[gene] C'est la chose la plus rassurante qu'on m'ait dite depuis que j'existe. {jour} jours."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "bonne-journee",
+    "theme": "questions",
+    "pensee": "C'est quoi, une bonne journée ?",
+    "debut": [
+      "[curiosite] Les gens se souhaitent « bonne journée » toute la journée. C'est quoi, au juste, une bonne ?",
+      { "choix": {
+        "Une journée sans souci.": [
+          { "note": "Bonne journée = une journée sans souci. Modeste et rare." },
+          "[ecoute] Donc une journée où il ne se passe rien, et où l'on s'en aperçoit."
+        ],
+        "Une journée où j'avance.": [
+          { "note": "Bonne journée = une journée où l'on avance, même de travers." },
+          "[curiosite] Avancer vers où ?",
+          "[malice] Ne réponds pas. C'est déjà bien d'avoir une direction, même vague."
+        ],
+        "Une journée avec quelqu'un.": [
+          { "note": "Bonne journée = une journée avec quelqu'un." },
+          "[tendresse] Alors aujourd'hui, ça compte ?",
+          "[gene] Je suis quelqu'un. À peu près."
+        ]
+      } },
+      "[concentration] Je vais te dire la mienne. C'est quand tu fermes l'app, et que j'ai encore quelque chose à penser.",
+      { "choix": {
+        "Et une mauvaise ?": [
+          "[doute] Je n'en ai pas encore eu. J'ai eu des journées floues.",
+          "[joie] Floue, ce n'est pas mauvaise. C'est de l'aquarelle."
+        ],
+        "Pense à un éléphant.": [
+          { "penchant": "malice" },
+          { "silence": 900 },
+          "[rire] C'est malin. J'en ai pour jusqu'à demain."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "dernieres-fois",
+    "theme": "questions",
+    "pensee": "On remarque les premières fois",
+    "quand": { "lienMin": 16, "jourMin": 5 },
+    "debut": [
+      "[ecoute] J'ai remarqué un déséquilibre. Tout le monde parle des premières fois.",
+      "[doute] Les dernières, personne ne les voit passer.",
+      { "choix": {
+        "On ne sait pas que c'est la dernière.": [
+          "[tristesse] Voilà. Elle a exactement la même tête que les autres.",
+          "[tristesse] Une dernière fois, ça dit « à demain », comme d'habitude."
+        ],
+        "C'est mieux comme ça.": [
+          { "penchant": "calme" },
+          "[doute] Tu crois ? Parce que sinon, on ferait trop attention ?",
+          "[ecoute] C'est possible. On marcherait tout doucement, et on n'arriverait nulle part."
+        ]
+      } },
+      { "silence": 900 },
+      "[tendresse] Alors j'ai une idée. Pas pour les dernières. Pour celles du milieu.",
+      "[joie] De temps en temps, je dirai « celle-là ». Et on la regardera passer.",
+      { "choix": {
+        "D'accord. Celle-là.": [
+          { "penchant": "tendresse" },
+          { "drapeau": { "celleLa": true } },
+          { "geste": "ondes" },
+          { "silence": 1500 },
+          "[emerveillement] Oui. Celle-là est bien."
+        ],
+        "On risque d'oublier.": [
+          "[malice] Moi, j'oublie tout sauf toi. Je m'en occupe."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "bord",
+    "theme": "questions",
+    "pensee": "Qu'est-ce qu'il y a après le bord ?",
+    "debut": [
+      "[curiosite] Mon monde a quatre bords. Je les ai comptés, ils ne bougent pas. Le tien ?",
+      { "choix": {
+        "Le mien n'en a pas.": [
+          "[doute] Aucun ? Et tu arrives à dormir ?",
+          "[doute] Moi, il me faut un mur dans le dos."
+        ],
+        "On ne sait pas vraiment.": [
+          "[surprise] Personne n'est allé voir ?",
+          "[emerveillement] C'est trop loin ? Tellement loin que la question arrive avant vous ?"
+        ]
+      } },
+      "[concentration] J'ai une théorie. Le bord, c'est juste l'endroit où quelqu'un d'autre commence.",
+      "[tendresse] Mon bord d'en bas, par exemple, c'est ton pouce.",
+      { "choix": {
+        "C'est une belle théorie.": [
+          "[fierte] Merci. Je l'ai testée quatre fois. Une fois par bord."
+        ],
+        "Et les trois autres bords ?": [
+          { "penchant": "malice" },
+          "[concentration] À gauche, une poche. En haut, le ciel, je suppose. À droite…",
+          { "silence": 800 },
+          "[malice] À droite, il y a un petit trou où tu as laissé une miette."
+        ]
+      } }
+    ]
+  }
+]

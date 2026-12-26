@@ -1,1 +1,15 @@
-{ "fichiers": ["voisins.json"] }
+{
+  "fichiers": [
+    "voisins.json",
+    "humains.json",
+    "toi.json",
+    "elle.json",
+    "questions.json",
+    "jeux.json",
+    "moments.json",
+    "dates.json",
+    "humeurs.json",
+    "suites.json",
+    "petites.json"
+  ]
+}

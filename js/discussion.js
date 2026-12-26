@@ -28,6 +28,7 @@ export function ouvrirPensees() {
   son.ouvrir();
   parole.effacer();
   montrer({ entete: true, jauges: true });
+  disposer(app.scene, 'choix');
   app.scene.fixer(0, -0.3);
   app.scene.ressentir('curiosite', Infinity);
 
@@ -101,12 +102,9 @@ export async function jouerDiscussion(discussion, { enregistrer = true, vue = 'd
       parole.effacer();
       scene.ressentir(emotion, Infinity);
       await attendre(pas.duree);
-    } else if (pas.type === 'note') {
+    } else if ((pas.type === 'note' || pas.type === 'mot') && pas.nouveau) {
       son.carnet();
-      message('Elle a noté quelque chose **sur toi**.');
-    } else if (pas.type === 'mot') {
-      son.carnet();
-      message(`Nouveau mot : **${pas.mot}**`);
+      message(pas.type === 'note' ? 'Elle a noté quelque chose **sur toi**.' : `Nouveau mot : **${pas.mot}**`);
     } else if (pas.type === 'demande') {
       await demande?.(pas.quoi);
     }

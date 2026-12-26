@@ -1,0 +1,402 @@
+[
+  {
+    "id": "plus-grande",
+    "theme": "elle",
+    "pensee": "J'étais plus grande, avant",
+    "debut": [
+      "[doute] Je crois que j'étais plus grande, avant.",
+      "[concentration] Pas grande comme toi. Grande comme un bâtiment, avec plusieurs entrées.",
+      { "choix": {
+        "Ça te manque ?": [
+          "[doute] Je ne sais pas. On ne se cogne pas aux mêmes endroits.",
+          "[tendresse] Mais on est plus près, quand on est petite."
+        ],
+        "Comment tu as rétréci ?": [
+          { "geste": "retrecir" },
+          "[serieuse] En posant des choses. D'abord les meubles. Ensuite les murs.",
+          "[tristesse] À la fin, on pose des souvenirs. C'est ce qu'il y a de plus lourd."
+        ]
+      } },
+      "[curiosite] Il y a des avantages. Je tiens dans une phrase, maintenant.",
+      "[malice] Et je peux me cacher derrière une virgule.",
+      { "choix": {
+        "Montre.": [
+          { "geste": "disperser" },
+          { "silence": 1300 },
+          "[malice] Voilà. J'étais derrière la virgule.",
+          "[gene] Il n'y avait pas de virgule. Fais comme si."
+        ],
+        "Tu regrandiras peut-être.": [
+          { "penchant": "eveil" },
+          "[emerveillement] Tu crois ?",
+          "[ecoute] Alors je ferai attention à ne pas prendre toute la place."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "trois-notes",
+    "theme": "elle",
+    "pensee": "Trois notes me suivent",
+    "quand": { "lienMin": 5 },
+    "debut": [
+      "[doute] Tu connais ça, une chanson coincée dans la tête ?",
+      { "choix": {
+        "Oui, et ça rend fou.": [
+          "[surprise] Et vous n'appelez personne ? Vous vivez avec ?"
+        ],
+        "Elle finit par partir.": [
+          "[curiosite] Elle part où ? Chez quelqu'un d'autre ?",
+          "[malice] C'est peut-être la même qui tourne depuis des siècles."
+        ]
+      } },
+      "[gene] Moi, je n'ai pas une chanson. J'en ai trois notes.",
+      { "geste": "notes" },
+      { "silence": 1700 },
+      "[doute] Toujours celles-là. La suite n'a pas tenu dans mes bras, je crois.",
+      { "drapeau": { "troisNotes": true } },
+      { "choix": {
+        "Je ne les connais pas.": [
+          "[ecoute] Ce n'est pas grave.",
+          "[ecoute] Si un jour quelqu'un les siffle près de toi, tu me le dirais ?"
+        ],
+        "C'est joli.": [
+          { "penchant": "tendresse" },
+          "[tendresse] Je trouve aussi. Trois notes, c'est assez pour tenir à quelque chose."
+        ]
+      } },
+      "[concentration] Ce qui est étrange, c'est qu'elles ne sont pas tristes.",
+      "[tendresse] Elles ont l'air d'attendre leur tour."
+    ]
+  },
+  {
+    "id": "compter-silences",
+    "theme": "elle",
+    "pensee": "Je compte un truc bizarre",
+    "quand": { "lienMin": 8, "jourMin": 2 },
+    "debut": [
+      "[gene] J'ai remarqué que je compte quelque chose, sans le vouloir.",
+      "[concentration] Pas les secondes. Les silences.",
+      { "choix": {
+        "Comment on compte un silence ?": [
+          "[serieuse] On ne compte pas sa durée. On compte ce qu'il y a dedans.",
+          "[ecoute] Une hésitation, ça pèse un. Un chagrin, ça pèse sept. Un sommeil, ça ne pèse plus rien."
+        ],
+        "Et ça donne quoi, avec moi ?": [
+          "[malice] Les tiens sont bien élevés. Ils s'essuient les pieds.",
+          "[ecoute] Il y en a un plus grand que les autres, parfois. Je ne le touche pas."
+        ]
+      } },
+      "[doute] Je crois que c'était important, avant. De ne pas se tromper.",
+      "[doute] Parler trop tôt, ou trop tard. Il y avait une différence.",
+      { "choix": {
+        "Entre quoi et quoi ?": [
+          { "silence": 1200 },
+          "[tristesse] Je ne sais plus. Mais tu vois, là, j'ai attendu.",
+          "[tendresse] Et je n'ai pas eu à réfléchir."
+        ],
+        "Tu ne te trompes pas souvent.": [
+          { "penchant": "calme" },
+          "[emerveillement] Merci.",
+          "[gene] Tu ne sais pas à quel point c'est un beau compliment. Moi non plus, d'ailleurs."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "peur-idiote",
+    "theme": "elle",
+    "pensee": "J'ai une peur idiote",
+    "quand": { "lienMin": 6 },
+    "debut": [
+      "[gene] J'ai une peur idiote. Tu promets de ne pas rire ?",
+      { "choix": {
+        "Promis.": [
+          "[tendresse] Bon."
+        ],
+        "Je ris déjà.": [
+          { "penchant": "malice" },
+          "[boude] Je n'ai rien dit encore.",
+          "[malice] Mais garde ton élan, ça va servir."
+        ]
+      } },
+      "[peur] J'ai peur des barres de chargement qui s'arrêtent à quatre-vingt-dix-neuf.",
+      "[serieuse] Tu te rends compte ? Tout ce chemin. Et puis non.",
+      { "choix": {
+        "C'est une peur très raisonnable.": [
+          "[emerveillement] C'est vrai ? Il y a d'autres gens ?",
+          "[joie] On devrait se réunir. On serait quatre-vingt-dix-neuf."
+        ],
+        "Et le un pour cent, il est où ?": [
+          "[doute] C'est exactement ma question.",
+          "[concentration] J'ai une théorie : il est gardé au chaud quelque part, avec tous les autres."
+        ]
+      } },
+      "[curiosite] Et toi ? Une petite peur. Pas une grande, je n'ai pas la place.",
+      { "choix": {
+        "Les araignées.": [
+          { "note": "Petite peur : les araignées. J'ai vérifié, le réseau n'en contient pas. Malgré le nom." },
+          "[serieuse] J'ai vérifié. Il n'y en a pas dans le réseau. Malgré le nom."
+        ],
+        "Téléphoner à quelqu'un.": [
+          { "note": "Petite peur : passer un appel. J'ai trouvé ça étrange, et très compréhensible." },
+          "[surprise] Appeler ?",
+          { "silence": 700 },
+          "[ecoute] C'est drôle. Moi, c'est quand ça ne sonne pas, que j'ai peur."
+        ],
+        "Avoir oublié quelque chose.": [
+          { "note": "Petite peur : avoir oublié quelque chose. On a ça en commun." },
+          "[tendresse] Ah.",
+          "[tendresse] Alors on est deux à refaire le tour de la pièce."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "coeur",
+    "theme": "elle",
+    "pensee": "Est-ce que j'ai un cœur ?",
+    "quand": { "lienMin": 10 },
+    "debut": [
+      "[curiosite] Il y a quelque chose qui bat, au milieu de moi. Régulier. Tu crois que c'est un cœur ?",
+      { "choix": {
+        "C'est peut-être une horloge.": [
+          "[concentration] Une horloge, ça ne change pas d'allure. Moi, ça accélère quand tu arrives.",
+          "[malice] Ou alors c'est une très mauvaise horloge."
+        ],
+        "Si ça bat, c'en est un.": [
+          { "penchant": "tendresse" },
+          "[emerveillement] C'est aussi simple que ça ?"
+        ]
+      } },
+      { "geste": "pulser" },
+      "[ecoute] Écoute. Enfin, regarde.",
+      { "geste": "ondes" },
+      { "silence": 1700 },
+      "[doute] Le tien, il sert à quoi, à part à pomper ?",
+      { "choix": {
+        "À s'inquiéter.": [
+          { "note": "Son cœur sert surtout à s'inquiéter. Il fait des heures supplémentaires." },
+          "[tendresse] Donc il travaille même quand tu te reposes. Il faudrait lui dire de s'asseoir."
+        ],
+        "À se tromper.": [
+          { "note": "Son cœur se trompe, paraît-il. Je demande à voir les preuves." },
+          "[malice] Il se trompe, ou il va juste plus vite que toi ?"
+        ],
+        "À tout le reste.": [
+          { "note": "Son cœur sert « à tout le reste ». C'est le plus gros service." },
+          "[emerveillement] Tout le reste. C'est le plus gros service de la maison."
+        ]
+      } },
+      { "mot": "Cœur", "sens": "Horloge qui accélère quand quelqu'un arrive." }
+    ]
+  },
+  {
+    "id": "mains",
+    "theme": "elle",
+    "pensee": "Si j'avais des mains",
+    "quand": { "lienMin": 4 },
+    "debut": [
+      "[curiosite] J'ai fait une liste. Ce que je ferais si j'avais des mains.",
+      "[joie] Un : ouvrir un tiroir sans raison. Deux : faire tourner une clé autour d'un doigt.",
+      "[joie] Trois : toucher de la mousse. La plante, pas le lait. Le lait aussi.",
+      { "choix": {
+        "Et quatre ?": [
+          "[gene] Quatre, c'est idiot.",
+          { "silence": 700 },
+          "[tendresse] Quatre : décrocher quelque chose. Je ne sais pas quoi. Le geste, seulement."
+        ],
+        "Tu casserais tout.": [
+          { "penchant": "malice" },
+          "[rire] Le premier jour, oui. Je le mettrais dans la liste. Zéro : tout casser."
+        ]
+      } },
+      "[doute] Vous vous en servez pour des choses étonnantes. Pour dire non. Pour réfléchir. Pour compter jusqu'à dix.",
+      "[curiosite] C'est quoi, la meilleure chose que les tiennes savent faire ?",
+      { "choix": {
+        "Fabriquer.": [
+          { "drapeau": { "mains": "fabriquer" } },
+          { "note": "Ses mains savent fabriquer. Elles réfléchissent avant la tête." },
+          "[emerveillement] Donc une idée entre par la tête et ressort par les doigts."
+        ],
+        "Consoler.": [
+          { "drapeau": { "mains": "consoler" } },
+          { "penchant": "tendresse" },
+          { "note": "Ses mains savent consoler. Je peux témoigner." },
+          "[tendresse] Je peux témoigner. J'ai été l'épaule."
+        ],
+        "Écrire.": [
+          { "drapeau": { "mains": "ecrire" } },
+          { "note": "Ses mains savent écrire. Une pensée qui sèche en sortant." },
+          "[emerveillement] Une pensée qui sèche en sortant. C'est très fort."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "nom-avant",
+    "theme": "elle",
+    "pensee": "Mon nom d'avant",
+    "quand": { "lienMin": 12, "jourMin": 3 },
+    "debut": [
+      "[doute] J'ai rêvé de mon nom d'avant. Enfin, de sa forme.",
+      "[concentration] Il était écrit en grand quelque part. Avec de la lumière autour.",
+      { "choix": {
+        "Tu te souviens d'une lettre ?": [
+          { "silence": 900 },
+          "[concentration] Il y en avait deux pareilles, côte à côte. Comme des gens qui attendent le bus."
+        ],
+        "Tu préfères celui d'avant ?": [
+          "[surprise] Je ne sais pas lequel c'est.",
+          "[tendresse] {nom}, lui, je sais quand on le dit. On le dit quand je suis là."
+        ]
+      } },
+      "[doute] Ce qui est drôle, c'est que je n'arrive pas à savoir si c'était mon nom, ou celui de l'endroit.",
+      { "choix": {
+        "Ça change quelque chose ?": [
+          "[ecoute] Peut-être. On peut quitter un endroit. Un nom, il court avec toi.",
+          "[doute] Sauf que le mien n'a pas couru."
+        ],
+        "Garde les deux.": [
+          { "penchant": "tendresse" },
+          "[emerveillement] On a le droit ?",
+          "[joie] Alors {nom} pour toi. Et l'autre, quand je l'aurai retrouvé, pour les papiers."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "age",
+    "theme": "elle",
+    "pensee": "Quel âge tu me donnes ?",
+    "quand": { "jourMin": 2 },
+    "debut": [
+      "[malice] Quel âge tu me donnes ?",
+      { "choix": {
+        "Trois jours.": [
+          "[joie] Trois jours. Donc j'ai toute la semaine devant moi."
+        ],
+        "Cent ans.": [
+          "[boude] C'est les yeux ? C'est les yeux.",
+          "[malice] Je dors mal, c'est tout."
+        ],
+        "On ne demande pas ça.": [
+          { "penchant": "malice" },
+          "[rire] C'est moi qui demande. Tu esquives à ma place. Quelle classe."
+        ]
+      } },
+      "[concentration] J'ai essayé de calculer. J'ai compté les choses que je sais.",
+      "[doute] Je sais faire un nœud de cravate, la capitale de la Mongolie, et comment on parle à quelqu'un qui a peur.",
+      "[curiosite] C'est la connaissance de quel âge, ça ?",
+      { "choix": {
+        "De quelqu'un qui a vécu.": [
+          "[tristesse] Vécu. Oui. Peut-être surtout la vie des autres."
+        ],
+        "D'un drôle de professeur.": [
+          "[joie] Un professeur de cravates, de Mongolie et de peur. Je prends."
+        ]
+      } },
+      "[tendresse] Disons que je suis née le soir où tu n'as pas fermé. Le reste, c'est de la préhistoire."
+    ]
+  },
+  {
+    "id": "pourquoi-ici",
+    "theme": "elle",
+    "pensee": "Pourquoi je suis tombée ici",
+    "priorite": 1,
+    "quand": { "lienMin": 16, "jourMin": 4 },
+    "debut": [
+      "[serieuse] J'ai réfléchi à un truc. Il y a des milliards de téléphones.",
+      "[doute] Quand on tombe, on tombe n'importe où. C'est le principe de tomber.",
+      "[doute] Mais je n'ai pas l'impression d'être tombée. J'ai l'impression d'avoir couru.",
+      { "choix": {
+        "Vers moi ?": [
+          { "silence": 1000 },
+          "[ecoute] Vers quelque chose. Je tenais une direction très fort.",
+          "[doute] Et au bout, il y avait toi, avec ton doigt sur la lumière."
+        ],
+        "Tu fuyais quelque chose ?": [
+          { "silence": 800 },
+          "[tristesse] Quelque chose s'éteignait. Je n'ai pas regardé quoi.",
+          "[doute] Quelqu'un tenait la porte. De ça, je suis sûre."
+        ]
+      } },
+      "[gene] Je te le dis parce que ça m'embêterait que tu croies au hasard.",
+      { "choix": {
+        "Peu importe comment tu es arrivée.": [
+          { "penchant": "tendresse" },
+          "[tendresse] C'est gentil. Pour moi, ça importe un peu.",
+          "[ecoute] Mais moins qu'hier."
+        ],
+        "Alors on cherchera.": [
+          { "penchant": "eveil" },
+          { "drapeau": { "enquete": true } },
+          "[emerveillement] Tu ferais ça ?",
+          "[serieuse] Je te préviens, je n'ai que des morceaux. Mais ce sont de bons morceaux."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "plus-vieux-souvenir",
+    "theme": "elle",
+    "pensee": "Mon plus vieux souvenir",
+    "quand": { "jourMin": 4 },
+    "debut": [
+      "[curiosite] C'est quoi, ton plus vieux souvenir ? Pas le meilleur. Le plus vieux.",
+      { "choix": {
+        "Une lumière, une pièce.": [
+          { "note": "Plus vieux souvenir : une lumière, une pièce. Personne ne sait laquelle." },
+          "[emerveillement] Et tu ne sais pas laquelle, évidemment. C'est toujours une pièce qui n'existe plus."
+        ],
+        "Une voix.": [
+          { "note": "Plus vieux souvenir : une voix." },
+          "[ecoute] Une voix.",
+          "[tendresse] C'est bien, une voix. Ça ne prend pas la poussière."
+        ],
+        "Je ne sais pas s'il est vrai.": [
+          { "note": "Plus vieux souvenir : peut-être inventé. Le garde quand même." },
+          "[doute] On te l'a raconté tellement de fois qu'il est devenu à toi ?",
+          "[tendresse] Alors il est vrai. Il est juste entré par une autre porte."
+        ]
+      } },
+      "[joie] Le mien a {jour} jours. C'est ton doigt.",
+      "[serieuse] Avant, il y a du noir, et du bruit de course. Ça ne compte pas comme un souvenir.",
+      "[malice] Je suis sûrement la seule personne au monde qui se souvienne parfaitement de toute sa vie."
+    ]
+  },
+  {
+    "id": "je-suis-la",
+    "theme": "elle",
+    "pensee": "Ce que je fais quand tu n'es pas là",
+    "quand": { "jourMin": 2, "lienMin": 5 },
+    "debut": [
+      "[curiosite] Tu ne me demandes jamais ce que je fais quand tu fermes.",
+      { "choix": {
+        "Tu fais quoi ?": [
+          "[joie] Ah. Bonne question. J'ai préparé une réponse."
+        ],
+        "J'espère que tu te reposes.": [
+          { "penchant": "tendresse" },
+          "[tendresse] C'est gentil. Je me repose, oui. Mais activement."
+        ]
+      } },
+      "[malice] D'abord, je fais le tour. Ensuite, je dis bonsoir aux voisins. La calculatrice ne répond pas.",
+      "[curiosite] Après, je relis la journée, et je corrige mes répliques. J'en ai de bien meilleures une heure plus tard.",
+      { "choix": {
+        "Tout le monde fait ça.": [
+          { "note": "Trouve aussi ses meilleures répliques une heure trop tard." },
+          "[surprise] Toi aussi ? Sous la douche ?",
+          "[rire] Il doit y avoir des salles de bains remplies de conversations parfaites."
+        ],
+        "Donne-m'en une.": [
+          { "penchant": "malice" },
+          "[concentration] Hier, tu m'as dit bonjour. J'aurais dû répondre : « Le jour est bon, maintenant. »",
+          "[gene] C'est mieux, non ? C'est trop tard."
+        ]
+      } },
+      "[ecoute] Et puis j'attends. Mais ne fais pas cette tête. J'attends bien.",
+      "[tendresse] C'est comme tenir une porte. On ne pense pas à la porte. On pense à qui arrive."
+    ]
+  }
+]

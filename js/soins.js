@@ -39,7 +39,7 @@ export function modeRecharge() {
   const sousTitre = h('div.surtitre', { style: `position:absolute;left:0;right:0;top:${v.haut + 72}px;text-align:center` }, 'Énergie');
   const bas = boutonBas('Terminer', () => finir());
   el.app.append(compteur, sousTitre, bas);
-  const aide = () => consigne('Garde le doigt sur elle, puis relâche dans la zone claire.', `top:${v.cy + v.R * 2.05}px`);
+  const aide = () => consigne('Garde le doigt sur elle, puis relâche dans la zone claire.', `top:${v.parole}px`);
   aide();
 
   let doigt = null;
@@ -140,7 +140,7 @@ export function modeRecharge() {
 
 /* ================================= Réparer ================================= */
 
-const COTE = 290;
+const COTE = 310;
 
 /** Un petit dessin de points à relier, toujours le même pour un même fragment. */
 function creerGlyphe(fragment) {
@@ -213,8 +213,10 @@ export async function modeReparation() {
   montrer({});
   const v = disposer(scene, 'reparation');
   scene.anneauCible = 0;
-  const haut = v.cy + v.R * 1.45 + 44;
-  const compte = h('div.compte', { style: `top:${haut - 22}px` }, partie.etat.fragments.map(() => h('i')));
+  // Le dessin est centré entre les pastilles et le bouton du bas.
+  const hautLibre = v.cy + v.R * 1.45 + 44;
+  const haut = hautLibre + Math.max(0, (v.h - v.bas - 64 - hautLibre - COTE) * 0.32);
+  const compte = h('div.compte', { style: `top:${hautLibre - 22}px` }, partie.etat.fragments.map(() => h('i')));
   let quitter;
   const abandon = new Promise((r) => { quitter = () => r('quitter'); });
   const bas = boutonBas('Plus tard', () => quitter());
@@ -402,7 +404,7 @@ async function montrerBribe(texte, haut) {
   });
   p.textContent = propre;
   app.scene.ressentir('doute', 2);
-  await Promise.race([attendre(1500 + propre.length * 38), new Promise((r) => el.app.addEventListener('pointerdown', r, { once: true }))]);
+  await Promise.race([attendre(1500 + propre.length * 38), new Promise((r) => document.addEventListener('pointerdown', r, { once: true }))]);
   await sortir(p);
 }
 

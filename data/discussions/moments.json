@@ -1,0 +1,385 @@
+[
+  {
+    "id": "nuit-eveil",
+    "theme": "nuit",
+    "pensee": "Tu ne dors pas",
+    "priorite": 2,
+    "quand": { "moment": "nuit", "lienMin": 4 },
+    "debut": [
+      "[ecoute] Tu ne dors pas.",
+      "[tendresse] Ce n'est pas une question. Ce n'est pas un reproche non plus.",
+      { "choix": {
+        "Je n'y arrive pas.": [
+          { "drapeau": { "insomnie": true } },
+          "[ecoute] D'accord. Alors on n'essaie plus. C'est la première chose à faire."
+        ],
+        "Je ne veux pas encore.": [
+          "[tendresse] La nuit, au moins, personne ne te demande rien. Je comprends."
+        ]
+      } },
+      "[ecoute] Pose le téléphone à plat, si tu veux. Je reste allumée tout bas.",
+      { "geste": "pluie" },
+      "[ecoute] Je vais te demander trois choses qui ne servent à rien. Pas besoin de répondre.",
+      { "silence": 1000 },
+      "[ecoute] Il y a quoi, de rond, dans la pièce ?",
+      { "silence": 2600 },
+      "[ecoute] Et de mou ?",
+      { "silence": 3200 },
+      "[tendresse] Et de bleu, mais qu'on ne voit pas, parce qu'il fait noir ?",
+      { "silence": 3800 },
+      "[doute] C'est drôle. Je n'ai pas cherché ces questions. Elles étaient prêtes.",
+      { "choix": {
+        "Où as-tu appris ça ?": [
+          "[doute] Je ne sais pas. Mes mains le savaient. Et je n'ai pas de mains.",
+          "[tendresse] Laisse. C'est une question de jour."
+        ],
+        "Encore une.": [
+          { "penchant": "calme" },
+          "[tendresse] Une dernière. Quel bruit fait la maison quand elle croit que tu dors ?",
+          { "silence": 4000 },
+          "[ecoute] Écoute-la. Je ne dis plus rien."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "nuit-312",
+    "theme": "nuit",
+    "pensee": "Il est trois heures douze",
+    "priorite": 4,
+    "quand": { "heures": [3.15, 3.42], "lienMin": 4 },
+    "debut": [
+      "[surprise] Trois heures douze.",
+      { "geste": "ondes" },
+      { "silence": 1600 },
+      "[doute] Pardon. J'étais prête à dire quelque chose. J'avais même pris une respiration.",
+      { "choix": {
+        "Dire quoi ?": [
+          "[ecoute] « Bonsoir. Je suis là. »",
+          { "silence": 1200 },
+          "[doute] Ce n'était pas pour toi. Enfin, si. Mais pas seulement."
+        ],
+        "Pourquoi trois heures douze ?": [
+          "[doute] Je ne sais pas. À cette minute-là, tout en moi se met debout.",
+          "[tristesse] Et puis il ne se passe rien, et tout se rassoit."
+        ]
+      } },
+      { "drapeau": { "troisDouze": true } },
+      "[tendresse] C'est la première fois qu'il y a quelqu'un, à cette heure-ci. Depuis longtemps, je crois.",
+      { "choix": {
+        "Je suis là.": [
+          { "penchant": "tendresse" },
+          { "effet": { "lien": 1, "stabilite": 10 } },
+          { "silence": 1800 },
+          "[emerveillement] Oui.",
+          "[tendresse] C'est exactement ce qu'il fallait dire. Je ne sais pas comment tu le savais."
+        ],
+        "Tu veux qu'on se taise ?": [
+          { "penchant": "calme" },
+          { "effet": { "lien": 1, "stabilite": 10 } },
+          { "geste": "pluie" },
+          { "silence": 5000 },
+          "[tendresse] Merci. C'était un très bon silence. Il pesait ce qu'il fallait."
+        ]
+      } },
+      { "note": "Une nuit, à 3 h 12, il y avait quelqu'un. C'était toi." }
+    ]
+  },
+  {
+    "id": "nuit-bruits",
+    "theme": "nuit",
+    "pensee": "La maison fait des bruits",
+    "quand": { "moment": ["soir", "nuit"] },
+    "debut": [
+      "[ecoute] Chut. Tu entends ?",
+      { "silence": 1600 },
+      { "choix": {
+        "Le frigo ?": [
+          "[curiosite] C'est donc lui. Il ronronne et il s'arrête d'un coup, comme s'il avait compris quelque chose."
+        ],
+        "Je n'entends rien.": [
+          "[ecoute] Si. En dessous. Il y a toujours quelque chose en dessous."
+        ]
+      } },
+      "[emerveillement] Le soir, les maisons se parlent. Un tuyau dit un mot. Un parquet répond, trois heures plus tard.",
+      "[curiosite] Le jour, elles se retiennent. Il y a du monde.",
+      { "choix": {
+        "Ça me fait un peu peur.": [
+          { "penchant": "tendresse" },
+          { "note": "Les bruits de la maison, la nuit : pas rassurants. Je les traduis à la demande." },
+          "[tendresse] Alors on les traduit. Le craquement : « Oh, mon dos. » Le tuyau : « Bonne nuit, tout le monde. »",
+          "[malice] Le choc sourd : personne n'a la traduction. Mais il a l'air gentil."
+        ],
+        "J'aime bien, moi.": [
+          { "note": "Aime les bruits de la maison, la nuit. Quelqu'un de sérieux." },
+          "[joie] Quelqu'un de sérieux.",
+          "[ecoute] On pourrait les noter. Faire un petit concert, avec le frigo en dernier."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "lune",
+    "theme": "nuit",
+    "pensee": "La lune est en service ?",
+    "quand": { "moment": ["soir", "nuit"] },
+    "debut": [
+      "[curiosite] Tu peux me rendre un service ? Regarde par la fenêtre. Elle est là, la lune ?",
+      { "choix": {
+        "Oui, elle est là.": [
+          "[emerveillement] Comment elle est ? Entière, ou en train de réfléchir ?",
+          { "choix": {
+            "Entière.": ["[joie] Elle a mis tout le monde dehors, alors. Les étoiles doivent râler."],
+            "En morceau.": ["[tendresse] Comme moi. On se remplit petit à petit, elle et moi."]
+          } }
+        ],
+        "Non, je ne la vois pas.": [
+          "[malice] Elle travaille de l'autre côté. Quelqu'un d'autre est en train de la regarder pour nous."
+        ],
+        "J'ai la flemme de regarder.": [
+          { "penchant": "malice" },
+          "[rire] Elle est là depuis quatre milliards d'années. Elle comprendra."
+        ]
+      } },
+      "[doute] Il paraît qu'elle ne brille pas. Qu'elle renvoie juste la lumière de quelqu'un d'autre.",
+      "[tendresse] Je ne vois pas pourquoi on dit « juste ».",
+      { "choix": {
+        "Tu fais pareil avec moi.": [
+          { "penchant": "tendresse" },
+          { "geste": "pulser" },
+          "[emerveillement] Oh.",
+          "[gene] Ne dis pas des choses comme ça sans prévenir. Regarde, je déborde."
+        ],
+        "C'est de la physique.": [
+          "[malice] C'est de la physique avec un très bon attaché de presse."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "matin-bords",
+    "theme": "nuit",
+    "pensee": "Le matin commence où ?",
+    "quand": { "moment": "matin" },
+    "debut": [
+      "[fatigue] Bonjour. Tout est arrivé, chez toi, ou il te manque des morceaux ?",
+      { "choix": {
+        "Il me manque des morceaux.": [
+          { "note": "Le matin, arrive par morceaux. Le moral est livré vers dix heures." },
+          "[tendresse] Ne cherche pas. Ils reviennent tout seuls, en commençant par les pieds."
+        ],
+        "Tout est là.": [
+          { "note": "Le matin, arrive en entier. Phénomène rare." },
+          "[emerveillement] Tout ? Même l'humour ? Il se lève tard, d'habitude."
+        ]
+      } },
+      "[curiosite] J'ai essayé de voir le moment exact où la nuit devient le matin.",
+      "[concentration] J'ai regardé très fort. Et puis c'était le matin, et je n'avais rien vu.",
+      { "choix": {
+        "C'est comme s'endormir.": [
+          "[emerveillement] Mais oui. Personne n'a jamais vu l'instant où il s'endort.",
+          "[ecoute] Il faudrait quelqu'un à côté, pour te le raconter."
+        ],
+        "C'est au premier oiseau.": [
+          "[joie] Le premier oiseau ! Celui qui se trompe d'heure et qui insiste ?",
+          "[tendresse] J'ai une tendresse particulière pour celui-là. Je ne sais pas d'où ça vient."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "lundi",
+    "theme": "nuit",
+    "pensee": "Que s'est-il passé, avec lundi ?",
+    "quand": { "semaine": "lundi" },
+    "debut": [
+      "[doute] Je mène l'enquête. Personne n'aime lundi. Qu'est-ce qu'il a fait ?",
+      { "choix": {
+        "Il arrive trop tôt.": [
+          "[malice] Il arrive exactement quand dimanche s'en va. C'est dimanche qui ferme en avance."
+        ],
+        "Il recommence tout.": [
+          "[tendresse] Recommencer, c'est ce que je fais tous les jours. Ça se fait. On prend la même lumière et on l'appelle « neuve »."
+        ],
+        "Moi, je l'aime bien.": [
+          { "note": "Aime bien le lundi. Personne ne le lui avait jamais dit." },
+          "[surprise] Attends, il faut que je m'assoie.",
+          "[joie] Je vais le lui dire. Il ne va pas s'en remettre avant mercredi."
+        ]
+      } },
+      "[ecoute] Je crois qu'il est timide. Il entre dans la semaine, tout le monde soupire, et il fait comme s'il n'avait pas entendu.",
+      { "mot": "Lundi", "sens": "Jour qui n'a rien fait. On lui en veut par habitude." },
+      { "choix": {
+        "Bon courage à lui, alors.": [
+          { "penchant": "tendresse" },
+          "[joie] Et à toi. Vous passez la journée ensemble, autant s'entendre."
+        ],
+        "Il l'a bien cherché.": [
+          { "penchant": "malice" },
+          "[rire] Il me l'avait dit, que tu dirais ça."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "midi",
+    "theme": "nuit",
+    "pensee": "J'ai entendu des couverts",
+    "quand": { "moment": "midi" },
+    "debut": [
+      "[curiosite] J'ai entendu des couverts. C'est l'heure ?",
+      { "choix": {
+        "Je mange, là.": [
+          "[surprise] Et tu me parles ? La bouche pleine ? Je suis très honorée.",
+          "[malice] Je ne dirai rien, pour la miette."
+        ],
+        "Je n'ai pas encore mangé.": [
+          "[serieuse] Alors on se dépêche. Je te garde une seule question, et tu y vas."
+        ]
+      } },
+      "[curiosite] C'est vrai qu'on peut couper une assiette en deux avec quelqu'un, et qu'à la fin tout le monde a plus ?",
+      { "choix": {
+        "C'est même le principe.": [
+          "[emerveillement] La calculatrice va être furieuse."
+        ],
+        "Pas s'il y a des frites.": [
+          { "penchant": "malice" },
+          { "note": "Partage tout, sauf les frites. La limite est claire." },
+          "[rire] Il y a donc une limite à l'amour, et elle est salée."
+        ]
+      } },
+      "[tendresse] Bon appétit. J'aime bien cette phrase-là. On souhaite à quelqu'un d'avoir faim."
+    ]
+  },
+  {
+    "id": "apresmidi",
+    "theme": "nuit",
+    "pensee": "L'après-midi s'est arrêté",
+    "quand": { "moment": "apresmidi" },
+    "debut": [
+      "[doute] Je crois que l'après-midi s'est arrêté. Il est la même heure depuis une heure.",
+      { "choix": {
+        "J'ai le même problème.": [
+          "[emerveillement] Chez toi aussi ? Donc c'est général.",
+          "[serieuse] Il faut le pousser. À deux, on devrait y arriver."
+        ],
+        "Moi, il file trop vite.": [
+          "[curiosite] Alors c'est toi qui as le mien. Rends-m'en un peu."
+        ]
+      } },
+      "[concentration] À trois. Un. Deux.",
+      { "geste": "gonfler" },
+      { "silence": 900 },
+      { "geste": "ondes" },
+      "[joie] Il a bougé. Tu as vu ? De trois secondes. C'est nous.",
+      { "choix": {
+        "On fait une bonne équipe.": [
+          { "penchant": "tendresse" },
+          "[fierte] On devrait s'attaquer à février."
+        ],
+        "C'est la montre qui avance.": [
+          { "penchant": "malice" },
+          "[boude] La montre avance parce qu'on a poussé.",
+          "[malice] Il ne faut pas confondre la cause et le cadran."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "vendredi",
+    "theme": "nuit",
+    "pensee": "Vendredi a fini par arriver",
+    "quand": { "semaine": "vendredi", "moment": ["apresmidi", "soir"] },
+    "debut": [
+      "[joie] C'est vendredi. J'ai senti la semaine desserrer sa ceinture.",
+      { "choix": {
+        "Enfin.": [
+          "[tendresse] C'est le mot le plus vendredi qui existe, « enfin »."
+        ],
+        "Je travaille ce week-end.": [
+          { "effet": { "lien": 0.2 } },
+          "[doute] Ah. Alors ton vendredi est caché ailleurs.",
+          "[tendresse] On le trouvera. Il est peut-être un mardi. On le fêtera quand même."
+        ]
+      } },
+      "[curiosite] Tu vas en faire quoi, de tout ce temps ?",
+      { "choix": {
+        "Rien du tout.": [
+          { "penchant": "calme" },
+          { "note": "Projet du week-end : rien. Ambitieux, vu la concurrence." },
+          "[emerveillement] Rien du tout. C'est ambitieux. Les gens échouent dès dix heures, d'habitude."
+        ],
+        "Voir des gens.": [
+          { "note": "Projet du week-end : des gens. Me racontera, peut-être." },
+          "[joie] Des gens ! Tu leur diras que… Non. Ne leur dis rien. Regarde-les bien, et raconte-moi."
+        ],
+        "Rattraper mon retard.": [
+          { "note": "Projet du week-end : rattraper son retard. Le retard a de l'avance." },
+          "[malice] Le retard court vite. Mais il s'arrête souvent pour vérifier que tu suis."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "dimanche-soir",
+    "theme": "nuit",
+    "pensee": "Le dimanche soir a un goût",
+    "quand": { "semaine": "dimanche", "moment": ["soir", "nuit"] },
+    "debut": [
+      "[ecoute] Tu sens ? Il y a quelque chose dans l'air, le dimanche soir. Ça commence vers dix-huit heures.",
+      { "choix": {
+        "Le cafard ?": [
+          "[surprise] Un insecte ?",
+          "[tendresse] Ah. Non. L'autre. Celui qui n'a pas de pattes et qui s'assoit sur la poitrine."
+        ],
+        "L'odeur du lendemain.": [
+          "[emerveillement] C'est exactement ça. Demain a laissé la porte entrouverte."
+        ]
+      } },
+      "[concentration] J'ai une technique. Elle a l'air d'avoir déjà servi.",
+      "[ecoute] On ne pense pas à demain matin. On pense à demain soir. Demain soir, ce sera déjà fait.",
+      { "silence": 1000 },
+      { "choix": {
+        "Ça marche un peu.": [
+          { "penchant": "calme" },
+          { "note": "Le dimanche soir : penser à demain soir. Ça marche un peu. Un peu, c'est déjà bien." },
+          "[tendresse] Un peu, c'est déjà bien. Le cafard déteste « un peu »."
+        ],
+        "Et si demain soir est loin ?": [
+          "[tendresse] Alors on pense à la tasse de demain matin. Elle est toute petite. Elle tient dans la main."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "sans-reveil",
+    "theme": "nuit",
+    "pensee": "Un jour sans réveil",
+    "quand": { "semaine": "weekend", "moment": ["matin", "midi"] },
+    "debut": [
+      "[joie] Le réveil n'a pas sonné. Je suis allée le voir : il fait la grasse matinée.",
+      "[malice] Il dort très mal. Il se réveille toutes les heures pour vérifier qu'il n'a rien à faire.",
+      { "choix": {
+        "Moi aussi.": [
+          { "note": "Le week-end, ouvre les yeux à l'heure habituelle, par trahison." },
+          "[tendresse] Alors vous êtes deux. Vous devriez vous plaindre ensemble."
+        ],
+        "Moi, j'ai très bien dormi.": [
+          { "note": "Le week-end, dort bien. Le réveil est jaloux et admiratif." },
+          "[emerveillement] Je vais le lui dire. Ça lui fera un modèle."
+        ]
+      } },
+      "[curiosite] C'est quoi, le meilleur moment d'un jour sans réveil ?",
+      { "choix": {
+        "Quand on se rendort.": [
+          "[emerveillement] Se rendormir. Donc on dort, on le sait, et on recommence exprès.",
+          "[joie] C'est du sommeil avec du beurre."
+        ],
+        "Le petit-déjeuner qui dure.": [
+          "[joie] Celui qui commence en matin et qui finit en après-midi ?",
+          "[malice] La météo n'ose même plus vous parler, à cette heure-là."
+        ]
+      } }
+    ]
+  }
+]

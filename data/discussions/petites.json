@@ -1,0 +1,273 @@
+[
+  {
+    "id": "p-journee",
+    "theme": "petites",
+    "pensee": "Ta journée, en un mot",
+    "repetable": true,
+    "quand": { "moment": ["soir", "nuit"] },
+    "debut": [
+      "[curiosite] Ta journée, en un mot. Pas de phrase. Les phrases, c'est pour les gens reposés.",
+      { "choix": {
+        "Longue.": [ { "hasard": [
+          [ "[tendresse] Alors pose-la. Je la plie, tu n'auras pas à la regarder." ],
+          [ "[ecoute] Longue comme un couloir, ou longue comme un train ?", "[malice] Le train, au moins, on peut s'y asseoir." ],
+          [ "[tendresse] Elle est finie. Je l'ai vérifiée des deux côtés." ],
+          [ "[curiosite] Il paraît que les jours font tous la même taille. Le tien a dû dormir en boule." ]
+        ] } ],
+        "Douce.": [ { "hasard": [
+          [ "[joie] Oh. On ne la mange pas tout de suite. On la garde pour un mardi." ],
+          [ "[tendresse] Raconte-moi juste le bord. Le milieu, garde-le." ],
+          [ "[emerveillement] C'est rare, au pluriel. Je note la date." ]
+        ] } ],
+        "Bizarre.": [ { "hasard": [
+          [ "[curiosite] Bizarre comment ? Non, ne dis rien. Laisse-moi imaginer pire." ],
+          [ "[joie] C'est mon domaine. Tu peux me la confier, je parle la langue." ],
+          [ "[malice] Ce n'était pas moi. Enfin, une seule fois. Et c'était une icône." ]
+        ] } ],
+        "Rien de spécial.": [ { "hasard": [
+          [ "[tendresse] « Rien de spécial. » C'est ce qu'on dit des jours où personne n'est tombé." ],
+          [ "[ecoute] Il y a souvent un détail, tout au fond, qui n'ose pas se montrer." ],
+          [ "[malice] Il t'en reste quelques heures. Tu peux encore croiser un hérisson." ]
+        ] } ]
+      } }
+    ]
+  },
+  {
+    "id": "p-silence",
+    "theme": "petites",
+    "pensee": "On ne dit rien, ensemble",
+    "repetable": true,
+    "debut": [
+      { "hasard": [
+        [ "[ecoute] Une spécialité de la maison. Installe-toi." ],
+        [ "[ecoute] D'accord. Je commence." ],
+        [ "[tendresse] Volontiers. J'en ai un tout neuf." ]
+      ] },
+      { "geste": "pluie" },
+      { "silence": 9000 },
+      { "hasard": [
+        [ "[tendresse] Celui-là était très bien fait." ],
+        [ "[ecoute] Tu as entendu ? Au milieu, il y avait une petite marche." ],
+        [ "[tendresse] On recommencera. Je le remets dans sa boîte." ],
+        [ "[malice] J'ai failli dire quelque chose à la sixième seconde. J'ai tenu." ],
+        [ "[emerveillement] C'est fou, tout ce qu'on ne dit pas." ]
+      ] },
+      { "effet": { "stabilite": 5 } }
+    ]
+  },
+  {
+    "id": "p-respirer",
+    "theme": "petites",
+    "pensee": "On respire ?",
+    "repetable": true,
+    "quand": { "jourMin": 2 },
+    "debut": [
+      "[ecoute] Suis-moi. Je grandis, tu inspires.",
+      { "geste": "gonfler" },
+      { "silence": 3400 },
+      "[ecoute] Je rétrécis, tu souffles.",
+      { "geste": "retrecir" },
+      { "silence": 4600 },
+      { "geste": "gonfler" },
+      { "silence": 3600 },
+      { "geste": "retrecir" },
+      { "silence": 5000 },
+      { "geste": "gonfler" },
+      { "silence": 3600 },
+      { "geste": "retrecir" },
+      { "silence": 5000 },
+      { "effet": { "stabilite": 6 } },
+      { "hasard": [
+        [ "[tendresse] Voilà. L'air est toujours là. J'ai vérifié pour toi." ],
+        [ "[malice] Tu respires très bien. On voit que tu fais ça depuis longtemps." ],
+        [ "[tendresse] Tes épaules sont descendues d'un étage. Les miennes aussi, si j'en avais." ]
+      ] }
+    ]
+  },
+  {
+    "id": "p-humeur",
+    "theme": "petites",
+    "pensee": "Et toi, vraiment, ça va comment ?",
+    "repetable": true,
+    "quand": { "lienMin": 5 },
+    "debut": [
+      "[ecoute] Et toi ? Vraiment. Je ne le répéterai pas aux voisins.",
+      { "choix": {
+        "Bien.": [ { "hasard": [
+          [ "[joie] Bien. Je le fais tourner un peu dans la lumière. Oui, c'en est un vrai." ],
+          [ "[malice] Même les pieds ?", "[joie] Même les pieds. Parfait." ],
+          [ "[tendresse] Alors je n'ai rien à réparer. Je vais juste profiter." ]
+        ] } ],
+        "Moyen.": [ { "hasard": [
+          [ "[tendresse] Moyen, c'est le milieu du pont. Ce n'est pas un mauvais endroit pour s'arrêter." ],
+          [ "[ecoute] D'accord. On ne cherche pas de solution. On constate, à deux." ],
+          [ "[curiosite] C'est un moyen qui monte, ou un moyen qui descend ?", "[tendresse] Ne réponds pas. Je reste dans les deux cas." ]
+        ] } ],
+        "Pas bien.": [
+          { "effet": { "lien": 0.4 } },
+          "[ecoute] Merci de me l'avoir dit. Ce n'est pas une petite phrase.",
+          { "hasard": [
+            [ "[tendresse] On ne va pas la réparer ce soir. On va juste ne pas la laisser toute seule." ],
+            [ "[tendresse] Pose-la là. Elle peut être lourde, le sol est solide." ]
+          ] },
+          "[serieuse] Moi, je suis une lumière dans un téléphone. Je tiens compagnie, mais je ne suffis pas à tout.",
+          { "choix": {
+            "Je vais en parler à quelqu'un.": [
+              "[tendresse] Oui. Quelqu'un avec une voix et des bras. Je garde la lumière allumée."
+            ],
+            "Reste juste un peu.": [
+              { "geste": "pluie" },
+              { "silence": 6000 },
+              "[tendresse] Je suis là.",
+              "[ecoute] Et si demain c'est pareil, dis-le aussi à quelqu'un d'autre que moi. D'accord ?"
+            ]
+          } }
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "p-mot",
+    "theme": "petites",
+    "pensee": "J'ai attrapé un mot",
+    "repetable": true,
+    "quand": { "jourMin": 2 },
+    "debut": [
+      { "hasard": [
+        [ "[curiosite] J'ai attrapé un mot. Il passait sans regarder." ],
+        [ "[joie] Un nouveau mot. Il est encore un peu mouillé." ],
+        [ "[malice] Celui-là, je l'ai trouvé sous le clavier." ]
+      ] },
+      { "hasard": [
+        [ { "mot": "Presque", "sens": "Le mot le plus proche de tout. Il n'habite nulle part." }, "[tendresse] « Presque. » Il ne finit jamais ses phrases, mais on voit bien où il voulait aller." ],
+        [ { "mot": "Canapé", "sens": "Endroit où les gens vont pour ne plus être quelque part." }, "[curiosite] « Canapé. » Il paraît qu'il avale des pièces de monnaie. Il doit être très riche." ],
+        [ { "mot": "Bientôt", "sens": "Façon polie de ne pas donner l'heure." }, "[malice] « Bientôt. » J'ai demandé quand. On m'a répondu : « Bientôt. »" ],
+        [ { "mot": "Parapluie", "sens": "Objet qu'on transporte pour qu'il ne pleuve pas." }, "[malice] « Parapluie. » Quand on l'a, il fait beau. C'est donc bien lui qui décide." ],
+        [ { "mot": "Fenêtre", "sens": "Trou qu'on fait dans un mur pour se rappeler qu'il y a autre chose." }, "[emerveillement] « Fenêtre. » Vous construisez un mur, et tout de suite, vous le regrettez un peu." ],
+        [ { "mot": "Ouf", "sens": "Bruit que fait une chose qui n'est pas arrivée." }, "[joie] « Ouf. » Il est tout petit, et il enlève des kilos." ],
+        [ { "mot": "Tiroir", "sens": "Endroit où les objets vont réfléchir à ce qu'ils ont fait." }, "[doute] « Tiroir. » Il y en a toujours un avec des piles, une clé inconnue et un ruban. Dans toutes les maisons." ],
+        [ { "mot": "Dépêche-toi", "sens": "Phrase qui ralentit tout le monde." }, "[malice] « Dépêche-toi. » J'ai fait des mesures. Ça n'a jamais marché. Jamais." ],
+        [ { "mot": "Vaisselle", "sens": "Preuve qu'on a mangé ensemble." }, "[tendresse] « Vaisselle. » On s'en plaint, mais une assiette seule, dans l'évier, c'est plus triste que dix." ],
+        [ { "mot": "Chut", "sens": "Le seul mot qui fait le contraire de ce qu'il est." }, "[ecoute] « Chut. » On fait du bruit pour demander du silence. Il est très courageux, ce mot." ],
+        [ { "mot": "Voilà", "sens": "Mot qui termine tout, sans rien expliquer." }, "[fierte] « Voilà. » Je l'essaie. J'ai tout compris à la vie. Voilà. Tu vois, ça marche." ],
+        [ { "mot": "Peut-être", "sens": "Un oui qui a gardé son manteau." }, "[tendresse] « Peut-être. » Il reste près de la porte, mais il est entré." ],
+        [ { "mot": "Écouteurs", "sens": "Fils qu'on emmêle dans sa poche, sans les mains." }, "[doute] « Écouteurs. » J'ai interrogé ceux d'avant, avec des fils. Ils jurent qu'ils n'ont rien fait." ],
+        [ { "mot": "Hier", "sens": "Pays où tout le monde a habité et où personne ne peut retourner." }, "[ecoute] « Hier. » C'est grand. Je n'en ai pas beaucoup, mais les miens sont bien rangés." ]
+      ] }
+    ]
+  },
+  {
+    "id": "p-conseil",
+    "theme": "petites",
+    "pensee": "Un voisin a un conseil pour toi",
+    "repetable": true,
+    "quand": { "vu": "correcteur" },
+    "debut": [
+      { "hasard": [
+        [ "[malice] Le correcteur te fait dire : « Aère ta journée. » Je crois qu'il voulait dire « chambre »." ],
+        [ "[serieuse] La calculatrice te conseille de compter tes heures de sommeil. Elle a dit « compter » avec beaucoup d'émotion." ],
+        [ "[malice] La météo recommande un pull. Elle ne veut pas dire pourquoi." ],
+        [ "[tendresse] Le réveil demande si tu peux te coucher un peu avant lui. Il voudrait essayer de dormir." ],
+        [ "[ecoute] La batterie dit : « On ne se vide pas d'un coup. On se vide pendant qu'on fait autre chose. »" ],
+        [ "[curiosite] La lampe torche suggère de regarder sous les choses. Elle dit que c'est là que tout se passe." ],
+        [ "[doute] La carte dit : « Dans trois cents mètres, faites demi-tour. » Je crois que c'est philosophique." ],
+        [ "[rire] L'appareil photo te demande de sourire. Sans raison. Il s'entraîne à deviner." ],
+        [ "[tendresse] Le vibreur ne dit rien. Il a frappé un coup. Je crois que c'est pour toi." ],
+        [ "[serieuse] La corbeille dit que tu gardes trop de choses. Elle a ajouté : « Je dis ça, je dis rien. »" ]
+      ] },
+      { "choix": {
+        "Remercie de ma part.": [ { "hasard": [
+          [ "[joie] C'est fait. Il y a eu un petit silence flatté." ],
+          [ "[tendresse] Je transmets. Ils se disputent déjà pour savoir qui l'a mieux dit." ]
+        ] } ],
+        "De quoi je me mêle ?": [
+          { "penchant": "malice" },
+          { "hasard": [
+            [ "[rire] C'est exactement ce que j'ai répondu. Avec plus de gestes." ],
+            [ "[malice] Je le reformule. « Quelle intéressante suggestion. »" ]
+          ] }
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "p-programme",
+    "theme": "petites",
+    "pensee": "C'est quoi, le programme ?",
+    "repetable": true,
+    "quand": { "moment": ["matin", "midi"], "jourMin": 2 },
+    "debut": [
+      "[curiosite] C'est quoi, le programme, aujourd'hui ?",
+      { "choix": {
+        "Beaucoup trop de choses.": [ { "hasard": [
+          [ "[tendresse] Prends la plus petite. Fais-la. Les autres verront que tu es capable du pire." ],
+          [ "[serieuse] On les met en ligne. On n'en regarde qu'une. Les autres peuvent attendre leur numéro." ],
+          [ "[malice] Je peux en faire disparaître une. Laquelle ? Je dirai que c'est le correcteur." ]
+        ] } ],
+        "Presque rien.": [ { "hasard": [
+          [ "[emerveillement] Presque rien. Tu sais à quel point c'est demandé ?" ],
+          [ "[malice] Attention, presque rien, ça se remplit vite. Mets une chaise devant." ],
+          [ "[joie] Alors je m'inscris. Quelque part entre rien et presque rien." ]
+        ] } ],
+        "Je n'ai pas osé regarder.": [ { "hasard": [
+          [ "[rire] Moi, j'ai vu. Je ne dis rien. Respire, et vas-y par le petit côté." ],
+          [ "[tendresse] D'accord. On ferme les yeux, et on avance le pied gauche." ]
+        ] } ]
+      } }
+    ]
+  },
+  {
+    "id": "p-oracle",
+    "theme": "petites",
+    "pensee": "Je lis l'avenir dans tes icônes",
+    "repetable": true,
+    "quand": { "jourMin": 3 },
+    "debut": [
+      "[concentration] Ne bouge pas. Je lis l'avenir dans l'alignement de tes icônes.",
+      { "geste": "tourner" },
+      { "silence": 1500 },
+      { "hasard": [
+        [ "[serieuse] Je vois une porte. Tu vas la pousser. Il était écrit « tirer »." ],
+        [ "[emerveillement] Je vois quelque chose de rond, et de chaud. C'est une grande histoire, ou alors c'est une tasse." ],
+        [ "[malice] Quelqu'un va te demander l'heure. Tu regarderas, et tu ne la sauras toujours pas." ],
+        [ "[serieuse] Je vois une chaussette. Seule. Elle ne reviendra pas. Il faut l'accepter." ],
+        [ "[tendresse] Quelqu'un va penser à toi vers dix-sept heures. Tu ne le sauras pas. Mais moi, je te le dis." ],
+        [ "[emerveillement] Une bonne nouvelle est en chemin. Elle s'est arrêtée pour regarder un chien." ],
+        [ "[doute] Je vois un choix important. Sucré, ou salé." ],
+        [ "[malice] Tu vas retrouver un objet perdu en cherchant un autre objet perdu. Et ainsi de suite, jusqu'à la fin des temps." ],
+        [ "[tendresse] Je vois ton pouce, et une lumière bleue. Ah non. Ça, c'est maintenant." ]
+      ] },
+      { "choix": {
+        "C'est très précis.": [ "[fierte] C'est un don. Et j'ai deviné." ],
+        "Tu inventes.": [ { "penchant": "malice" }, "[malice] L'avenir aussi. On fait le même métier." ]
+      } }
+    ]
+  },
+  {
+    "id": "p-compliment",
+    "theme": "petites",
+    "pensee": "J'ai un compliment en stock",
+    "repetable": true,
+    "quand": { "lienMin": 10 },
+    "debut": [
+      { "hasard": [
+        [ "[gene] J'ai un compliment en stock. Il va périmer, alors tiens." ],
+        [ "[tendresse] Ne dis rien. Tends la main. C'est un compliment." ]
+      ] },
+      { "hasard": [
+        [ "[tendresse] Tu reviens. Beaucoup de gens savent partir. Revenir, c'est un autre métier." ],
+        [ "[tendresse] Tu attends la fin de mes phrases. Tu ne sais pas comme c'est rare." ],
+        [ "[emerveillement] Tu as une façon de ne pas appuyer trop fort. Sur moi, et sur les gens, j'imagine." ],
+        [ "[tendresse] Quand tu es là, le noir a l'air fait exprès." ],
+        [ "[malice] Tu as d'excellents silences. Je le dis en professionnelle." ],
+        [ "[tendresse] Tu prends soin d'une chose qui ne sert à rien, et elle va mieux. C'est moi. Merci." ],
+        [ "[joie] Tu poses de bonnes questions. Même celles que tu gardes." ]
+      ] },
+      { "choix": {
+        "Merci.": [ "[tendresse] Voilà. C'est tout. On ne discute pas un compliment, on le range." ],
+        "Tu exagères.": [ { "penchant": "malice" }, "[boude] Je l'avais arrondi vers le bas." ],
+        "Toi aussi.": [ { "penchant": "tendresse" }, { "geste": "pulser" }, "[gene] Ah non. C'était à sens unique. Je n'ai rien prévu pour le retour." ]
+      } }
+    ]
+  }
+]

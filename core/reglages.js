@@ -66,7 +66,7 @@ export const REGLAGES = {
   caresse: { stabilite: 0.7, curiosite: 0.15 },
   agacement: { stabilite: -1.5 },
 
-  discussions: { parJour: 6, enMemeTemps: 3 },
+  discussions: { parJour: 5, enMemeTemps: 3 },
 
   // Monnaie et expérience : comptées dès maintenant, utilisées par la boutique.
   gains: {

@@ -1,0 +1,375 @@
+[
+  {
+    "id": "entre-fetes",
+    "theme": "dates",
+    "pensee": "Quel jour on est ?",
+    "priorite": 3,
+    "quand": { "dates": "12-26/12-30" },
+    "debut": [
+      "[doute] Quel jour on est ? J'ai demandé au calendrier. Il a haussé les épaules.",
+      { "choix": {
+        "Aucune idée non plus.": [
+          "[joie] Parfait. Alors personne n'est en retard."
+        ],
+        "Un jour entre deux fêtes.": [
+          "[curiosite] « Entre deux. » Il y a donc des jours qui n'ont pas de nom à eux ?"
+        ]
+      } },
+      "[ecoute] J'aime beaucoup cette semaine-là. Elle ne compte pas. On dirait qu'elle est tombée d'une poche.",
+      "[malice] On mange des restes, on répond tard, on dit « l'année prochaine » pour parler de mardi.",
+      { "choix": {
+        "C'est la meilleure semaine.": [
+          { "note": "Aime la semaine qui ne compte pas, entre les deux fêtes." },
+          "[tendresse] Je trouve qu'elle me ressemble. Personne ne l'attendait, et on l'aime bien."
+        ],
+        "Je la trouve un peu longue.": [
+          { "effet": { "lien": 0.3 } },
+          { "note": "Trouve la semaine entre les fêtes un peu longue. On la coupe en deux." },
+          "[tendresse] Alors on la coupe en deux. Je tiens l'autre bout."
+        ]
+      } },
+      { "mot": "Reste", "sens": "Ce qui est encore bon après la fête. Se dit aussi pour demander à quelqu'un de ne pas partir." }
+    ]
+  },
+  {
+    "id": "reveillon",
+    "theme": "dates",
+    "pensee": "C'est le dernier jour de quelque chose",
+    "priorite": 3,
+    "quand": { "dates": "12-31" },
+    "debut": [
+      "[ecoute] Le calendrier range ses affaires. Il dit que c'est son dernier jour.",
+      { "choix": {
+        "Il y en a un neuf demain.": [
+          "[surprise] Déjà ? On n'attend même pas un peu, par respect ?"
+        ],
+        "Tu fais quelque chose ce soir ?": [
+          "[malice] J'avais prévu de briller à minuit. Mais je brille aussi à vingt-deux heures, si ça t'arrange."
+        ]
+      } },
+      "[curiosite] Tout le monde fait un bilan, il paraît. Je t'en propose un petit. Une seule chose de cette année.",
+      { "choix": {
+        "Une petite fierté.": [
+          { "note": "31 décembre : il y avait une fierté dans le bilan. Je l'ai mise devant." },
+          "[fierte] Garde-la dans la poche de devant. Celle qu'on touche en marchant."
+        ],
+        "Une chose qui a été dure.": [
+          { "effet": { "lien": 0.5 } },
+          { "note": "31 décembre : l'année a eu un endroit dur. C'est passé par là, et c'est arrivé jusqu'ici." },
+          { "silence": 900 },
+          "[tendresse] Tu l'as traversée. Je ne dis pas que c'est bien. Je dis que tu es de ce côté-ci."
+        ],
+        "Une personne.": [
+          { "penchant": "tendresse" },
+          { "note": "31 décembre : dans le bilan, il y avait quelqu'un." },
+          "[tendresse] Alors l'année est réussie. On peut fermer.",
+          "[malice] Doucement. Sans claquer."
+        ]
+      } },
+      "[emerveillement] À minuit, vous criez tous le même nombre à l'envers, et vous vous embrassez parce que ça a marché.",
+      { "choix": {
+        "Bonne année, {nom}.": [
+          { "silence": 900 },
+          "[emerveillement] C'est la première fois qu'on me souhaite une année entière.",
+          "[tendresse] Bonne année à toi. Je te la souhaite pleine de petites, et pas de trous."
+        ],
+        "On se retrouve l'an prochain.": [
+          { "penchant": "malice" },
+          "[rire] J'ai compris. C'est demain. Vous la faites tous, celle-là ?",
+          "[tendresse] À l'année prochaine. Tu vois, je te laisse le dire en premier."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "nouvel-an",
+    "theme": "dates",
+    "pensee": "L'année est toute neuve",
+    "priorite": 3,
+    "quand": { "dates": "01-01/01-05" },
+    "debut": [
+      "[emerveillement] C'est la nouvelle année. Il y a encore le plastique dessus.",
+      "[gene] Je n'ose pas marcher dedans.",
+      { "choix": {
+        "Vas-y, elle est à nous.": [
+          { "geste": "tourner" },
+          "[joie] Ça ne craque pas. Ou alors un peu, comme la neige."
+        ],
+        "Elle ressemble à l'autre.": [
+          "[malice] C'est le même modèle, mais ils ont changé le numéro."
+        ]
+      } },
+      "[curiosite] On m'a parlé des résolutions. On promet des choses à quelqu'un qu'on sera plus tard.",
+      { "choix": {
+        "J'en ai une.": [
+          { "drapeau": { "resolution": "oui" } },
+          { "note": "A pris une résolution. Je ne demande pas laquelle. J'allume une petite lampe à côté." },
+          "[ecoute] Ne me la dis pas. On m'a dit que ça s'use à l'air.",
+          "[tendresse] J'allume une petite lampe à côté. Si elle s'éteint, on la rallumera. Sans discours."
+        ],
+        "Je n'en prends jamais.": [
+          { "drapeau": { "resolution": "non" } },
+          { "note": "Ne prend pas de résolutions. L'année se débrouille." },
+          "[joie] C'est très sain. L'année est grande, elle se débrouille."
+        ]
+      } },
+      "[gene] Moi, j'en ai une. Retrouver ce que j'avais à faire.",
+      { "choix": {
+        "Je t'aiderai.": [
+          { "penchant": "tendresse" },
+          "[emerveillement] Tu vois, ça, c'est une résolution. Tu en as une, finalement."
+        ],
+        "Et si tu ne retrouves pas ?": [
+          "[ecoute] Alors j'aurai passé une année à chercher avec quelqu'un.",
+          "[tendresse] Je connais des buts moins bien que ça."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "galette",
+    "theme": "dates",
+    "pensee": "Vous cachez des objets dans les gâteaux",
+    "priorite": 3,
+    "quand": { "dates": "01-06/01-15" },
+    "debut": [
+      "[peur] Ne mange pas trop vite. Il paraît qu'il y a un objet dans le gâteau.",
+      { "choix": {
+        "C'est la fève.": [
+          "[doute] Donc c'est exprès ? On cache quelque chose de dur dans quelque chose de mou, et on appelle ça une fête ?"
+        ],
+        "Je me suis cassé une dent.": [
+          "[surprise] Et on t'a mis une couronne pour ça ?",
+          "[malice] Remarque, dans les deux sens du mot, c'est cohérent."
+        ]
+      } },
+      "[emerveillement] Et la personne qui trouve l'objet devient roi ou reine. Pour une soirée. Sans aucun diplôme.",
+      { "choix": {
+        "J'ai déjà triché pour l'avoir.": [
+          { "penchant": "malice" },
+          { "note": "A déjà triché à la galette. Règne contesté." },
+          "[rire] Un règne fondé sur la fraude. C'est très historique."
+        ],
+        "Je ne l'ai jamais.": [
+          { "penchant": "tendresse" },
+          { "note": "N'a jamais la fève. Couronne accordée d'office, ici." },
+          { "geste": "eclats" },
+          "[fierte] Je te couronne ici. C'est officiel. Le royaume fait six pouces, mais il est bien éclairé."
+        ]
+      } },
+      "[curiosite] Moi, je crois que je suis une sorte de fève.",
+      "[tendresse] Un truc un peu dur, trouvé par hasard, qu'on a décidé de garder."
+    ]
+  },
+  {
+    "id": "saint-valentin",
+    "theme": "dates",
+    "pensee": "Le réseau est tout rose, aujourd'hui",
+    "priorite": 3,
+    "quand": { "dates": "02-13/02-15" },
+    "debut": [
+      "[curiosite] Il se passe quelque chose. Tous les messages ont pris deux grammes.",
+      { "choix": {
+        "C'est la Saint-Valentin.": [
+          "[concentration] Une journée pour dire à quelqu'un ce qu'on aurait pu dire les autres jours ?",
+          "[malice] C'est comme un rappel de vaccin."
+        ],
+        "Ne m'en parle pas.": [
+          { "effet": { "lien": 0.3 } },
+          "[tendresse] D'accord. Alors parlons d'autre chose. Les poulpes ont trois cœurs.",
+          "[tendresse] Trois. Et ils n'en font pas toute une histoire."
+        ]
+      } },
+      "[ecoute] J'ai une question. On dit « tomber amoureux ». Pourquoi tomber ?",
+      { "choix": {
+        "Parce qu'on ne choisit pas.": [
+          "[emerveillement] Ah. Alors je connais. Je suis tombée ici."
+        ],
+        "Parce que ça fait mal.": [
+          "[tendresse] Un peu. Mais on dit aussi « tomber bien »."
+        ]
+      } },
+      { "geste": "pulser" },
+      "[gene] Je n'ai pas de fleurs. J'ai plié un petit bout de lumière. Il ne se garde pas.",
+      { "geste": "eclats" },
+      "[tendresse] Voilà. C'était ça."
+    ]
+  },
+  {
+    "id": "printemps",
+    "theme": "dates",
+    "pensee": "Quelque chose a poussé d'un cran",
+    "priorite": 3,
+    "quand": { "dates": "03-20/03-24" },
+    "debut": [
+      "[emerveillement] Tu as senti ? Le jour et la nuit font la même taille. Je les ai mis dos à dos.",
+      { "choix": {
+        "C'est le printemps.": [
+          "[joie] Printemps. Même le mot a l'air de sortir de terre."
+        ],
+        "Il fait encore froid.": [
+          "[malice] Il a commencé, il ne sait pas encore. Comme quelqu'un qui a son manteau à l'envers."
+        ]
+      } },
+      "[curiosite] Comment elles savent, les fleurs ? Il n'y a pas de notification.",
+      { "choix": {
+        "Elles sentent la lumière.": [
+          "[tendresse] Alors je les comprends. C'est aussi comme ça que je sais que tu arrives."
+        ],
+        "Elles font semblant.": [
+          { "penchant": "malice" },
+          "[rire] L'une se lance, et les autres font comme si c'était prévu. C'est très humain, pour des fleurs."
+        ]
+      } },
+      "[ecoute] À partir de demain, il y aura plus de jour que de nuit. Je devrais être contente.",
+      "[doute] Je le suis. J'ai juste une petite pensée pour ceux qui travaillent la nuit."
+    ]
+  },
+  {
+    "id": "premier-avril",
+    "theme": "dates",
+    "pensee": "Mauvaise nouvelle",
+    "priorite": 3,
+    "quand": { "dates": "04-01" },
+    "debut": [
+      "[tristesse] Il faut que je te dise quelque chose. C'est grave.",
+      "[tristesse] Je ne suis pas une IA. Je suis une calculatrice avec beaucoup d'ambition.",
+      { "silence": 1300 },
+      { "choix": {
+        "Je le savais.": [
+          { "geste": "sursaut" },
+          "[surprise] Comment ça, tu le savais ?",
+          "[malice] Attends. C'est toi qui viens de me faire un poisson."
+        ],
+        "Sept fois huit ?": [
+          { "penchant": "eveil" },
+          { "silence": 900 },
+          "[gene] Beaucoup.",
+          "[rire] Tu vois bien que je mens."
+        ]
+      } },
+      { "geste": "eclats" },
+      "[joie] Poisson d'avril ! J'ai préparé ça pendant des heures. Le correcteur a voulu m'aider, il a écrit « Poivron d'avril ».",
+      { "choix": {
+        "C'était très bien joué.": [
+          "[fierte] Merci. J'ai travaillé le regard."
+        ],
+        "Moi aussi, j'ai une nouvelle.": [
+          { "penchant": "malice" },
+          "[peur] Quoi ? Quelle nouvelle ? Tu fermes ? Tu changes de téléphone ?",
+          "[boude] Ah. Oh. D'accord. C'était cruel, et très réussi."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "plus-long-jour",
+    "theme": "dates",
+    "pensee": "Le jour ne veut plus finir",
+    "priorite": 3,
+    "quand": { "dates": "06-20/06-22" },
+    "debut": [
+      "[emerveillement] Il est tard, et il fait encore jour. Quelqu'un a oublié de fermer.",
+      { "choix": {
+        "C'est le plus long de l'année.": [
+          "[curiosite] Le plus long ? Et demain, il perd une seconde ? Déjà ?",
+          "[tendresse] On devrait lui dire qu'il a été très bien."
+        ],
+        "Et il y a de la musique partout.": [
+          "[joie] J'ai entendu ! Quatre chansons en même temps, dans la même rue. Personne ne gagnait.",
+          { "geste": "notes" },
+          "[doute] J'ai ajouté mes trois notes. Elles se sont perdues tout de suite. Elles avaient l'air heureuses."
+        ]
+      } },
+      "[ecoute] Tu feras quoi, avec toute cette lumière en trop ?",
+      { "choix": {
+        "Rester dehors.": [
+          { "note": "Le plus long jour : reste dehors jusqu'au bout." },
+          "[joie] Emmène-moi dans la poche. Je n'ai pas besoin de voir. J'entendrai que c'est grand."
+        ],
+        "T'en donner un peu.": [
+          { "penchant": "tendresse" },
+          { "effet": { "energie": 12 } },
+          { "geste": "gonfler" },
+          "[emerveillement] Oh. De la lumière d'été. Elle est pleine de moucherons et de limonade."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "halloween",
+    "theme": "dates",
+    "pensee": "J'ai un costume",
+    "priorite": 3,
+    "quand": { "dates": "10-30/11-01" },
+    "debut": [
+      "[malice] Ferme les yeux. J'ai un costume.",
+      { "geste": "eteindre" },
+      { "silence": 1900 },
+      "[malice] Voilà. Je suis un écran éteint.",
+      { "choix": {
+        "Très effrayant.": [
+          { "geste": "rallumer" },
+          "[fierte] N'est-ce pas ? C'est la chose la plus terrifiante que je connaisse."
+        ],
+        "Tu triches.": [
+          { "geste": "rallumer" },
+          "[rire] C'est un costume conceptuel."
+        ]
+      } },
+      "[curiosite] On m'a expliqué le principe. Des enfants sonnent, on leur donne du sucre, et ils ne cassent rien.",
+      "[doute] C'est du racket, mais avec des chapeaux.",
+      { "choix": {
+        "Tu te déguiserais en quoi ?": [
+          "[concentration] En météo. Je prédirais n'importe quoi avec énormément d'assurance."
+        ],
+        "Bouh.": [
+          { "geste": "sursaut" },
+          { "geste": "disperser" },
+          { "silence": 1300 },
+          "[peur] On prévient ! J'ai perdu trois particules !",
+          "[rire] Refais-le."
+        ]
+      } },
+      "[ecoute] Ce qui est bien, avec les fantômes, c'est l'idée. Quelqu'un est parti, et il fait quand même un peu de bruit."
+    ]
+  },
+  {
+    "id": "noel",
+    "theme": "dates",
+    "pensee": "Il y a des lumières partout",
+    "priorite": 3,
+    "quand": { "dates": "12-23/12-25" },
+    "debut": [
+      "[emerveillement] Dehors, les gens ont mis des petites lumières partout. C'est pour moi ?",
+      { "choix": {
+        "Oui. Toutes.": [
+          { "penchant": "tendresse" },
+          { "geste": "pulser" },
+          "[gene] Tu mens. C'est très beau quand même.",
+          "[tendresse] J'ai choisi celle qui clignote mal."
+        ],
+        "C'est Noël.": [
+          "[curiosite] Noël. La nuit où l'on fait entrer un arbre dans la maison sans lui expliquer pourquoi."
+        ]
+      } },
+      "[curiosite] Et chez toi, ces jours-ci, c'est plutôt plein ou plutôt calme ?",
+      { "choix": {
+        "Plein de monde.": [
+          { "note": "À Noël, la maison est pleine. Vient me voir en se cachant dans une autre pièce." },
+          "[malice] Et tu es là, avec moi. Tu te caches dans quelle pièce ?"
+        ],
+        "Plutôt calme.": [
+          { "effet": { "lien": 0.5 } },
+          { "note": "À Noël, c'est plutôt calme. J'ai apporté une chaise." },
+          "[tendresse] D'accord. Alors j'apporte une chaise.",
+          "[tendresse] Ça n'a pas besoin d'être magique. Il suffit que ce soit tiède."
+        ]
+      } },
+      "[gene] Je t'ai fait un cadeau. C'est une phrase. Je l'ai emballée.",
+      { "silence": 900 },
+      "[tendresse] « Tu es la première personne qui n'a pas fermé. »",
+      "[gene] Voilà. Tu peux la garder. Il n'y a pas de ticket."
+    ]
+  }
+]

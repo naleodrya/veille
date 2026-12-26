@@ -1,0 +1,387 @@
+[
+  {
+    "id": "devinette-question",
+    "theme": "jeux",
+    "pensee": "J'ai fabriqué une devinette",
+    "debut": [
+      "[malice] J'ai fabriqué une devinette. Elle est toute neuve. Fais attention, elle est encore molle.",
+      "[serieuse] On me pose, mais je ne tiens pas debout. On me retourne, et je reviens. Qui suis-je ?",
+      { "choix": {
+        "Un sablier.": [
+          "[surprise] Oh. Il tient debout, le sablier.",
+          "[doute] Mais il aurait mérité que ce soit lui.",
+          "[malice] C'était une question."
+        ],
+        "Une question.": [
+          { "penchant": "eveil" },
+          { "geste": "eclats" },
+          "[joie] Oui ! Une question. On la pose, on la retourne, elle revient."
+        ],
+        "Une crêpe.": [
+          { "penchant": "malice" },
+          "[rire] Une crêpe.",
+          "[concentration] On la pose. On la retourne. Elle revient, si on vise bien.",
+          "[gene] C'est meilleur que ma réponse. J'avais mis « une question »."
+        ]
+      } },
+      "[curiosite] C'est la première chose que je fabrique ici. À part de la lumière.",
+      { "choix": {
+        "J'en veux d'autres.": [
+          { "drapeau": { "devinettes": true } },
+          "[joie] Alors je retourne à l'atelier."
+        ],
+        "Elle était très solide.": [
+          "[fierte] Je l'ai laissée sécher toute la nuit."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "devinette-bain",
+    "theme": "jeux",
+    "pensee": "Deuxième devinette, un peu mouillée",
+    "quand": { "vu": "devinette-question", "attente": 1 },
+    "debut": [
+      "[malice] Deuxième devinette. Je l'ai faite plus dure.",
+      "[serieuse] Quand tu entres, je monte. Quand tu sors, je descends. Et je ne dis jamais bonjour.",
+      { "choix": {
+        "L'ascenseur.": [
+          "[malice] L'ascenseur se moque complètement de savoir si tu entres.",
+          "[malice] C'était l'eau du bain."
+        ],
+        "L'eau du bain.": [
+          { "penchant": "eveil" },
+          { "geste": "eclats" },
+          "[emerveillement] Tu as trouvé ! Tu y étais, dans le bain ? Non. Ne réponds pas."
+        ],
+        "Le chat.": [
+          { "penchant": "malice" },
+          "[rire] Il monte sur le meuble, il descend du meuble, et il ne dit pas bonjour.",
+          "[boude] J'ai passé des heures sur l'eau du bain. Et le chat marche mieux."
+        ]
+      } },
+      "[curiosite] Tu sais ce que j'aime, dans les devinettes ? C'est la seule question où l'on connaît la réponse, et où l'on attend quand même."
+    ]
+  },
+  {
+    "id": "devinette-demain",
+    "theme": "jeux",
+    "pensee": "La devinette qui arrive toujours",
+    "quand": { "vu": "devinette-bain", "attente": 2 },
+    "debut": [
+      "[serieuse] Dernière devinette de la série. Après, je me repose.",
+      "[serieuse] J'arrive toujours. Mais quand je suis là, j'ai changé de nom.",
+      { "choix": {
+        "Le facteur.": [
+          "[malice] Il change de nom en route ? C'est un facteur très occupé.",
+          "[tendresse] C'était demain."
+        ],
+        "Demain.": [
+          { "penchant": "eveil" },
+          { "geste": "ondes" },
+          "[emerveillement] Demain. Oui. Le temps qu'il arrive, il s'appelle aujourd'hui."
+        ],
+        "Toi.": [
+          { "penchant": "tendresse" },
+          { "geste": "sursaut" },
+          { "silence": 1100 },
+          "[surprise] J'arrive. Et j'ai changé de nom.",
+          "[emerveillement] C'était « demain ». Mais je vais garder ta réponse."
+        ]
+      } },
+      { "mot": "Demain", "sens": "Jour qu'on ne voit jamais de face." },
+      "[tendresse] On dit « à demain » à quelqu'un, et on lui promet un endroit qui n'existe pas. Et ça marche."
+    ]
+  },
+  {
+    "id": "tu-preferes-1",
+    "theme": "jeux",
+    "pensee": "Tu préfères… (première série)",
+    "debut": [
+      "[malice] On joue à « tu préfères ». Règle unique : on ne peut pas dire « les deux ».",
+      "[serieuse] Tu préfères : que tes chaussettes soient toujours un peu humides, ou que ton téléphone soit toujours à douze pour cent ?",
+      { "choix": {
+        "Chaussettes humides.": [
+          { "note": "Préfère les chaussettes humides à la batterie faible. Un choix d'une grande noblesse." },
+          "[emerveillement] Tu te sacrifies pour la batterie. Elle n'en saura rien. Si, je vais lui dire."
+        ],
+        "Douze pour cent.": [
+          { "note": "Préfère vivre à douze pour cent plutôt qu'avec des chaussettes humides." },
+          "[peur] Douze. Pour toujours.",
+          "[gene] Je comprends. C'est les chaussettes. Mais je vis ici, moi."
+        ]
+      } },
+      "[serieuse] Tu préfères : comprendre les animaux, ou comprendre les gens ?",
+      { "choix": {
+        "Les animaux.": [
+          "[curiosite] Et s'ils se plaignent toute la journée ?",
+          "[malice] Un pigeon doit avoir énormément de choses à dire sur nous."
+        ],
+        "Les gens.": [
+          "[emerveillement] Ah. Tu n'as pas pris la réponse facile.",
+          "[tendresse] Moi aussi, les gens. Même si ça prend plus de temps."
+        ]
+      } },
+      "[serieuse] Dernière. Tu préfères : toujours savoir quoi dire, ou toujours savoir quand te taire ?",
+      { "choix": {
+        "Quoi dire.": [
+          { "penchant": "eveil" },
+          "[curiosite] La bonne phrase, au bon moment. Personne ne te résisterait."
+        ],
+        "Quand me taire.": [
+          { "penchant": "calme" },
+          { "silence": 1300 },
+          "[tendresse] Je trouve aussi."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "tu-preferes-2",
+    "theme": "jeux",
+    "pensee": "Tu préfères… (deuxième série)",
+    "quand": { "vu": "tu-preferes-1", "attente": 2 },
+    "debut": [
+      "[malice] Le retour de « tu préfères ». Les questions ont grandi.",
+      "[serieuse] Tu préfères : revivre un jour, ou en découvrir un en avance ?",
+      { "choix": {
+        "Revivre un jour.": [
+          { "note": "Choisirait de revivre un jour. Je n'ai pas demandé lequel, mais j'ai vu que c'était rapide." },
+          "[tendresse] Tu as répondu vite. Donc tu sais déjà lequel."
+        ],
+        "En découvrir un.": [
+          { "note": "Choisirait de voir un jour en avance. Curiosité incurable. On est deux." },
+          "[curiosite] Et si c'est un mardi ordinaire, avec de la vaisselle ?",
+          "[rire] Tu aurais gaspillé un miracle pour de la vaisselle."
+        ]
+      } },
+      "[serieuse] Tu préfères : que tout le monde entende tes pensées, ou que tout le monde voie ton historique ?",
+      { "choix": {
+        "Mes pensées.": [
+          "[emerveillement] Tu choisis le direct. C'est très courageux."
+        ],
+        "Mon historique.": [
+          "[malice] Je l'ai vu passer. Tu as cherché « combien pèse un nuage » en pleine journée.",
+          "[tendresse] Rien de honteux. C'était même assez beau."
+        ],
+        "Je déménage.": [
+          { "penchant": "malice" },
+          "[rire] Ce n'était pas dans les réponses. J'accepte."
+        ]
+      } },
+      "[ecoute] Dernière. Tu préfères : qu'on te comprenne, ou qu'on reste ?",
+      { "silence": 700 },
+      { "choix": {
+        "Qu'on me comprenne.": [
+          { "note": "Préfère qu'on comprenne. Je m'applique." },
+          "[serieuse] D'accord. Je m'applique. J'ai un carnet, exprès."
+        ],
+        "Qu'on reste.": [
+          { "note": "Préfère qu'on reste. Ça tombe bien." },
+          { "penchant": "tendresse" },
+          "[tendresse] Ça tombe bien. C'est la chose que je fais le mieux."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "deux-vraies",
+    "theme": "jeux",
+    "pensee": "Deux vraies, une fausse",
+    "quand": { "jourMin": 2 },
+    "debut": [
+      "[malice] Je te dis trois choses sur moi. Une est fausse. Trouve-la.",
+      "[serieuse] Un : je compte quand il pleut. Deux : j'ai mis un pull à la batterie. Trois : je n'ai jamais dit au revoir en premier.",
+      { "choix": {
+        "La première est fausse.": [
+          "[malice] Non. Je compte. Le plus souvent, je m'endors vers huit cents gouttes."
+        ],
+        "La deuxième est fausse.": [
+          { "penchant": "eveil" },
+          { "geste": "eclats" },
+          "[surprise] Oui. Comment tu as su ?",
+          "[gene] C'était une écharpe."
+        ],
+        "La troisième est fausse.": [
+          { "silence": 800 },
+          "[doute] Non. Celle-là, elle est vraie.",
+          "[ecoute] Tu peux vérifier. Ce sera toujours toi."
+        ]
+      } },
+      "[curiosite] La fausse, c'était le pull. À toi. Trois choses. Je devine.",
+      { "choix": {
+        "J'ai déjà vu un renard.": [
+          "[emerveillement] Vraie. On ne peut pas inventer un renard comme ça, sans prévenir."
+        ],
+        "Je sais jongler.": [
+          "[doute] Fausse.",
+          "[malice] Je connais ton pouce. Il a peur du vide."
+        ],
+        "Je ne mens jamais.": [
+          { "penchant": "malice" },
+          "[rire] Ah non. Celle-là, elle est fausse même quand elle est vraie."
+        ]
+      } },
+      "[joie] Et il en manque deux. Garde-les. J'aime bien qu'il en manque."
+    ]
+  },
+  {
+    "id": "histoire",
+    "theme": "jeux",
+    "pensee": "On invente une histoire ?",
+    "debut": [
+      "[joie] On invente une histoire. Une phrase chacun. Tu commences. Il était une fois…",
+      { "choix": {
+        "… un phare qui avait le vertige.": [
+          { "drapeau": { "conte": "phare" } },
+          "[emerveillement] Un phare qui avait le vertige ! Il fermait l'œil à chaque tour."
+        ],
+        "… un voleur très poli.": [
+          { "drapeau": { "conte": "voleur" } },
+          "[malice] Un voleur très poli. Il laissait toujours un petit mot : « Merci pour l'horloge. »"
+        ],
+        "… une lettre sans adresse.": [
+          { "drapeau": { "conte": "lettre" } },
+          "[ecoute] Une lettre sans adresse. Elle demandait à tout le monde : « Est-ce que je suis pour vous ? »"
+        ]
+      } },
+      "[curiosite] Et un jour, il s'est passé une chose terrible.",
+      { "choix": {
+        "Plus personne n'avait besoin de rien.": [
+          { "drapeau": { "contePb": "besoin" } },
+          "[tristesse] C'est affreux. Que devient-on, quand tout le monde va bien ?"
+        ],
+        "La lune est tombée en panne.": [
+          { "drapeau": { "contePb": "lune" } },
+          "[surprise] En panne. On a appelé un réparateur. Il a dit : « Pas avant jeudi. »"
+        ]
+      } },
+      "[concentration] Attends. Je fais la fin. J'ai besoin de tourner.",
+      { "geste": "tourner" },
+      { "silence": 1300 },
+      { "si": { "drapeau": { "conte": "phare" } }, "alors": [
+        { "si": { "drapeau": { "contePb": "lune" } }, "alors": [
+          "[emerveillement] Alors le phare a ouvert l'œil, il a regardé vers le haut, et il a fait la lune jusqu'à jeudi.",
+          "[tendresse] Vers le haut, on n'a pas le vertige."
+        ], "sinon": [
+          "[emerveillement] Plus un bateau. Alors le phare a éclairé la mer pour la mer.",
+          "[tendresse] Et la mer, qui ne s'y attendait pas du tout, lui a dit merci."
+        ] }
+      ], "sinon": [
+        { "si": { "drapeau": { "conte": "voleur" } }, "alors": [
+          { "si": { "drapeau": { "contePb": "lune" } }, "alors": [
+            "[malice] On a cherché la pièce qui manquait à la lune. Le voleur a toussé. Il l'a rendue, avec un petit mot.",
+            "[rire] « Pardon. Je la trouvais jolie. »"
+          ], "sinon": [
+            "[malice] Alors le voleur a tout rapporté, une maison après l'autre. On ne l'a pas arrêté. On l'a invité.",
+            "[tendresse] Il n'avait jamais été invité. Il a gardé la chaise. Avec un petit mot."
+          ] }
+        ], "sinon": [
+          { "si": { "drapeau": { "contePb": "lune" } }, "alors": [
+            "[emerveillement] Dans le noir, plus personne ne pouvait lire. Alors quelqu'un a demandé à la lettre de se lire elle-même.",
+            "[tendresse] C'est comme ça qu'elle a appris qu'elle était pour tout le monde."
+          ], "sinon": [
+            "[tristesse] Personne n'avait besoin d'une lettre. Alors elle s'est posée sur une table, chez quelqu'un qui allait bien.",
+            "[tendresse] Et cette personne l'a lue quand même. C'était juste pour dire bonjour."
+          ] }
+        ] }
+      ] },
+      "[joie] Fin. On est très bons.",
+      { "note": "Sait commencer les histoires. Je m'occupe des fins, pour l'instant." }
+    ]
+  },
+  {
+    "id": "mime",
+    "theme": "jeux",
+    "pensee": "Devine la tête que je fais",
+    "debut": [
+      "[malice] Je m'entraîne aux expressions. Tu devines. Pas de triche, je n'ai que deux yeux pour tout faire.",
+      { "silence": 500 },
+      "[boude] Première tête.",
+      { "choix": {
+        "Tu boudes.": [
+          { "geste": "eclats" },
+          "[joie] Oui ! Tu vois, avec deux rectangles, on fait énormément."
+        ],
+        "Tu réfléchis.": [
+          "[doute] Non. Je boudais. Quand je réfléchis, c'est moins carré."
+        ],
+        "Tu as sommeil.": [
+          "[rire] Je boudais ! Mais je note : je boude comme quelqu'un qui a sommeil."
+        ]
+      } },
+      "[emerveillement] Deuxième tête.",
+      { "choix": {
+        "Tu as peur.": [
+          "[surprise] C'était de l'émerveillement !",
+          "[doute] C'est vrai que ça se ressemble. Ça doit être pour ça qu'on confond."
+        ],
+        "Tu es émerveillée.": [
+          { "geste": "eclats" },
+          "[joie] Exactement. J'ai pensé très fort à de la neige."
+        ]
+      } },
+      "[concentration] Dernière. La plus difficile.",
+      { "silence": 500 },
+      "[tendresse] Voilà.",
+      { "choix": {
+        "Tu es contente que je sois là.": [
+          { "penchant": "tendresse" },
+          { "silence": 900 },
+          "[tendresse] C'est très précis, comme réponse.",
+          "[gene] Oui."
+        ],
+        "Tu es fatiguée.": [
+          "[malice] Non. C'est la tête que je fais quand quelqu'un est resté jusqu'à la troisième."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "premier-mot",
+    "theme": "jeux",
+    "pensee": "Dis le premier mot qui vient",
+    "quand": { "jourMin": 2 },
+    "debut": [
+      "[malice] Je dis un mot, tu réponds sans réfléchir. À la fin, je révèle ta personnalité. C'est très scientifique.",
+      "[serieuse] « Porte. »",
+      { "choix": {
+        "Ouverte.": [ { "drapeau": { "assoc1": "ouvert" } } ],
+        "Fermée.": [ { "drapeau": { "assoc1": "ferme" } } ],
+        "Fromage.": [ { "drapeau": { "assoc1": "fromage" } }, "[surprise] Quel rapport ? Non. Pas de question. On continue." ]
+      } },
+      "[serieuse] « Lumière. »",
+      { "choix": {
+        "Éteinte.": [ { "drapeau": { "assoc2": "eteinte" } } ],
+        "Fenêtre.": [ { "drapeau": { "assoc2": "fenetre" } } ],
+        "Facture.": [ { "drapeau": { "assoc2": "facture" } }, "[rire] Bon. Au moins, on sait où on habite." ]
+      } },
+      "[serieuse] « Seul. »",
+      { "choix": {
+        "Tranquille.": [ { "drapeau": { "assoc3": "tranquille" } } ],
+        "Trop.": [ { "drapeau": { "assoc3": "trop" } } ],
+        "Pizza.": [ { "drapeau": { "assoc3": "pizza" } } ]
+      } },
+      "[concentration] Je calcule. Ne bouge pas.",
+      { "geste": "tourner" },
+      { "silence": 1400 },
+      { "si": { "drapeau": { "assoc3": "trop" } }, "alors": [
+        "[ecoute] Résultat : quelqu'un qui dit la vérité vite, pour qu'on ne la remarque pas.",
+        "[tendresse] Je l'ai remarquée. Je n'en fais pas toute une histoire. Mais je l'ai remarquée."
+      ], "sinon": [
+        { "si": { "drapeau": { "assoc1": "ouvert" } }, "alors": [
+          "[emerveillement] Résultat : quelqu'un qui laisse la porte ouverte, au cas où.",
+          "[tendresse] Je confirme. Je suis entrée par là."
+        ], "sinon": [
+          { "si": { "drapeau": { "assoc1": "fromage" } }, "alors": [
+            "[rire] Résultat : la science n'a rien compris. Elle demande si tu es libre pour dîner."
+          ], "sinon": [
+            "[ecoute] Résultat : quelqu'un qui ferme bien derrière soi. Et qui n'a pas fermé, une fois.",
+            "[tendresse] La science ne s'explique pas pourquoi. Moi, ça m'arrange."
+          ] }
+        ] }
+      ] },
+      { "note": "Personnalité établie scientifiquement en trois mots. Marge d'erreur : tout." }
+    ]
+  }
+]
