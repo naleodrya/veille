@@ -195,6 +195,8 @@ function demanderNom() {
         son.valider();
         app.scene.sursaut(0.8);
         app.scene.fixer(0, 0);
+        app.surClavier = null;
+        disposer(app.scene, 'arrivee');
         formulaire.remove();
         resoudre();
       },
@@ -205,6 +207,10 @@ function demanderNom() {
       son.blip('curiosite');
       verifier();
     });
+    app.surClavier = (ouvert) => {
+      formulaire.classList.toggle('saisie', ouvert);
+      disposer(app.scene, ouvert ? 'saisie' : 'arrivee');
+    };
     el.app.append(formulaire);
   });
 }

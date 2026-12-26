@@ -4,7 +4,8 @@ import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const racine = fileURLToPath(new URL('..', import.meta.url));
+// DOSSIER=site sert la version publiée (après node outils/assembler.mjs), avec le hors-ligne.
+const racine = fileURLToPath(new URL(`../${process.env.DOSSIER ? `${process.env.DOSSIER}/` : ''}`, import.meta.url));
 const port = Number(process.env.PORT || process.argv[2] || 5173);
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',

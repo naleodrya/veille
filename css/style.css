@@ -221,6 +221,8 @@ textarea { min-height: 96px; resize: none; word-break: break-all; font-size: 16p
 
 /* -------------------------------- Messages ------------------------------- */
 .messages { position: absolute; top: calc(var(--haut) + 62px); left: 0; right: 0; display: grid; justify-items: center; gap: 8px; pointer-events: none !important; z-index: 9; }
+.messages.haut { top: calc(var(--haut) + 8px); }
+.messages.bas { top: auto; bottom: calc(var(--bas) + 18px); }
 .message {
   max-width: 330px; padding: 10px 18px; border-radius: 20px; font-size: 15px; line-height: 1.35; text-align: center; color: var(--vif);
   background: rgba(16, 34, 80, .82); box-shadow: inset 0 0 0 1px var(--bord), 0 0 30px rgba(60, 130, 255, .32);
@@ -247,6 +249,7 @@ textarea { min-height: 96px; resize: none; word-break: break-all; font-size: 16p
 
 .nommer { position: absolute; left: 24px; right: 24px; bottom: calc(max(var(--bas), var(--clavier)) + 16px); display: grid; gap: 12px; animation: monte .5s var(--douceur); transition: bottom .28s var(--douceur); }
 .nommer input { height: 58px; text-align: center; font: 400 26px/1 Jura, sans-serif; letter-spacing: .05em; border-radius: 29px; background: rgba(8, 18, 44, .84); }
+.nommer.saisie .idees { display: none; }
 .idees { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .idee { padding: 9px 15px; border-radius: 18px; font: 500 15px/1.2 Jura, sans-serif; color: #bfe0ff; background: var(--verre); box-shadow: inset 0 0 0 1px var(--bord); transition: transform .2s var(--elan); }
 .idee:active { transform: scale(.93); background: rgba(91, 160, 255, .3); }

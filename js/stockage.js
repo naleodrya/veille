@@ -15,6 +15,7 @@ let base = null;
 function ouvrirBase() {
   base ??= new Promise((ok) => {
     if (!('indexedDB' in globalThis)) return ok(null);
+    setTimeout(() => ok(null), 4000); // iOS laisse parfois l'ouverture sans réponse
     let r;
     try {
       r = indexedDB.open(BASE, 1);

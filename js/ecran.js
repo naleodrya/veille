@@ -25,7 +25,7 @@ export const SOINS = [
   { cle: 'veille', nom: 'Veille' },
 ];
 
-export const mesures = { l: 0, h: 0, haut: 0, bas: 0, installee: false };
+export const mesures = { l: 0, h: 0, haut: 0, bas: 0, installee: false, visible: 0, clavier: 0, decal: 0 };
 
 let sonde;
 
@@ -60,7 +60,18 @@ export function mesurer() {
   racine.setProperty('--haut', `${mesures.haut}px`);
   racine.setProperty('--bas', `${mesures.bas}px`);
   racine.setProperty('--ecran', `${mesures.h}px`);
+  mesures.visible = globalThis.visualViewport?.height ?? mesures.h;
   return mesures;
+}
+
+/** Hauteur du clavier, et décalage que l'iPhone ajoute parfois pour montrer le champ. */
+export function mesurerClavier() {
+  const vv = globalThis.visualViewport;
+  const saisie = Boolean(document.activeElement?.matches?.('input, textarea'));
+  mesures.decal = saisie && vv ? Math.max(0, vv.offsetTop) : 0;
+  mesures.clavier = saisie && vv ? Math.max(0, mesures.visible - vv.height - mesures.decal) : 0;
+  document.documentElement.style.setProperty('--clavier', `${mesures.clavier}px`);
+  return mesures.clavier + mesures.decal > 80;
 }
 
 export function construireEcran() {
@@ -99,6 +110,16 @@ export function montrer({ entete = false, jauges = false, soins = false }) {
   el.entete.classList.toggle('retrait', !entete);
   el.jauges.classList.toggle('retrait', !jauges);
   el.soins.classList.toggle('retrait', !soins);
+  el.messages.classList.toggle('haut', !entete);
+}
+
+/** Pendant qu'on écrit son nom : elle tient entre le haut de l'écran et le champ, au-dessus du clavier. */
+function placeSaisie(R) {
+  const debut = mesures.haut + mesures.decal;
+  const place = mesures.h - mesures.clavier - 168 - debut;
+  const r = Math.max(34, Math.min(R, (place - 62) / 2.9));
+  const cy = debut + r * 1.45 + 4;
+  return { cy, R: r, solForce: 0, parole: cy + r * 1.45 + 14 };
 }
 
 /** Calcule la place de chaque chose pour une vue. Tout découle de la taille réelle de l'écran. */
@@ -118,6 +139,7 @@ export function disposer(scene, vue, net = false) {
     reparation: { cy: haut + 40 + R * 0.62 * 1.4, R: R * 0.62, solForce: 0.12 },
     veille: { cy: haut + utile * 0.42, R: R * 1.06, solForce: 0.7, parole: haut + utile * 0.42 + R * 1.06 * 1.5 + 36 },
     arrivee: { cy: haut + utile * 0.43, R: R * 1.12, solForce: 0.55 },
+    saisie: placeSaisie(R),
   };
   const v = vues[vue] ?? vues.refuge;
   v.sol ??= solSous(v.cy, v.R * 1.9 + 92);
@@ -141,7 +163,10 @@ export function disposer(scene, vue, net = false) {
 export function message(texte, duree = 2800) {
   const propre = typo(texte).replace(/[<&]/g, (c) => (c === '<' ? '&lt;' : '&amp;')).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
   const m = h('div.message', { html: propre });
-  while (el.messages.children.length > 1) el.messages.firstChild.remove();
+  // Devant un panneau ouvert : un seul message à la fois, en bas, pour ne rien cacher.
+  const devant = Boolean(document.querySelector('.feuille:not(.sort)'));
+  el.messages.classList.toggle('bas', devant);
+  while (el.messages.children.length > (devant ? 0 : 1)) el.messages.firstChild.remove();
   el.messages.append(m);
   attendre(duree).then(() => sortir(m));
 }

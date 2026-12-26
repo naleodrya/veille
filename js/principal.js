@@ -8,7 +8,7 @@ import { charger, proteger } from './stockage.js';
 import { son } from './son.js';
 import { parole } from './parole.js';
 import { Scene } from './rendu/scene.js';
-import { el, construireEcran, mesurer, disposer, message, mesures, JAUGES_ANNEAU } from './ecran.js';
+import { el, construireEcran, mesurer, mesurerClavier, disposer, message, mesures, JAUGES_ANNEAU } from './ecran.js';
 import { h, typo, attendre } from './outils.js';
 import { entrerRefuge, rafraichir, battementRefuge, expliquerJauge } from './refuge.js';
 import { ouvrirPensees } from './discussion.js';
@@ -42,7 +42,7 @@ async function demarrer() {
 
   partie.demarrer(sauvegarde?.etat);
   if (sauvegarde && !sauvegarde.etat) {
-    message('Ta sauvegarde est illisible. Si tu as un export, importe-le depuis les réglages.', 8000);
+    message('Ta sauvegarde est illisible. Si tu as un export, touche « J’ai déjà une partie ».', 8000);
   }
 
   const premiere = !partie.etat.arriveeFinie;
@@ -113,7 +113,7 @@ function image(t) {
 }
 
 function battre() {
-  if (document.hidden || !app.pret) return;
+  if (document.hidden || !app.pret || !partie.etat) return;
   partie.battre();
   if (partie.etat.arriveeFinie) {
     rafraichir();
@@ -177,15 +177,14 @@ function brancher() {
   // iOS peut agrandir la page juste après l'ouverture : on remesure un peu plus tard.
   for (const ms of [250, 900, 2000]) setTimeout(redimensionner, ms);
 
-  const vv = globalThis.visualViewport;
-  vv?.addEventListener('resize', () => {
-    const saisie = document.activeElement?.matches?.('input, textarea');
-    const clavier = saisie ? Math.max(0, innerHeight - vv.height - vv.offsetTop) : 0;
-    document.documentElement.style.setProperty('--clavier', `${clavier}px`);
-  });
+  const clavier = () => {
+    const ouvert = mesurerClavier();
+    app.surClavier?.(ouvert);
+  };
+  for (const type of ['resize', 'scroll']) globalThis.visualViewport?.addEventListener(type, clavier);
   addEventListener('focusout', () => setTimeout(() => {
     if (document.activeElement?.matches?.('input, textarea')) return;
-    document.documentElement.style.setProperty('--clavier', '0px');
+    clavier();
     scrollTo(0, 0);
   }, 60));
 
@@ -240,7 +239,8 @@ demarrer().catch((erreur) => {
       ? 'Cet appareil ne permet pas l’affichage 3D dont Veille a besoin.'
       : erreur.message)),
     h('p', { style: 'max-width:320px;font-size:15px;color:var(--doux)' }, 'Ta partie n’est pas touchée.'),
-    h('button.verre', { onclick: () => location.reload() }, 'Réessayer'));
+    h('button.verre', { onclick: () => location.reload() }, 'Réessayer'),
+    h('button.verre', { style: 'margin-top:12px', onclick: () => globalThis.veilleReparer() }, 'Retélécharger l’app'));
   document.getElementById('app').append(e);
 });
 

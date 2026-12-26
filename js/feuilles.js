@@ -17,6 +17,7 @@ export function ouvrirFeuille(titre, { grande = false, classe = '', avant = [] }
   app.feuille?.fermer();
   son.ouvrir();
   parole.effacer();
+  el.messages.querySelectorAll('div.message').forEach((m) => m.remove());
   const voile = h('div.voile', { onclick: () => fermer() });
   const contenu = h('div.contenu');
   const poignee = h('div.poignee');
@@ -279,11 +280,12 @@ export function ouvrirImport() {
   function examiner(texte) {
     try {
       const { etat, le } = V.depuisCode(texte);
+      zone.blur(); // range le clavier : le bouton est dessous
       son.valider();
       resultat.replaceChildren(
         h('p', { style: 'font-size:18px;color:var(--vif);text-align:center;margin-top:6px' },
           typo(`${etat.nom || 'Sans nom'}, jour ${V.jourDepuisArrivee(etat, Math.max(le, etat.derniereVisite))}, lien ${Math.round(etat.jauges.lien)} %`)),
-        partie.etat?.arriveeFinie ? h('p', { style: 'font-size:15px;color:var(--doux);text-align:center' }, typo(`Elle remplacera ${partie.etat.nom}. Une copie de ta partie actuelle est gardée de côté.`)) : null,
+        ...(partie.etat?.arriveeFinie ? [h('p', { style: 'font-size:15px;color:var(--doux);text-align:center' }, typo(`Elle remplacera ${partie.etat.nom}. Une copie de ta partie actuelle est gardée de côté.`))] : []),
         h('button.verre.plein', { onclick: () => remplacer(etat) }, 'Reprendre cette partie'));
     } catch (erreur) {
       son.refuser();

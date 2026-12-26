@@ -1,0 +1,41 @@
+# À chaque modification de la branche main : vérifie, assemble, publie.
+# Si un test ou un fichier de texte est cassé, rien n'est publié et l'ancienne version reste en ligne.
+name: Publier Veille
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publication.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Tests de la simulation
+        run: npm test
+      - name: Vérification des textes
+        run: npm run verifier
+      - name: Assemblage du site
+        run: npm run assembler
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: publication
+        uses: actions/deploy-pages@v5

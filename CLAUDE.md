@@ -1,0 +1,40 @@
+# Veille : notes de travail
+
+Créature virtuelle en PWA, pour iPhone (cible : 402×874, iOS 27). Aucun outil ne doit exiger un Mac. JavaScript sans framework ni compilation. Tout est en français, y compris les identifiants (sans accents).
+
+## Règles
+
+- **Pas de spoilers.** La personne qui joue est aussi celle qui demande. Ne raconte jamais l'histoire dans une réponse, un commit, une description de commande ou un README. Tout est dans `data/histoire/BIBLE-SPOILERS.md` : à lire avant d'écrire un texte, à tenir à jour.
+- **Sa voix.** Elle parle d'elle au féminin, à la première personne, en phrases courtes. Logique littérale, humour décalé, parfois une phrase profonde par accident. Jamais mièvre, jamais enfantine. Pas d'emoji.
+- **La personne qui joue n'a pas de genre** : « Te revoilà », pas « Tu es revenu ». Elle ne la voit pas : seulement un pouce, une vitesse, une chaleur.
+- **Elle ne meurt jamais, on ne punit pas une absence.** Le lien ne baisse jamais.
+- **La sauvegarde survit à tout.** Tout changement de l'état passe par `mettreANiveau` (`core/etat.js`) ou une migration (`core/sauvegarde.js`), avec un test.
+- `core/` ne connaît ni l'écran, ni l'horloge : l'heure est toujours un paramètre, le hasard vient d'une graine rangée dans l'état.
+- Textes, objets et histoire vivent dans `data/`. Un nouveau type de contenu se déclare aussi dans `outils/verifier.mjs`.
+- Univers et visuels originaux : aucun nom, son ou image empruntés.
+- Dépôt public : aucune information personnelle.
+
+## Commandes
+
+```
+npm test             simulation, code, imports
+npm run verifier     textes : format, longueur, branches, drapeaux, genre
+npm run assembler    prépare site/ (ce qui est publié), avec le sw.js rempli
+npm run essai        http://localhost:5173 ; DOSSIER=site npm run essai pour tester le hors-ligne
+```
+
+`main` est publiée par `.github/workflows/publier.yml`. Penser à `js/version.js` à chaque étape importante.
+
+## iPhone
+
+- `viewport-fit=cover` et barre d'état transparente. Les marges sont mesurées dans `mesurer()` (`js/ecran.js`), avec une table de secours. Aucune hauteur en `vh` : utiliser `--ecran`, `--haut`, `--bas`, `--clavier`.
+- Le haut de l'écran reste d'une couleur unie sur toute la hauteur de `--haut` : iOS peut flouter cette zone.
+- Pas de vibration, pas de notification programmée, 60 images par seconde.
+- Safari et l'app installée ont chacun leur stockage : l'écran titre propose d'installer d'abord.
+- Le diagnostic d'écran est en bas du mode développeur (Réglages, sept touches sur la version).
+
+## Avancement
+
+1. Version jouable : créature, soins, temps, sauvegarde, discussions. **Faite (0.1).**
+2. Mini-jeux (au moins 4, réflexes et réflexion rapide), monnaie, boutique, apparences, décors, niveaux, succès, objectifs du jour.
+3. Évolutions (environ 10 formes, dont 2 secrètes), histoire (5 chapitres, environ 30 souvenirs, 6 grands choix, plusieurs fins), finitions.
