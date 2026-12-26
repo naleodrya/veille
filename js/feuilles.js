@@ -1,0 +1,318 @@
+// Les panneaux de verre : le carnet, son état détaillé, les réglages.
+import * as V from '../core/index.js';
+import { app } from './app.js';
+import { partie } from './partie.js';
+import { donnees } from './donnees.js';
+import { son } from './son.js';
+import { parole } from './parole.js';
+import { el, message, JAUGES_ANNEAU, mesures, estIPhone } from './ecran.js';
+import { h, typo, sortir, dateTexte, dureeTexte } from './outils.js';
+import { ICONES } from './icones.js';
+import { proteger, toutEffacer, mettreDeCote } from './stockage.js';
+import { VERSION_APP } from './version.js';
+import { rafraichir } from './refuge.js';
+
+/** Ouvre un panneau. Renvoie { contenu, fermer }. */
+export function ouvrirFeuille(titre, { grande = false, classe = '', avant = [] } = {}) {
+  app.feuille?.fermer();
+  son.ouvrir();
+  parole.effacer();
+  const voile = h('div.voile', { onclick: () => fermer() });
+  const contenu = h('div.contenu');
+  const poignee = h('div.poignee');
+  const feuille = h(`section.feuille${grande ? '.grande' : ''}${classe}`, { role: 'dialog', 'aria-label': titre },
+    poignee,
+    h('header', {}, h('h2', {}, titre), h('button.outil', { 'aria-label': 'Fermer', html: ICONES.fermer, onclick: () => fermer() })),
+    avant, contenu);
+  el.app.append(voile, feuille);
+
+  let y0 = null;
+  poignee.addEventListener('pointerdown', (ev) => {
+    y0 = ev.clientY;
+    poignee.setPointerCapture(ev.pointerId);
+    feuille.style.animation = 'none';
+  });
+  poignee.addEventListener('pointermove', (ev) => {
+    if (y0 != null) feuille.style.transform = `translateY(${Math.max(0, ev.clientY - y0)}px)`;
+  });
+  const lacher = (ev) => {
+    if (y0 == null) return;
+    const dy = ev.clientY - y0;
+    y0 = null;
+    if (dy > 90) fermer();
+    else {
+      feuille.style.transition = 'transform .3s';
+      feuille.style.transform = '';
+    }
+  };
+  poignee.addEventListener('pointerup', lacher);
+  poignee.addEventListener('pointercancel', lacher);
+
+  let ferme = false;
+  function fermer() {
+    if (ferme) return;
+    ferme = true;
+    son.fermer();
+    app.feuille = null;
+    document.activeElement?.blur?.();
+    sortir(voile);
+    feuille.style.transform = '';
+    feuille.style.transition = '';
+    feuille.style.animation = 'none';
+    sortir(feuille, 'sort', 300);
+  }
+  app.feuille = { fermer, contenu };
+  return app.feuille;
+}
+
+/* ================================= Carnet ================================= */
+
+const VIDES = {
+  toi: "Rien encore. Discute avec elle : elle note ce qu'elle apprend sur toi, à sa façon.",
+  mots: 'Aucun mot. Elle collectionne ceux qui lui échappent, avec sa propre définition.',
+  reves: "Pas de rêve pour l'instant. Mets-la en veille assez longtemps, elle te racontera.",
+  bribes: 'Rien. Chaque fragment réparé peut laisser remonter une phrase dont elle ne sait rien.',
+};
+
+export function ouvrirCarnet(depart = 'toi') {
+  partie.modifier((e) => { e.carnet.vu = tailleCarnet(e); });
+  const onglets = [['toi', 'Toi'], ['mots', 'Mots'], ['reves', 'Rêves'], ['bribes', 'Bribes']];
+  const barre = h('div.onglets', { role: 'tablist' }, onglets.map(([cle, nom]) =>
+    h('button.onglet', { role: 'tab', 'data-cle': cle, onclick: () => { son.touche(); montrer(cle); } }, nom)));
+  const { contenu } = ouvrirFeuille('Carnet', { grande: true, avant: [barre] });
+
+  function montrer(cle) {
+    for (const o of barre.children) o.setAttribute('aria-selected', o.dataset.cle === cle);
+    const c = partie.etat.carnet;
+    const parDate = (a, b) => b.le - a.le;
+    const trouver = (liste, id) => liste.find((x) => x.id === id);
+    let notes = [];
+    if (cle === 'toi') notes = [...c.notes].sort(parDate).map((n) => [h('p', {}, typo(n.texte)), n.le]);
+    if (cle === 'mots') {
+      notes = [...c.mots].sort((a, b) => a.mot.localeCompare(b.mot, 'fr'))
+        .map((m) => [h('dl', {}, h('dt', {}, typo(m.mot)), h('p', {}, typo(m.sens)))]);
+    }
+    if (cle === 'reves') {
+      notes = [...c.reves].sort(parDate).map((r) => [h('p', {}, typo(trouver(donnees.reves, r.id)?.resume ?? 'Un rêve effacé.')), r.le]);
+    }
+    if (cle === 'bribes') {
+      notes = [...c.bribes].sort(parDate).map((b) => [h('p', { style: 'font-family:Jura' }, typo(trouver(donnees.bribes, b.id)?.texte ?? '…')), b.le]);
+    }
+    contenu.scrollTop = 0;
+    contenu.replaceChildren(...(notes.length
+      ? notes.map(([corps, le], i) => h('div.note', { style: `animation-delay:${Math.min(i, 8) * 40}ms` }, corps, le ? h('time', {}, dateTexte(le)) : null))
+      : [h('div.vide', {}, typo(VIDES[cle]))]));
+  }
+  montrer(depart);
+}
+
+const tailleCarnet = (e) => e.carnet.notes.length + e.carnet.mots.length + e.carnet.reves.length + e.carnet.bribes.length;
+export const carnetNonLu = (e) => tailleCarnet(e) > (e.carnet.vu ?? 0);
+
+/* ============================== Son état =================================== */
+
+export function ouvrirEtat() {
+  const e = partie.etat;
+  const { contenu } = ouvrirFeuille(e.nom);
+  const palier = V.palierLien(e.jauges.lien);
+  const jours = V.jourDepuisArrivee(e, partie.maintenant);
+  contenu.append(
+    h('p', { style: 'color:var(--doux);margin-bottom:8px' }, typo(`Jour ${jours} chez toi. ${majuscule(V.NOMS_HUMEUR[V.humeur(e)])}.`)),
+    ...JAUGES_ANNEAU.map((j) => h('div.ligne', { style: `--teinte:${j.teinte}` },
+      h('div', { style: 'flex:1' },
+        h('strong', { style: `color:${j.teinte}` }, j.cle === 'lien' ? typo(`Lien : ${palier.nom.toLowerCase()}`) : j.nom),
+        h('small', {}, typo(j.aide)),
+        h('div.barre', {}, h('i', { style: `width:${e.jauges[j.cle]}%` }))),
+      h('span.valeur', { style: `color:${j.teinte}` }, typo(`${Math.round(e.jauges[j.cle])} %`)))),
+    h('div.groupe.surtitre', {}, 'Depuis le début'),
+    ...[
+      ['Discussions', e.soins.discussion],
+      ['Fragments réparés', e.soins.reparation],
+      ['Recharges, dont parfaites', `${e.soins.recharge}, ${e.soins.parfait}`],
+      ['Mises en veille', e.soins.veille],
+      ['Jours de visite', e.jours.visites],
+    ].map(([nom, v]) => h('div.ligne', { style: 'min-height:44px' }, h('span', {}, nom), h('span.valeur', {}, String(v)))),
+  );
+}
+
+const majuscule = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
+/* ================================ Réglages ================================= */
+
+export function garderReglages() {
+  try {
+    localStorage.setItem('veille:reglages', JSON.stringify(app.reglages));
+  } catch { /* les réglages reviendront par défaut */ }
+}
+
+export function appliquerReglages() {
+  document.documentElement.classList.toggle('calme', app.reglages.calme);
+  if (app.scene) app.scene.mouvementReduit = app.reglages.calme;
+  son.regler({ actif: app.reglages.son, ambiance: app.reglages.ambiance });
+}
+
+function bascule(cle, nom, aide) {
+  const b = h('button.bascule', {
+    role: 'switch', 'aria-checked': String(app.reglages[cle]), 'aria-label': nom,
+    onclick: () => {
+      app.reglages[cle] = !app.reglages[cle];
+      b.setAttribute('aria-checked', String(app.reglages[cle]));
+      garderReglages();
+      appliquerReglages();
+      son.touche();
+    },
+  });
+  return h('div.ligne', {}, h('div', {}, h('strong', {}, nom), h('small', {}, typo(aide))), b);
+}
+
+export function ouvrirReglages() {
+  const { contenu } = ouvrirFeuille('Réglages', { grande: true });
+  const protege = h('small', {}, '…');
+  proteger().then((ok) => {
+    protege.textContent = typo(ok
+      ? 'Safari garde ta partie même s’il manque de place.'
+      : mesures.installee ? 'Gardée sur ton iPhone. Exporte-la de temps en temps, par prudence.' : 'Installe l’app sur l’écran d’accueil pour mieux la protéger.');
+  });
+
+  const champNom = h('input', { type: 'text', maxlength: 14, value: partie.etat.nom, autocomplete: 'off', autocorrect: 'off', spellcheck: 'false', 'aria-label': 'Son nom' });
+  champNom.addEventListener('change', () => {
+    const nom = nettoyerNom(champNom.value);
+    if (!nom) {
+      champNom.value = partie.etat.nom;
+      return;
+    }
+    partie.modifier((e) => { e.nom = nom; });
+    rafraichir();
+    message(`Elle s'appelle **${nom}**.`);
+  });
+
+  let touches = 0;
+  const version = h('button', {
+    style: 'width:100%;padding:22px 0 8px;color:var(--efface);font:500 13px Jura', onclick: () => {
+      touches += 1;
+      if (touches >= 7) {
+        touches = 0;
+        import('./atelier.js').then((m) => m.ouvrirAtelier());
+      } else if (touches >= 4) message(`Encore ${7 - touches}…`, 700);
+    },
+  }, `Veille ${VERSION_APP}`);
+
+  contenu.append(
+    h('div.groupe.surtitre', {}, 'Son et mouvement'),
+    bascule('son', 'Sons', 'Sa voix, les soins, les boutons.'),
+    bascule('ambiance', 'Ambiance', 'Une nappe très douce en fond.'),
+    bascule('calme', 'Mouvements réduits', 'Moins de tremblements et de transitions.'),
+    h('div.groupe.surtitre', {}, 'Son nom'),
+    h('div.pile', {}, champNom),
+    h('div.groupe.surtitre', {}, 'Ta partie'),
+    h('div.ligne', {}, h('div', {}, h('strong', {}, 'Sauvegarde automatique'), protege)),
+    h('div.pile', {},
+      h('button.verre', { onclick: exporterFichier }, 'Exporter la partie'),
+      h('button.verre', { onclick: copierCode }, 'Copier le code de la partie'),
+      h('button.verre', { onclick: ouvrirImport }, 'Importer une partie')),
+    ...(!mesures.installee ? [h('div.groupe.surtitre', {}, 'Installer'), h('p', { style: 'color:var(--texte);font-size:16px' }, typo(estIPhone()
+      ? 'Dans Safari : touche Partager, puis « Sur l’écran d’accueil ». Exporte ta partie avant : l’app installée démarre avec une mémoire vide.'
+      : 'Sur iPhone, ouvre cette adresse dans Safari, puis Partager et « Sur l’écran d’accueil ».'))] : []),
+    h('div.groupe.surtitre', {}, 'Zone sensible'),
+    h('div.pile', {}, h('button.verre.danger', { onclick: confirmerEffacement }, 'Effacer la partie')),
+    version,
+  );
+}
+
+export function nettoyerNom(texte) {
+  return texte.replace(/[<>{}[\]"\\]/g, '').replace(/\s+/g, ' ').trim().slice(0, 14);
+}
+
+const nomFichier = () => {
+  const d = new Date(partie.maintenant);
+  const base = partie.etat.nom.normalize('NFD').replace(/[^\w-]+/g, '').toLowerCase() || 'partie';
+  return `veille-${base}-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}.json`;
+};
+
+async function exporterFichier() {
+  const texte = V.encoder(partie.etat, { le: partie.maintenant });
+  const fichier = new File([texte], nomFichier(), { type: 'application/json' });
+  if (navigator.canShare?.({ files: [fichier] }) && estIPhone()) {
+    try {
+      await navigator.share({ files: [fichier], title: 'Ma partie de Veille' });
+      message('Partie exportée.');
+      return;
+    } catch (erreur) {
+      if (erreur.name === 'AbortError') return;
+    }
+  }
+  const lien = h('a', { href: URL.createObjectURL(fichier), download: fichier.name });
+  document.body.append(lien);
+  lien.click();
+  lien.remove();
+  setTimeout(() => URL.revokeObjectURL(lien.href), 5000);
+  message('Partie exportée.');
+}
+
+async function copierCode() {
+  const code = V.versCode(partie.etat, { le: partie.maintenant });
+  try {
+    await navigator.clipboard.writeText(code);
+    son.valider();
+    message('Code copié. Colle-le dans une note pour le garder.');
+  } catch {
+    const { contenu } = ouvrirFeuille('Code de la partie');
+    const zone = h('textarea', { readonly: true, style: 'min-height:200px' });
+    zone.value = code;
+    contenu.append(h('p', { style: 'margin-bottom:12px' }, 'Sélectionne tout, puis copie.'), zone);
+    zone.focus();
+    zone.select();
+  }
+}
+
+export function ouvrirImport() {
+  const { contenu } = ouvrirFeuille('Importer');
+  const zone = h('textarea', { placeholder: 'Colle ici un code VEILLE1…', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false' });
+  const choix = h('input', { type: 'file', accept: '.json,application/json,text/plain', style: 'display:none' });
+  const resultat = h('div.pile');
+  choix.addEventListener('change', async () => {
+    const f = choix.files?.[0];
+    if (f) examiner(await f.text());
+  });
+  zone.addEventListener('input', () => { if (zone.value.trim().length > 30) examiner(zone.value); });
+
+  function examiner(texte) {
+    try {
+      const { etat, le } = V.depuisCode(texte);
+      son.valider();
+      resultat.replaceChildren(
+        h('p', { style: 'font-size:18px;color:var(--vif);text-align:center;margin-top:6px' },
+          typo(`${etat.nom || 'Sans nom'}, jour ${V.jourDepuisArrivee(etat, Math.max(le, etat.derniereVisite))}, lien ${Math.round(etat.jauges.lien)} %`)),
+        partie.etat?.arriveeFinie ? h('p', { style: 'font-size:15px;color:var(--doux);text-align:center' }, typo(`Elle remplacera ${partie.etat.nom}. Une copie de ta partie actuelle est gardée de côté.`)) : null,
+        h('button.verre.plein', { onclick: () => remplacer(etat) }, 'Reprendre cette partie'));
+    } catch (erreur) {
+      son.refuser();
+      resultat.replaceChildren(h('p', { style: 'color:#ffb0d4;text-align:center' }, typo(erreur.message)));
+    }
+  }
+  async function remplacer(etat) {
+    if (partie.etat?.arriveeFinie) await mettreDeCote(partie.etat, partie.maintenant, 'avant-import');
+    partie.etat = etat;
+    partie.quitter();
+    setTimeout(() => location.reload(), 250);
+  }
+  contenu.append(h('div.pile', {}, h('button.verre', { onclick: () => choix.click() }, 'Choisir un fichier'), choix, zone), resultat);
+}
+
+function confirmerEffacement() {
+  const { contenu } = ouvrirFeuille('Effacer la partie');
+  contenu.append(
+    h('p', { style: 'font-size:17.5px' }, typo(`${partie.etat.nom}, ses souvenirs et son carnet disparaîtront de cet appareil. Si tu veux pouvoir revenir en arrière, exporte d'abord.`)),
+    h('div.pile', { style: 'margin-top:18px' },
+      h('button.verre', { onclick: exporterFichier }, 'Exporter d’abord'),
+      h('button.verre.danger', {
+        onclick: async () => {
+          partie.etat = null;
+          await toutEffacer();
+          location.reload();
+        },
+      }, 'Effacer pour de bon'),
+      h('button.verre.discret', { onclick: () => app.feuille?.fermer() }, 'Annuler')));
+}
+
+export { dureeTexte };

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Veille</title>
+<meta name="description" content="Une IA s'est réfugiée dans ton téléphone. Héberge-la.">
+<meta name="theme-color" content="#03050b">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Veille">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icones/icone-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icones/apple-180.png">
+<!-- demarrage:debut -->
+<!-- demarrage:fin -->
+<link rel="preload" href="polices/jura.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="polices/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<style>html,body{background:#03050b}#attente{position:fixed;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:#5be3ff;box-shadow:0 0 24px 6px #2f7bff;animation:a 1.4s ease-in-out infinite}@keyframes a{50%{opacity:.2}}</style>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div id="bandeau"></div>
+<div id="attente"></div>
+<div id="app"></div>
+<noscript>Veille a besoin de JavaScript pour exister.</noscript>
+<script type="module" src="js/principal.js"></script>
+</body>
+</html>

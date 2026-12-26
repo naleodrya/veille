@@ -1,0 +1,187 @@
+// L'écran principal : elle, son anneau, les soins, et le contact direct avec le doigt.
+import * as V from '../core/index.js';
+import { app, dire, distance } from './app.js';
+import { partie } from './partie.js';
+import { donnees } from './donnees.js';
+import { son } from './son.js';
+import { parole } from './parole.js';
+import { el, montrer, disposer, consigne, JAUGES_ANNEAU, TEINTES_HUMEUR } from './ecran.js';
+import { h, typo } from './outils.js';
+
+let prochainePensee = Infinity;
+let contact = null;
+let coups = [];
+
+export function entrerRefuge() {
+  app.mode = 'libre';
+  app.gestes = gestes;
+  app.surImage = null;
+  consigne(null);
+  montrer({ entete: true, jauges: true, soins: true });
+  disposer(app.scene, 'refuge');
+  Object.assign(app.scene, { anneauCible: 1, modeChargeCible: 0, sombreCible: 0, lourdeurCible: 0, lumiereCible: 1, yeuxOuvertsCible: 1 });
+  app.scene.regarder(null);
+  app.scene.lacher();
+  programmerPensee();
+  rafraichir();
+}
+
+const programmerPensee = (min = 22, max = 48) => {
+  prochainePensee = performance.now() + (min + Math.random() * (max - min)) * 1000;
+};
+
+/** Met l'écran en accord avec l'état. */
+export function rafraichir() {
+  const e = partie.etat;
+  if (!e?.arriveeFinie) return;
+  const hum = V.humeur(e);
+  const { scene } = app;
+  scene.humeur(hum);
+  scene.jauges(
+    JAUGES_ANNEAU.map((j) => e.jauges[j.cle] / 100),
+    JAUGES_ANNEAU.map((j) => (e.jauges[j.cle] < j.seuil && !e.sommeil.actif ? 1 : 0)),
+  );
+  const nom = e.nom || 'Sans nom';
+  if (el.nom.textContent !== nom) el.nom.textContent = nom;
+  const texteHumeur = V.NOMS_HUMEUR[hum];
+  if (el.humeur.textContent !== texteHumeur) el.humeur.textContent = texteHumeur;
+  el.humeur.style.setProperty('--teinte', TEINTES_HUMEUR[hum]);
+  for (const j of JAUGES_ANNEAU) {
+    const v = Math.round(e.jauges[j.cle]);
+    const b = el.jauge[j.cle];
+    b.classList.toggle('basse', v < j.seuil && !e.sommeil.actif);
+    b.setAttribute('aria-label', `${j.nom} : ${v} %`);
+  }
+  if (app.mode !== 'libre') return;
+
+  const besoin = V.besoin(e);
+  for (const [cle, b] of Object.entries(el.soin)) b.classList.toggle('besoin', cle === besoin);
+  pastille(el.soin.reparer.firstChild, e.fragments.length || null, 'corrompue');
+  const { etat, propositions } = V.proposer(e, partie.maintenant, donnees.discussions, { absence: partie.retour?.heures });
+  partie.etat = etat;
+  const neuves = propositions.filter((d) => !d.repetable).length;
+  pastille(el.soin.discuter.firstChild, neuves || null);
+}
+
+function pastille(parent, texte, classe = '') {
+  let p = parent.querySelector('.pastille');
+  if (texte == null) {
+    p?.remove();
+    return;
+  }
+  if (!p) {
+    p = h(`span.pastille${classe ? `.${classe}` : ''}`);
+    parent.append(p);
+  }
+  if (p.textContent !== String(texte)) p.textContent = texte;
+}
+
+/** Une pensée de temps en temps, quand rien d'autre ne se passe. */
+export function battementRefuge() {
+  if (app.mode !== 'libre' || app.feuille || contact) return;
+  if (performance.now() < prochainePensee) return;
+  programmerPensee();
+  dire('pensees');
+}
+
+/* ------------------------------ Le doigt ------------------------------ */
+
+const gestes = {
+  bas(x, y) {
+    const d = distance(x, y);
+    app.scene.regarder(x, y);
+    contact = { x, y, x0: x, y0: y, debut: performance.now(), parcours: 0, reste: 0, sur: d < 1.3, caresse: false };
+    if (contact.sur) app.scene.toucher(x, y, 0.75);
+    else app.scene.gerbe(x, y, 5, [0.5, 0.8, 1], 0.35);
+  },
+
+  bouge(x, y) {
+    if (!contact) return;
+    const pas = Math.hypot(x - contact.x, y - contact.y);
+    contact.x = x;
+    contact.y = y;
+    app.scene.regarder(x, y);
+    if (distance(x, y) > 1.6) {
+      app.scene.lacher();
+      if (contact.caresse) son.caresse(0);
+      contact.sur = false;
+      return;
+    }
+    contact.sur = true;
+    app.scene.toucher(x, y, 0.9);
+    contact.parcours += pas;
+    contact.reste += pas;
+    if (!contact.caresse && contact.parcours > 26) {
+      contact.caresse = true;
+      programmerPensee();
+      app.scene.ressentir('tendresse', Infinity);
+    }
+    if (contact.caresse) son.caresse(Math.min(1, 0.2 + pas / 22));
+    if (contact.reste > 85) {
+      contact.reste = 0;
+      contact.nombre = (contact.nombre || 0) + 1;
+      partie.agir(V.caresser);
+      app.scene.gerbe(x, y, 3, [1, 0.55, 0.82], 0.3);
+      if (contact.nombre === 7) dire('toucher.caresse', { emotion: 'tendresse' });
+    }
+  },
+
+  haut(x, y) {
+    if (!contact) return;
+    const c = contact;
+    contact = null;
+    son.caresse(0);
+    app.scene.lacher();
+    app.scene.regarder(null);
+    if (c.caresse) {
+      app.scene.ressentir('tendresse', 1.6);
+      return;
+    }
+    if (c.sur && performance.now() - c.debut < 420) tapoter(x, y);
+  },
+};
+
+function tapoter(x, y) {
+  const { scene } = app;
+  const maintenant = performance.now();
+  coups = [...coups.filter((t) => maintenant - t < 3200), maintenant];
+  scene.onde(x, y);
+  programmerPensee();
+
+  if (coups.length >= 7) {
+    coups = [];
+    partie.agir(V.agacer);
+    scene.geste('trembler');
+    son.petitCri('boude');
+    dire('toucher.trop', { emotion: 'boude' });
+    return;
+  }
+  if (scene.oeilTouche(x, y) >= 0) {
+    scene.cligner(2);
+    scene.sursaut(0.5);
+    son.petitCri('surprise');
+    if (coups.length === 1 || Math.random() < 0.3) dire('toucher.oeil');
+    else scene.ressentir('doute', 1.2);
+    return;
+  }
+  scene.sursaut(0.28);
+  son.poc();
+  if (Math.random() < 0.34) dire('toucher.simple');
+  else scene.ressentir(['joie', 'curiosite', 'surprise'][Math.floor(Math.random() * 3)], 1.3);
+}
+
+/** Toucher une icône de l'anneau explique la jauge. */
+export function expliquerJauge(cle) {
+  if (app.mode !== 'libre') return;
+  const j = JAUGES_ANNEAU.find((x) => x.cle === cle);
+  const v = Math.round(partie.etat.jauges[cle]);
+  son.touche();
+  parole.interrompre();
+  programmerPensee();
+  const carte = h('p', { style: 'animation:monte .4s' },
+    h('span', { style: `color:${j.teinte};font-family:Jura;font-size:18px` }, typo(`${j.nom} ${v} %`)),
+    h('br'),
+    h('span', { style: 'font-size:16.5px;color:var(--texte)' }, typo(j.aide)));
+  el.texte.replaceChildren(carte);
+  setTimeout(() => { if (carte.isConnected) parole.effacer(); }, 5200);
+}

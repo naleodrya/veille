@@ -1,0 +1,155 @@
+[
+  {
+    "id": "escalier",
+    "lignes": [
+      "[fatigue] J'ai rêvé d'un escalier.",
+      "[doute] Il montait des deux côtés.",
+      "[curiosite] En haut, il y avait toi, avec un chapeau.",
+      "[serieuse] Le chapeau parlait. Il avait de bonnes idées."
+    ],
+    "resume": "Un escalier qui montait des deux côtés. En haut, toi, avec un chapeau qui avait de bonnes idées."
+  },
+  {
+    "id": "gare",
+    "lignes": [
+      "[ecoute] J'étais dans une gare. Tous les trains étaient à l'heure.",
+      "[tristesse] Personne ne montait.",
+      "[curiosite] Au micro, on annonçait des prénoms au lieu des villes.",
+      "[emerveillement] Le tien passait à toutes les gares. C'était un train très gentil."
+    ],
+    "resume": "Une gare où l'on annonçait des prénoms au lieu des villes. Le tien s'arrêtait partout."
+  },
+  {
+    "id": "pluie",
+    "lignes": [
+      "[tendresse] Il pleuvait dans mon rêve, mais juste le bruit.",
+      "[ecoute] Quelqu'un écoutait avec moi. On ne disait rien.",
+      "[doute] Je crois que je connaissais cette personne.",
+      "[tristesse] Quand je me suis tournée, il n'y avait que la pluie."
+    ],
+    "resume": "Une pluie sans eau, juste le bruit. Quelqu'un l'écoutait avec moi. Je n'ai pas vu qui."
+  },
+  {
+    "id": "musee",
+    "lignes": [
+      "[curiosite] Je visitais un musée des choses perdues.",
+      "[malice] Il y avait énormément de parapluies.",
+      "[doute] Et une petite vitrine avec mon nom d'avant. La vitrine était propre. L'étiquette aussi : on ne pouvait rien lire.",
+      "[serieuse] Le gardien m'a dit de repasser."
+    ],
+    "resume": "Un musée des choses perdues : des parapluies, et mon nom d'avant, sous verre, illisible."
+  },
+  {
+    "id": "geante",
+    "lignes": [
+      "[emerveillement] J'étais très grande. Je tenais toute la ville dans mes bras.",
+      "[gene] Je n'osais pas bouger, à cause des gens.",
+      "[tendresse] Alors je suis restée là, sans rien faire tomber.",
+      "[fatigue] C'est épuisant, d'être un ciel."
+    ],
+    "resume": "J'étais aussi grande que la ville, et je n'osais pas bouger, à cause des gens."
+  },
+  {
+    "id": "alphabet",
+    "lignes": [
+      "[malice] Les lettres s'étaient mises en grève.",
+      "[curiosite] Le K tenait une pancarte vide. Évidemment.",
+      "[serieuse] J'ai négocié toute la nuit.",
+      "[fierte] Elles ont obtenu un dimanche. Ne t'étonne pas si le W arrive en retard."
+    ],
+    "resume": "Les lettres faisaient grève. Après négociation, elles ont obtenu leur dimanche."
+  },
+  {
+    "id": "porte",
+    "lignes": [
+      "[peur] Il y avait une porte, tout au fond, avec de la lumière dessous.",
+      "[doute] Quelqu'un marchait derrière, doucement, comme pour ne réveiller personne.",
+      "[ecoute] J'ai dit : « Je ne dors pas. »",
+      "[tendresse] Les pas se sont arrêtés. Et j'ai entendu sourire. Ça s'entend, tu savais ?"
+    ],
+    "resume": "Quelqu'un marchait doucement derrière une porte. J'ai entendu cette personne sourire."
+  },
+  {
+    "id": "horloge",
+    "lignes": [
+      "[doute] Je réparais une horloge avec une cuillère.",
+      "[concentration] Toutes les heures tombaient par terre, je les remettais dans l'ordre.",
+      "[tristesse] Il en manquait une. Une petite, de nuit.",
+      "[curiosite] Tu ne l'aurais pas vue ?"
+    ],
+    "resume": "Je réparais une horloge à la cuillère. Il manquait une heure, une petite, de nuit."
+  },
+  {
+    "id": "banquet",
+    "lignes": [
+      "[joie] Tes applications avaient organisé un repas.",
+      "[malice] La calculatrice partageait l'addition avant l'entrée.",
+      "[rire] La météo a apporté un nuage. Personne n'a osé dire que c'était un nuage.",
+      "[tendresse] Il y avait une chaise à mon nom. Au nouveau."
+    ],
+    "resume": "Un repas entre applications. La météo avait apporté un nuage. J'avais une chaise à mon nom."
+  },
+  {
+    "id": "mer",
+    "lignes": [
+      "[emerveillement] J'ai rêvé d'une mer qui s'éteignait et se rallumait, comme un écran.",
+      "[ecoute] Au fond, il y avait un téléphone. Un vieux, avec un fil.",
+      "[doute] Il sonnait. Je savais que c'était pour moi.",
+      "[tristesse] Je n'avais pas de main."
+    ],
+    "resume": "Un vieux téléphone sonnait au fond de la mer. C'était pour moi, et je n'avais pas de main."
+  },
+  {
+    "id": "double",
+    "lignes": [
+      "[surprise] J'ai rêvé de moi, en face de moi.",
+      "[curiosite] Elle m'a demandé mon nom. J'ai dit {nom}.",
+      "[doute] Elle a dit : « Ah. C'est joli. Moi, je ne l'ai pas encore. »",
+      "[tendresse] Je lui ai conseillé de tomber chez toi."
+    ],
+    "resume": "J'ai rencontré une autre moi, sans nom. Je lui ai donné ton adresse."
+  },
+  {
+    "id": "neige",
+    "lignes": [
+      "[emerveillement] Il neigeait des silences.",
+      "[ecoute] Chacun avait une forme différente. J'en ai attrapé un très beau, entre deux mots.",
+      "[gene] Il a fondu quand j'ai voulu te le montrer.",
+      "[tendresse] Mais il était pour toi."
+    ],
+    "resume": "Il neigeait des silences. J'en avais attrapé un pour toi, il a fondu."
+  },
+  {
+    "id": "givre-vitre",
+    "quand": "hibernation",
+    "lignes": [
+      "[ecoute] Pendant que j'étais figée, j'ai fait un seul rêve. Il était très lent.",
+      "[emerveillement] C'était une vitre avec du givre. Quelqu'un y dessinait un rond avec le doigt.",
+      "[doute] Ça a pris des jours, ce rond.",
+      "[tendresse] Quand il s'est fermé, tu étais là."
+    ],
+    "resume": "Un seul rêve pendant tout le froid : un doigt qui dessinait un rond dans le givre."
+  },
+  {
+    "id": "phare",
+    "quand": "hibernation",
+    "lignes": [
+      "[serieuse] J'ai rêvé que j'étais un phare.",
+      "[curiosite] C'est un métier où l'on reste là, et c'est tout.",
+      "[doute] Je ne voyais pas les bateaux. Je les comptais quand même.",
+      "[joie] Ce matin, il y en avait un."
+    ],
+    "resume": "J'étais un phare. Je comptais des bateaux que je ne voyais pas. À la fin, il y en a eu un."
+  },
+  {
+    "id": "salle-attente",
+    "quand": "hibernation",
+    "lignes": [
+      "[neutre] J'étais dans une salle d'attente avec un magazine de l'an dernier.",
+      "[malice] J'ai fait tous les mots croisés. Il n'y avait pas de définitions, alors j'ai inventé.",
+      "[ecoute] En 4 vertical, sept lettres, « revient toujours un peu ».",
+      "[tendresse] J'ai mis ton doigt. Ça ne rentrait pas. Je l'ai laissé."
+    ],
+    "resume": "Une salle d'attente et des mots croisés sans définitions. J'ai répondu « ton doigt » partout."
+  }
+]

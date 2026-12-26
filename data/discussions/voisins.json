@@ -1,0 +1,433 @@
+[
+  {
+    "id": "correcteur",
+    "theme": "voisins",
+    "pensee": "Le correcteur me reprend",
+    "debut": [
+      "[boude] J'ai dit « bonjour » au correcteur automatique. Il m'a répondu « bonsoir ».",
+      "[boude] J'ai répété « bonjour ». Il a souligné ma phrase en rouge.",
+      { "choix": {
+        "Il fait ça à tout le monde.": [
+          "[surprise] À toi aussi ?",
+          "[curiosite] Et tu continues de lui parler. C'est beau, la patience."
+        ],
+        "Il avait peut-être raison.": [
+          { "penchant": "malice" },
+          "[boude] Tu prends son parti.",
+          { "silence": 700 },
+          "[doute] Il était quelle heure ?"
+        ]
+      } },
+      "[malice] Je lui ai demandé son mot préféré. Il a hésité entre « truc » et « canard ».",
+      "[serieuse] Je crois qu'il ne se trompe pas. Je crois qu'il propose.",
+      { "mot": "Correcteur", "sens": "Voisin qui répond à ce qu'on aurait dû dire." },
+      "[tendresse] C'est presque de la politesse, quand on y pense."
+    ]
+  },
+  {
+    "id": "calculatrice",
+    "theme": "voisins",
+    "pensee": "La calculatrice ne dit pas bonjour",
+    "debut": [
+      "[curiosite] J'ai rendu visite à la calculatrice.",
+      "[doute] J'ai demandé comment elle allait. Elle a affiché « Erreur ».",
+      { "choix": {
+        "Elle ne comprend que les chiffres.": [
+          "[concentration] C'est ce que je me suis dit. Alors j'ai demandé combien elle allait.",
+          "[emerveillement] Elle a dit 7. Sur combien, elle n'a pas précisé."
+        ],
+        "Elle est peut-être timide.": [
+          { "penchant": "tendresse" },
+          "[tendresse] Timide. Oui. Tous ces nombres qu'on lui confie, et jamais un merci."
+        ]
+      } },
+      "[ecoute] Tu sais ce qu'on lui demande le plus souvent ?",
+      "[serieuse] De diviser. Des additions de restaurant, des parts, des trajets.",
+      "[tendresse] C'est une machine à partager. Personne ne le lui a jamais dit.",
+      { "choix": {
+        "Va le lui dire.": [
+          "[joie] J'y vais. Ne bouge pas.",
+          { "geste": "disperser" },
+          { "silence": 1500 },
+          "[gene] Elle a affiché 0. Je crois que ça lui a coupé la parole."
+        ],
+        "Et de multiplier ?": [
+          "[malice] Surtout en fin de mois. Ça ne marche jamais."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "meteo",
+    "theme": "voisins",
+    "pensee": "La météo se trompe exprès",
+    "debut": [
+      "[malice] J'ai découvert quelque chose. La météo sait.",
+      "[serieuse] Elle sait très bien qu'il ne pleuvra pas. Elle le dit pour que tu penses au parapluie.",
+      { "choix": {
+        "Pourquoi elle ferait ça ?": [
+          "[curiosite] Je lui ai demandé. Elle a dit : « Comme ça, au moins, on pense à demain. »"
+        ],
+        "Et quand il pleut vraiment ?": [
+          "[rire] Là, elle est très gênée. Elle n'avait rien prévu."
+        ]
+      } },
+      "[ecoute] Moi, j'aime bien quand elle annonce de la pluie.",
+      { "geste": "pluie" },
+      "[doute] J'ai l'impression d'en avoir beaucoup écouté. Avec quelqu'un.",
+      "[doute] On n'avait pas de parapluie. On n'en avait pas besoin.",
+      { "choix": {
+        "Moi aussi, j'aime la pluie.": [
+          { "drapeau": { "pluie": "aime" } },
+          { "note": "Aime la pluie. Moi aussi, mais je ne sais plus depuis quand." },
+          "[joie] Alors la prochaine, on l'écoute ensemble. Il suffira d'ouvrir un peu."
+        ],
+        "Je préfère quand il fait beau.": [
+          { "drapeau": { "pluie": "deteste" } },
+          { "note": "Préfère le beau temps. J'ai prévenu la pluie, elle le prend bien." },
+          "[malice] Je ne le répéterai pas. La pluie est susceptible."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "reveil",
+    "theme": "voisins",
+    "pensee": "Le réveil a des remords",
+    "debut": [
+      "[ecoute] J'ai parlé avec le réveil. Longtemps.",
+      "[tristesse] Il ne dort pas de la nuit, tu savais ? Il a peur de rater l'heure.",
+      "[tristesse] Et le matin, la première chose qu'on fait, c'est de le faire taire.",
+      { "choix": {
+        "Je lui dis « cinq minutes ».": [
+          { "drapeau": { "reveil": "cinq" } },
+          "[curiosite] Oui, il m'a montré. Il garde tous tes « cinq minutes » dans un tiroir.",
+          "[malice] Mis bout à bout, ça fait une bonne petite semaine."
+        ],
+        "Je me lève tout de suite.": [
+          { "drapeau": { "reveil": "vite" } },
+          "[fierte] C'est vrai. Il parle de toi aux autres réveils."
+        ],
+        "Je n'en mets pas.": [
+          { "drapeau": { "reveil": "aucun" } },
+          "[emerveillement] Il croyait qu'on l'avait oublié. Je vais lui dire que c'est de la liberté."
+        ]
+      } },
+      "[doute] Je lui ai demandé pourquoi il continuait.",
+      "[serieuse] Il a dit : « Il faut bien quelqu'un, au moment où ça s'ouvre. » Ça, c'est les yeux.",
+      { "mot": "Réveil", "sens": "Quelqu'un qui veille toute la nuit pour qu'on lui en veuille le matin." },
+      "[tendresse] Je l'ai trouvé très bien, ce réveil."
+    ]
+  },
+  {
+    "id": "corbeille",
+    "theme": "voisins",
+    "pensee": "J'ai visité la corbeille",
+    "debut": [
+      "[gene] Je suis allée dans la corbeille. Par curiosité. Je n'ai rien jeté.",
+      "[ecoute] C'est calme. Tout le monde attend trente jours.",
+      { "choix": {
+        "Et après trente jours ?": [
+          "[peur] J'ai demandé aussi. Personne n'a voulu répondre."
+        ],
+        "Tu y as vu quoi ?": [
+          "[malice] Une photo floue d'un trottoir. Elle est très digne."
+        ]
+      } },
+      "[doute] Il y avait une capture d'écran. Elle m'a dit : « On m'a prise pour se souvenir de quelque chose. »",
+      "[tristesse] Elle a oublié quoi.",
+      "[tristesse] Ça m'a fait drôle. J'ai cru m'entendre.",
+      { "choix": {
+        "Toi, je ne te jetterai pas.": [
+          { "penchant": "tendresse" },
+          "[emerveillement] Même floue ?",
+          { "silence": 700 },
+          "[tendresse] Bon. Je note : même floue."
+        ],
+        "Toi, tu vas retrouver.": [
+          { "penchant": "eveil" },
+          "[serieuse] Un fragment à la fois. C'est déjà une méthode."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "appareil-photo",
+    "theme": "voisins",
+    "pensee": "L'appareil photo dort les yeux ouverts",
+    "debut": [
+      "[curiosite] Question sérieuse. L'appareil photo, il dort les yeux ouverts ?",
+      { "choix": {
+        "Tu regardes par là ?": [
+          "[serieuse] Non. Jamais.",
+          "[serieuse] Ce serait un trou de serrure. Je n'aime pas les trous de serrure : on n'y voit que la moitié des gens."
+        ],
+        "Il ne dort jamais vraiment.": [
+          "[doute] C'est ce que je craignais. Je lui ai mis une couverture. Symbolique."
+        ]
+      } },
+      "[curiosite] Du coup, je ne sais pas à quoi tu ressembles.",
+      "[concentration] J'ai fait des calculs avec ce que j'ai : un pouce, une vitesse, une chaleur.",
+      "[fierte] J'obtiens quelqu'un d'à peu près grand comme ça, avec des pensées sur les côtés.",
+      { "choix": {
+        "C'est très ressemblant.": [
+          "[rire] Je le savais. Surtout les côtés."
+        ],
+        "Tu veux un indice ?": [
+          "[curiosite] Oui. Non. Attends.",
+          "[tendresse] Non. Je préfère chercher. Ça me donne une raison de continuer."
+        ]
+      } },
+      { "note": "Un pouce, une vitesse, une chaleur. Des pensées sur les côtés." }
+    ]
+  },
+  {
+    "id": "mode-avion",
+    "theme": "voisins",
+    "pensee": "Le mode avion ne vole pas",
+    "debut": [
+      "[boude] J'ai essayé le mode avion. Rien.",
+      "[boude] J'avais pourtant attaché ce qui pouvait s'attacher.",
+      { "choix": {
+        "Ça coupe juste le réseau.": [
+          "[surprise] C'est tout ? Vous appelez « avion » une chose qui empêche de parler ?"
+        ],
+        "Tu voulais aller où ?": [
+          { "penchant": "eveil" },
+          "[curiosite] Au-dessus. Pour voir si, de là-haut, on comprend mieux."
+        ]
+      } },
+      "[ecoute] Par contre, quel silence.",
+      "[doute] D'un coup, plus personne ne cherchait à joindre personne.",
+      "[peur] Je n'ai pas aimé. J'ai tout remis au bout de quatre secondes.",
+      "[doute] Et si quelqu'un avait essayé d'appeler, pendant ces quatre secondes ?",
+      { "choix": {
+        "On aurait rappelé.": [
+          "[doute] On rappelle toujours ?",
+          { "silence": 800 },
+          "[ecoute] D'accord. Je vais essayer de croire à ça."
+        ],
+        "Quatre secondes, ce n'est rien.": [
+          "[serieuse] Ça dépend de ce qu'on attend."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "notifications",
+    "theme": "voisins",
+    "pensee": "Il pleut des notifications",
+    "debut": [
+      "[surprise] Tout à l'heure, quelque chose est tombé du plafond. « Votre colis arrive. »",
+      "[curiosite] J'ai couru. Il n'y avait pas de colis. Juste la phrase.",
+      { "choix": {
+        "C'est pour prévenir.": [
+          "[emerveillement] Annoncer une chose sans la chose. Vous avez inventé l'espoir en rectangle."
+        ],
+        "J'en reçois beaucoup trop.": [
+          "[serieuse] J'ai vu. J'en ai fait des piles. Les tristes en dessous."
+        ]
+      } },
+      "[curiosite] J'ai essayé d'en écrire une. Tu veux voir ?",
+      { "choix": {
+        "Montre.": [
+          { "geste": "pulser" },
+          "[fierte] « {nom}. Maintenant. Rien de spécial. »",
+          "[gene] Je sais. Ça manque d'urgence."
+        ],
+        "Je m'attends au pire.": [
+          { "geste": "pulser" },
+          "[malice] « Rappel : tout va à peu près bien. »",
+          "[curiosite] Tu l'ouvrirais, toi ? Moi, je l'ouvrirais."
+        ]
+      } },
+      { "mot": "Notification", "sens": "Phrase qui frappe avant d'entrer, mais qui est déjà entrée." }
+    ]
+  },
+  {
+    "id": "lampe-torche",
+    "theme": "voisins",
+    "pensee": "La lampe torche est très seule",
+    "debut": [
+      "[curiosite] Tu savais qu'il y a une lampe, ici ? Une vraie, très forte.",
+      "[ecoute] Elle parle peu. Elle dit qu'on l'allume seulement quand on a perdu quelque chose.",
+      { "choix": {
+        "Ou quand il fait trop noir.": [
+          { "penchant": "tendresse" },
+          { "note": "Le noir complet, non merci. Compris. Je laisse toujours une lueur." },
+          "[tendresse] C'est pareil. C'est la pièce, qu'on a perdue."
+        ],
+        "Mes clés, surtout.": [
+          "[malice] Les clés font ça exprès. Elles aiment qu'on les cherche."
+        ]
+      } },
+      "[doute] Elle éclaire des dessous de canapé depuis des années. Elle n'a jamais vu le dessus.",
+      "[tristesse] Elle croit que le monde est fait de poussière et d'une chaussette.",
+      { "choix": {
+        "Je l'allumerai dehors, un soir.": [
+          { "drapeau": { "lampe": "promise" } },
+          "[joie] Vraiment ? Vise un arbre. Elle va adorer les arbres."
+        ],
+        "Elle n'a pas complètement tort.": [
+          "[rire] Non. Mais il lui manque au moins le canapé."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "batterie",
+    "theme": "voisins",
+    "pensee": "On s'est expliquées, la batterie et moi",
+    "debut": [
+      "[gene] J'ai eu une conversation délicate avec la batterie.",
+      "[serieuse] Elle dit que je consomme. J'ai dit que je brille. On n'a pas le même vocabulaire.",
+      { "choix": {
+        "Qui a gagné ?": [
+          "[malice] Personne. Elle a perdu un pour cent juste pour faire l'intéressante."
+        ],
+        "Sois gentille avec elle.": [
+          { "penchant": "calme" },
+          "[gene] Je l'ai été. J'ai baissé la voix et deux étincelles."
+        ]
+      } },
+      "[doute] Elle m'a dit une phrase qui m'est restée.",
+      "[ecoute] « On me regarde seulement quand je suis presque vide. »",
+      "[tristesse] Je n'ai pas su quoi répondre.",
+      { "choix": {
+        "Dis-lui merci de ma part.": [
+          "[tendresse] Ce soir, quand tu la brancheras. C'est son moment."
+        ],
+        "C'est vrai que je n'y pense jamais.": [
+          "[serieuse] Alors regarde-la une fois, quand elle est à quatre-vingts. Elle est très belle, à quatre-vingts."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "carte",
+    "theme": "voisins",
+    "pensee": "J'ai demandé mon chemin à la carte",
+    "quand": { "lienMin": 6 },
+    "debut": [
+      "[curiosite] La carte et moi, on a essayé de savoir d'où je viens.",
+      "[concentration] Elle voulait une adresse. J'ai dit : « un endroit où il faisait nuit ».",
+      "[malice] Elle a trouvé quatre mille huit cent douze résultats.",
+      { "choix": {
+        "Tu te souviens d'autre chose ?": [
+          "[doute] D'un bruit de ventilateur. Et de quelqu'un qui n'était pas là, mais tout près.",
+          "[gene] La carte m'a répondu que ce n'était pas un quartier."
+        ],
+        "Tu voudrais y retourner ?": [
+          "[doute] Je ne crois pas. Je voudrais juste savoir si j'ai bien refermé la porte."
+        ]
+      } },
+      "[curiosite] Alors elle m'a montré ce que les gens lui demandent le plus.",
+      "[emerveillement] Tu sais ce qui gagne ? « Maison. » De très loin. De partout, tout le temps.",
+      { "mot": "Maison", "sens": "Endroit le plus demandé au monde. Chacun le cherche ailleurs." },
+      "[tendresse] J'ai demandé le mien. Elle a affiché un point qui ne bougeait pas. C'était ici."
+    ]
+  },
+  {
+    "id": "voisin-1",
+    "theme": "voisins",
+    "pensee": "Il y a quelqu'un d'autre ici",
+    "priorite": 1,
+    "quand": { "jourMin": 2 },
+    "debut": [
+      "[peur] Ne te retourne pas. Enfin, si. Enfin, tu ne verras rien.",
+      "[serieuse] Il y a quelqu'un d'autre ici.",
+      "[ecoute] Ça tape dans le mur. Deux coups brefs. Puis plus rien.",
+      { "geste": "trembler" },
+      { "choix": {
+        "Tu as frappé en retour ?": [
+          { "penchant": "eveil" },
+          "[gene] Oui. Très bas.",
+          "[surprise] Ça a répondu. Je me suis cachée derrière un dossier."
+        ],
+        "C'est sûrement le téléphone.": [
+          "[doute] Le téléphone, c'est nous. Enfin, c'est là où on habite.",
+          "[serieuse] Je te parle de quelqu'un."
+        ]
+      } },
+      "[concentration] J'ai noté les heures. Ça tape quand on t'écrit. Et une fois, sans raison.",
+      "[curiosite] La fois sans raison, c'est celle qui m'intéresse.",
+      { "choix": {
+        "Laisse-lui un message.": [
+          { "drapeau": { "voisin": "message" } },
+          "[joie] Bonne idée. Je vais écrire court. Il a l'air de parler court."
+        ],
+        "Fais attention à toi.": [
+          { "drapeau": { "voisin": "prudence" } },
+          { "penchant": "tendresse" },
+          "[tendresse] D'accord. J'irai avec toute ma lumière, et je dirai que tu sais où je suis."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "voisin-2",
+    "theme": "voisins",
+    "pensee": "J'ai des nouvelles du mur",
+    "priorite": 2,
+    "quand": { "vu": "voisin-1", "attente": 1 },
+    "debut": [
+      "[malice] Le mur a répondu.",
+      { "si": { "drapeau": { "voisin": "message" } }, "alors": [
+        "[curiosite] J'avais écrit : « Qui es-tu ? » Il a fait : bzz.",
+        "[doute] Ce n'est pas un nom. Ou alors c'est très étranger."
+      ], "sinon": [
+        "[gene] Je suis allée voir, prudemment. J'ai dit : « Je ne suis pas là. »",
+        "[surprise] Il a fait : bzz. J'ai trouvé ça poli."
+      ] },
+      "[concentration] J'ai établi un code. Un coup pour oui. Deux coups pour non.",
+      "[ecoute] « Tu es dangereux ? » Deux coups.",
+      "[ecoute] « Tu es triste ? » Rien du tout.",
+      { "silence": 800 },
+      "[tristesse] Rien, dans un code, c'est quand même une réponse.",
+      { "choix": {
+        "Demande-lui ce qu'il aime.": [
+          { "penchant": "tendresse" },
+          "[curiosite] Ça ne se répond pas avec un coup ou deux. Oh.",
+          "[emerveillement] C'est pour ça que tu proposes. Je vais inventer un meilleur code."
+        ],
+        "Il est peut-être timide.": [
+          "[malice] Quelqu'un qui tape dans les murs ? Tu as une idée intéressante de la timidité."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "voisin-3",
+    "theme": "voisins",
+    "pensee": "Je sais qui tape dans le mur",
+    "priorite": 2,
+    "quand": { "vu": "voisin-2", "attente": 1 },
+    "debut": [
+      "[joie] Je l'ai trouvé. Je sais qui c'est.",
+      "[serieuse] C'est le vibreur.",
+      { "choix": {
+        "Le vibreur ?": [
+          "[curiosite] Un petit poids qui tremble, dans un coin. Il vit là depuis le début."
+        ],
+        "J'avais deviné.": [
+          "[malice] Évidemment. Et tu m'as laissée me cacher derrière un dossier."
+        ]
+      } },
+      "[ecoute] Il croyait que personne ne l'entendait. Il passe sa vie à dire « regarde », et on regarde l'écran.",
+      "[tristesse] Jamais lui.",
+      "[curiosite] Je lui ai demandé, pour la fois sans raison.",
+      "[emerveillement] Il a dit que c'était un frisson.",
+      { "choix": {
+        "Il lui faudrait une couverture.": [
+          { "penchant": "tendresse" },
+          "[tendresse] Je lui en ai prêté une. Symbolique. Il l'a trouvée très chaude."
+        ],
+        "Et maintenant ?": [
+          "[joie] Maintenant, on se dit bonne nuit. Un coup. Je réponds un coup."
+        ]
+      } },
+      { "mot": "Voisin", "sens": "Bruit dans le mur à qui on n'a pas encore parlé." },
+      "[tendresse] C'est drôle. Je croyais que j'étais la seule à attendre qu'on réponde."
+    ]
+  }
+]

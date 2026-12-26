@@ -1,0 +1,265 @@
+// Le moteur des discussions : conditions, choix du jour, lecture, conséquences.
+// Le format des fichiers est expliqué dans data/LISEZMOI.md.
+import { REGLAGES, PENCHANTS } from './reglages.js';
+import { numeroJour, heureLocale, momentDe, dateLocale } from './temps.js';
+import { copier, gagnerLien, gagner, changerJauge } from './etat.js';
+import { humeur, jourDepuisArrivee } from './simulation.js';
+import { appliquerEffet } from './soins.js';
+import { empreinte, melanger } from './hasard.js';
+
+const enListe = (v) => (v == null ? [] : Array.isArray(v) ? v : [v]);
+
+/* ------------------------------------------------------------------ */
+/* Conditions (« quand »)                                              */
+/* ------------------------------------------------------------------ */
+
+/** Tout ce qu'une condition peut regarder. */
+export function contexte(etat, maintenant, { absence = 0 } = {}) {
+  return {
+    etat,
+    maintenant,
+    absence,
+    humeur: humeur(etat),
+    moment: momentDe(maintenant, etat.decalage),
+    heure: heureLocale(maintenant, etat.decalage),
+    date: dateLocale(maintenant, etat.decalage),
+    jour: jourDepuisArrivee(etat, maintenant),
+  };
+}
+
+const depuisJours = (c, id) =>
+  c.etat.discussions[id]
+    ? numeroJour(c.maintenant, c.etat.decalage) - numeroJour(c.etat.discussions[id].le, c.etat.decalage)
+    : -1;
+
+function dansDates(valeur, cle) {
+  return enListe(valeur).some((d) => {
+    const [debut, fin] = d.split('/');
+    if (!fin) return debut === cle;
+    return debut <= fin ? cle >= debut && cle <= fin : cle >= debut || cle <= fin;
+  });
+}
+
+function drapeauxOk(attendu, drapeaux) {
+  return Object.entries(attendu).every(([cle, v]) =>
+    v === true ? Boolean(drapeaux[cle]) : enListe(v).includes(drapeaux[cle]),
+  );
+}
+
+export const CONDITIONS = {
+  lienMin: (v, c) => c.etat.jauges.lien >= v,
+  lienMax: (v, c) => c.etat.jauges.lien <= v,
+  jourMin: (v, c) => c.jour >= v,
+  jourMax: (v, c) => c.jour <= v,
+  moment: (v, c) => enListe(v).includes(c.moment),
+  heures: ([de, a], c) => (de <= a ? c.heure >= de && c.heure < a : c.heure >= de || c.heure < a),
+  semaine: (v, c) =>
+    enListe(v).some((s) => (s === 'weekend' ? ['samedi', 'dimanche'].includes(c.date.semaine) : s === c.date.semaine)),
+  dates: (v, c) => dansDates(v, c.date.cle),
+  humeur: (v, c) => enListe(v).includes(c.humeur),
+  jaugeMin: (v, c) => Object.entries(v).every(([j, n]) => c.etat.jauges[j] >= n),
+  jaugeMax: (v, c) => Object.entries(v).every(([j, n]) => c.etat.jauges[j] <= n),
+  soinMin: (v, c) => Object.entries(v).every(([s, n]) => (c.etat.soins[s] || 0) >= n),
+  absenceMin: (v, c) => c.absence >= v,
+  vu: (v, c) => enListe(v).every((id) => c.etat.discussions[id]),
+  pasVu: (v, c) => enListe(v).every((id) => !c.etat.discussions[id]),
+  // Jours à attendre après la dernière des discussions citées dans « vu ».
+  attente: (v, c, quand) => enListe(quand.vu).every((id) => depuisJours(c, id) >= v),
+  drapeau: (v, c) => drapeauxOk(v, c.etat.drapeaux),
+  pasDrapeau: (v, c) => enListe(v).every((cle) => !c.etat.drapeaux[cle]),
+};
+
+export function verifie(quand, c) {
+  for (const [cle, valeur] of Object.entries(quand || {})) {
+    const test = CONDITIONS[cle];
+    if (!test || !test(valeur, c, quand)) return false;
+  }
+  return true;
+}
+
+/* ------------------------------------------------------------------ */
+/* Ce dont elle a envie de parler                                      */
+/* ------------------------------------------------------------------ */
+
+function disponible(d, c) {
+  const vue = c.etat.discussions[d.id];
+  if (vue && !d.repetable) return false;
+  if (vue && depuisJours(c, d.id) < (d.delai ?? 1)) return false;
+  return verifie(d.quand, c);
+}
+
+/**
+ * Renvoie { etat, propositions } : jusqu'à trois discussions au choix.
+ * Elles restent les mêmes tant qu'on n'en a pas pris une.
+ */
+export function proposer(etat, maintenant, toutes, extra) {
+  const e = copier(etat);
+  const c = contexte(e, maintenant, extra);
+  const { parJour, enMemeTemps } = REGLAGES.discussions;
+  const parId = new Map(toutes.map((d) => [d.id, d]));
+  const quotaAtteint = e.jour.discussions >= parJour;
+  const permise = (d) => disponible(d, c) && (!quotaAtteint || d.repetable || (d.priorite ?? 0) >= 3);
+
+  let liste = e.jour.propositions.map((id) => parId.get(id)).filter((d) => d && permise(d));
+
+  const note = (d) =>
+    (d.priorite ?? 0) * 7 + 10 * melanger(empreinte(d.id) + e.jour.numero * 7919 + (e.creeLe % 1000003));
+
+  const candidates = toutes
+    .filter((d) => !liste.includes(d) && permise(d))
+    .sort((a, b) => Number(Boolean(a.repetable)) - Number(Boolean(b.repetable)) || note(b) - note(a));
+
+  // Un événement (date, retour) passe devant ce qui était déjà proposé.
+  const urgente = candidates.find((d) => (d.priorite ?? 0) >= 3);
+  if (urgente && !liste.some((d) => (d.priorite ?? 0) >= 3)) {
+    liste = [urgente, ...liste].slice(0, enMemeTemps);
+  }
+  for (const memeTheme of [false, true]) {
+    for (const d of candidates) {
+      if (liste.length >= enMemeTemps) break;
+      if (liste.includes(d)) continue;
+      if (!memeTheme && liste.some((x) => x.theme === d.theme)) continue;
+      // Pas plus d'une petite discussion répétable à la fois.
+      if (d.repetable && liste.some((x) => x.repetable)) continue;
+      liste.push(d);
+    }
+  }
+
+  e.jour.propositions = liste.map((d) => d.id);
+  return { etat: e, propositions: liste };
+}
+
+/* ------------------------------------------------------------------ */
+/* Lecture pas à pas                                                   */
+/* ------------------------------------------------------------------ */
+
+/** "[joie] Tu es là." devient { emotion: "joie", texte: "Tu es là." } */
+export function lireLigne(ligne) {
+  const m = /^\[([a-z]+)\]\s*/.exec(ligne);
+  return m ? { emotion: m[1], texte: ligne.slice(m[0].length) } : { emotion: null, texte: ligne };
+}
+
+/**
+ * Lecteur d'une discussion. suivant() renvoie la prochaine chose à montrer :
+ *   { type: "dit", texte, emotion } | { type: "choix", options } |
+ *   { type: "note" | "mot" | "geste" | "silence" | "demande", ... } | { type: "fin" }
+ * Après un « choix », appeler repondre(numero).
+ */
+export function creerLecteur(discussion, etat, maintenant, extra) {
+  const c = contexte(copier(etat), maintenant, extra);
+  const bilan = { effets: [], notes: [], mots: [], drapeaux: {}, penchants: {}, choix: [] };
+  let file = [...discussion.debut];
+  let options = null;
+
+  const deplier = (suite) => {
+    if (suite == null || suite === '') return [];
+    if (Array.isArray(suite)) return suite;
+    const nommee = discussion.suites?.[suite];
+    if (!nommee) throw new Error(`Discussion « ${discussion.id} » : la suite « ${suite} » n'existe pas.`);
+    return nommee;
+  };
+
+  function suivant() {
+    while (file.length) {
+      const pas = file.shift();
+      if (typeof pas === 'string') return { type: 'dit', ...lireLigne(pas) };
+      if (pas.choix) {
+        options = Object.entries(pas.choix);
+        return { type: 'choix', options: options.map(([texte]) => texte) };
+      }
+      if ('si' in pas) {
+        file = [...deplier(verifie(pas.si, c) ? pas.alors : pas.sinon), ...file];
+      } else if ('vers' in pas) {
+        file = [...deplier(pas.vers)];
+      } else if (pas.fin) {
+        file = [];
+      } else if (pas.drapeau) {
+        Object.assign(bilan.drapeaux, pas.drapeau);
+        Object.assign(c.etat.drapeaux, pas.drapeau);
+      } else if (pas.effet) {
+        bilan.effets.push(pas.effet);
+      } else if (pas.penchant) {
+        bilan.penchants[pas.penchant] = (bilan.penchants[pas.penchant] || 0) + 1;
+      } else if (pas.note) {
+        bilan.notes.push(pas.note);
+        return { type: 'note', texte: pas.note };
+      } else if (pas.mot) {
+        bilan.mots.push({ mot: pas.mot, sens: pas.sens });
+        return { type: 'mot', mot: pas.mot, sens: pas.sens };
+      } else if (pas.demande) {
+        return { type: 'demande', quoi: pas.demande };
+      } else if (pas.geste) {
+        return { type: 'geste', geste: pas.geste };
+      } else if (pas.silence) {
+        return { type: 'silence', duree: pas.silence };
+      }
+    }
+    return { type: 'fin' };
+  }
+
+  function repondre(i) {
+    const [texte, suite] = options[i];
+    options = null;
+    bilan.choix.push(texte);
+    file = [...deplier(suite), ...file];
+    return texte;
+  }
+
+  return { suivant, repondre, bilan };
+}
+
+/** Enregistre une discussion terminée et applique ses conséquences. */
+export function terminerDiscussion(etat, maintenant, discussion, bilan) {
+  const e = copier(etat);
+  const avant = e.discussions[discussion.id];
+  e.discussions[discussion.id] = { le: maintenant, fois: (avant?.fois || 0) + 1, choix: bilan.choix };
+  e.jour.propositions = e.jour.propositions.filter((id) => id !== discussion.id);
+  if (!discussion.repetable) e.jour.discussions += 1;
+  e.soins.discussion += 1;
+  e.jour.soins.discussion = (e.jour.soins.discussion || 0) + 1;
+
+  // Une vraie discussion nourrit sa curiosité ; une petite, un peu moins.
+  changerJauge(e, 'curiosite', discussion.repetable ? 6 : 13);
+  changerJauge(e, 'stabilite', 2);
+  gagnerLien(e, REGLAGES.lien.discussion * (discussion.repetable ? 0.4 : 1));
+  if (!discussion.repetable) gagner(e, 'discussion');
+
+  for (const effet of bilan.effets) appliquerEffet(e, effet);
+  for (const [p, n] of Object.entries(bilan.penchants)) if (PENCHANTS.includes(p)) e.penchants[p] += n;
+  Object.assign(e.drapeaux, bilan.drapeaux);
+
+  for (const texte of bilan.notes) {
+    if (!e.carnet.notes.some((n) => n.texte === texte)) e.carnet.notes.push({ texte, le: maintenant });
+  }
+  for (const { mot, sens } of bilan.mots) {
+    if (!e.carnet.mots.some((m) => m.mot === mot)) e.carnet.mots.push({ mot, sens, le: maintenant });
+  }
+  return e;
+}
+
+/* ------------------------------------------------------------------ */
+/* Répliques courtes                                                   */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Pioche une réplique dans une liste. Un élément est un texte, ou
+ * { "texte": "...", "quand": {...} }. « recentes » évite de se répéter.
+ */
+export function piocherReplique(liste, c, hasard, recentes = []) {
+  const possibles = (liste || [])
+    .map((r) => (typeof r === 'string' ? { texte: r } : r))
+    .filter((r) => verifie(r.quand, c));
+  // Une réplique avec condition est plus précise : elle a deux fois plus de chances.
+  const fraiches = possibles.filter((r) => !recentes.includes(r.texte));
+  const reserve = (fraiches.length ? fraiches : possibles).flatMap((r) => (r.quand ? [r, r] : [r]));
+  if (!reserve.length) return null;
+  return lireLigne(reserve[Math.min(reserve.length - 1, Math.floor(hasard * reserve.length))].texte);
+}
+
+/** Remplace {nom}, {jour} (depuis l'arrivée) et {heures} (depuis la dernière visite). */
+export function remplir(texte, etat, maintenant, { absence = 0 } = {}) {
+  return texte
+    .replaceAll('{nom}', etat.nom || 'elle')
+    .replaceAll('{jour}', String(jourDepuisArrivee(etat, maintenant)))
+    .replaceAll('{heures}', String(Math.max(1, Math.round(absence))));
+}

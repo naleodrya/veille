@@ -1,0 +1,248 @@
+// Démarrage de l'app, boucle d'affichage, allées et venues.
+import * as V from '../core/index.js';
+import horloge from './horloge.js';
+import { app, dire } from './app.js';
+import { partie } from './partie.js';
+import { chargerDonnees } from './donnees.js';
+import { charger, proteger } from './stockage.js';
+import { son } from './son.js';
+import { parole } from './parole.js';
+import { Scene } from './rendu/scene.js';
+import { el, construireEcran, mesurer, disposer, message, mesures, JAUGES_ANNEAU } from './ecran.js';
+import { h, typo, attendre } from './outils.js';
+import { entrerRefuge, rafraichir, battementRefuge, expliquerJauge } from './refuge.js';
+import { ouvrirPensees } from './discussion.js';
+import { modeRecharge, modeReparation, modeVeille, modeSommeil, modeHibernation, raconterReve } from './soins.js';
+import { ouvrirCarnet, ouvrirReglages, ouvrirEtat, carnetNonLu, appliquerReglages } from './feuilles.js';
+import { ecranTitre, jouerArrivee } from './arrivee.js';
+import { montrerTemoin } from './atelier.js';
+import { surveillerMisesAJour } from './miseajour.js';
+
+const parametres = new URLSearchParams(location.search);
+
+async function demarrer() {
+  construireEcran();
+  mesurer();
+  try {
+    app.reglages = { ...app.reglages, calme: matchMedia('(prefers-reduced-motion: reduce)').matches, ...JSON.parse(localStorage.getItem('veille:reglages') || '{}') };
+  } catch { /* réglages par défaut */ }
+
+  const [sauvegarde] = await Promise.all([charger(), chargerDonnees()]);
+
+  app.scene = new Scene(document.getElementById('scene'), {
+    qualite: Number(parametres.get('finesse')) || 1,
+    adaptative: !parametres.has('finesse'),
+    mouvementReduit: app.reglages.calme,
+  });
+  parole.scene = app.scene;
+  app.scene.jauges([0, 0, 0, 0, 0], [0, 0, 0, 0, 0], JAUGES_ANNEAU.map((j) => j.couleur));
+  redimensionner(true);
+  brancher();
+  appliquerReglages();
+
+  partie.demarrer(sauvegarde?.etat);
+  if (sauvegarde && !sauvegarde.etat) {
+    message('Ta sauvegarde est illisible. Si tu as un export, importe-le depuis les réglages.', 8000);
+  }
+
+  const premiere = !partie.etat.arriveeFinie;
+  if (!premiere) {
+    // Pendant le titre, elle est déjà là, telle qu'elle est vraiment.
+    partie.visiter();
+    rafraichir();
+    disposer(app.scene, 'refuge', true);
+    app.scene.figer();
+  }
+  requestAnimationFrame(image);
+  document.getElementById('attente')?.remove();
+  await ecranTitre({ premiere });
+  appliquerReglages();
+  app.pret = true;
+  proteger();
+
+  if (premiere) await jouerArrivee();
+  else await accueillir(partie.retour);
+
+  setInterval(battre, 1000);
+  surveillerMisesAJour();
+}
+
+/* ------------------------------- Accueil ------------------------------- */
+
+async function accueillir(retour) {
+  if (partie.etat.hibernation.actif) {
+    modeHibernation();
+    return;
+  }
+  if (partie.etat.sommeil.actif) {
+    modeSommeil();
+    return;
+  }
+  entrerRefuge();
+  if (retour.type === 'clin') {
+    app.scene.ressentir('joie', 1.5);
+    return;
+  }
+  await attendre(700);
+  if (app.mode !== 'libre') return;
+  app.scene.fixer(0, 0);
+  await dire(retour.reveillee ? 'veille.seule' : `accueil.${retour.type}`);
+  app.scene.regarder(null);
+  if (app.mode === 'libre') await raconterReve();
+}
+
+/* ------------------------------- Boucle ------------------------------- */
+
+let derniere = 0;
+let saute = false;
+
+function image(t) {
+  requestAnimationFrame(image);
+  if (document.hidden) {
+    derniere = 0;
+    return;
+  }
+  // En veille ou derrière un panneau, une image sur deux suffit : la batterie respire.
+  const eco = app.mode === 'sommeil' || app.mode === 'hibernation' || (app.feuille && app.mode === 'libre');
+  saute = eco && !saute;
+  if (saute) return;
+  const dt = derniere ? (t - derniere) / 1000 : 1 / 60;
+  derniere = t;
+  app.surImage?.(Math.min(dt, 0.05));
+  app.scene.dessiner(dt);
+}
+
+function battre() {
+  if (document.hidden || !app.pret) return;
+  partie.battre();
+  if (partie.etat.arriveeFinie) {
+    rafraichir();
+    battementRefuge();
+    app.surBattement?.();
+    const lu = !carnetNonLu(partie.etat);
+    const p = el.carnet.querySelector('.pastille');
+    if (lu) p?.remove();
+    else if (!p) el.carnet.append(h('span.pastille.point'));
+  }
+  if (horloge.truquee || document.querySelector('.drapeau-temps')) montrerTemoin();
+  if (Date.now() % 20000 < 1000) partie.garder();
+}
+
+/* ------------------------------ Événements ----------------------------- */
+
+function brancher() {
+  const { scene } = app;
+  const c = scene.canvas;
+  let doigt = null;
+  c.addEventListener('pointerdown', (ev) => {
+    son.reveiller();
+    if (doigt != null) return;
+    doigt = ev.pointerId;
+    try { c.setPointerCapture(ev.pointerId); } catch { /* sans importance */ }
+    app.gestes?.bas?.(ev.clientX, ev.clientY);
+  });
+  c.addEventListener('pointermove', (ev) => {
+    if (ev.pointerId === doigt) app.gestes?.bouge?.(ev.clientX, ev.clientY);
+  });
+  for (const type of ['pointerup', 'pointercancel']) {
+    c.addEventListener(type, (ev) => {
+      if (ev.pointerId !== doigt) return;
+      doigt = null;
+      son.reveiller();
+      app.gestes?.haut?.(ev.clientX, ev.clientY);
+    });
+  }
+  // iOS : pas de zoom, pas de menu, pas de défilement élastique.
+  for (const type of ['gesturestart', 'contextmenu', 'selectstart']) {
+    document.addEventListener(type, (ev) => {
+      if (!ev.target.closest?.('input, textarea, pre')) ev.preventDefault();
+    });
+  }
+  document.addEventListener('touchmove', (ev) => {
+    if (!ev.target.closest?.('.contenu')) ev.preventDefault();
+  }, { passive: false });
+
+  const seulementLibre = (f) => () => { if (app.mode === 'libre' && !app.feuille) f(); };
+  el.soin.recharger.addEventListener('click', seulementLibre(modeRecharge));
+  el.soin.reparer.addEventListener('click', seulementLibre(modeReparation));
+  el.soin.discuter.addEventListener('click', seulementLibre(ouvrirPensees));
+  el.soin.veille.addEventListener('click', seulementLibre(modeVeille));
+  el.carnet.addEventListener('click', () => ouvrirCarnet());
+  el.reglages.addEventListener('click', () => ouvrirReglages());
+  el.identite.addEventListener('click', () => ouvrirEtat());
+  for (const j of JAUGES_ANNEAU) el.jauge[j.cle].addEventListener('click', () => expliquerJauge(j.cle));
+
+  addEventListener('resize', () => redimensionner());
+  addEventListener('orientationchange', () => setTimeout(redimensionner, 300));
+  // iOS peut agrandir la page juste après l'ouverture : on remesure un peu plus tard.
+  for (const ms of [250, 900, 2000]) setTimeout(redimensionner, ms);
+
+  const vv = globalThis.visualViewport;
+  vv?.addEventListener('resize', () => {
+    const saisie = document.activeElement?.matches?.('input, textarea');
+    const clavier = saisie ? Math.max(0, innerHeight - vv.height - vv.offsetTop) : 0;
+    document.documentElement.style.setProperty('--clavier', `${clavier}px`);
+  });
+  addEventListener('focusout', () => setTimeout(() => {
+    if (document.activeElement?.matches?.('input, textarea')) return;
+    document.documentElement.style.setProperty('--clavier', '0px');
+    scrollTo(0, 0);
+  }, 60));
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      partie.quitter();
+      son.suspendre();
+    } else revenir();
+  });
+  addEventListener('pagehide', () => partie.quitter());
+}
+
+let taille = '';
+function redimensionner(force) {
+  if (!force && document.activeElement?.matches?.('input, textarea')) return;
+  const m = mesurer();
+  const nouvelle = `${m.l}x${m.h}x${devicePixelRatio}x${m.haut}`;
+  if (nouvelle === taille && force !== true) return;
+  taille = nouvelle;
+  app.scene.redimensionner(m.l, m.h, devicePixelRatio, m.haut);
+  const vue = { libre: 'refuge', choix: 'refuge', discussion: 'discussion', arrivee: 'arrivee', recharge: 'recharge', sommeil: 'veille', hibernation: 'veille', bascule: 'veille', reparation: 'reparation' }[app.mode] ?? 'refuge';
+  disposer(app.scene, vue, true);
+}
+
+/** L'app revient à l'écran après un passage en arrière-plan. */
+async function revenir() {
+  derniere = 0;
+  son.reprendre();
+  if (!app.pret || !partie.etat?.arriveeFinie) return;
+  const etaitLibre = app.mode === 'libre' && !app.feuille;
+  const dormait = partie.etat.sommeil.actif;
+  const retour = partie.visiter();
+  rafraichir();
+  // Une longue absence mérite un vrai accueil : on repart proprement.
+  if (partie.etat.hibernation.actif || (retour.heures > 0.34 && (etaitLibre || dormait))) {
+    if (app.mode === 'sommeil' && partie.etat.sommeil.actif) return;
+    if (app.mode === 'sommeil') return;
+    app.feuille?.fermer();
+    if (etaitLibre) await accueillir(retour);
+    else location.reload();
+  }
+}
+
+/* ------------------------------- Secours ------------------------------- */
+
+demarrer().catch((erreur) => {
+  console.error(erreur);
+  document.getElementById('attente')?.remove();
+  const e = h('div.titre', { style: 'padding:30px' },
+    h('h2', { style: 'font:400 26px Jura' }, 'Quelque chose bloque'),
+    h('p', { style: 'max-width:320px;font-size:17px' }, typo(erreur.message === 'WebGL2 indisponible'
+      ? 'Cet appareil ne permet pas l’affichage 3D dont Veille a besoin.'
+      : erreur.message)),
+    h('p', { style: 'max-width:320px;font-size:15px;color:var(--doux)' }, 'Ta partie n’est pas touchée.'),
+    h('button.verre', { onclick: () => location.reload() }, 'Réessayer'));
+  document.getElementById('app').append(e);
+});
+
+// Accès pour les tests automatiques et la console.
+globalThis.veille = { app, partie, horloge, parole, son, V, mesures };

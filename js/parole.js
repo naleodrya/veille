@@ -1,0 +1,135 @@
+// Sa voix à l'écran : le texte apparaît lettre par lettre, avec un son et un frémissement.
+import { h, typo } from './outils.js';
+import { son } from './son.js';
+import { remplir } from '../core/index.js';
+import { partie } from './partie.js';
+import { el } from './ecran.js';
+import { ICONES } from './icones.js';
+
+const PAR_LETTRE = 27;
+const PAUSES = { ',': 130, ';': 170, ':': 170, '.': 250, '?': 250, '!': 230, '…': 380 };
+
+class Parole {
+  jeton = 0;
+  scene = null;
+  #presser = null;
+  #passer = null;
+
+  /**
+   * Fait dire une phrase.
+   *   emotion  : expression du visage et ton de la voix
+   *   attendre : true = jusqu'à ce que le joueur touche l'écran ; nombre = durée en ms ; false = rend la main tout de suite
+   * Renvoie false si une autre phrase a pris la place.
+   */
+  async dire(texte, { emotion = null, attendre = false, dialogue = false, garder = false } = {}) {
+    const jeton = ++this.jeton;
+    this.#passer?.(false);
+    const propre = typo(remplir(texte, partie.etat, partie.maintenant, { absence: partie.retour?.heures }));
+    if (emotion) this.scene.ressentir(emotion, dialogue || attendre === true ? Infinity : 4 + propre.length * 0.05);
+
+    const p = h('p', { 'aria-hidden': 'true' });
+    const lettres = [];
+    for (const mot of propre.split(/( )/)) {
+      if (mot === ' ') {
+        p.append(' ');
+        continue;
+      }
+      const bloc = h('span', { style: 'white-space:nowrap' });
+      for (const c of mot) {
+        const s = h('span.l', {}, c);
+        lettres.push(s);
+        bloc.append(s);
+      }
+      p.append(bloc);
+    }
+    el.parole.classList.toggle('dialogue', dialogue);
+    const suite = attendre === true ? h('div.suite', { html: ICONES.suite }) : null;
+    el.texte.replaceChildren(...(this.dejaDit ? [this.dejaDit] : []), p, ...(suite ? [suite] : []));
+    this.dejaDit = null;
+    el.annonce.textContent = propre;
+
+    const complet = await this.#deployer(lettres, emotion, jeton);
+    if (!complet) return false;
+    suite?.classList.add('vue');
+
+    if (attendre === true) {
+      const ok = await new Promise((r) => { this.#passer = r; });
+      this.#passer = null;
+      return ok;
+    }
+    if (typeof attendre === 'number') {
+      await new Promise((r) => setTimeout(r, attendre));
+      if (this.jeton !== jeton) return false;
+      if (!garder) this.effacer(jeton);
+    }
+    return true;
+  }
+
+  #deployer(lettres, emotion, jeton) {
+    return new Promise((fini) => {
+      let i = 0;
+      let prochaine = performance.now() + 60;
+      let vite = false;
+      this.#presser = () => { vite = true; };
+      const image = (t) => {
+        if (this.jeton !== jeton) return fini(false);
+        if (vite) while (i < lettres.length) lettres[i++].classList.add('vu');
+        while (i < lettres.length && t >= prochaine) {
+          const c = lettres[i].textContent;
+          lettres[i].classList.add('vu');
+          if (i % 2 === 0 && /[\p{L}\d]/u.test(c)) {
+            son.blip(emotion ?? 'neutre');
+            this.scene.parler(0.8);
+          }
+          const fin = i === lettres.length - 1;
+          prochaine += PAR_LETTRE + (fin ? 0 : PAUSES[c] ?? 0);
+          i += 1;
+        }
+        if (i >= lettres.length) {
+          this.#presser = null;
+          return fini(true);
+        }
+        requestAnimationFrame(image);
+        return undefined;
+      };
+      requestAnimationFrame(image);
+    });
+  }
+
+  /** Le joueur touche l'écran : termine la phrase, ou passe à la suivante. */
+  toucher() {
+    if (this.#presser) this.#presser();
+    else if (this.#passer) {
+      son.touche();
+      this.#passer(true);
+    }
+  }
+
+  /** Affiche brièvement ce que le joueur vient de répondre, au-dessus de la phrase suivante. */
+  rappeler(texte) {
+    this.dejaDit = h('div.toi', {}, typo(texte));
+  }
+
+  effacer(jeton = this.jeton) {
+    if (this.jeton !== jeton) return;
+    const p = el.texte.querySelector('p');
+    this.jeton += 1;
+    if (!p) {
+      el.texte.replaceChildren();
+      return;
+    }
+    p.classList.add('sort');
+    setTimeout(() => { if (p.isConnected) el.texte.replaceChildren(); }, 260);
+  }
+
+  interrompre() {
+    this.jeton += 1;
+    this.#passer?.(false);
+    this.#passer = null;
+    this.#presser = null;
+    this.dejaDit = null;
+    el.texte.replaceChildren();
+  }
+}
+
+export const parole = new Parole();

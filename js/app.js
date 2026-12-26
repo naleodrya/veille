@@ -1,0 +1,40 @@
+// Ce que les écrans partagent.
+import * as V from '../core/index.js';
+import { donnees } from './donnees.js';
+import { partie } from './partie.js';
+import { parole } from './parole.js';
+
+export const app = {
+  scene: null,
+  mode: 'demarrage',
+  gestes: null,       // { bas, bouge, haut } : ce que fait le doigt sur la scène
+  surImage: null,     // appelé à chaque image par le mode en cours
+  feuille: null,
+  reglages: { son: true, ambiance: true, calme: false },
+};
+
+const recentes = new Map();
+
+/** Pioche une réplique dans data/repliques.json. Chemin : "soins.recharge.parfait". */
+export function replique(chemin) {
+  let liste = donnees.repliques;
+  for (const cle of chemin.split('.')) liste = liste?.[cle];
+  if (!Array.isArray(liste)) return null;
+  const c = V.contexte(partie.etat, partie.maintenant, { absence: partie.retour?.heures });
+  const deja = recentes.get(chemin) ?? [];
+  const r = V.piocherReplique(liste, c, Math.random(), deja);
+  if (r) recentes.set(chemin, [...deja, r.emotion ? `[${r.emotion}] ${r.texte}` : r.texte].slice(-Math.ceil(liste.length * 0.6)));
+  return r;
+}
+
+/** Dit une réplique, puis la laisse s'effacer. */
+export function dire(chemin, options = {}) {
+  const r = replique(chemin);
+  if (!r) return Promise.resolve(true);
+  return parole.dire(r.texte, { emotion: r.emotion, attendre: 1700 + r.texte.length * 42, ...options });
+}
+
+export const distance = (x, y) => {
+  const { cx, cy, R } = app.scene.place;
+  return Math.hypot(x - cx, y - cy) / R;
+};

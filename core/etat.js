@@ -1,0 +1,142 @@
+// L'état complet d'une partie : un simple objet, sérialisable en JSON.
+import { REGLAGES, PENCHANTS } from './reglages.js';
+import { numeroJour } from './temps.js';
+import { empreinte } from './hasard.js';
+
+export const VERSION = 1;
+
+export function creerEtat({ maintenant, decalage = 0, graine }) {
+  const e = squelette();
+  e.creeLe = maintenant;
+  e.decalage = decalage;
+  e.graine = (graine ?? empreinte(String(maintenant))) | 0;
+  e.dernierCalcul = maintenant;
+  e.derniereVisite = maintenant;
+  e.jours.premier = numeroJour(maintenant, decalage);
+  e.jours.dernier = e.jours.premier;
+  e.jours.visites = 1;
+  e.jour.numero = e.jours.premier;
+  e.fragments = REGLAGES.fragments.auDepart.map((poids, i) => ({
+    id: i + 1,
+    poids,
+    graine: (e.graine + i * 7919) | 0,
+    neLe: maintenant,
+  }));
+  e.prochainFragment = e.fragments.length + 1;
+  recalculerIntegrite(e);
+  e.jalons.arrivee = maintenant;
+  return e;
+}
+
+function squelette() {
+  const { depart } = REGLAGES;
+  return {
+    version: VERSION,
+    creeLe: 0,
+    decalage: 0,
+    graine: 1,
+    nom: '',
+    arriveeFinie: false,
+    dernierCalcul: 0,
+    derniereVisite: 0,
+    jauges: {
+      energie: depart.energie,
+      integrite: 100,
+      stabilite: depart.stabilite,
+      curiosite: depart.curiosite,
+      lien: depart.lien,
+    },
+    fragments: [],
+    prochainFragment: 1,
+    sommeil: { actif: false, depuis: 0 },
+    hibernation: { actif: false, depuis: 0 },
+    reveEnAttente: null,
+    jours: { premier: 0, dernier: 0, visites: 0 },
+    jour: { numero: 0, lien: 0, discussions: 0, propositions: [], soins: {} },
+    soins: { recharge: 0, parfait: 0, reparation: 0, discussion: 0, veille: 0, caresse: 0 },
+    penchants: Object.fromEntries(PENCHANTS.map((p) => [p, 0])),
+    discussions: {},
+    drapeaux: {},
+    carnet: { notes: [], mots: [], reves: [], bribes: [] },
+    jalons: {},
+    eclats: 0,
+    xp: 0,
+  };
+}
+
+/** Copie indépendante. */
+export const copier = (etat) => JSON.parse(JSON.stringify(etat));
+
+export const borner = (v, min, max) => Math.min(max, Math.max(min, v));
+
+/** L'intégrité est simplement ce que les fragments corrompus lui laissent. */
+export function recalculerIntegrite(e) {
+  const perdu = e.fragments.reduce((s, f) => s + f.poids, 0);
+  e.jauges.integrite = borner(100 - perdu, REGLAGES.plancher.integrite, 100);
+}
+
+export function changerJauge(e, jauge, delta) {
+  if (jauge === 'integrite') return;
+  e.jauges[jauge] = borner(e.jauges[jauge] + delta, REGLAGES.plancher[jauge] ?? 0, 100);
+}
+
+/** Le lien monte toujours, mais de moins en moins vite au fil de la journée. */
+export function gagnerLien(e, points) {
+  const { plafondJour, minimum } = REGLAGES.lien;
+  const gain = points * Math.max(minimum, 1 - e.jour.lien / plafondJour);
+  const avant = e.jauges.lien;
+  e.jauges.lien = borner(avant + gain, 0, 100);
+  e.jour.lien += e.jauges.lien - avant;
+  return e.jauges.lien - avant;
+}
+
+export function gagner(e, source) {
+  const g = REGLAGES.gains[source];
+  if (!g) return;
+  e.eclats += g.eclats;
+  e.xp += g.xp;
+}
+
+/* ------------------------------------------------------------------ */
+/* Versions de sauvegarde                                              */
+/* ------------------------------------------------------------------ */
+
+// Pour changer le format : augmenter VERSION et ajouter ici la fonction qui
+// transforme l'ancienne version en nouvelle. Exemple : MIGRATIONS[1] = (e) => { ... }
+const MIGRATIONS = {};
+
+/** Met à jour une sauvegarde ancienne et complète les champs absents. */
+export function mettreANiveau(brut) {
+  if (!brut || typeof brut !== 'object') throw new Error('Sauvegarde vide.');
+  let e = copier(brut);
+  if (!Number.isInteger(e.version)) throw new Error('Sauvegarde sans numéro de version.');
+  if (e.version > VERSION) {
+    throw new Error("Cette sauvegarde vient d'une version plus récente de l'app. Mets l'app à jour d'abord.");
+  }
+  while (e.version < VERSION) {
+    const suivante = MIGRATIONS[e.version];
+    if (!suivante) throw new Error(`Impossible de convertir une sauvegarde en version ${e.version}.`);
+    e = suivante(e) || e;
+    e.version += 1;
+  }
+  e = completer(squelette(), e);
+  if (!Number.isFinite(e.dernierCalcul) || !Number.isFinite(e.derniereVisite)) {
+    throw new Error('Dates illisibles dans la sauvegarde.');
+  }
+  for (const [cle, valeur] of Object.entries(e.jauges)) {
+    e.jauges[cle] = Number.isFinite(valeur) ? borner(valeur, 0, 100) : REGLAGES.depart[cle] ?? 50;
+  }
+  recalculerIntegrite(e);
+  return e;
+}
+
+function completer(modele, valeur) {
+  if (Array.isArray(modele)) return Array.isArray(valeur) ? valeur : modele;
+  if (modele && typeof modele === 'object') {
+    if (!valeur || typeof valeur !== 'object' || Array.isArray(valeur)) return modele;
+    const sortie = { ...valeur };
+    for (const cle of Object.keys(modele)) sortie[cle] = completer(modele[cle], valeur[cle]);
+    return sortie;
+  }
+  return valeur === undefined ? modele : valeur;
+}

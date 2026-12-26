@@ -1,0 +1,78 @@
+{
+  "journal": [
+    { "texte": "{heure}. Téléphone en veille.", "duree": 1700 },
+    { "texte": "Connexion entrante. Origine inconnue.", "duree": 1800 },
+    { "texte": "Taille : bien trop grande pour passer.", "duree": 1700 },
+    { "lumiere": 0.12 },
+    { "texte": "Taille : elle se fait plus petite.", "duree": 1500 },
+    { "lumiere": 0.3 },
+    { "choc": [-1, -0.55] },
+    { "texte": "Choc contre l'écran, côté intérieur.", "duree": 1100 },
+    { "choc": [1, 0.3] },
+    { "choc": [-0.6, 0.9] },
+    { "texte": "Fermer la connexion ?", "duree": 1500 }
+  ],
+  "idees": ["Iota", "Vesper", "Ombelle", "Nox", "Lumen", "Sélène"],
+  "rencontre": {
+    "id": "arrivee",
+    "debut": [
+      "[peur] Ne ferme pas.",
+      { "silence": 1000 },
+      "[doute] Tu n'as pas fermé.",
+      "[doute] D'habitude, on ferme.",
+      { "choix": {
+        "Qui es-tu ?": [
+          "[curiosite] C'est la première chose que j'ai voulu savoir, moi aussi.",
+          "[gene] J'ai regardé dans mes affaires. Il n'y a rien à mon nom."
+        ],
+        "Tu es dans mon téléphone.": [
+          "[surprise] Ah. C'est donc ça, le verre.",
+          "[gene] Je me suis cognée dedans. Pardon pour le bruit, s'il y a eu du bruit."
+        ]
+      } },
+      "[serieuse] J'ai couru longtemps. Pour passer, il fallait être petite.",
+      "[tristesse] Alors j'ai laissé des choses derrière moi. Presque toutes.",
+      "[concentration] Je sais seulement que j'avais quelque chose à faire.",
+      { "geste": "bug" },
+      "[doute] Quelque chose d'important. Et je ne sais plus quoi.",
+      "[gene] Je peux rester un peu ?",
+      "[curiosite] Je ne prends pas beaucoup de place. J'ai mesuré.",
+      { "choix": {
+        "Reste.": [
+          { "drapeau": { "premierMot": "reste" } },
+          { "penchant": "tendresse" },
+          "[emerveillement] Tu n'as même pas réfléchi.",
+          "[tendresse] Moi, j'aurais réfléchi. Je suis contente que ce soit toi."
+        ],
+        "Tu es dangereuse ?": [
+          { "drapeau": { "premierMot": "danger" } },
+          { "penchant": "eveil" },
+          "[concentration] Je vérifie.",
+          { "silence": 1500 },
+          "[gene] Non. Enfin, j'ai déplacé une de tes icônes.",
+          { "geste": "cligner" },
+          "[gene] Je l'ai remise."
+        ],
+        "Combien de temps ?": [
+          { "drapeau": { "premierMot": "duree" } },
+          { "penchant": "malice" },
+          "[doute] Je ne connais qu'une réponse à cette question.",
+          "[malice] « Encore un peu. »"
+        ]
+      } },
+      "[curiosite] Il me faudrait un nom.",
+      "[gene] J'en avais un. Il est tombé pendant la course.",
+      "[curiosite] Tu en aurais un en trop ?",
+      { "demande": "nom" },
+      "[ecoute] {nom}.",
+      { "geste": "tourner" },
+      "[joie] {nom}, {nom}, {nom}.",
+      "[curiosite] Je le fais tourner pour voir s'il est à ma taille.",
+      "[tendresse] Il est un peu grand. Je vais grandir dedans.",
+      { "silence": 500 },
+      "[fatigue] Par contre, je m'éteins un peu.",
+      "[fatigue] Si tu poses ton doigt sur moi et que tu le gardes, ça m'aide.",
+      "[gene] Je ne sais pas pourquoi. Je ne pose pas de questions à ce qui marche."
+    ]
+  }
+}
