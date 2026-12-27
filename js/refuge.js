@@ -5,8 +5,9 @@ import { partie } from './partie.js';
 import { donnees } from './donnees.js';
 import { son } from './son.js';
 import { parole } from './parole.js';
-import { el, montrer, disposer, consigne, JAUGES_ANNEAU, TEINTES_HUMEUR } from './ecran.js';
-import { h, typo, sortir } from './outils.js';
+import { el, montrer, disposer, consigne, JAUGES_ANNEAU, TEINTES_HUMEUR, mesures } from './ecran.js';
+import { h, typo, sortir, borner } from './outils.js';
+import { occupee } from './vie.js';
 
 let prochainePensee = Infinity;
 
@@ -21,11 +22,14 @@ const annonces = new Set();
 let contact = null;
 let coups = [];
 let calin = 0;
+let dernierCoup = 0;
 
 export function entrerRefuge() {
   app.mode = 'libre';
   app.gestes = gestes;
   app.surImage = null;
+  contact = null;
+  clearTimeout(calin);
   consigne(null);
   montrer({ entete: true, jauges: true, soins: true });
   disposer(app.scene, 'refuge');
@@ -140,7 +144,8 @@ const gestes = {
   bas(x, y) {
     const d = distance(x, y);
     app.scene.regarder(x, y);
-    contact = { x, y, x0: x, y0: y, debut: performance.now(), parcours: 0, reste: 0, sur: d < 1.3, caresse: false };
+    occupee();
+    contact = { angle: null, tour: 0, x, y, x0: x, y0: y, debut: performance.now(), parcours: 0, reste: 0, sur: d < 1.3, caresse: false };
     if (contact.sur) app.scene.toucher(x, y, 0.75);
     else app.scene.gerbe(x, y, 5, [0.5, 0.8, 1], 0.35);
     // Un doigt qui reste posé sur elle, sans bouger : un câlin.
@@ -149,6 +154,7 @@ const gestes = {
     if (c.sur) calin = setTimeout(() => {
       if (contact !== c || c.caresse || !c.sur || app.mode !== 'libre' || app.feuille) return;
       c.caresse = true;
+      c.pret = true; // à partir d'ici, bouger le doigt la porte
       programmerPensee();
       partie.agir(V.caresser);
       app.scene.ressentir('tendresse', Infinity);
@@ -164,6 +170,12 @@ const gestes = {
     contact.x = x;
     contact.y = y;
     app.scene.regarder(x, y);
+    if (contact.pret && !contact.chez && Math.hypot(x - contact.x0, y - contact.y0) > 16) prendre(contact);
+    if (contact.chez) {
+      porter(x, y);
+      return;
+    }
+    if (tourner(contact, x, y)) return;
     if (distance(x, y) > 1.6) {
       app.scene.lacher();
       if (contact.caresse) son.caresse(0);
@@ -198,6 +210,10 @@ const gestes = {
     son.caresse(0);
     app.scene.lacher();
     app.scene.regarder(null);
+    if (c.chez) {
+      poser(c);
+      return;
+    }
     if (c.caresse) {
       app.scene.ressentir('tendresse', 1.6);
       return;
@@ -205,6 +221,58 @@ const gestes = {
     if (c.sur && performance.now() - c.debut < 420) tapoter(x, y);
   },
 };
+
+/** Elle quitte sa place et suit le doigt ; l'anneau s'efface le temps du voyage. */
+function prendre(c) {
+  c.chez = true;
+  app.scene.lacher();
+  app.scene.anneauCible = 0;
+  el.jauges.classList.add('retrait');
+  retirerAppel();
+  app.scene.ressentir('surprise', 0.7);
+  son.petitCri('surprise');
+  dire('toucher.porte', { emotion: 'surprise' });
+}
+
+function porter(x, y) {
+  const { R } = app.scene.place;
+  app.scene.placer({ cx: borner(x, R, mesures.l - R), cy: borner(y - R * 0.6, mesures.haut + R * 1.4, mesures.h - mesures.bas - R * 2.4) });
+}
+
+function poser(c) {
+  // Si un autre écran s'est ouvert entre-temps, sa place est déjà la bonne.
+  if (app.mode !== 'libre') return;
+  disposer(app.scene, 'refuge');
+  app.scene.anneauCible = 1;
+  el.jauges.classList.remove('retrait');
+  app.scene.ressentir('joie', 1.6);
+  app.scene.sursaut(0.7);
+  dire('toucher.lache', { emotion: 'joie' });
+}
+
+/** Deux tours complets du doigt autour d'elle : elle a le tournis. */
+function tourner(c, x, y) {
+  const d = distance(x, y);
+  if (d < 1.15 || d > 3.4) {
+    c.angle = null;
+    return false;
+  }
+  const a = Math.atan2(y - app.scene.place.cy, x - app.scene.place.cx);
+  if (c.angle !== null) c.tour += Math.atan2(Math.sin(a - c.angle), Math.cos(a - c.angle));
+  c.angle = a;
+  if (Math.abs(c.tour) > 0.9) clearTimeout(calin);
+  if (c.tournis || Math.abs(c.tour) < Math.PI * 3.6) return false;
+  c.tournis = true;
+  c.caresse = true;
+  programmerPensee();
+  app.scene.lacher();
+  app.scene.geste('tourner');
+  app.scene.geste('trembler');
+  app.scene.ressentir('surprise', 1.2);
+  son.petitCri('surprise');
+  dire('toucher.tournis', { emotion: 'rire' });
+  return true;
+}
 
 function tapoter(x, y) {
   const { scene } = app;
@@ -219,6 +287,17 @@ function tapoter(x, y) {
     scene.geste('trembler');
     son.petitCri('boude');
     dire('toucher.trop', { emotion: 'boude' });
+    return;
+  }
+  const double = maintenant - dernierCoup < 330;
+  dernierCoup = double ? 0 : maintenant;
+  if (double) {
+    scene.geste('clignerfort');
+    scene.geste('trembler');
+    scene.sursaut(0.7);
+    scene.ressentir('rire', 1.8);
+    son.petitCri('joie');
+    dire('toucher.chatouille', { emotion: 'rire' });
     return;
   }
   if (scene.oeilTouche(x, y) >= 0) {

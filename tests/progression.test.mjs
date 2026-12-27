@@ -45,7 +45,7 @@ test('objectifs : chaque compteur existe et chaque objectif peut être atteint',
     if (['jeux', 'differents', 'etoiles', 'jeu', 'score'].includes(genre)) {
       const noms = quoi ? [quoi] : jeux.map((j) => j.id);
       for (const n of noms) e.jour.jeux[n] = { parties: o.cible, meilleur: 9999, etoiles: 3 };
-    } else if (genre === 'discussions' || genre === 'douceurs') e.jour[genre] = o.cible;
+    } else if (['discussions', 'douceurs', 'causeries'].includes(genre)) e.jour[genre] = o.cible;
     else {
       assert.ok(genre in e.soins, `compteur inconnu : ${o.compte}`);
       e.jour.soins[genre] = o.cible;

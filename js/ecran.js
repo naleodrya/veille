@@ -83,8 +83,9 @@ export function construireEcran() {
   el.humeur = h('div.humeur');
   el.identite = h('button.identite', { 'aria-label': 'Voir comment elle va', style: 'text-align:left' }, el.nom, el.humeur);
   el.carnet = h('button.outil', { 'aria-label': 'Carnet', html: ICONES.carnet });
+  el.studio = h('button.outil', { 'aria-label': 'Studio photo', html: ICONES.photo });
   el.reglages = h('button.outil', { 'aria-label': 'Réglages', html: ICONES.reglages });
-  el.entete = h('div.entete.retrait', {}, el.identite, h('div.outils', {}, el.carnet, el.reglages));
+  el.entete = h('div.entete.retrait', {}, el.identite, h('div.outils', {}, el.studio, el.carnet, el.reglages));
 
   // Sous l'en-tête : les objectifs du jour à gauche, les éclats à droite.
   el.points = h('span.points');

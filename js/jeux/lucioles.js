@@ -1,6 +1,7 @@
 // Lucioles : des lumières naissent et s'éteignent. Les attraper avant, sans toucher les roses.
 import { NEON } from '../rendu/scene.js';
-import { CYAN, BLANC, CORROMPU, AMBRE, borner } from './couleurs.js';
+import { poussieres, elanVisible } from './fond.js';
+import { BLEU, CYAN, BLANC, CORROMPU, AMBRE, borner } from './couleurs.js';
 
 export default function lucioles(ctx) {
   const { scene, zone, son, hasard } = ctx;
@@ -92,6 +93,8 @@ export default function lucioles(ctx) {
           ctx.blesser(perdue.x, perdue.y);
         }
       }
+      poussieres(scene, zone, t, BLEU, { nombre: 34 });
+      elanVisible(scene, zone, fois, t, CYAN);
       for (const p of points) {
         const reste = 1 - p.age / p.vie;
         const c = p.rose ? CORROMPU : p.or ? AMBRE : CYAN;

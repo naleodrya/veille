@@ -1,0 +1,21 @@
+/* Le studio photo. Le filtre est hors de #app pour pouvoir se mélanger au dessin. */
+.voile-photo { position: fixed; pointer-events: none; }
+.cadre-photo { position: absolute; border-radius: 4px; box-shadow: 0 0 0 1px rgba(190, 224, 255, .55), 0 0 0 200vmax rgba(2, 4, 10, .72); pointer-events: none !important; }
+.legende-photo { position: absolute; left: 0; right: 0; bottom: 4%; display: grid; justify-items: center; gap: 2px; text-shadow: 0 0 8px rgba(3, 5, 11, .9); }
+.legende-photo strong { font: 400 21px/1.2 Jura, sans-serif; color: var(--vif); }
+.legende-photo small { font: 500 12px/1.2 Jura, sans-serif; color: #d6e8ff; }
+.studio { position: absolute; left: 0; right: 0; bottom: calc(var(--bas) + 4px); display: grid; gap: 8px; animation: monte .4s var(--douceur); }
+.studio .onglets { margin: 0 14px; }
+.choix-photo { height: 148px; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; display: grid; align-content: start; gap: 8px; }
+.rangee-photo { display: flex; gap: 7px; overflow-x: auto; padding: 0 14px; touch-action: pan-x; scrollbar-width: none; }
+.puce-photo { flex: none; min-height: 36px; padding: 0 13px; border-radius: 18px; font: 500 13.5px/1 Jura, sans-serif; color: var(--doux); background: rgba(12, 22, 50, .85); box-shadow: inset 0 0 0 1px var(--bord); }
+.puce-photo[aria-pressed=true] { color: var(--vif); background: rgba(91, 156, 255, .34); box-shadow: inset 0 0 0 1.5px var(--cyan); }
+.taille-photo { display: grid; grid-template-columns: 56px 1fr; gap: 10px; padding: 6px 18px 0; font: 500 14px/1 Jura, sans-serif; align-items: center; }
+.taille-photo input { width: 100%; accent-color: var(--cyan); }
+.aide-photo { padding: 0 18px; font-size: 14px; color: var(--doux); }
+.studio-bas { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 14px; }
+.declencheur { width: 62px; height: 62px; border-radius: 50%; background: #e3f7ff; box-shadow: inset 0 0 0 4px #06102a, 0 0 0 3px #bfe6ff, 0 0 26px rgba(120, 210, 255, .8); }
+.declencheur:active { transform: scale(.9); }
+.tirage { position: absolute; inset: 0; z-index: 8; display: grid; align-content: center; justify-items: center; gap: 12px; padding: var(--haut) 22px var(--bas); background: rgba(2, 4, 10, .93); animation: parait .25s; }
+.tirage img { max-width: 100%; max-height: 62vh; max-height: calc(var(--ecran, 100%) * .6); border-radius: 8px; box-shadow: 0 0 40px rgba(60, 130, 255, .45); -webkit-touch-callout: default; }
+.tirage .verre { width: 270px; }

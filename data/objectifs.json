@@ -24,5 +24,9 @@
   { "id": "orbites-2", "famille": "jeu", "texte": "Joue deux fois à Orbites", "compte": "jeu:orbites", "cible": 2 },
   { "id": "echo-1", "famille": "jeu", "texte": "Joue à Écho", "compte": "jeu:echo", "cible": 1 },
   { "id": "douane-2", "famille": "jeu", "texte": "Joue deux fois à Douane", "compte": "jeu:douane", "cible": 2, "quand": { "niveauMin": 4 } },
-  { "id": "ricochet-2", "famille": "jeu", "texte": "Joue deux fois à Ricochet", "compte": "jeu:ricochet", "cible": 2, "quand": { "niveauMin": 7 } }
+  { "id": "ricochet-2", "famille": "jeu", "texte": "Joue deux fois à Ricochet", "compte": "jeu:ricochet", "cible": 2, "quand": { "niveauMin": 7 } },
+  {"id": "causer-2", "famille": "lien", "texte": "Cause deux fois avec elle", "compte": "causeries", "cible": 2},
+  {"id": "lucioles-2", "famille": "jeu", "texte": "Joue deux fois à Lucioles", "compte": "jeu:lucioles", "cible": 2},
+  {"id": "paires-1", "famille": "jeu", "texte": "Joue à Paires", "compte": "jeu:paires", "cible": 1},
+  {"id": "tour-2", "famille": "jeu", "texte": "Joue deux fois à Tour", "compte": "jeu:tour", "cible": 2}
 ]

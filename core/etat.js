@@ -42,6 +42,7 @@ export const journeeVide = (numero = 0) => ({
   objectifs: [],       // [{ id, fait }]
   objectifsFinis: false,
   tard: false,         // passée avec elle après 22 h
+  causeries: 0,
 });
 
 function squelette() {
@@ -87,6 +88,10 @@ function squelette() {
     // Causer : ce qui a déjà été dit, par catégorie. Trouvailles : les objets, et quand vient le prochain.
     causerie: { vus: {}, total: 0 },
     trouvailles: { objets: {}, prochaine: 0, jour: 0, nombre: 0 },
+    // Défi du jour, photos prises, indications déjà montrées.
+    defi: { jour: 0, reussi: false, total: 0 },
+    photos: 0,
+    aides: [],
     // Formes découvertes et leur date ; jour et relevé de la dernière métamorphose.
     formes: { actuelle: 'etincelle', vues: {}, le: 0, repere: null },
     // Souvenirs remis en ordre : { id: { le, mots, faux } } ; combien aujourd'hui ; « pas maintenant » ;

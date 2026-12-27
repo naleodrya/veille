@@ -102,6 +102,8 @@ export const REGLAGES = {
   // Trouvailles : heures entre deux, maximum par jour ; poids et éclats selon la rareté (1 à 3).
   trouvailles: { attente: 4, parJour: 3, poids: [6, 3, 1], eclats: [3, 6, 15] },
 
+  defi: { eclats: 20, xp: 12 },
+
   // Passer du niveau n au suivant demande premier + pas x (n - 1).
   niveaux: { premier: 40, pas: 22, eclats: 12 },
 

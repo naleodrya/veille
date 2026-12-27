@@ -219,7 +219,7 @@ for (const f of readdirSync(`${RACINE}data/discussions`)) {
 
 const repliques = lire('data/repliques.json') ?? {};
 const ATTENDUES = [
-  'accueil.court', 'accueil.jour', 'accueil.long', 'pensees', 'toucher.simple', 'toucher.oeil', 'toucher.trop', 'toucher.caresse', 'toucher.calin',
+  'accueil.court', 'accueil.jour', 'accueil.long', 'pensees', 'toucher.simple', 'toucher.oeil', 'toucher.trop', 'toucher.caresse', 'toucher.calin', 'toucher.porte', 'toucher.lache', 'toucher.chatouille', 'toucher.tournis', 'vie.bailler', 'vie.eternuer',
   'recharge.parfait', 'recharge.bien', 'recharge.court', 'recharge.deborde', 'recharge.pleine', 'recharge.finie',
   'reparation.rien', 'reparation.un', 'reparation.finie',
   'jeux.fatigue', 'jeux.abandon', 'jeux.record', 'jeux.etoiles0', 'jeux.etoiles1', 'jeux.etoiles2', 'jeux.etoiles3', ...Object.keys(JEUX).map((j) => `jeux.${j}`),
@@ -326,7 +326,7 @@ for (const o of objectifs) {
   court(o.texte, 42, ou);
   if (!entier(o.cible, 1)) err(ou, '« cible » doit être un nombre entier');
   const [genre, quoi] = String(o.compte).split(':');
-  if (!['jeux', 'differents', 'etoiles', 'jeu', 'score', 'discussions', 'douceurs'].includes(genre) && !(genre in temoin.soins)) err(ou, `compteur inconnu « ${o.compte} »`);
+  if (!['jeux', 'differents', 'etoiles', 'jeu', 'score', 'discussions', 'douceurs', 'causeries'].includes(genre) && !(genre in temoin.soins)) err(ou, `compteur inconnu « ${o.compte} »`);
   if (quoi && !(quoi in JEUX)) err(ou, `jeu inconnu « ${quoi} »`);
   if (!Number.isFinite(compteDuJour(temoin, o.compte))) err(ou, 'compteur illisible');
   verifierQuand(o.quand, ou);

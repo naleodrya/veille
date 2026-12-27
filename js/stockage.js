@@ -62,9 +62,8 @@ export async function charger() {
   const textes = CLES.map(lireLocal);
   textes.push(await operation('readonly', (m) => m.get('courante')));
   const cles = (await operation('readonly', (m) => m.getAllKeys())) || [];
-  for (const cle of cles.filter((c) => String(c).startsWith('jour:'))) {
-    textes.push(await operation('readonly', (m) => m.get(cle)));
-  }
+  const jours = cles.filter((c) => String(c).startsWith('jour:'));
+  textes.push(...await Promise.all(jours.map((cle) => operation('readonly', (m) => m.get(cle)))));
 
   let meilleure = null;
   let abimees = 0;

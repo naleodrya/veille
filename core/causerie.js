@@ -69,6 +69,7 @@ export function composer(etat, categorie, textes) {
     [{ debut }] = piocherNeufs(e, categorie, liste, 1);
   }
   e.causerie.total += 1;
+  e.jour.causeries += 1;
   // Ça l'occupe un peu. Ni lien, ni caractère, ni éclats : rien qui pèse sur la suite.
   changerJauge(e, 'curiosite', 2);
   return { etat: e, discussion: { id: `causerie:${categorie}`, debut } };

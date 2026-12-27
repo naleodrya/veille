@@ -71,6 +71,10 @@ export const NOMBRES = {
   souvenirs: (e) => Object.keys(e.histoire.souvenirs).length,
   corrections: (e) => e.histoire.corrections,
   fins: (e) => Object.keys(e.histoire.fins).length,
+  causeries: (e) => e.causerie.total,
+  trouvailles: (e) => Object.keys(e.trouvailles.objets).length,
+  defis: (e) => e.defi.total,
+  photos: (e) => e.photos,
 };
 
 /** Combien de mots, dans ses souvenirs, ne sont pas les bons. */

@@ -18,6 +18,7 @@ Installe avant de commencer : Safari et l'app installée ne partagent pas la mê
 - Cinq jauges, quatre soins : recharger, réparer, discuter, mettre en veille.
 - Neuf mini-jeux d’une à deux minutes, de réflexe, de mémoire et de réflexion. Ils rapportent des éclats.
 - « Causer » : de la conversation sans limite, qui ne pèse pas sur l’histoire.
+- Un défi par jour, un studio photo, et de quoi la toucher : la porter, la chatouiller, lui donner le tournis.
 - De temps en temps, elle trouve un petit objet à collectionner.
 - Une boutique : douceurs à lui faire goûter, teintes, regards, compagnons, décors.
 - Des métamorphoses : sa forme change selon ce que vous faites ensemble.

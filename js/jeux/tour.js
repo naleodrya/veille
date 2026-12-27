@@ -1,5 +1,6 @@
 // Tour : un palier glisse, un toucher le pose. Ce qui dépasse tombe. Elle monte avec la tour.
 import { NEON } from '../rendu/scene.js';
+import { poussieres, elanVisible } from './fond.js';
 import { CYAN, BLEU, BLANC, VIOLET, AMBRE, borner, suivre, meler } from './couleurs.js';
 
 export default function tour(ctx) {
@@ -13,6 +14,7 @@ export default function tour(ctx) {
   let chutes = [];
   let decalage = 0;
   let parfaits = 0;
+  let t = 0;
   let elleY = sol - epais * 1.5 - R * 1.6;
 
   const yDe = (i) => sol - i * epais + decalage;
@@ -83,6 +85,16 @@ export default function tour(ctx) {
       // Au-dessus du palier qui glisse, pour ne jamais le cacher.
       elleY = suivre(elleY, yDe(paliers.length) - epais / 2 - R * 1.6, 9, dt);
       scene.placer({ cx: dessus.x, cy: elleY, R, solForce: 0 });
+      t += dt;
+      // Les poussières descendent avec la tour : on se sent monter.
+      poussieres(scene, zone, t, BLEU, { nombre: 34, vitesse: 6, elan: -decalage * 0.5 });
+      elanVisible(scene, zone, 1 + Math.min(4, parfaits), t, VIOLET);
+      for (let k = 10; k <= paliers.length + 10; k += 10) {
+        const y = yDe(k);
+        if (y < zone.y + 70 || y > zone.y + zone.h) continue;
+        for (let x = zone.x + 10; x < zone.x + zone.l - 10; x += 22) scene.trait(x, y, x + 9, y, 1.4, AMBRE, 0.35);
+      }
+      scene.trait(zone.x + 24, sol + epais / 2 + decalage, zone.x + zone.l - 24, sol + epais / 2 + decalage, 2.5, BLEU, 0.6);
       paliers.forEach((p, i) => {
         const y = yDe(i);
         if (y > zone.y + zone.h + epais) return;

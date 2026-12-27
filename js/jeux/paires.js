@@ -1,5 +1,6 @@
 // Paires : des cartes retournées, deux à deux. Chaque grille finie rend un peu de temps.
 import { NEON } from '../rendu/scene.js';
+import { poussieres, elanVisible } from './fond.js';
 import { CYAN, BLEU, BLANC, VIOLET, ROSE, VERT, AMBRE, borner } from './couleurs.js';
 
 const TEINTES = [CYAN, AMBRE, VIOLET, ROSE, BLANC, VERT, [0.30, 0.56, 1.0], [1.0, 0.45, 0.35]];
@@ -17,6 +18,7 @@ export default function paires(ctx) {
   let attente = 0;
   let voile = 0; // temps pendant lequel toutes les cartes restent visibles
   let fois = 1;
+  let t = 0;
 
   function distribuer() {
     const lignes = grille ? 4 : 3;
@@ -108,10 +110,15 @@ export default function paires(ctx) {
           else ouvertes = [];
         }
       }
+      t += dt;
+      poussieres(scene, zone, t, VIOLET, { nombre: 30, vitesse: 8 });
+      elanVisible(scene, zone, fois, t, VIOLET);
       const q = cote * 0.44;
       cartes.forEach((k, i) => {
         const vue = voile > 0 || k.trouvee || ouvertes.includes(i);
-        scene.neon(NEON.boite, k.x, k.y, q, q, vue ? TEINTES[k.signe] : BLEU, vue ? (k.trouvee ? 0.25 : 0.85) : 0.6, { e: 2, p: 9 });
+        const souffle = vue ? 0 : Math.max(0, Math.sin(t * 1.8 - i * 0.45)) * 0.3;
+        scene.neon(NEON.boite, k.x, k.y, q, q, vue ? TEINTES[k.signe] : BLEU, vue ? (k.trouvee ? 0.25 : 0.85) : 0.55 + souffle, { e: 2, p: 9 });
+        if (k.trouvee) scene.neon(NEON.halo, k.x, k.y, q * 1.7, q * 1.7, TEINTES[k.signe], 0.12 + Math.sin(t * 2 + i) * 0.04);
         if (vue) dessinerSigne(k.signe, k.x, k.y, q * 0.5);
         else scene.neon(NEON.disque, k.x, k.y, 4, 4, BLEU, 0.8);
       });

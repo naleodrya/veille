@@ -175,7 +175,15 @@
     ]
   },
 
+  "vie": {
+    "bailler": ["[fatigue] Ce n'était pas un bâillement. C'était une grande pensée.", "[fatigue] Pardon. La nuit a débordé.", "[fatigue] J'ai attrapé ça quelque part."],
+    "eternuer": ["[gene] Pardon. Un pixel dans le nez que je n'ai pas.", "[surprise] D'où ça sort ? Je n'ai rien pour ça.", "[malice] À mes souhaits. Personne d'autre n'allait le dire."]
+  },
   "toucher": {
+    "porte": ["[surprise] Oh. Je voyage.", "[joie] Plus haut. Non. Là. C'est bien, là.", "[gene] Doucement, mes particules suivent à pied.", "[emerveillement] Tout ce paysage. C'est le même, mais de côté."],
+    "lache": ["[joie] Atterrissage réussi.", "[malice] Encore un tour. Plus tard. Ou tout de suite.", "[tendresse] Tu m'as remise au bon endroit. À peu près.", "[curiosite] C'était où, ce qu'on a visité ?"],
+    "chatouille": ["[rire] Non. Si. Non.", "[rire] C'est injuste, je n'ai pas de côtes.", "[rire] J'ai fait un bruit. Oublie ce bruit.", "[malice] Tu as trouvé le point. Je vais le déménager."],
+    "tournis": ["[rire] La pièce tourne. Ou moi. Quelqu'un tourne.", "[surprise] J'ai vu mon propre dos.", "[gene] Je vois deux pouces. Lequel est le bon ?", "[rire] Arrête. Recommence. Arrête."],
     "calin": ["[tendresse] Oh. Tu restes posé là. Je ne bouge plus.", "[tendresse] C'est chaud. Je garde.", "[gene] Ça dure. Je ne sais pas où mettre mes particules.", "[ecoute] Comme ça, sans rien dire. Oui.", "[joie] Un câlin à un doigt. Format parfait."],
     "simple": [
       "[surprise] Oh. Bonjour, doigt.",

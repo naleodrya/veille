@@ -22,6 +22,7 @@ export function compteDuJour(e, cle) {
     case 'score': return e.jour.jeux[quoi]?.meilleur ?? 0;
     case 'discussions': return e.jour.discussions;
     case 'douceurs': return e.jour.douceurs;
+    case 'causeries': return e.jour.causeries;
     default: return e.jour.soins[genre] ?? 0;
   }
 }

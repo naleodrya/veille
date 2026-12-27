@@ -36,6 +36,16 @@ export function ouvrirJeux() {
   const e = partie.etat;
   const { contenu, fermer } = ouvrirFeuille('Jouer', { classe: '.jeux' });
   if (!V.peutJouer(e)) contenu.append(h('p.sans-energie', {}, typo('Elle n’a plus assez d’énergie pour jouer. Recharge-la d’abord.')));
+  const defi = V.defiDuJour(e, partie.maintenant, donnees.jeux);
+  if (defi) {
+    contenu.append(h(`button.carte-defi${defi.reussi ? '.reussi' : ''}`, {
+      disabled: !V.peutJouer(e),
+      onclick: () => { fermer(); jouer(defi.jeu, defi); },
+    },
+    h('small', {}, defi.reussi ? 'Défi du jour réussi' : 'Défi du jour'),
+    h('strong', {}, typo(`${defi.jeu.nom} : ${V.REGLES_DEFI[defi.regle].nom.toLowerCase()}`)),
+    h('span', {}, typo(`${V.REGLES_DEFI[defi.regle].texte} Marque ${nombre(defi.cible)} points.`))));
+  }
   contenu.append(h('div.cartes-jeux', {}, donnees.jeux.map((jeu, i) => {
     const ouvert = V.jeuOuvert(e, jeu);
     const fiche = e.jeux[jeu.id];
@@ -64,7 +74,7 @@ function zoneDeJeu() {
   return { x: (mesures.l - l) / 2, y, l, h: hauteur, cx: mesures.l / 2, cy: y + hauteur / 2 };
 }
 
-export async function jouer(jeu) {
+export async function jouer(jeu, defi = null) {
   const { scene } = app;
   app.mode = 'jeu';
   app.gestes = null;
@@ -81,6 +91,7 @@ export async function jouer(jeu) {
   let score = 0;
   let affiche = 0;
   let vies = 0;
+  let total = 0;
   let temps = 0;
   let dernierBip = 0;
   const zone = zoneDeJeu();
@@ -126,7 +137,7 @@ export async function jouer(jeu) {
     blesser(x, y) {
       if (etat !== 'joue') return;
       vies -= 1;
-      montrerVies(vies, regles.vies);
+      montrerVies(vies, total);
       son.glitch();
       scene.geste('bug');
       scene.gerbe(x, y, 26, [1, 0.2, 0.55], 0.9);
@@ -156,9 +167,11 @@ export async function jouer(jeu) {
   };
 
   const regles = JEUX[jeu.id](ctx);
-  vies = regles.vies ?? 0;
-  temps = regles.duree ?? 0;
-  if (regles.vies) montrerVies(vies);
+  const filet = defi?.regle === 'filet';
+  const allure = defi?.regle === 'vite' ? 1.35 : 1;
+  vies = total = regles.vies ? (filet ? 1 : regles.vies) : 0;
+  temps = (regles.duree ?? 0) * (filet ? 0.6 : 1);
+  if (total) montrerVies(vies);
   barre.classList.toggle('cache', !regles.duree);
   elRegle.style.top = `${regles.consigneY ?? zone.y + 14}px`;
   const montrerTemps = () => {
@@ -183,7 +196,7 @@ export async function jouer(jeu) {
       montrerTemps();
       if (temps <= 0) finir();
     }
-    regles.image(actif ? dt : 0);
+    regles.image(actif ? dt * allure : 0);
     if (affiche !== score) {
       affiche += Math.ceil((score - affiche) * 0.22);
       elScore.textContent = nombre(affiche);
@@ -200,7 +213,7 @@ export async function jouer(jeu) {
     panneau = h('div.jeu-pause', {},
       h('h2', {}, 'En pause'),
       h('button.verre.plein', { onclick: reprendre }, 'Reprendre'),
-      h('button.verre', { onclick: () => { quitter(); jouer(jeu); } }, 'Recommencer'),
+      h('button.verre', { onclick: () => { quitter(); jouer(jeu, defi); } }, 'Recommencer'),
       h('button.verre.discret', { onclick: () => { quitter(); entrerRefuge(); dire('jeux.abandon'); } }, 'Quitter la partie'));
     el.app.append(panneau);
   }
@@ -210,7 +223,7 @@ export async function jouer(jeu) {
     // L'écran a changé de taille pendant la pause : la partie n'est plus à la bonne échelle.
     if (taille !== `${mesures.l}x${mesures.h}`) {
       quitter();
-      jouer(jeu);
+      jouer(jeu, defi);
       return;
     }
     app.gestes = attente;
@@ -294,7 +307,7 @@ export async function jouer(jeu) {
     app.surImage = null;
     cadre.remove();
     remettre();
-    montrerResultat(jeu, score);
+    montrerResultat(jeu, score, defi);
   }
 }
 
@@ -311,9 +324,11 @@ const rejouerAnimation = (x) => {
 
 /* ================================== Résultat ================================= */
 
-async function montrerResultat(jeu, score) {
+async function montrerResultat(jeu, score, defi) {
   const { scene } = app;
-  const r = partie.agir((e, t) => V.terminerJeu(e, t, jeu, score));
+  const r = defi
+    ? { etoiles: 0, record: false, premiere: false, ancien: 0, ...partie.agir((e, t) => V.terminerDefi(e, t, defi, score)) }
+    : partie.agir((e, t) => V.terminerJeu(e, t, jeu, score));
   partie.garderMaintenant();
   app.mode = 'resultat';
   app.gestes = {
@@ -323,14 +338,14 @@ async function montrerResultat(jeu, score) {
   };
   const v = disposer(scene, 'resultat');
   scene.fixer(0, -0.1);
-  scene.ressentir(r.etoiles > 1 || r.record ? 'joie' : r.etoiles ? 'fierte' : 'gene', 2);
+  scene.ressentir(r.etoiles > 1 || r.record || r.gagne ? 'joie' : r.etoiles ? 'fierte' : 'gene', 2);
 
   const nombreEl = h('div.grand-score', {}, '0');
   const etoiles = etoilesHtml(0);
   const gain = h('div.gain', {}, h('span', { html: ICONES.eclat }), h('b', {}, `+${r.eclats}`));
   const bloc = h('div.resultat', { style: `top:${v.parole + 74}px` },
-    h('div.surtitre', {}, jeu.nom), etoiles, nombreEl,
-    h('div.ligne-record', {}, r.record ? 'Nouveau record' : r.premiere ? 'Première partie' : typo(`Record : ${nombre(Math.max(r.ancien, score))}`)),
+    h('div.surtitre', {}, defi ? `Défi : ${jeu.nom}` : jeu.nom), defi ? null : etoiles, nombreEl,
+    h('div.ligne-record', {}, defi ? typo(r.gagne ? (r.premier ? 'Défi réussi' : 'Réussi, encore') : `Il fallait ${nombre(defi.cible)}`) : r.record ? 'Nouveau record' : r.premiere ? 'Première partie' : typo(`Record : ${nombre(Math.max(r.ancien, score))}`)),
     gain);
   const fin = (action) => () => {
     if (app.mode !== 'resultat') return;
@@ -342,14 +357,14 @@ async function montrerResultat(jeu, score) {
     action();
   };
   const bas = h('div.pied', {},
-    h('button.verre.plein', { onclick: fin(() => (V.peutJouer(partie.etat) ? jouer(jeu) : entrerRefuge())) }, V.peutJouer(partie.etat) ? 'Rejouer' : 'La recharger'),
+    h('button.verre.plein', { onclick: fin(() => (V.peutJouer(partie.etat) ? jouer(jeu, defi) : entrerRefuge())) }, V.peutJouer(partie.etat) ? 'Rejouer' : 'La recharger'),
     h('div.deux', {},
       h('button.verre', { onclick: fin(() => { entrerRefuge(); ouvrirJeux(); }) }, 'Autres jeux'),
       h('button.verre', { onclick: fin(() => entrerRefuge()) }, 'Terminer')));
   el.app.append(bloc, bas);
 
   // Sa réaction : souvent propre au jeu, sinon selon le résultat.
-  const chemin = r.record ? 'jeux.record' : `jeux.etoiles${r.etoiles}`;
+  const chemin = r.record ? 'jeux.record' : `jeux.etoiles${defi && r.gagne ? 2 : r.etoiles}`;
   const mot = (!r.record && Math.random() < 0.5 && replique(`jeux.${jeu.id}`)) || replique(chemin);
   if (mot) parole.dire(mot.texte, { emotion: mot.emotion, attendre: false });
 
@@ -369,8 +384,10 @@ async function montrerResultat(jeu, score) {
     await attendre(230);
   }
   if (!bloc.isConnected) return;
-  gain.classList.add('vu');
-  son.piece();
+  if (r.eclats) {
+    gain.classList.add('vu');
+    son.piece();
+  }
   if (r.record) {
     son.etoile(4);
     scene.gerbe(scene.place.cx, scene.place.cy, 70, [0.7, 0.95, 1], 1.1);

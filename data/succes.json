@@ -67,5 +67,15 @@
   { "id": "souvenir-oiseau", "groupe": "secrets", "nom": "Trop tôt", "texte": "Retrouve un souvenir qui ne sort qu'à l'aube.", "si": { "souvenir": "premier-oiseau" }, "eclats": 31, "secret": true },
   { "id": "souvenir-couloir", "groupe": "secrets", "nom": "Sur la pointe des pieds", "texte": "Retrouve un souvenir qui ne sort que la nuit.", "si": { "souvenir": "couloir" }, "eclats": 31, "secret": true },
   { "id": "deux-fins", "groupe": "secrets", "nom": "L'autre porte", "texte": "Vis la dernière nuit de deux façons.", "si": { "nombreMin": { "fins": 2 } }, "eclats": 50, "secret": true },
-  { "id": "quatre-fins", "groupe": "secrets", "nom": "Toutes les portes", "texte": "Vis la dernière nuit de toutes les façons.", "si": { "nombreMin": { "fins": 4 } }, "eclats": 120, "secret": true }
+  { "id": "quatre-fins", "groupe": "secrets", "nom": "Toutes les portes", "texte": "Vis la dernière nuit de toutes les façons.", "si": { "nombreMin": { "fins": 4 } }, "eclats": 120, "secret": true },
+  {"id": "lucioles-3", "groupe": "jeux", "nom": "Attrape-tout", "texte": "Gagne trois étoiles à Lucioles.", "si": {"etoilesMin": {"lucioles": 3}}, "eclats": 30},
+  {"id": "paires-3", "groupe": "jeux", "nom": "Deux par deux", "texte": "Gagne trois étoiles à Paires.", "si": {"etoilesMin": {"paires": 3}}, "eclats": 30},
+  {"id": "tour-3", "groupe": "jeux", "nom": "Vue imprenable", "texte": "Gagne trois étoiles à Tour.", "si": {"etoilesMin": {"tour": 3}}, "eclats": 30},
+  {"id": "defi-1", "groupe": "jeux", "nom": "Cap ou pas cap", "texte": "Réussis un défi du jour.", "si": {"nombreMin": {"defis": 1}}, "eclats": 10},
+  {"id": "defi-10", "groupe": "jeux", "nom": "Toujours cap", "texte": "Réussis 10 défis du jour.", "si": {"nombreMin": {"defis": 10}}, "eclats": 40},
+  {"id": "causer-10", "groupe": "lien", "nom": "Pour ne rien dire", "texte": "Cause avec elle 10 fois.", "si": {"nombreMin": {"causeries": 10}}, "eclats": 10},
+  {"id": "causer-100", "groupe": "lien", "nom": "Moulin à paroles", "texte": "Cause avec elle 100 fois.", "si": {"nombreMin": {"causeries": 100}}, "eclats": 40},
+  {"id": "trouvailles-10", "groupe": "chambre", "nom": "Début de musée", "texte": "Réunis 10 trouvailles différentes.", "si": {"nombreMin": {"trouvailles": 10}}, "eclats": 25},
+  {"id": "trouvailles-25", "groupe": "chambre", "nom": "Il faudra une étagère", "texte": "Réunis 25 trouvailles différentes.", "si": {"nombreMin": {"trouvailles": 25}}, "eclats": 60},
+  {"id": "photo-1", "groupe": "chambre", "nom": "Souriez", "texte": "Prends une photo d'elle.", "si": {"nombreMin": {"photos": 1}}, "eclats": 10}
 ]

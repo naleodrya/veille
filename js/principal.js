@@ -18,6 +18,9 @@ import { ouvrirJeux } from './jeux/moteur.js';
 import { ouvrirBoutique } from './boutique.js';
 import { ouvrirPensees } from './discussion.js';
 import { ouvrirCauserie } from './causerie.js';
+import { ouvrirStudio } from './studio.js';
+import { vivre } from './vie.js';
+import { conseiller } from './aides.js';
 import { modeRecharge, modeReparation, modeVeille, modeSommeil, modeHibernation, raconterReve } from './soins.js';
 import { ouvrirCarnet, ouvrirReglages, ouvrirEtat, carnetNonLu, appliquerReglages } from './feuilles.js';
 import { ecranTitre, jouerArrivee } from './arrivee.js';
@@ -135,6 +138,8 @@ function battre() {
   if (partie.etat.arriveeFinie) {
     rafraichir();
     battementRefuge();
+    vivre();
+    conseiller();
     verifierProgres();
     app.surBattement?.();
     const lu = !carnetNonLu(partie.etat);
@@ -191,6 +196,7 @@ function brancher() {
   el.soin.veille.addEventListener('click', seulementLibre(modeVeille));
   el.jour.addEventListener('click', seulementLibre(() => ouvrirJournal()));
   el.eclats.addEventListener('click', seulementLibre(() => ouvrirBoutique()));
+  el.studio.addEventListener('click', seulementLibre(ouvrirStudio));
   el.carnet.addEventListener('click', () => ouvrirCarnet());
   el.reglages.addEventListener('click', () => ouvrirReglages());
   el.identite.addEventListener('click', () => ouvrirEtat());

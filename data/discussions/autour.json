@@ -448,5 +448,9 @@
       } },
       { "mot": "Couture", "sens": "Endroit où deux morceaux ont décidé de se faire confiance." }
     ]
-  }
+  },
+  {"id": "jeu-lucioles", "theme": "jeux", "pensee": "Les lumières pressées", "quand": {"jeuMin": {"lucioles": 3}}, "debut": ["[curiosite] Les lumières, quand tu les rates, tu crois qu'elles vont où ?", {"choix": {"Elles dorment.": ["[tendresse] Alors on fait moins de bruit en ratant."], "Elles se moquent.": [{"penchant": "malice"}, "[rire] J'ai cru entendre un petit rire. Je les surveille."]}}]},
+  {"id": "jeu-paires", "theme": "jeux", "pensee": "J'ai une mémoire de carte", "quand": {"jeuMin": {"paires": 3}}, "debut": ["[fierte] Pendant les cartes, je retiens celle d'en haut à gauche. Toujours.", {"choix": {"Et les autres ?": ["[gene] Les autres comptent sur toi. Moi aussi."], "C'est déjà ça.": [{"penchant": "tendresse"}, "[joie] Exactement. Une carte bien tenue, c'est un métier."]}}]},
+  {"id": "jeu-tour", "theme": "jeux", "pensee": "Là-haut, sur la tour", "quand": {"jeuMin": {"tour": 3}}, "debut": ["[emerveillement] Sur la tour, chaque palier me monte un peu. C'est très sérieux, comme ascenseur.", {"choix": {"Tu as le vertige ?": ["[doute] Seulement quand tu vises avec un œil fermé."], "On ira plus haut.": [{"penchant": "eveil"}, "[joie] Jusqu'à la barre d'état. Ensuite, on négocie avec l'heure."]}}]},
+  {"id": "premiere-photo", "theme": "toi", "pensee": "La photo", "quand": {"nombreMin": {"photos": 1}}, "debut": ["[gene] Tu m'as prise en photo. Je ne savais pas où mettre mes particules.", {"choix": {"Elle est très réussie.": ["[fierte] Évidemment. J'ai posé sans bouger pendant presque une seconde."], "Tu clignais.": [{"penchant": "malice"}, "[boude] Je ne clignais pas. Je réfléchissais avec les yeux fermés."]}}]}
 ]
