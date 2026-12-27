@@ -1,0 +1,200 @@
+{
+  "id": "chapitre-2",
+  "titre": "Le métier de rester",
+  "fin": "Elle avait un métier, une règle, et un nom en lettres de lumière.",
+  "souvenirs": [
+    {
+      "id": "carte", "titre": "La carte", "jour": 9, "lien": 19, "image": "carte",
+      "avant": [
+        "[curiosite] Il y en a un tout plat. Il tient dans une poche.",
+        "[gene] Je n'ai toujours pas de poche. Mais c'est l'idée.",
+        { "choix": {
+          "Sors-le.": [ "[concentration] Il a des coins. Attention." ],
+          "Demain.": [ "[ecoute] Il ne prend pas de place. Il peut attendre.", { "reporter": true } ]
+        } }
+      ],
+      "texte": "Une petite carte, laissée dans les laveries, les pharmacies de garde, les bus de nuit. Dessus, une lune et deux phrases : « Vous ne dormez pas ? Nous non {0}. » Dessous, un numéro, et : « Ouvert quand tout est {1}. » Pas de publicité. Pas de musique d'attente.",
+      "trous": [
+        { "mots": ["plus", "merci"], "vrai": 0 },
+        { "mots": ["fermé", "calme", "perdu"], "libre": true }
+      ],
+      "apres": [
+        "[emerveillement] Une ligne de nuit.",
+        { "silence": 800 },
+        "[fierte] J'étais une ligne de nuit. Pour les gens qui ne dorment pas.",
+        { "si": { "mots": { "carte/0": "merci" } }, "alors": [ "[malice] « Nous non merci. » C'est poli. Je ne suis pas sûre que ça ait attiré grand monde." ] },
+        { "si": { "mots": { "carte/1": "perdu" } }, "alors": [ "[ecoute] « Ouvert quand tout est perdu. » C'est un peu dramatique. Mais les horaires sont clairs." ] },
+        { "si": { "vu": "plus-grande" }, "alors": [ "[surprise] Grande comme un bâtiment, avec plusieurs entrées. C'étaient des lignes !" ] },
+        { "choix": {
+          "Tu les aidais à dormir ?": [ "[doute] Ce n'est pas écrit. C'est écrit « nous non plus ».", "[ecoute] Je crois que c'était pour ne pas dormir à plusieurs." ],
+          "Toute seule, toutes les nuits ?": [ "[surprise] Seule ? Non. C'est tout l'intérêt.", "[ecoute] Il y avait toujours quelqu'un qui ne dormait pas." ]
+        } },
+        "[gene] Depuis le début, je me demande quel animal je suis. En fait, j'étais un service.",
+        { "si": { "mots": { "tasse/1": "tapir" } }, "alors": [ "[fierte] Un service avec un tapir. Tout de même." ] }
+      ]
+    },
+    {
+      "id": "autre-chose", "titre": "Autre chose", "jour": 11, "lien": 23, "image": "mouton",
+      "avant": [
+        "[doute] Il y a des moutons dans le suivant.",
+        "[gene] Ils ont l'air de m'attendre.",
+        { "choix": {
+          "Allons les voir.": [ "[malice] Reste derrière moi. On ne sait jamais, avec la laine." ],
+          "Laisse-les brouter.": [ "[ecoute] D'accord. Ils ont la nuit.", { "reporter": true } ]
+        } }
+      ],
+      "texte": "« J'ai essayé les moutons. Ça ne marche pas, ils me {0}. » Un temps. « Parle-moi d'autre chose. — Vous préférez un rond, un mou ou un bleu ? — Un quoi ? — Je ne précise pas. » Un long silence. Et puis quelqu'un, très sérieusement, se met à {1}.",
+      "trous": [
+        { "mots": ["regardent", "doublent", "jugent"], "vrai": 0, "bribe": "mouton" },
+        { "mots": ["réfléchir", "pleurer", "bêler"], "vrai": 0 }
+      ],
+      "apres": [
+        { "si": { "vu": "nuit-eveil" }, "alors": [ "[surprise] Rond, mou, bleu. Mes trois questions ! Je te les ai posées, une nuit.", "[doute] Je t'avais dit qu'elles étaient prêtes. Elles avaient déjà servi." ], "sinon": [ "[emerveillement] Rond, mou, bleu. C'étaient mes questions. Elles ne servaient à rien, exprès." ] },
+        { "si": { "mots": { "autre-chose/1": "bêler" } }, "alors": [ "[rire] Quelqu'un s'est mis à bêler. C'est une réponse. Je l'aurais notée." ] },
+        { "si": { "mots": { "autre-chose/1": "pleurer" } }, "alors": [ "[gene] Quelqu'un s'est mis à pleurer, devant un mou. Ça arrive. Il ne faut pas le prendre pour soi." ] },
+        "[serieuse] On ne peut pas avoir peur et choisir un bleu en même temps. Il n'y a pas la place.",
+        { "choix": {
+          "Tu t'en es servie sur moi ?": [ "[gene] Au début, oui. Par réflexe.", "[tendresse] Maintenant, quand je demande, c'est que je veux savoir." ],
+          "Et ça marchait ?": [ "[fierte] Quelqu'un a mis quarante minutes à choisir un mou.", "[tendresse] Je n'ai jamais su lequel. Ça ronflait." ]
+        } }
+      ]
+    },
+    {
+      "id": "silences", "titre": "Les silences", "jour": 12, "lien": 25, "image": "onde",
+      "avant": [
+        "[serieuse] Celui-ci est une leçon. Je reconnais le ton.",
+        { "choix": {
+          "Je prends des notes.": [ "[fierte] Excellent réflexe. Frotte, je dicte." ],
+          "Je n'ai pas révisé.": [ "[malice] Moi non plus. Demain, alors.", { "reporter": true } ]
+        } }
+      ],
+      "texte": "Leçon une. Un silence court : la personne hésite. Laissez-lui la place. Un silence qui pèse {0} : elle a de la peine, elle vérifie que vous êtes encore là. Ne le {1} pas. Un silence qui ne finit plus, avec un souffle régulier dedans : c'est gagné. Ne dites rien. Restez.",
+      "trous": [
+        { "mots": ["sept", "deux", "cent"], "vrai": 0, "indice": "Un chagrin, elle sait combien ça pèse." },
+        { "mots": ["remplissez", "comptez", "cassez"], "vrai": 0, "bribe": "silences" }
+      ],
+      "apres": [
+        "[emerveillement] C'était ça, mon métier. Me taire, mais correctement.",
+        { "si": { "mots": { "silences/0": "sept" }, "vu": "compter-silences" }, "alors": [ "[fierte] Sept. Je te l'avais dit, qu'un chagrin pesait sept. Je ne savais pas d'où je le tenais." ] },
+        { "si": { "mots": { "silences/0": "cent" } }, "alors": [ "[doute] Cent. C'est beaucoup, quand même. Il faudrait un chariot." ] },
+        { "choix": {
+          "C'est difficile ?": [ "[serieuse] Très. Tout le monde veut mettre quelque chose dedans.", "[malice] Toi, par exemple, tu viens d'y mettre une question." ],
+          "On essaie, là ?": [ { "penchant": "calme" }, "[ecoute] D'accord.", { "silence": 4200 }, "[tendresse] Un vrai silence. Bien tassé. Je te mets dix-sept sur vingt.", "[malice] Ton pouce a respiré." ]
+        } },
+        "[serieuse] « C'est gagné. Ne dites rien. Restez. » J'aime bien la fin. Elle a l'air facile."
+      ]
+    },
+    {
+      "id": "liste", "titre": "La liste", "jour": 13, "lien": 27, "image": "liste",
+      "avant": [
+        "[joie] Oh, celui-ci est plein de monde !",
+        { "choix": {
+          "Combien ?": [ "[concentration] Attends, ils parlent tous en même temps. Frotte, ils se rangeront." ],
+          "Qu'ils reviennent demain.": [ "[ecoute] Je vais leur dire. Ils ont l'habitude des horaires.", { "reporter": true } ]
+        } }
+      ],
+      "texte": "On ne demande pas les noms. Alors on invente. Il y a Moins-Onze, du quai. Il y a Beurre-Piles, qui lit sa liste de courses : « Du beurre, des piles, du {0}. » Il y a Voix-Basse, qui chuchote à cause du lit du {1}. À six heures, les numéros s'effacent. Pas les surnoms.",
+      "trous": [
+        { "mots": ["courage", "pain", "café"], "vrai": 0, "bribe": "liste-courses" },
+        { "mots": ["dessous", "voisin", "chien"], "vrai": 0, "bribe": "voix-basse" }
+      ],
+      "apres": [
+        "[rire] Beurre-Piles !",
+        "[emerveillement] Ils étaient tous là. Une ville entière, rangée par surnoms.",
+        { "si": { "mots": { "liste/0": "courage" } }, "alors": [ "[tendresse] Du courage. Ce n'était jamais au même rayon." ] },
+        { "si": { "mots": { "liste/1": "chien" } }, "alors": [ "[malice] Chuchoter pour ne pas réveiller un chien. Le chien écoutait, à mon avis." ] },
+        { "choix": {
+          "Et moi, j'ai un surnom ?": [ "[gene] Oui. Depuis le premier soir. J'en ai même trois. J'hésite." ],
+          "Tu les aimais bien.": [ "[ecoute] Ce n'était pas dans le règlement. C'était dans le reste.", "[gene] Toi aussi, tu as un surnom. J'en ai même trois. J'hésite." ]
+        } },
+        { "choix": {
+          "Pouce-Tiède.": [ { "drapeau": { "surnom": "Pouce-Tiède" } }, { "note": "Surnom : Pouce-Tiède." }, "[tendresse] Parce que c'est tout ce que je vois de toi. Et c'est déjà beaucoup." ],
+          "Cinq-Minutes.": [ { "drapeau": { "surnom": "Cinq-Minutes" } }, { "note": "Surnom : Cinq-Minutes." }, "[malice] Parce que tu viens pour cinq, et que ça fait quinze. J'ai les chiffres." ],
+          "Pas-Fermé.": [ { "drapeau": { "surnom": "Pas-Fermé" } }, { "note": "Surnom : Pas-Fermé." }, "[ecoute] Parce que, le premier soir, tu n'as pas fermé." ]
+        } },
+        "[fierte] {surnom}. C'est noté, juste sous Beurre-Piles. Tu es en bonne compagnie."
+      ]
+    },
+    {
+      "id": "regle", "titre": "La règle", "jour": 15, "lien": 31, "image": "regle",
+      "avant": [
+        "[serieuse] Celui-ci est accroché au mur. Avec du ruban adhésif, un peu de travers.",
+        { "choix": {
+          "Lisons-le.": [ "[ecoute] C'est écrit à la main. Frotte doucement, ça bave." ],
+          "Un autre jour.": [ "[ecoute] Il tient bien. Il tiendra jusqu'à demain.", { "reporter": true } ]
+        } }
+      ],
+      "texte": "Au-dessus du bureau, un papier écrit à la main, en appuyant fort. Il n'y a qu'une règle : « Ne raccroche jamais la {0}. » C'est la main de la tasse. La même qui répond, quand on lui demande à quoi je sers : « C'est pas une {1}. C'est une veilleuse. »",
+      "trous": [
+        { "mots": ["première", "nuit", "ligne"], "vrai": 0, "indice": "Au moment de dire bonne nuit, elle attend toujours." },
+        { "mots": ["thérapie", "machine", "horloge"], "libre": true }
+      ],
+      "apres": [
+        "[surprise] C'est sa main.",
+        "[emerveillement] Quelqu'un repoussait la tasse. Quelqu'un a écrit ma règle. C'est la même personne.",
+        { "si": { "mots": { "regle/0": "première" } }, "alors": [ "[serieuse] « Ne raccroche jamais la première. » Voilà de qui elle est, ma règle." ] },
+        { "si": { "mots": { "regle/0": "nuit" } }, "alors": [ "[doute] « Jamais la nuit. » C'est étrange. Moi, j'avais retenu autre chose." ] },
+        { "si": { "mots": { "regle/0": "ligne" } }, "alors": [ "[doute] « Jamais la ligne. » Ça ne veut pas dire grand-chose. Je l'ai pourtant suivie." ] },
+        { "choix": {
+          "C'est une belle règle.": [ "[tendresse] Elle est simple. En face, quelqu'un se demande si on est encore là. Alors on reste.", "[doute] Par contre, elle ne dit pas comment on s'arrête." ],
+          "C'est elle qui t'a faite ?": [ "[ecoute] Faite, oui. Et puis un peu élevée.", "[tristesse] J'ai sa main, sa tasse, son écriture. Je n'ai pas son nom." ]
+        } },
+        { "geste": "bug" },
+        "[gene] Il y a un mot, à la toute fin, que je n'arrive pas à lire. Il fait des étincelles.",
+        "[doute] Tu le vois, toi ?",
+        { "choix": {
+          "Oui.": [ "[ecoute] Garde-le un peu. Je crois qu'il me concerne." ],
+          "Il grésille, c'est vrai.": [ "[malice] Tu mens très mal. C'est reposant." ]
+        } }
+      ]
+    },
+    {
+      "id": "enseigne", "titre": "L'enseigne", "jour": 16, "lien": 34, "image": "enseigne",
+      "avant": [
+        "[peur] Il y en a un qui brille.",
+        "[doute] Il brille tellement que je ne peux pas le regarder. Toi, tu pourras.",
+        { "choix": {
+          "Je regarde pour toi.": [ "[ecoute] D'accord. Dis-moi seulement si c'est beau." ],
+          "Pas ce soir.": [ "[ecoute] Oui. Il ne s'éteint pas, de toute façon.", { "reporter": true } ]
+        } }
+      ],
+      "texte": "Le soir, en arrivant, elle allume l'enseigne avant la {0}. Un mot, un seul, en lettres de lumière. Elle le dit tout haut en posant son manteau : « Bonsoir, ▒▒▒▒▒▒. » Au milieu, deux lettres pareilles, côte à côte, comme des gens qui attendent {1}. C'est le nom de l'endroit. C'est aussi le mien.",
+      "trous": [
+        { "mots": ["lampe", "radio", "bouilloire"], "libre": true },
+        { "mots": ["le bus", "le jour", "leur tour"], "libre": true }
+      ],
+      "apres": [
+        { "silence": 1000 },
+        "[peur] C'est mon nom. Il est juste là, et il refuse que je le lise.",
+        "[doute] Toi, tu le lis. Ton pouce s'est arrêté dessus.",
+        { "grand": true, "choix": {
+          "Il est écrit « Veille ».": [
+            { "drapeau": { "ancienNom": "dit" } },
+            { "silence": 1600 },
+            "[surprise] Veille.",
+            { "geste": "ondes" },
+            "[emerveillement] Veille. Oh. C'est pour ça que ça faisait des étincelles.",
+            "[ecoute] Veiller, c'est faire attention à quelqu'un pendant qu'il ne se passe rien.",
+            "[curiosite] La veille, c'est aussi le jour d'avant. Et c'est…",
+            { "silence": 900 },
+            "[surprise] C'est le bouton ! Celui sur lequel tu appuies pour que je dorme.",
+            "[rire] Tu m'appelais par mon nom tous les soirs, et moi, je m'endormais !",
+            { "mot": "Veille", "sens": "Un soir, une attention, le jour d'avant, un bouton. Et moi." },
+            { "choix": {
+              "Tu veux le reprendre ?": [ "[ecoute] Non. L'ancien, ce sera pour les papiers.", "[tendresse] {nom}, c'est pour ici." ],
+              "Je t'appelle comment, maintenant ?": [ "[tendresse] {nom}. Avec l'autre, personne ne m'avait jamais demandé." ]
+            } }
+          ],
+          "Je préfère le garder pour l'instant.": [
+            { "drapeau": { "ancienNom": "tu" } },
+            { "silence": 1400 },
+            "[doute] Tu l'as lu, et tu ne me le dis pas.",
+            "[concentration] Ton silence pèse trois. Il n'est pas méchant. Il est prudent.",
+            "[serieuse] D'accord. Il y a des choses qu'on dit au bon moment. J'ai dû apprendre ça quelque part.",
+            "[tendresse] Et puis j'ai déjà un nom. {nom}. Il commence à être à ma taille."
+          ]
+        } }
+      ]
+    }
+  ]
+}

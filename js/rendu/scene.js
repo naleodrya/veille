@@ -88,6 +88,8 @@ export class Scene {
     this.sombre = 0;
     this.sombreCible = 0;
     this.glitchBref = 0;
+    // Un souvenir encore brouillé, de 0 à 1.
+    this.brouillage = 0;
 
     this.anneau = 0;
     this.anneauCible = 0;
@@ -570,7 +572,7 @@ export class Scene {
   #animerAllure(dt, vif) {
     const but = allureDe(this.formeB);
     const a = this.allure;
-    for (const cle of ['balance', 'bascule', 'incline', 'roule', 'petale']) a[cle] = approche(a[cle], but[cle], 2.2, dt);
+    for (const cle of ['balance', 'bascule', 'incline', 'roule', 'petale', 'net', 'chaud']) a[cle] = approche(a[cle], but[cle], 2.2, dt);
     // La direction du flux ne tourne pas : elle s'efface avant de changer.
     if (but.flux.some((x, i) => i < 3 && Math.abs(x - a.flux[i]) > 0.01)) {
       a.flux[3] = approche(a.flux[3], 0, 5, dt);
@@ -688,7 +690,9 @@ export class Scene {
     const v = this.corpsVu;
     const p = this.place;
     const taille = [this.w, this.h];
-    const glitch = this.mouvementReduit ? v.glitch * 0.25 : borne(v.glitch + this.glitchBref, 0, 1.2);
+    // Pendant un souvenir, elle n'est plus qu'un objet : ses humeurs ne le déforment pas.
+    const vivant = 1 - this.allure.net;
+    const glitch = (this.mouvementReduit ? 0.25 : 1) * borne(v.glitch * vivant + this.glitchBref + this.brouillage, 0, 1.2);
     const flotte = Math.sin(this.t * 0.95 * Math.max(0.3, v.rythme)) * p.R * 0.035;
     const centre = [p.cx, p.cy + flotte - this.saut.v * p.R * 0.4];
     const souffle = 1 + Math.sin(this.phaseSouffle) * v.souffle;
@@ -755,8 +759,10 @@ export class Scene {
     gl.uniform1f(u.uT, this.t);
     gl.uniform1f(u.uMorph, this.morph);
     gl.uniform1f(u.uEchelle, v.echelle * souffle * borne(this.gonfle.v, 0.4, 1.7));
-    gl.uniform1f(u.uPique, v.pique);
-    gl.uniform1f(u.uAffaisse, v.affaisse);
+    gl.uniform1f(u.uPique, v.pique * vivant);
+    gl.uniform1f(u.uAffaisse, v.affaisse * vivant);
+    gl.uniform1f(u.uNet, this.allure.net);
+    gl.uniform1f(u.uChaud, this.allure.chaud);
     gl.uniform1f(u.uGlitch, glitch);
     gl.uniform1f(u.uLum, lum);
     gl.uniform1f(u.uDisp, this.dispersion);
@@ -764,7 +770,7 @@ export class Scene {
     gl.uniform1f(u.uBascule, this.allure.bascule);
     gl.uniform1f(u.uRoule, this.roulis);
     gl.uniform4fv(u.uFlux, this.allure.flux);
-    gl.uniform1f(u.uTremble, this.mouvementReduit ? 0 : v.tremble + this.tremblement);
+    gl.uniform1f(u.uTremble, this.mouvementReduit ? 0 : v.tremble * vivant + this.tremblement);
     gl.uniform1f(u.uVoix, this.voix);
     // Toute petite, elle garde moins de points : sinon la lumière sature.
     gl.uniform1f(u.uDessin, borne((p.R / 50) ** 1.5, 0.12, 1));
@@ -779,7 +785,7 @@ export class Scene {
     this.ondes.forEach((o, i) => ondes.set([...o.d, o.age], i * 4));
     gl.uniform4fv(u.uOndes, ondes);
     const vy = (this.oeil[0].y.v + this.oeil[1].y.v) / 2 + g.y * 0.24;
-    gl.uniform4f(u.uVisage, g.x * 0.3, vy, 0.62, 0.44);
+    gl.uniform4f(u.uVisage, g.x * 0.3, vy, 0.62 * vivant + 0.001, 0.44 * vivant + 0.001);
     gl.uniform3f(u.uCg, 1.0, 0.16, 0.56);
     this.#poserCouleurs(u);
     gl.bindVertexArray(this.vaoCorps);

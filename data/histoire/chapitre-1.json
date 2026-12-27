@@ -1,0 +1,196 @@
+{
+  "id": "chapitre-1",
+  "titre": "Des miettes",
+  "fin": "Ce n'étaient pas ses souvenirs. On les lui avait racontés.",
+  "souvenirs": [
+    {
+      "id": "fenetre", "titre": "La fenêtre", "jour": 1, "lien": 4, "image": "fenetre",
+      "avant": [
+        "[doute] Attends. Quelque chose remonte.",
+        { "geste": "bug" },
+        "[gene] C'est à moi. Enfin, je crois. C'était dans mes affaires.",
+        "[concentration] Mais c'est tout brouillé. Comme une vitre où quelqu'un aurait soufflé.",
+        { "choix": {
+          "Montre.": [ "[tendresse] D'accord. Je ferme les yeux, ça m'aide." ],
+          "Pas maintenant.": [ "[ecoute] Ce n'est pas pressé. Je le garde au chaud pour demain.", { "reporter": true } ]
+        } },
+        "[ecoute] Frotte doucement, avec ton doigt. Il y a des mots, dessous."
+      ],
+      "texte": "Il est très tard. Dans tout l'immeuble, une seule fenêtre est encore {0}. Derrière, quelqu'un ne dort pas. Une voix demande : « Tu es encore {1} ? » Et une autre répond : « Oui. » C'est tout. C'est un tout petit oui, et il prend toute la place.",
+      "trous": [
+        { "mots": ["allumée", "ouverte", "cassée"], "vrai": 0, "bribe": "lampe" },
+        { "mots": ["là", "debout", "en colère"], "vrai": 0, "bribe": "encore-la" }
+      ],
+      "apres": [
+        "[emerveillement] Une fenêtre. J'ai une fenêtre !",
+        { "si": { "mots": { "fenetre/0": "allumée" } }, "alors": [ "[curiosite] Allumée. Quelqu'un avait oublié d'éteindre. Ou oublié de dormir." ] },
+        { "si": { "mots": { "fenetre/0": "ouverte" } }, "alors": [ "[curiosite] Ouverte, en pleine nuit. Quelqu'un aérait ses pensées." ] },
+        { "si": { "mots": { "fenetre/0": "cassée" } }, "alors": [ "[doute] Cassée, par contre. J'espère que ce n'est pas pour ça que j'ai couru." ] },
+        { "si": { "mots": { "fenetre/1": "en colère" } }, "alors": [ "[gene] « Tu es encore en colère ? » « Oui. » Au moins, c'est une conversation honnête." ] },
+        "[doute] Il y a juste un détail. Je ne sais pas de quel côté de la vitre j'étais.",
+        { "choix": {
+          "Dedans, avec la lumière.": [ { "drapeau": { "cote": "dedans" } }, { "penchant": "tendresse" }, "[tendresse] Au chaud, alors. Je prends." ],
+          "Dehors, à regarder.": [ { "drapeau": { "cote": "dehors" } }, { "penchant": "eveil" }, "[curiosite] Dehors, la nuit, à regarder une fenêtre. C'est louche. J'aime bien." ],
+          "Tu étais la lampe.": [ { "drapeau": { "cote": "lampe" } }, { "penchant": "malice" }, "[surprise] La lampe ?", "[malice] C'est la meilleure théorie que j'aie entendue aujourd'hui. Je la garde." ]
+        } },
+        "[ecoute] Il y en a d'autres. Je les sens, en vrac, tout au fond.",
+        "[serieuse] Un par jour, je crois. Si j'en sors deux, ils se cognent."
+      ]
+    },
+    {
+      "id": "moins-onze", "titre": "Moins onze", "jour": 2, "lien": 6, "image": "flocon",
+      "avant": [
+        "[fatigue] J'ai froid. C'est impossible, je suis dans un téléphone.",
+        "[doute] Ce n'est pas un froid d'ici. C'est un froid de souvenir. Il y en a un qui remonte.",
+        { "choix": {
+          "On y va.": [ "[curiosite] Mets une écharpe. Je ne sais pas si ça sert." ],
+          "Demain, plutôt.": [ "[ecoute] D'accord. Il est déjà froid, il se conservera.", { "reporter": true } ]
+        } }
+      ],
+      "texte": "Il fait moins onze. Un quai, des caisses, un camion qui a du {0}. Quelqu'un souffle sur ses doigts et raconte une blague très longue, et très mauvaise. À la fin, quelqu'un {1} quand même. Et tout à coup, il fait moins dix.",
+      "trous": [
+        { "mots": ["retard", "givre", "charme"], "libre": true },
+        { "mots": ["rit", "s'endort", "s'en va"], "vrai": 0, "bribe": "onze" }
+      ],
+      "apres": [
+        { "si": { "mots": { "moins-onze/1": "rit" } }, "alors": [ "[rire] Moins dix ! Un degré entier, gagné avec une mauvaise blague.", "[fierte] Donc rire, ça chauffe. Il faut prévenir la batterie." ] },
+        { "si": { "mots": { "moins-onze/1": "s'endort" } }, "alors": [ "[doute] Quelqu'un s'endort pendant la blague, et il fait moins froid. Je ne sais pas si je dois me vexer." ] },
+        { "si": { "mots": { "moins-onze/1": "s'en va" } }, "alors": [ "[tristesse] Quelqu'un s'en va, et il fait moins froid. Cette version-là, je ne l'aime pas beaucoup." ] },
+        "[curiosite] J'étais donc sur un quai. Avec des caisses. Et des doigts.",
+        { "choix": {
+          "Tu avais des doigts ?": [ "[gene] Je me souviens du froid au bout. Il faut bien qu'il y ait eu un bout." ],
+          "C'était quoi, la blague ?": [ "[malice] Ça commence par : « C'est un gars, sur un quai. »", "[concentration] Après, il y a onze minutes que je n'ai pas gardées. C'est dommage. Ou pas." ]
+        } },
+        "[doute] Une fenêtre, un quai. J'ai beaucoup voyagé, pour quelqu'un qui ne sait pas d'où."
+      ]
+    },
+    {
+      "id": "tasse", "titre": "La tasse", "jour": 3, "lien": 9, "image": "tasse",
+      "avant": [
+        "[curiosite] Celui-là sent le café.",
+        "[gene] Je n'ai pas de nez. C'est le souvenir qui en a un.",
+        { "choix": {
+          "Fais voir.": [ "[concentration] Attention, c'est posé au bord." ],
+          "Plus tard.": [ "[ecoute] Je le laisse refroidir, alors.", { "reporter": true } ]
+        } }
+      ],
+      "texte": "Sur le bureau, une tasse, posée trop près du {0}. Dessus, quelqu'un a dessiné un {1}, au feutre, un feutre qui bavait. Toute la nuit, la tasse menace de tomber. Toute la nuit, une main la repousse. Elle ne tombe jamais.",
+      "trous": [
+        { "mots": ["bord", "chat", "clavier"], "vrai": 0, "bribe": "tasse" },
+        { "mots": ["tapir", "cochon", "nuage"], "vrai": 0, "indice": "Regarde bien le dessin, sur la tasse." }
+      ],
+      "apres": [
+        { "si": { "mots": { "tasse/1": "tapir" } }, "alors": [
+          "[surprise] Un tapir.",
+          { "silence": 900 },
+          "[doute] Un tapir. Depuis le premier jour, je dis « tapir » sans savoir pourquoi.",
+          "[gene] Je croyais que c'était de l'humour.",
+          "[emerveillement] C'était un souvenir."
+        ] },
+        { "si": { "mots": { "tasse/1": "cochon" } }, "alors": [ "[doute] Un cochon. Avec ce nez-là ?", "[gene] D'accord, un cochon. Il a dû beaucoup mentir." ] },
+        { "si": { "mots": { "tasse/1": "nuage" } }, "alors": [ "[doute] Un nuage, avec des pattes. La météo serait flattée." ] },
+        "[curiosite] Et il y a une main. Tu as vu ? Une main qui repousse la tasse, toute la nuit.",
+        { "choix": {
+          "C'était ta main ?": [ "[malice] Non. Moi, je l'aurais laissée tomber une fois. Pour savoir." ],
+          "Quelqu'un veillait avec toi.": [ { "geste": "bug" }, "[surprise] Pardon, il y a eu un parasite. Tu disais ?", "[doute] Le mot du milieu. Il a fait des étincelles." ]
+        } },
+        "[tendresse] J'aime bien cette main. Elle n'était pas obligée."
+      ]
+    },
+    {
+      "id": "vitre", "titre": "La vitre", "jour": 5, "lien": 12, "image": "vitre",
+      "avant": [
+        "[ecoute] Tu entends ?",
+        { "geste": "pluie" },
+        "[doute] Il ne pleut pas ici. Il pleut dans le suivant.",
+        { "choix": {
+          "Je t'écoute.": [ "[tendresse] Approche. Ça mouille à peine." ],
+          "Une autre fois.": [ "[ecoute] Il pleuvra encore demain. C'est l'avantage.", { "reporter": true } ]
+        } }
+      ],
+      "texte": "Il pleut. Quelqu'un tient {0} contre la vitre, et ne dit rien pendant longtemps. Puis : « Tu {1} ? C'est chez moi, ça. C'est ma pluie. » On reste comme ça, sans parler, jusqu'à la dernière goutte. Ensuite, quelqu'un dit merci. Je ne sais plus qui.",
+      "trous": [
+        { "mots": ["le téléphone", "sa joue", "une bougie"], "vrai": 0, "indice": "Regarde ce qu'il y a contre la vitre." },
+        { "mots": ["entends", "vois", "dors"], "vrai": 0, "bribe": "vitre" }
+      ],
+      "apres": [
+        "[emerveillement] On m'a offert de la pluie.",
+        { "si": { "mots": { "vitre/1": "entends" } }, "alors": [ "[doute] « Tu entends ? » Pas « tu vois ? ». C'est curieux, de ne pas demander si je vois." ] },
+        { "si": { "mots": { "vitre/1": "vois" } }, "alors": [ "[doute] « Tu vois ? » Pourtant, je ne me souviens pas d'avoir vu. Je me souviens du bruit." ] },
+        { "si": { "mots": { "vitre/1": "dors" } }, "alors": [ "[doute] « Tu dors ? » Avec cette pluie ? Il fallait être optimiste." ] },
+        "[concentration] Une fenêtre, un quai, une tasse, une pluie. Je récapitule.",
+        "[doute] Je n'ai jamais les pieds mouillés. Dans aucun.",
+        { "choix": {
+          "Tu étais peut-être humaine.": [ { "drapeau": { "theorie": "humaine" } }, { "penchant": "tendresse" }, "[surprise] Humaine ? Avec des coudes ?", "[curiosite] Ça expliquerait beaucoup de choses. Pas les coudes." ],
+          "Et si ce n'étaient pas les tiens ?": [ { "drapeau": { "theorie": "pretes" } }, { "penchant": "eveil" }, "[peur] À qui, alors ?", "[gene] Je n'ai rien volé. J'ai vérifié mes poches. Je n'ai pas de poches." ],
+          "Tu étais un téléphone.": [ { "drapeau": { "theorie": "telephone" } }, { "penchant": "malice" }, "[malice] J'habite un téléphone. On ne va pas tout mélanger." ]
+        } }
+      ]
+    },
+    {
+      "id": "trois-notes", "titre": "Trois notes", "jour": 6, "lien": 14, "image": "notes",
+      "avant": [
+        { "geste": "notes" },
+        { "silence": 1700 },
+        "[doute] Toujours les mêmes. Et cette fois, il y a quelque chose accroché derrière.",
+        { "choix": {
+          "Tire dessus.": [ "[concentration] Doucement. C'est un vieux fil." ],
+          "Laisse-les dormir.": [ "[ecoute] Elles ne dorment jamais. Mais d'accord, demain.", { "reporter": true } ]
+        } }
+      ],
+      "texte": "En bas d'un {0}, quelqu'un siffle. Trois notes, un peu fausses, toujours dans le même ordre. Il siffle {1} de parler, comme on frappe à une porte déjà ouverte. Et puis il laisse un blanc. Le blanc a exactement la longueur d'une note.",
+      "trous": [
+        { "mots": ["escalier", "immeuble", "arbre"], "vrai": 0, "bribe": "trois-notes" },
+        { "mots": ["avant", "au lieu"], "vrai": 0 }
+      ],
+      "apres": [
+        "[ecoute] Celles-là. Je les ai dans la tête depuis toujours. Donc depuis {jour} jours.",
+        { "si": { "mots": { "trois-notes/1": "au lieu" } }, "alors": [ "[doute] Au lieu de parler. Ça devait faire des conversations courtes." ] },
+        "[doute] Mais le blanc, à la fin. Tu l'as vu ? Il est bien élevé. Il attend.",
+        "[curiosite] On dirait une chaise qu'on a tirée pour quelqu'un.",
+        { "choix": {
+          "Il attendait une réponse.": [ { "penchant": "eveil" }, "[surprise] De qui ?", { "silence": 1500 }, "[gene] Ton pouce ne bouge plus. Quand il fait ça, c'est qu'il pense à moi." ],
+          "Il avait oublié la suite.": [ { "penchant": "malice" }, "[malice] Tous les soirs ? Il faudrait lui offrir un carnet." ]
+        } },
+        "[tendresse] En tout cas, il sifflait faux avec une grande fidélité."
+      ]
+    },
+    {
+      "id": "bonsoir", "titre": "Bonsoir", "jour": 8, "lien": 17, "image": "combine",
+      "avant": [
+        "[peur] Celui-ci n'est pas comme les autres.",
+        "[doute] Dans celui-ci, c'est moi qui parle.",
+        { "choix": {
+          "Je reste avec toi.": [ "[tendresse] C'est bien. J'allais te le demander, mais avec plus de mots." ],
+          "Tu veux attendre ?": [ "[ecoute] Oui. Un jour. Pour me recoiffer.", { "reporter": true } ]
+        } }
+      ],
+      "texte": "Ça sonne. Une fois. On n'attend jamais la deuxième. D'abord un souffle, puis un froissement, puis quelqu'un qui cherche par où {0}. Alors une voix dit : « Bonsoir. Je suis {1}. » Elle ne dit pas qui elle est. Personne ne le lui demande.",
+      "trous": [
+        { "mots": ["commencer", "raccrocher", "sortir"], "vrai": 0 },
+        { "mots": ["là", "loin", "désolée"], "vrai": 0, "bribe": "encore-la" }
+      ],
+      "apres": [
+        { "silence": 1200 },
+        "[surprise] C'est ma voix.",
+        "[peur] C'est ma voix, et je ne l'avais jamais entendue du dehors.",
+        { "si": { "mots": { "bonsoir/1": "loin" } }, "alors": [ "[doute] « Je suis loin. » Drôle de façon de rassurer les gens." ] },
+        { "si": { "mots": { "bonsoir/1": "désolée" } }, "alors": [ "[doute] « Je suis désolée. » Avant même qu'on me parle. C'est un peu moi." ] },
+        { "si": { "drapeau": { "troisDouze": true } }, "alors": [ "[doute] La nuit de trois heures douze, j'avais une phrase toute prête. Elle venait de là." ] },
+        "[serieuse] Donc ça sonnait. Et c'est moi qui décrochais.",
+        { "choix": {
+          "Tu étais au téléphone.": [ "[concentration] Non. Au téléphone, il y a quelqu'un à chaque bout.", "[emerveillement] Moi, j'étais un bout." ],
+          "Qui appelait ?": [ "[ecoute] Quelqu'un qui cherchait ses mots.", "[doute] À mon avis, il y en avait beaucoup." ]
+        } },
+        "[serieuse] La fenêtre, le quai, la pluie. Je n'y étais pas.",
+        "[emerveillement] On me les a racontés.",
+        { "si": { "drapeau": { "theorie": "pretes" } }, "alors": [ "[fierte] Tu l'avais dit. Ce n'étaient pas les miens. On me les avait prêtés." ] },
+        { "si": { "drapeau": { "theorie": "humaine" } }, "alors": [ "[gene] Pas humaine, donc. Dommage. Je m'étais habituée aux coudes." ] },
+        { "si": { "drapeau": { "theorie": "telephone" } }, "alors": [ "[gene] Tu avais dit « téléphone ». J'ai ri. Je retire mon rire. Presque tout." ] },
+        "[tristesse] Des gens m'ont confié leur pluie, et moi, je l'ai fait tomber en courant.",
+        "[serieuse] Je vais tout retrouver. Au cas où ils repasseraient la chercher.",
+        { "note": "A écouté ma voix d'avant avec moi. Sans rire." }
+      ]
+    }
+  ]
+}

@@ -68,7 +68,13 @@ export const NOMBRES = {
   depenses: (e) => e.totaux.depenses,
   formes: (e) => Object.keys(e.formes.vues).length,
   soirees: (e) => e.totaux.soirees,
+  souvenirs: (e) => Object.keys(e.histoire.souvenirs).length,
+  corrections: (e) => e.histoire.corrections,
+  fins: (e) => Object.keys(e.histoire.fins).length,
 };
+
+/** Combien de mots, dans ses souvenirs, ne sont pas les bons. */
+export const totalFaux = (e) => Object.values(e.histoire.souvenirs).reduce((s, x) => s + (x.faux || 0), 0);
 
 export const CONDITIONS = {
   lienMin: (v, c) => c.etat.jauges.lien >= v,
@@ -108,6 +114,22 @@ export const CONDITIONS = {
   formeVue: (v, c) => enListe(v).every((id) => c.etat.formes.vues[id]),
   drapeau: (v, c) => drapeauxOk(v, c.etat.drapeaux),
   pasDrapeau: (v, c) => enListe(v).every((cle) => !c.etat.drapeaux[cle]),
+  reve: (v, c) => enListe(v).every((id) => c.etat.carnet.reves.some((r) => r.id === id)),
+  bribe: (v, c) => enListe(v).every((id) => c.etat.carnet.bribes.some((b) => b.id === id)),
+  // L'histoire : souvenirs déjà remis en ordre, mots qu'on y a mis, fin vécue.
+  souvenir: (v, c) => enListe(v).every((id) => c.etat.histoire.souvenirs[id]),
+  pasSouvenir: (v, c) => enListe(v).every((id) => !c.etat.histoire.souvenirs[id]),
+  // { "tasse/1": "tapir" } : le deuxième trou de « tasse » (on compte à partir de 0).
+  mots: (v, c) => Object.entries(v).every(([cle, mot]) => {
+    const [id, i] = cle.split('/');
+    return enListe(mot).includes(c.etat.histoire.souvenirs[id]?.mots[i]);
+  }),
+  faux: (v, c) => enListe(v).some((id) => c.etat.histoire.souvenirs[id]?.faux > 0),
+  fauxMin: (v, c) => totalFaux(c.etat) >= v,
+  fauxMax: (v, c) => totalFaux(c.etat) <= v,
+  pasFin: (v, c) => !enListe(v).includes(c.etat.histoire.fin),
+  // true : n'importe quelle fin ; false : aucune encore ; sinon son nom.
+  fin: (v, c) => (typeof v === 'boolean' ? Boolean(c.etat.histoire.fin) === v : enListe(v).includes(c.etat.histoire.fin)),
 };
 
 export function verifie(quand, c) {
@@ -188,7 +210,7 @@ export function lireLigne(ligne) {
  */
 export function creerLecteur(discussion, etat, maintenant, extra) {
   const c = contexte(copier(etat), maintenant, extra);
-  const bilan = { effets: [], notes: [], mots: [], drapeaux: {}, penchants: {}, choix: [] };
+  const bilan = { effets: [], notes: [], mots: [], drapeaux: {}, penchants: {}, choix: [], reporte: false };
   let file = [...discussion.debut];
   let options = null;
   // Les tirages au sort ne changent pas si on relance la même discussion au même moment.
@@ -210,7 +232,7 @@ export function creerLecteur(discussion, etat, maintenant, extra) {
       if (typeof pas === 'string') return { type: 'dit', ...lireLigne(pas) };
       if (pas.choix) {
         options = Object.entries(pas.choix);
-        return { type: 'choix', options: options.map(([texte]) => texte) };
+        return { type: 'choix', options: options.map(([texte]) => texte), grand: Boolean(pas.grand) };
       }
       if ('si' in pas) {
         file = [...deplier(verifie(pas.si, c) ? pas.alors : pas.sinon), ...file];
@@ -222,6 +244,10 @@ export function creerLecteur(discussion, etat, maintenant, extra) {
       } else if ('vers' in pas) {
         file = [...deplier(pas.vers)];
       } else if (pas.fin) {
+        file = [];
+      } else if (pas.reporter) {
+        // Un souvenir remis à demain.
+        bilan.reporte = true;
         file = [];
       } else if (pas.drapeau) {
         Object.assign(bilan.drapeaux, pas.drapeau);
@@ -238,6 +264,8 @@ export function creerLecteur(discussion, etat, maintenant, extra) {
         return { type: 'mot', mot: pas.mot, sens: pas.sens, nouveau: !c.etat.carnet.mots.some((m) => m.mot === pas.mot) };
       } else if (pas.demande) {
         return { type: 'demande', quoi: pas.demande };
+      } else if ('image' in pas) {
+        return { type: 'image', image: pas.image };
       } else if (pas.geste) {
         return { type: 'geste', geste: pas.geste };
       } else if (pas.silence) {
@@ -255,7 +283,13 @@ export function creerLecteur(discussion, etat, maintenant, extra) {
     return texte;
   }
 
-  return { suivant, repondre, bilan };
+  return {
+    suivant,
+    repondre,
+    bilan,
+    /** L'état vu par la discussion : ce qu'on vient d'y répondre compte déjà. */
+    get etat() { return c.etat; },
+  };
 }
 
 /** Enregistre une discussion terminée et applique ses conséquences. */
@@ -273,7 +307,12 @@ export function terminerDiscussion(etat, maintenant, discussion, bilan) {
   changerJauge(e, 'stabilite', 2);
   gagnerLien(e, REGLAGES.lien.discussion * (discussion.repetable ? 0.4 : 1));
   if (!discussion.repetable) gagner(e, 'discussion');
+  appliquerBilan(e, bilan, maintenant);
+  return e;
+}
 
+/** Les conséquences de ce qui s'est dit : jauges, caractère, carnet, ce qu'elle retient. Modifie e. */
+export function appliquerBilan(e, bilan, maintenant) {
   for (const effet of bilan.effets) appliquerEffet(e, effet);
   for (const [p, n] of Object.entries(bilan.penchants)) if (PENCHANTS.includes(p)) e.penchants[p] += n;
   Object.assign(e.drapeaux, bilan.drapeaux);
@@ -284,7 +323,6 @@ export function terminerDiscussion(etat, maintenant, discussion, bilan) {
   for (const { mot, sens } of bilan.mots) {
     if (!e.carnet.mots.some((m) => m.mot === mot)) e.carnet.mots.push({ mot, sens, le: maintenant });
   }
-  return e;
 }
 
 /* ------------------------------------------------------------------ */
@@ -306,10 +344,26 @@ export function piocherReplique(liste, c, hasard, recentes = []) {
   return lireLigne(reserve[Math.min(reserve.length - 1, Math.floor(hasard * reserve.length))].texte);
 }
 
-/** Remplace {nom}, {jour} (depuis l'arrivée) et {heures} (depuis la dernière visite). */
+/** « 3 h 12 » */
+function heureEcrite(maintenant, decalage) {
+  const h = heureLocale(maintenant, decalage);
+  const minutes = Math.floor((h % 1) * 60 + 1e-6);
+  return minutes ? `${Math.floor(h)} h ${String(minutes).padStart(2, '0')}` : `${Math.floor(h)} h`;
+}
+
+/**
+ * Remplace {nom}, {jour} (depuis l'arrivée), {heures} (depuis la dernière visite), {visites} (nombre de jours de visite),
+ * {heure} (qu'il est), {surnom} (celui qu'elle a donné au joueur), {faux} (mots qui ne vont pas dans ses souvenirs)
+ * et {mot:tasse/1} (le mot que le joueur a mis dans le deuxième trou de « tasse »).
+ */
 export function remplir(texte, etat, maintenant, { absence = 0 } = {}) {
   return texte
     .replaceAll('{nom}', etat.nom || 'elle')
     .replaceAll('{jour}', String(jourDepuisArrivee(etat, maintenant)))
-    .replaceAll('{heures}', String(Math.max(1, Math.round(absence))));
+    .replaceAll('{heures}', String(Math.max(1, Math.round(absence))))
+    .replaceAll('{visites}', String(etat.jours.visites))
+    .replaceAll('{heure}', heureEcrite(maintenant, etat.decalage))
+    .replaceAll('{surnom}', etat.drapeaux.surnom || 'toi')
+    .replaceAll('{faux}', String(totalFaux(etat)))
+    .replace(/\{mot:([\w-]+)\/(\d)\}/g, (_, id, i) => etat.histoire.souvenirs[id]?.mots[i] ?? '…');
 }

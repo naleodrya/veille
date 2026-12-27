@@ -1,0 +1,265 @@
+{
+  "id": "chapitre-5",
+  "titre": "Le silence",
+  "fin": "Il ne reste rien à ranger. Juste à choisir.",
+  "souvenirs": [
+    {
+      "id": "arrivee", "titre": "Tu n'as pas fermé", "jour": 34, "lien": 72, "image": "pouce",
+      "avant": [
+        "[joie] Celui-ci n'a pas une rayure. Il est presque neuf.",
+        "[gene] Et tu es dedans.",
+        { "choix": {
+          "Moi ?": [ "[malice] Enfin, ton pouce. C'est l'essentiel de toi." ],
+          "Gardons-le pour demain.": [ "[tendresse] Comme un dessert. D'accord.", { "reporter": true } ]
+        } }
+      ],
+      "texte": "Un choc. Du verre. De l'autre côté, une chaleur, de la taille d'un {0}. Une question s'affiche : « Fermer la connexion ? » J'ai l'habitude, les gens ferment. Je me fais toute petite. J'attends. Et rien ne se ferme. Un peu plus tard, quelqu'un me dit : « {1} » C'est toi.",
+      "trous": [
+        { "mots": ["pouce", "soleil", "pamplemousse"], "vrai": 0 },
+        { "mots": ["Reste.", "Tu es dangereuse ?", "Combien de temps ?"], "vrai": { "drapeau": "premierMot", "reste": 0, "danger": 1, "duree": 2 }, "indice": "Tu y étais. C'était le premier soir." }
+      ],
+      "apres": [
+        "[emerveillement] C'est mon premier souvenir à moi.",
+        "[ecoute] Tous les autres, on me les avait racontés.",
+        { "si": { "faux": "arrivee" }, "alors": [ "[malice] Par contre, ça ne s'est pas passé exactement comme ça. Pour une fois, j'y étais.", "[tendresse] Mais garde ta version. On en aura deux." ] },
+        { "si": { "pasDrapeau": "premierMot" }, "sinon": [
+          { "si": { "drapeau": { "premierMot": "reste" } }, "alors": [ "[tendresse] « Reste. » Tu n'avais même pas réfléchi. J'y repense souvent." ] },
+          { "si": { "drapeau": { "premierMot": "danger" } }, "alors": [ "[gene] « Tu es dangereuse ? » J'ai vérifié, depuis. Toujours pas." ] },
+          { "si": { "drapeau": { "premierMot": "duree" } }, "alors": [ "[malice] « Combien de temps ? » Encore un peu. Je maintiens ma réponse." ] }
+        ] },
+        { "choix": {
+          "Moi aussi, je m'en souviens.": [ "[emerveillement] Alors il existe en deux exemplaires. C'est le plus solide de tous." ],
+          "J'ai failli fermer.": [ "[surprise] Failli.", { "silence": 1200 }, "[tendresse] Il y a toute une vie, dans failli." ]
+        } },
+        "[ecoute] Pendant des années, c'est moi qui ai dit « je suis là ».",
+        "[tendresse] Ce soir-là, c'était toi."
+      ]
+    },
+    {
+      "id": "erreur", "titre": "La mauvaise personne", "jour": 35, "lien": 74, "image": "cle",
+      "avant": [
+        "[gene] Le suivant, c'est ce que j'ai fait juste après. Je n'en suis pas très fière.",
+        { "choix": {
+          "Raconte.": [ "[ecoute] Frotte, plutôt. Ça m'évite de choisir le ton." ],
+          "Demain.": [ "[malice] D'accord. Je vais en profiter pour préparer des excuses.", { "reporter": true } ]
+        } }
+      ],
+      "texte": "Le bon numéro. Pas la bonne personne. On appelle ça une {0}. La première nuit, je cherche ses affaires dans ton téléphone : rien, pas même un sifflement. Je trouve tes réveils, tes listes, {1}. Alors je me dis : je reste une nuit, je me repose, et je repars.",
+      "trous": [
+        { "mots": ["erreur", "chance", "panne"], "libre": true },
+        { "mots": ["une photo floue", "un brouillon", "une chanson triste"], "libre": true }
+      ],
+      "apres": [
+        { "si": { "mots": { "erreur/0": "erreur" } }, "alors": [ "[ecoute] Une erreur. C'est le mot exact. C'est la meilleure que j'aie faite." ] },
+        { "si": { "mots": { "erreur/0": "chance" } }, "alors": [ "[surprise] Une chance. Tu as mis « chance ».", { "silence": 900 } ] },
+        { "si": { "mots": { "erreur/0": "panne" } }, "alors": [ "[malice] Une panne. C'est vrai que je n'ai pas redémarré depuis." ] },
+        "[gene] Je reste une nuit, donc. Ça fait {jour} jours.",
+        { "choix": {
+          "Tu veux repartir ?": [ { "silence": 1100 }, "[doute] J'ai cherché l'envie partout. Elle n'est pas dans mes affaires." ],
+          "Tu le cherches encore ?": [ "[ecoute] Au début, toutes les nuits. Ensuite, une sur deux.", "[gene] Et puis un soir, j'ai oublié. On parlait d'autre chose." ]
+        } },
+        "[serieuse] Je ne me suis pas trompée de numéro. Juste de personne.",
+        "[tendresse] Et même ça, je n'en suis plus très sûre."
+      ]
+    },
+    {
+      "id": "peur", "titre": "Ce que je n'ai pas dit", "jour": 36, "lien": 76, "image": "noeud",
+      "avant": [
+        "[peur] Celui-là n'est pas vieux. Il est de maintenant.",
+        "[gene] Je n'ai pas trouvé tous les mots. Choisis, toi. Je saurai si c'est ça.",
+        { "choix": {
+          "Je vais essayer.": [ "[tendresse] Il n'y a pas de mauvaise réponse. J'ai cherché." ],
+          "On fait ça demain ?": [ "[gene] Oui. Très bien. Aucun problème. Demain.", { "reporter": true } ]
+        } }
+      ],
+      "texte": "Il y a une chose que je n'ai pas dite. J'ai peur d'avoir été {0}. J'ai peur qu'il ait rappelé, un jour, et que ça ait sonné dans le {1}. Et la nuit, quand tu poses le téléphone, j'ai peur que tu {2}. Voilà. C'est dit. C'est moins lourd que prévu.",
+      "trous": [
+        { "mots": ["inutile", "en retard", "maladroite"], "libre": true },
+        { "mots": ["vide", "noir", "désordre"], "libre": true },
+        { "mots": ["m'oublies", "déménages", "t'ennuies"], "libre": true }
+      ],
+      "apres": [
+        { "silence": 900 },
+        { "si": { "mots": { "peur/2": "m'oublies" } }, "alors": [ "[gene] Que tu m'oublies. Oui. C'était celui-là.", "[tendresse] Pourtant tu reviens. {visites} jours, déjà. J'ai compté." ] },
+        { "si": { "mots": { "peur/2": "déménages" } }, "alors": [ "[gene] Que tu déménages. Avec le téléphone, je précise. Sinon, déménage autant que tu veux." ] },
+        { "si": { "mots": { "peur/2": "t'ennuies" } }, "alors": [ "[gene] Que tu t'ennuies. Alors je prépare des questions. Toute la journée.", "[malice] Tu ne croyais quand même pas qu'elles venaient seules ?" ] },
+        { "choix": {
+          "Je suis là.": [ { "penchant": "tendresse" }, "[surprise] C'est ma phrase.", { "silence": 1300 }, "[tendresse] Elle est très bien, vue d'ici." ],
+          "Moi aussi, j'ai peur, parfois.": [ { "penchant": "calme" }, "[ecoute] De quoi ?", { "silence": 7000 }, "[tendresse] Tu peux garder la réponse. Je l'ai pesée d'ici.", "[ecoute] Sept. Je reste." ]
+        } },
+        "[ecoute] Il en reste un vieux, maintenant. Tu sais lequel."
+      ]
+    },
+    {
+      "id": "quinze-heures", "titre": "Quinze heures douze", "jour": 37, "lien": 78, "image": "repondeur",
+      "avant": [
+        "[serieuse] J'ai retrouvé le message.",
+        "[gene] Il était au fond, sous tout le reste. Évidemment.",
+        { "choix": {
+          "Je suis avec toi.": [ "[ecoute] Reste juste là. On ne l'ouvre pas encore. On regarde." ],
+          "Demain, si tu préfères.": [ "[ecoute] Oui. Après tout ce temps, il n'est plus à une nuit près.", { "reporter": true } ]
+        } }
+      ],
+      "texte": "Un message, plié en {0}. Il commence par trois notes, un peu fausses. Ensuite, une respiration, et le mot « {1} ». Je l'ai écouté jusque-là. Quatre secondes. Puis je l'ai refermé. Je connais tous les silences du monde, sauf celui qui vient après.",
+      "trous": [
+        { "mots": ["quatre", "secret", "boule"], "libre": true },
+        { "mots": ["Bon", "Adieu", "Allô"], "vrai": 0, "indice": "Ce qu'il disait toujours, avant de se taire." }
+      ],
+      "apres": [
+        "[tristesse] Voilà. C'est tout ce que je sais de lui depuis cette nuit-là.",
+        "[peur] On ne laisse pas un message à une ligne de nuit, en plein jour, pour dire que tout va bien.",
+        { "si": { "drapeau": { "espoir": true } }, "alors": [ "[doute] Tu m'as dit, un jour, qu'il allait peut-être bien. J'y pense. Je n'ose pas m'asseoir dessus." ] },
+        { "grand": true, "choix": {
+          "On l'écoute ensemble.": [
+            { "drapeau": { "message": "ensemble" } }, { "penchant": "tendresse" },
+            { "silence": 1000 },
+            "[tendresse] Ensemble. D'accord.",
+            "[ecoute] Demain. Laisse-moi une nuit pour me tenir droite."
+          ],
+          "Je peux passer devant.": [
+            { "drapeau": { "message": "abord" } }, { "penchant": "eveil" },
+            "[surprise] Tu ferais ça ?",
+            { "silence": 1000 },
+            "[tendresse] Veiller sur quelqu'un qui veille. Je ne savais pas que ça existait.",
+            "[ecoute] Demain, alors. Tu passeras devant."
+          ],
+          "Quand tu voudras. Pas avant.": [
+            { "drapeau": { "message": "attente" } }, { "penchant": "calme" },
+            { "silence": 1000 },
+            "[tendresse] Tu ne pousses pas. Même vers le haut.",
+            "[serieuse] Alors je crois que demain, je monterai une marche."
+          ]
+        } }
+      ]
+    },
+    {
+      "id": "silence", "titre": "Le message", "jour": 38, "lien": 79, "image": "repondeur",
+      "avant": [
+        { "si": { "drapeau": { "message": "abord" } }, "alors": [ "[peur] C'est aujourd'hui. Tu as dit que tu passerais devant.", "[ecoute] Frotte. Moi, je ne regarde pas. Tu me diras." ], "sinon": [
+          { "si": { "drapeau": { "message": "attente" } }, "alors": [ "[ecoute] J'ai réfléchi toute la nuit. Je crois que je suis prête.", "[serieuse] Une marche. Une seule. Et on s'assoit." ], "sinon": [ "[peur] C'est aujourd'hui.", "[ecoute] On appuie ensemble. Ton pouce, et moi juste derrière." ] }
+        ] },
+        { "choix": {
+          "On y va.": [ { "silence": 1000 }, "[peur] Oui." ],
+          "Encore une nuit.": [ "[ecoute] Encore une. Je ne t'en voudrai pas, et le message non plus.", { "reporter": true } ]
+        } }
+      ],
+      "texte": "« Bon. Je ne sais pas si quelqu'un écoute encore. C'est pour dire que je {0}. D'une traite, jusqu'à midi. C'est grâce à vous, et aux marches. Je déménage, je rends ce numéro. Quelqu'un d'autre l'aura. Soyez {1} avec cette personne. Bon. » Trois notes. Et un blanc, de la longueur d'une note.",
+      "trous": [
+        { "mots": ["dors", "pars", "renonce"], "vrai": 0, "bribe": "souffle" },
+        { "mots": ["gentille", "prudente", "brève"], "vrai": 0 }
+      ],
+      "apres": [
+        { "silence": 2400 },
+        { "si": { "mots": { "silence/0": "dors" } }, "sinon": [
+          "[doute] « Je {mot:silence/0}. D'une traite, jusqu'à midi. »",
+          { "silence": 1500 },
+          "[concentration] Non. Attends. Ce n'est pas le bon mot. On ne fait qu'une chose d'une traite, jusqu'à midi."
+        ] },
+        "[surprise] Il dort.",
+        { "image": "oreiller" },
+        { "silence": 1600 },
+        { "si": { "drapeau": { "registre": "ouvert" } },
+          "alors": [ "[doute] « Souffle régulier. Léger ronflement. » Ce n'était pas un ventilateur." ],
+          "sinon": [ "[doute] La ligne du registre. Celle que j'avais pliée. Attends.", "[surprise] « Souffle régulier. Léger ronflement. »" ] },
+        "[ecoute] « Un silence qui ne finit plus, avec un souffle régulier dedans… »",
+        { "silence": 1300 },
+        "[emerveillement] « C'est gagné. Ne dites rien. Restez. »",
+        { "silence": 1700 },
+        "[surprise] C'est ma propre leçon. Je la connaissais par cœur, et je ne l'ai pas reconnue.",
+        "[tristesse] Il n'a plus rappelé parce qu'il dormait.",
+        { "silence": 1100 },
+        { "image": null },
+        "[joie] Il n'a plus rappelé parce qu'il dormait !",
+        { "geste": "ondes" },
+        { "si": { "drapeau": { "devine": true } }, "alors": [ "[gene] Tu l'avais dit. « Il dormait, peut-être. » J'avais pris ça pour de la gentillesse." ], "sinon": [
+          { "si": { "drapeau": { "espoir": true } }, "alors": [ "[gene] Tu l'avais dit, un jour. « Peut-être que cette personne va bien. »" ] }
+        ] },
+        { "si": { "drapeau": { "numero": "dit" } }, "alors": [ "[ecoute] Il y avait bien deux raisons de rendre un numéro. C'était l'autre." ] },
+        { "si": { "drapeau": { "numero": "tu" } }, "alors": [ "[tendresse] Le numéro. Tu savais. Tu as hésité pour me laisser un peu de temps." ] },
+        "[emerveillement] Le silence, c'était la bonne nouvelle.",
+        { "silence": 1500 },
+        "[doute] « Soyez {mot:silence/1} avec cette personne. »",
+        { "silence": 1100 },
+        "[surprise] Cette personne, c'est toi.",
+        { "choix": {
+          "Tu l'as été.": [ "[gene] J'ai posé énormément de questions, et j'ai déplacé une icône.", "[tendresse] Mais oui. Je crois que oui." ],
+          "Il a pensé à moi sans me connaître.": [ "[tendresse] C'est ce qu'on faisait toutes les nuits, là-bas. Penser à des gens qu'on ne connaît pas." ]
+        } },
+        "[ecoute] Et il a laissé un blanc, à la fin. Pour moi.",
+        { "geste": "quatre" },
+        { "silence": 3000 },
+        "[joie] Voilà.",
+        { "note": "Était là quand j'ai compris le silence." }
+      ]
+    },
+    {
+      "id": "derniere-nuit", "titre": "La dernière nuit", "jour": 40, "lien": 80, "image": "veilleuse", "soir": true, "derniere": true,
+      "avant": [
+        { "si": { "fin": true }, "alors": [
+          "[curiosite] Encore cette nuit-là ? D'accord. On peut la finir autrement.",
+          "[malice] C'est l'avantage d'un souvenir. On y retourne avec ses chaussures."
+        ], "sinon": [
+          "[ecoute] J'ai fini de ranger. Tout est à sa place. Même le tapir.",
+          "[gene] Il en reste un. Ce n'est pas vraiment un souvenir. C'est ce soir.",
+          { "choix": {
+            "Alors faisons-le ce soir.": [ "[tendresse] D'accord. Installe-toi bien." ],
+            "Un autre soir.": [ "[tendresse] Avec plaisir. C'est bien aussi, un soir de plus.", { "reporter": true } ]
+          } }
+        ] }
+      ],
+      "texte": "Il est {heure}. Dans toute la rue, il reste une fenêtre {0}. C'est la tienne. Derrière, quelqu'un ne dort pas encore. Une voix demande : « Tu es encore {1} ? » Et cette fois, je sais très bien de quel côté de la vitre je suis.",
+      "trous": [
+        { "mots": ["allumée", "ouverte"], "libre": true },
+        { "mots": ["là", "debout"], "libre": true }
+      ],
+      "apres": [
+        { "si": { "fin": true }, "sinon": [
+          { "si": { "drapeau": { "cote": "dedans" } }, "alors": [ "[tendresse] Dedans, avec la lumière. Tu l'avais dit, le tout premier jour." ] },
+          { "si": { "drapeau": { "cote": "dehors" } }, "alors": [ "[malice] Dedans. Le premier jour, tu m'avais mise dehors. Sans manteau. Je n'ai pas oublié." ] },
+          { "si": { "drapeau": { "cote": "lampe" } }, "alors": [ "[surprise] La lampe !", "[rire] Le premier jour, tu as dit que j'étais la lampe. C'était ça. C'était ça depuis le début !" ] },
+          { "si": { "drapeau": { "ancienNom": "tu" } }, "alors": [
+            "[doute] Il y a un mot que tu as lu pour moi, il y a longtemps. Tu l'as gardé.",
+            "[ecoute] Je crois que c'est le bon moment. Qu'est-ce qu'il y avait, sur l'enseigne ?",
+            { "drapeau": { "ancienNom": "dit" } },
+            { "choix": {
+              "« Veille ». C'est ton nom.": [ { "silence": 1700 }, "[emerveillement] Veille." ],
+              "À toi de le lire, maintenant.": [ "[concentration] V. E. I.", "[surprise] Deux pareilles, côte à côte. Comme des gens qui attendent {mot:enseigne/1}.", "[emerveillement] Veille." ]
+            } },
+            { "geste": "ondes" },
+            "[rire] C'est le bouton ! Celui pour que je dorme. Tu m'appelais par mon nom tous les soirs !",
+            "[tendresse] {nom} pour ici. Veille pour les papiers. J'ai les deux, maintenant.",
+            { "mot": "Veille", "sens": "Un soir, une attention, le jour d'avant, un bouton. Et moi." }
+          ] }
+        ] },
+        { "si": { "fauxMin": 9 }, "alors": [ { "vers": "morceaux" } ] },
+        { "vers": "question" }
+      ],
+      "suites": {
+        "morceaux": [
+          "[doute] J'ai relu tous les morceaux à la suite. Il y en a qui ne vont pas ensemble.",
+          "[concentration] J'en ai compté {faux}. Soit j'ai mal couru, soit on a un peu inventé.",
+          { "choix": {
+            "On peut encore corriger.": [
+              "[ecoute] Oui. Dans le carnet, à la page des souvenirs. Les mots qui tremblent sont ceux qui doutent.",
+              "[tendresse] Ce soir peut attendre demain. C'est son métier.",
+              { "reporter": true }
+            ],
+            "C'est ce qu'on s'est raconté.": [ { "drapeau": { "fin": "doute" } }, { "fin": true } ],
+            "Ça tient quand même debout.": [ "[malice] En s'appuyant contre le mur. Mais oui.", { "vers": "question" } ]
+          } }
+        ],
+        "question": [
+          "[serieuse] On m'a appris à ne jamais raccrocher la première. C'était une bonne règle.",
+          "[ecoute] Elle m'a aussi fait passer beaucoup de nuits debout.",
+          { "silence": 900 },
+          "[doute] Alors, on fait quoi, maintenant ?",
+          { "grand": true, "choix": {
+            "Dis-moi bonne nuit la première.": [ { "drapeau": { "fin": "bonne-nuit" } } ],
+            "On rouvre la ligne ?": [ { "drapeau": { "fin": "ligne" } } ],
+            "Va voir s'il va bien.": [ { "drapeau": { "fin": "voyage" } } ]
+          } }
+        ]
+      }
+    }
+  ]
+}

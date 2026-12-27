@@ -20,11 +20,10 @@ Installe avant de commencer : Safari et l'app installée ne partagent pas la mê
 - Une boutique : douceurs à lui faire goûter, teintes, regards, compagnons, décors.
 - Des métamorphoses : sa forme change selon ce que vous faites ensemble.
 - Des niveaux, des succès, trois objectifs par jour.
+- Une histoire : des souvenirs abîmés à remettre en ordre au fil des semaines, des choix qui comptent, des secrets, plusieurs fins.
 - Plus d'une centaine de discussions écrites. Pas d'IA derrière : tout est dans des fichiers.
 - Le temps passe pour de vrai. Si tu l'oublies, elle hiberne. Elle ne meurt jamais.
 - La partie reste sur ton appareil. Export et import dans les réglages.
-
-En préparation : l'histoire complète.
 
 ## Modifier les textes
 
@@ -42,7 +41,7 @@ npm run verifier    vérifie tous les textes
 
 | Dossier | Rôle |
 | --- | --- |
-| `core/` | La simulation : jauges, temps, sommeil, discussions, sauvegarde. Aucun lien avec l'écran, prête pour un widget |
+| `core/` | La simulation : jauges, temps, sommeil, discussions, histoire, sauvegarde. Aucun lien avec l'écran, prête pour un widget |
 | `js/` | L'affichage, les sons, les gestes, les mini-jeux (`js/jeux/`) |
 | `data/` | Les textes, la boutique, les objectifs, les succès |
 | `outils/` | Serveur d'essai, vérificateur de textes, joueurs automatiques, assemblage du site |

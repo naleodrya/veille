@@ -2,6 +2,7 @@
 import { app } from './app.js';
 import { partie } from './partie.js';
 import { donnees } from './donnees.js';
+import './rendu/objets.js';
 
 let teinteVue = 'origine';
 
@@ -19,4 +20,14 @@ export function habiller(tenue = partie.etat.tenue, net = false) {
   scene.compagnon = trouver('orbites').id;
   scene.decorer(trouver('decors').id, net);
   scene.incarner(partie.etat.formes.actuelle, net);
+}
+
+/** Quand elle se souvient, elle ferme les yeux et devient la chose. Sans argument : elle redevient elle-même. */
+export function devenir(objet = null, net = false) {
+  const { scene } = app;
+  scene.yeuxOuvertsCible = objet ? 0 : 1;
+  scene.compagnonVisible = !objet;
+  if (!objet) scene.brouillage = 0;
+  scene.imposerForme(objet ? `objet-${objet}` : null);
+  if (net) scene.figer();
 }

@@ -23,6 +23,7 @@ let ambianceNoeuds = null;
 let minuterieCloches = 0;
 let toneCharge = null;
 let toneCaresse = null;
+let toneFriture = null;
 let dernierBlip = 0;
 
 export const son = {
@@ -58,6 +59,7 @@ export const son = {
     clearTimeout(minuterieCloches);
     this.finCharge();
     this.caresse(0);
+    this.friture(0);
     ctx?.suspend?.();
   },
 
@@ -236,6 +238,61 @@ export const son = {
 
   /** Trois notes. Elle les connaît sans savoir d'où. */
   troisNotes() { [[17, 0], [20, 0.42], [15, 0.84]].forEach(([d, q]) => note(demiTons(d + 7), 1.3, 0.07, 'sine', 1.1, q)); },
+
+  /** Et la quatrième, qui répond. */
+  quatreNotes() { this.troisNotes(); note(demiTons(24), 2.6, 0.075, 'sine', 1.2, 1.34); note(demiTons(12), 2.4, 0.03, 'triangle', 1.2, 1.34); },
+  laQuatrieme() { note(demiTons(24), 2.6, 0.075, 'sine', 1.2); note(demiTons(12), 2.4, 0.03, 'triangle', 1.2); },
+  siffler(i) { note(demiTons([24, 27, 22][i]) * (1 + (Math.random() - 0.5) * 0.008), 1.1, 0.07, 'sine', 1.1); },
+
+  /* ---------------- Souvenirs ---------------- */
+  /** Le grésillement d'un souvenir abîmé. force 0 = arrêt. */
+  friture(force) {
+    if (!force) {
+      if (!toneFriture) return;
+      const { s, g } = toneFriture;
+      toneFriture = null;
+      g.gain.setTargetAtTime(0, ctx.currentTime, 0.12);
+      setTimeout(() => s.stop(), 900);
+      return;
+    }
+    if (!pret()) return;
+    if (!toneFriture) {
+      const s = ctx.createBufferSource();
+      const f = ctx.createBiquadFilter();
+      const g = ctx.createGain();
+      s.buffer = bruitBlanc;
+      s.loop = true;
+      f.type = 'bandpass';
+      f.frequency.value = 2600;
+      f.Q.value = 0.9;
+      g.gain.value = 0;
+      s.connect(f);
+      f.connect(g);
+      vers(g, 0.25);
+      s.start();
+      toneFriture = { s, f, g };
+    }
+    // Des paquets irréguliers, comme une radio mal réglée.
+    const t = ctx.currentTime;
+    toneFriture.f.frequency.setTargetAtTime(1500 + Math.random() * 3200, t, 0.03);
+    toneFriture.g.gain.setTargetAtTime(force * (0.006 + 0.045 * Math.random() ** 3), t, 0.018);
+  },
+  lettre(i) { note(degre(13 + (i * 3) % 7), 0.09, 0.014, 'sine', 0.6); },
+  motRendu(i) { note(degre(10 + i * 2), 0.8, 0.06, 'triangle', 0.9); note(degre(15 + i * 2), 0.6, 0.028, 'sine', 1, 0.06); },
+  souvenirRemis() {
+    souffle(1.6, 0.04, 1300);
+    [5, 8, 10, 13, 15, 18].forEach((n, i) => note(degre(n), 2, 0.042, i % 2 ? 'sine' : 'triangle', 1.2, i * 0.11));
+  },
+  chapitre() {
+    souffle(2.2, 0.045, 700);
+    [[-12, 0], [0, 0.1], [7, 0.5], [12, 0.9]].forEach(([d, q]) => note(demiTons(d + 12), 3.4, 0.05, 'triangle', 1.3, q));
+  },
+  /** Une vieille sonnerie, très loin. */
+  sonnerie() {
+    if (!pret()) return;
+    for (let i = 0; i < 14; i++) note(i % 2 ? 1174 : 987, 0.07, 0.03, 'triangle', 1, i * 0.055);
+  },
+  raccrocher() { note(degre(3), 0.12, 0.12, 'triangle', 0.3); souffle(0.05, 0.12, 900); },
 
   arrivee() {
     if (!pret()) return;

@@ -8,6 +8,7 @@ import { parole } from './parole.js';
 import { el, montrer, disposer, message, mesures } from './ecran.js';
 import { h, typo, attendre } from './outils.js';
 import { entrerRefuge } from './refuge.js';
+import { devenir } from './tenue.js';
 
 export const TEINTES_THEME = {
   voisins: '#6fa0ff', humains: '#5be3ff', toi: '#ff7ac6', elle: '#a98bff', jeux: '#5cffc9', nuit: '#7f8cff',
@@ -65,8 +66,9 @@ export function ouvrirPensees() {
  * Joue une discussion jusqu'au bout.
  *   enregistrer : compte dans la partie (faux pour un rêve ou un aperçu)
  *   demande     : fonction appelée quand le texte attend une saisie (le nom)
+ *   etat        : pour les conditions, quand la partie n'est pas encore à jour (un souvenir en cours)
  */
-export async function jouerDiscussion(discussion, { enregistrer = true, vue = 'discussion', demande = null } = {}) {
+export async function jouerDiscussion(discussion, { enregistrer = true, vue = 'discussion', demande = null, etat = partie.etat } = {}) {
   const { scene } = app;
   app.mode = 'discussion';
   app.gestes = null;
@@ -80,7 +82,7 @@ export async function jouerDiscussion(discussion, { enregistrer = true, vue = 'd
   capteur.addEventListener('pointerdown', () => { son.reveiller(); parole.toucher(); });
   el.app.append(capteur);
 
-  const lecteur = V.creerLecteur(discussion, partie.etat, partie.maintenant, { absence: partie.retour?.heures });
+  const lecteur = V.creerLecteur(discussion, etat, partie.maintenant, { absence: partie.retour?.heures });
   let emotion = 'neutre';
   let pas = lecteur.suivant();
   while (pas.type !== 'fin') {
@@ -88,12 +90,12 @@ export async function jouerDiscussion(discussion, { enregistrer = true, vue = 'd
       emotion = pas.emotion ?? emotion;
       const suivant = lecteur.suivant();
       const enchaine = suivant.type === 'choix' || suivant.type === 'demande';
-      await parole.dire(pas.texte, { emotion, attendre: !enchaine, dialogue: true });
+      await parole.dire(pas.texte, { emotion, attendre: !enchaine, dialogue: true, etat: lecteur.etat });
       pas = suivant;
       continue;
     }
     if (pas.type === 'choix') {
-      const i = await proposerReponses(pas.options);
+      const i = await proposerReponses(pas.options, pas.grand);
       parole.rappeler(lecteur.repondre(i));
     } else if (pas.type === 'geste') {
       faireGeste(pas.geste);
@@ -105,6 +107,10 @@ export async function jouerDiscussion(discussion, { enregistrer = true, vue = 'd
     } else if ((pas.type === 'note' || pas.type === 'mot') && pas.nouveau) {
       son.carnet();
       message(pas.type === 'note' ? 'Elle a noté quelque chose **sur toi**.' : `Nouveau mot : **${pas.mot}**`);
+    } else if (pas.type === 'image') {
+      devenir(pas.image);
+      son.glitch();
+      await attendre(900);
     } else if (pas.type === 'demande') {
       await demande?.(pas.quoi);
     }
@@ -123,16 +129,21 @@ export function faireGeste(nom) {
     app.scene.geste('ondes');
     return;
   }
+  if (nom === 'quatre') {
+    son.quatreNotes();
+    app.scene.geste('ondes');
+    return;
+  }
   if (nom === 'bug') son.glitch();
   if (nom === 'sursaut') son.petitCri('surprise');
   app.scene.geste(nom);
 }
 
-function proposerReponses(options) {
+function proposerReponses(options, grand = false) {
   return new Promise((resoudre) => {
     app.scene.fixer(0, -0.34);
     const retour = setTimeout(() => app.scene.fixer(0, 0), 1100);
-    const zone = h('div.reponses', {}, options.map((texte, i) => h('button.verre', {
+    const zone = h(`div.reponses${grand ? '.grand' : ''}`, {}, grand ? h('div.surtitre', {}, 'Ce choix compte') : null, options.map((texte, i) => h('button.verre', {
       onclick: async (ev) => {
         if (zone.classList.contains('choisi')) return;
         clearTimeout(retour);

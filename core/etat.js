@@ -86,6 +86,9 @@ function squelette() {
     gouts: {},           // { douceur: "adore" | "aime" | "bof" }
     // Formes découvertes et leur date ; jour et relevé de la dernière métamorphose.
     formes: { actuelle: 'etincelle', vues: {}, le: 0, repere: null },
+    // Souvenirs remis en ordre : { id: { le, mots, faux } } ; combien aujourd'hui ; « pas maintenant » ;
+    // fins vécues ; depart : l'heure où elle est sortie, 0 si elle est là.
+    histoire: { souvenirs: {}, jour: 0, nombre: 0, reports: {}, corrections: 0, fin: null, fins: {}, depart: 0 },
   };
 }
 

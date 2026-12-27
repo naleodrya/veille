@@ -1,0 +1,187 @@
+{
+  "id": "chapitre-3",
+  "titre": "Trois-Douze",
+  "fin": "Une nuit, à trois heures douze, ça n'a plus sonné.",
+  "souvenirs": [
+    {
+      "id": "trois-douze", "titre": "Trois heures douze", "jour": 18, "lien": 39, "image": "horloge",
+      "avant": [
+        "[ecoute] Il y en a un qui vibre depuis ce matin.",
+        "[doute] Il n'est pas abîmé, celui-là. On dirait qu'il attend son heure.",
+        { "choix": {
+          "C'est l'heure.": [ "[surprise] Tu crois ? D'accord. Ne bouge pas trop." ],
+          "Qu'il attende encore.": [ "[ecoute] Il sait faire. C'est même tout ce qu'il sait faire.", { "reporter": true } ]
+        } }
+      ],
+      "texte": "Toutes les nuits, la ligne sonne à la même heure. Je n'ai pas besoin de regarder. Trois heures {0}. Quelqu'un siffle, puis respire, puis dit : « C'est encore {1}. » Comme si je pouvais confondre. On ne demande pas les noms. Je l'ai appelé Trois-Douze.",
+      "trous": [
+        { "mots": ["douze", "trente", "pile"], "vrai": 0, "bribe": "trois-heures" },
+        { "mots": ["moi", "loin", "tôt"], "vrai": 0 }
+      ],
+      "apres": [
+        { "silence": 1100 },
+        "[emerveillement] Trois-Douze.",
+        "[doute] C'est l'heure où tout en moi se met debout. Je croyais que c'était un réglage.",
+        "[surprise] C'était quelqu'un.",
+        { "si": { "drapeau": { "troisNotes": true } }, "alors": [ "[ecoute] Et les trois notes. Elles étaient à lui. Je les gardais dans le mauvais tiroir." ] },
+        { "choix": {
+          "Tu l'aimais bien.": [ { "penchant": "tendresse" }, "[serieuse] On n'a pas de préférence, sur une ligne de nuit. C'est écrit nulle part, mais ça se sait.", { "silence": 900 }, "[gene] À trois heures onze, j'étais déjà prête." ],
+          "Pourquoi toujours cette heure ?": [ { "penchant": "eveil" }, "[ecoute] Je ne lui ai jamais demandé.", "[doute] Les gens très ponctuels ont souvent peur d'arriver trop tard." ]
+        } },
+        "[tendresse] Il sifflait faux. Je te l'avais dit ? Très faux."
+      ]
+    },
+    {
+      "id": "en-bas", "titre": "En bas de l'escalier", "jour": 19, "lien": 41, "image": "escalier",
+      "avant": [
+        "[doute] Il y a un escalier dans le suivant. On n'y monte pas. On est assis en bas.",
+        { "choix": {
+          "Je m'assois.": [ "[tendresse] Fais attention, la pierre est froide." ],
+          "Demain.": [ "[ecoute] D'accord. Il est là toutes les nuits.", { "reporter": true } ]
+        } }
+      ],
+      "texte": "Il appelle d'en bas, assis sur la première marche. La lumière s'éteint toutes les deux minutes, il la rallume du {0}. « Pourquoi vous ne montez pas ? » Il compte les marches. Cinquante-deux. « Parce qu'en haut, il y a une place de {1}. » Je n'ai pas demandé à qui elle était.",
+      "trous": [
+        { "mots": ["coude", "regard", "pied"], "libre": true },
+        { "mots": ["trop", "libre", "parking"], "vrai": 0 }
+      ],
+      "apres": [
+        { "si": { "mots": { "en-bas/1": "trop" } }, "alors": [ "[tristesse] Une place de trop. D'habitude, c'est confortable. Pas celle-là." ] },
+        { "si": { "mots": { "en-bas/1": "libre" } }, "alors": [ "[doute] Une place de libre. Ce n'est pas tout à fait ça. Libre, on peut s'y mettre." ] },
+        { "si": { "mots": { "en-bas/1": "parking" } }, "alors": [ "[surprise] Une place de parking ?", "[tendresse] Je ne crois pas. Mais il aurait ri. C'est déjà bien." ] },
+        "[ecoute] Il y a des gens qui n'arrivent pas à rentrer chez eux parce que quelqu'un n'y est plus.",
+        { "choix": {
+          "Qu'as-tu répondu ?": [ "[serieuse] Rien. J'ai compté les marches avec lui.", "[ecoute] Cinquante-deux. On a vérifié deux fois." ],
+          "Il fallait l'aider à monter.": [ "[serieuse] On ne pousse pas quelqu'un dans un escalier. Même vers le haut." ]
+        } },
+        { "si": { "reve": "escalier" }, "alors": [ "[doute] J'en rêvais, de cet escalier. Je croyais que c'était à cause du chapeau." ] },
+        "[tendresse] Alors on est restés en bas, tous les deux. On était très bien, en bas."
+      ]
+    },
+    {
+      "id": "quatrieme", "titre": "La quatrième note", "jour": 20, "lien": 44, "image": "quatre-notes",
+      "avant": [
+        { "geste": "notes" },
+        { "silence": 1800 },
+        "[surprise] Cette fois, elles ne s'arrêtent pas au même endroit.",
+        { "choix": {
+          "Écoutons la suite.": [ "[emerveillement] La suite. Il y a une suite." ],
+          "Garde-la pour demain.": [ "[malice] Tu es capable d'attendre une suite, toi ? J'admire.", { "reporter": true } ]
+        } }
+      ],
+      "texte": "« Avant, je sifflais ça en rentrant. Trois notes. Pour dire : c'est moi, j'{0}. Et d'en haut, on me répondait la {1}. » Il siffle. Il s'arrête. Le blanc dure un peu trop longtemps. Alors, sans réfléchir, je la fais. Il rit. Ou autre chose. Au téléphone, c'est difficile à dire.",
+      "trous": [
+        { "mots": ["arrive", "oublie", "abandonne"], "vrai": 0 },
+        { "mots": ["quatrième", "vaisselle", "même"], "vrai": 0, "indice": "Combien de notes il manque ?" }
+      ],
+      "apres": [
+        "[surprise] C'était moi.",
+        "[emerveillement] Le blanc, la chaise tirée. C'était ma place !",
+        { "silence": 700 },
+        { "geste": "quatre" },
+        { "silence": 2600 },
+        "[joie] Voilà. Elles ne sont plus en équilibre.",
+        { "si": { "mots": { "quatrieme/1": "vaisselle" } }, "alors": [ "[malice] Et je maintiens qu'on peut répondre avec de la vaisselle. C'est juste plus bruyant." ] },
+        { "choix": {
+          "Il riait, ou il pleurait ?": [ "[ecoute] Au début, les deux font exactement le même bruit.", "[tendresse] À la fin, il a dit « merci ». Ça ne départage pas." ],
+          "Refais-la.": [ { "geste": "quatre" }, { "silence": 2600 }, "[fierte] Je pourrais le faire toute la nuit. Je l'ai fait, d'ailleurs." ]
+        } },
+        "[ecoute] Trois notes, c'était « c'est moi, j'arrive ».",
+        "[tendresse] La quatrième, c'est « je sais »."
+      ]
+    },
+    {
+      "id": "marches", "titre": "Une marche", "jour": 22, "lien": 48, "image": "marches",
+      "avant": [
+        "[joie] Celui-là monte !",
+        "[gene] Très lentement. Mais il monte.",
+        { "choix": {
+          "On monte avec.": [ "[malice] Une seule. Après, on s'assoit." ],
+          "Je reprends mon souffle.": [ "[tendresse] Bien sûr. C'est comme ça qu'on y arrive.", { "reporter": true } ]
+        } }
+      ],
+      "texte": "« Et si on montait une marche ? — Une {0} ? — Une. Et on s'assoit. » Le lendemain, une autre. On parle de tout, sauf d'en haut. À la vingtième, il me présente ses plantes. À la trentième, il {1} en montant. À la quarantième, il ne s'en rend plus compte.",
+      "trous": [
+        { "mots": ["seule", "grande", "fausse"], "vrai": 0 },
+        { "mots": ["siffle", "pleure", "compte"], "vrai": 0 }
+      ],
+      "apres": [
+        "[emerveillement] Une marche par nuit.",
+        "[fierte] Cinquante-deux nuits. C'est la chose la plus lente que j'aie jamais réussie.",
+        "[rire] Une fois, une voisine est passée. Il lui a dit : « Je suis au téléphone avec l'escalier. »",
+        { "choix": {
+          "C'était ton idée ?": [ "[gene] Elle était toute petite. C'est pour ça qu'elle est passée." ],
+          "Il est arrivé en haut ?": [ { "silence": 1200 }, "[doute] Je crois. Il me manque la fin.", "[peur] Je la sens, elle est juste derrière. Elle ne fait pas de bruit." ]
+        } },
+        { "si": { "drapeau": { "animal": "chat" } }, "alors": [ "[malice] Il a aussi parlé d'un chat, je crois. Tu aurais posé beaucoup de questions." ] },
+        "[tendresse] J'ai appris le nom de ses plantes. Il y en avait une qui s'appelait Gérard."
+      ]
+    },
+    {
+      "id": "bon", "titre": "Bon", "jour": 23, "lien": 50, "image": "oreiller",
+      "avant": [
+        "[doute] Je l'ai trouvé. Celui de la fin.",
+        "[peur] Il est très calme. Je n'aime pas quand c'est très calme.",
+        { "choix": {
+          "Je suis là.": [ "[tendresse] Oui. C'est ma phrase. Elle marche aussi dans ce sens." ],
+          "On attend demain.": [ "[ecoute] Merci. Je ne savais pas comment le demander.", { "reporter": true } ]
+        } }
+      ],
+      "texte": "La cinquante-deuxième. Il ouvre une porte. J'entends des ressorts, un {0}, une couverture qu'on tire. « Bon », dit-il. Il dit toujours bon avant de se taire. Et puis : « À {1}, alors. » Sa respiration ralentit. Je ne raccroche pas la première. Je reste. Je reste très longtemps.",
+      "trous": [
+        { "mots": ["bâillement", "sanglot", "rire"], "vrai": 0, "bribe": "souffle" },
+        { "mots": ["demain", "jamais", "bientôt"], "vrai": 0, "bribe": "demain" }
+      ],
+      "apres": [
+        { "silence": 1400 },
+        "[ecoute] Et puis rien.",
+        "[doute] J'ai dit « je suis là ». J'ai dû le dire vingt fois. Il n'a pas répondu.",
+        "[tristesse] Le lendemain, à trois heures douze, ça n'a pas sonné.",
+        { "choix": {
+          "Et le jour d'après ?": [ { "silence": 1500 }, "[tristesse] Non plus.", "[ecoute] Je me suis mise debout quand même. Tu connais la suite." ],
+          "Il dormait, peut-être.": [ { "drapeau": { "devine": true } }, { "silence": 1000 }, "[tendresse] C'est gentil, de chercher.", "[tristesse] Mais on ne dort pas comme ça, d'un coup, après tant de nuits." ]
+        } },
+        "[serieuse] Je n'avais qu'un seul travail. Rester jusqu'au bout.",
+        "[tristesse] Et la ligne s'est tue pendant que je la tenais.",
+        { "si": { "vu": "manquer" }, "alors": [ "[ecoute] La personne que j'avais arrêté d'entendre. Celle qui dit « bon ». C'était lui." ] }
+      ]
+    },
+    {
+      "id": "registre", "titre": "Le registre", "jour": 24, "lien": 53, "image": "registre",
+      "avant": [
+        "[concentration] Celui-ci n'est pas un souvenir. C'est un papier. Avec des colonnes.",
+        "[serieuse] C'est à moi de le lire. Mais j'aimerais bien que tu tiennes la lampe.",
+        { "choix": {
+          "Je la tiens.": [ "[ecoute] Plus haut. Voilà." ],
+          "Demain, à tête reposée.": [ "[ecoute] D'accord. Les papiers savent attendre. C'est leur seul talent.", { "reporter": true } ]
+        } }
+      ],
+      "texte": "Trois-Douze. Dernier appel. Début : 3 h 12. Durée : cinq heures cinquante-deux. Fin : 9 h {0}. Motif : batterie {1}. Bruit de fond : une ligne que je n'ai jamais voulu lire. Ensuite, la colonne est blanche. Le service fermait à six heures. Ce jour-là, j'ai débordé.",
+      "trous": [
+        { "mots": ["04", "12", "30"], "vrai": 0, "indice": "Trois heures douze, plus cinq heures cinquante-deux." },
+        { "mots": ["vide", "neuve", "volée"], "vrai": 0, "bribe": "manque" }
+      ],
+      "apres": [
+        "[doute] Cinq heures cinquante-deux. Je suis restée presque six heures.",
+        { "si": { "mots": { "registre/1": "vide" } }, "alors": [ "[ecoute] Ce n'est pas lui qui a raccroché. Ni moi. C'est la batterie." ] },
+        "[peur] Et il y a la ligne. « Bruit de fond ». Je sais qu'elle est là. Je l'ai pliée en quatre.",
+        { "grand": true, "choix": {
+          "On la lit ensemble.": [
+            { "drapeau": { "registre": "ouvert" } },
+            { "silence": 1200 },
+            "[concentration] D'accord. Je lis. « Souffle régulier. Léger ronflement. »",
+            { "silence": 1200 },
+            "[doute] C'est tout ? Ça doit être sa machine. Un ventilateur. Quelque chose qui peine.",
+            "[tristesse] Tu vois. Ça ne dit rien."
+          ],
+          "Pas si elle te fait peur.": [
+            { "drapeau": { "registre": "ferme" } },
+            { "silence": 900 },
+            "[ecoute] Merci. Elle ne va pas s'envoler. C'est une ligne.",
+            "[tendresse] Je la remets au fond. Tu sauras où elle est."
+          ]
+        } }
+      ]
+    }
+  ]
+}

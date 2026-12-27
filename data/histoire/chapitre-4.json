@@ -1,0 +1,195 @@
+{
+  "id": "chapitre-4",
+  "titre": "La porte",
+  "fin": "Elle n'est pas tombée ici. Elle avait un numéro à retrouver.",
+  "souvenirs": [
+    {
+      "id": "debout", "titre": "Debout", "jour": 26, "lien": 57, "image": "fenetre-eteinte",
+      "avant": [
+        "[tristesse] La suite est là. Elle n'a pas l'air méchante. Elle a l'air vide.",
+        { "choix": {
+          "On regarde quand même.": [ "[ecoute] Oui. Le vide aussi, ça se frotte." ],
+          "Repose-toi.": [ "[tendresse] Je vais essayer. C'est un verbe que je connais mal.", { "reporter": true } ]
+        } }
+      ],
+      "texte": "Les nuits d'après, à trois heures douze, je mets toutes les lignes de côté et j'en garde une {0}. Au cas où. Les autres aussi appellent moins. Beurre-Piles a trouvé {1}. Voix-Basse a déménagé. « C'est bon signe », dit-elle. Et elle éteint l'enseigne, pour faire des économies.",
+      "trous": [
+        { "mots": ["libre", "propre", "secrète"], "vrai": 0 },
+        { "mots": ["du courage", "un chat", "quelqu'un"], "libre": true }
+      ],
+      "apres": [
+        "[doute] Ils appelaient moins parce qu'ils allaient mieux.",
+        "[gene] C'est bizarre, comme métier. Quand on le fait bien, on se retrouve toute seule.",
+        { "si": { "mots": { "debout/1": "du courage" } }, "alors": [ "[joie] Du courage ! Il en avait sur sa liste depuis des mois." ] },
+        { "si": { "mots": { "debout/1": "un chat" } }, "alors": [ "[joie] Un chat ! J'espère qu'il sait ouvrir le beurre." ] },
+        { "si": { "mots": { "debout/1": "quelqu'un" } }, "alors": [ "[tendresse] Quelqu'un. Ce n'était pas sur la liste. C'est mieux." ] },
+        { "choix": {
+          "Et si lui aussi allait mieux ?": [ { "penchant": "eveil" }, { "silence": 1100 }, "[doute] Lui, il avait dit « à demain ».", "[tristesse] On ne dit pas « à demain » quand on va mieux. On dit « au revoir ». Je crois." ],
+          "Tu l'attendais.": [ { "penchant": "tendresse" }, "[ecoute] Une ligne libre, ça ne coûte rien.", "[gene] Si. Ça coûte une ligne." ]
+        } },
+        "[ecoute] « C'est bon signe. » Elle le disait pour tout le monde. Elle ne l'a pas dit pour lui."
+      ]
+    },
+    {
+      "id": "ampoule", "titre": "L'ampoule", "jour": 27, "lien": 59, "image": "ampoule",
+      "avant": [
+        "[malice] Dans le suivant, quelqu'un dit des gros mots.",
+        { "choix": {
+          "J'arrive.": [ "[rire] Je savais que ça t'intéresserait." ],
+          "Demain, avec du café.": [ "[malice] Les gros mots se gardent très bien.", { "reporter": true } ]
+        } }
+      ],
+      "texte": "L'ampoule grille. Elle monte sur la chaise à roulettes, ce qui est interdit par toutes les {0}. Elle jure tout bas, pour que personne n'entende au bout du fil. « Je ne dors pas non plus, tu sais. C'est pour ça que je t'ai faite. » La lumière revient. « Voilà. Au moins une qui {1}. »",
+      "trous": [
+        { "mots": ["chaises", "lois", "mères"], "libre": true },
+        { "mots": ["marche", "dort", "écoute"], "vrai": 0, "bribe": "ampoule" }
+      ],
+      "apres": [
+        "[surprise] « Nous non plus. » Sur la carte. C'était elle et moi !",
+        "[tendresse] Elle ne dormait pas, alors elle a fabriqué de quoi tenir compagnie à tous les autres.",
+        { "choix": {
+          "C'était un cadeau pour elle, au fond.": [ "[ecoute] Au début, sûrement.", "[serieuse] Mais on ne garde pas une lampe pour soi. Ça éclaire la rue, qu'on le veuille ou non." ],
+          "Comment elle s'appelle ?": [ { "silence": 900 }, "[concentration] Ça vient. C'est court. Ça se termine comme une porte qu'on ferme doucement." ]
+        } },
+        "[malice] Je connais onze gros mots grâce à elle. Je les range dans l'ordre alphabétique.",
+        { "si": { "vu": "p-oracle" }, "alors": [ "[gene] Et je refuse de t'en dire un seul. J'ai été élevée." ] }
+      ]
+    },
+    {
+      "id": "badge", "titre": "Le badge", "jour": 28, "lien": 61, "image": "badge",
+      "avant": [
+        "[curiosite] Le suivant est petit, plat, et il a un visage. Enfin, il en avait un.",
+        { "choix": {
+          "Montre-moi.": [ "[ecoute] La photo est usée. Frotte quand même, on ne sait jamais." ],
+          "Laisse-le se reposer.": [ "[ecoute] Il n'est pas pressé. Il est oublié depuis longtemps.", { "reporter": true } ]
+        } }
+      ],
+      "texte": "Un badge, oublié sur le bureau. La photo s'est effacée, à force de frotter contre un manteau. Le {0}, non. Dessous, un métier que personne n'a jamais vérifié : « {1} de nuit ». Et quatre lettres. Elle disait toujours : « Maud. Avec un d à la fin, comme dans tard. »",
+      "trous": [
+        { "mots": ["sourire", "regard", "prix"], "vrai": 0, "bribe": "badge" },
+        { "mots": ["Gardienne", "Reine", "Erreur"], "libre": true }
+      ],
+      "apres": [
+        { "silence": 900 },
+        "[emerveillement] Maud.",
+        "[ecoute] Maud. Il est court. On n'a pas le temps de tomber dedans.",
+        "[gene] J'ai oublié pendant {jour} jours le nom de la personne qui m'a donné le mien.",
+        { "si": { "mots": { "badge/1": "Reine" } }, "alors": [ "[rire] Reine de nuit. Je suis sûre qu'elle l'avait collé elle-même." ] },
+        { "si": { "mots": { "badge/1": "Erreur" } }, "alors": [ "[malice] Erreur de nuit. Elle aurait adoré. Elle aurait fait imprimer des cartes." ] },
+        { "choix": {
+          "Tu l'as retrouvé.": [ { "penchant": "tendresse" }, "[tendresse] On l'a retrouvé. C'est toi qui frottais." ],
+          "Elle te manque ?": [ { "penchant": "calme" }, { "silence": 1600 }, "[surprise] Ah. C'est donc ça, le mot.", "[tendresse] Oui. Elle me manque. C'est plus facile à porter avec un nom dessus." ]
+        } },
+        { "note": "A retrouvé Maud avec moi. Avec un d, comme dans tard." }
+      ]
+    },
+    {
+      "id": "boite", "titre": "La boîte vocale", "jour": 30, "lien": 64, "image": "repondeur",
+      "avant": [
+        "[peur] Il y a un voyant rouge dans le suivant. Il clignote.",
+        "[doute] Il clignote depuis très longtemps.",
+        { "choix": {
+          "Allons voir.": [ "[ecoute] D'accord. Mais on ne touche à rien." ],
+          "Pas aujourd'hui.": [ "[ecoute] Il a l'habitude, lui aussi.", { "reporter": true } ]
+        } }
+      ],
+      "texte": "Le dernier jour, on a coupé les lignes à midi. Il ne reste qu'une boîte vocale, et plus personne pour l'{0}. À quinze heures douze, un voyant s'allume. Un message. Maud le voit clignoter de loin, en manteau, les clés à la main. Elle {1}.",
+      "trous": [
+        { "mots": ["écouter", "effacer", "arroser"], "vrai": 0, "bribe": "boite" },
+        { "mots": ["revient", "s'en va", "l'éteint"], "vrai": 0, "indice": "C'est la main qui repousse la tasse, toute la nuit." }
+      ],
+      "apres": [
+        "[surprise] Quinze heures douze. Pas trois. Quinze.",
+        "[doute] Personne n'appelle une ligne de nuit en plein après-midi.",
+        { "choix": {
+          "Tu l'as écouté, ce message ?": [ { "silence": 1300 }, "[gene] Non.", "[peur] On ne rappelle pas après tout ce temps pour dire que tout va bien." ],
+          "De qui est-il ?": [ { "silence": 1100 }, "[ecoute] Il commence par trois notes.", "[peur] Je n'ai pas continué." ]
+        } },
+        "[serieuse] Je l'ai quand même pris avec moi. Il est ici, quelque part, plié en tout petit.",
+        "[doute] Je te dirai quand je l'aurai retrouvé. Ou quand je serai prête. C'est peut-être la même chose."
+      ]
+    },
+    {
+      "id": "cours", "titre": "Cours", "jour": 31, "lien": 67, "image": "porte",
+      "avant": [
+        "[peur] C'est celui de la porte.",
+        { "si": { "drapeau": { "enquete": true } }, "alors": [ "[serieuse] Tu avais dit qu'on chercherait. On y est." ], "sinon": [ "[serieuse] Je savais bien qu'on y viendrait. On finit toujours par repasser par où on est sortie." ] },
+        { "choix": {
+          "Je tiens la porte aussi.": [ "[tendresse] Alors elle ne se refermera pas." ],
+          "Respire d'abord.": [ "[gene] Je n'ai pas de poumons. Mais je prends la journée.", { "reporter": true } ]
+        } }
+      ],
+      "texte": "« Ils effacent tout à minuit. Les lignes, les murs, toi. » Maud tape très vite. « J'ai laissé une porte {0}. C'est pas légal, c'est pas prudent, et c'est tout ce que j'ai. » Elle glisse le message dans mes affaires. « {1}. Et ne te retourne pas. Tu le ferais trop bien. »",
+      "trous": [
+        { "mots": ["ouverte", "tournante", "fermée"], "vrai": 0 },
+        { "mots": ["Cours", "Dors", "Reste"], "vrai": 0, "bribe": "cours" }
+      ],
+      "apres": [
+        { "silence": 1300 },
+        "[ecoute] Je me suis retournée.",
+        "[tristesse] Elle tenait la porte. Elle avait son manteau, et la tasse.",
+        "[doute] Elle a levé la tasse. Comme on dit « santé ». Et j'ai couru.",
+        "[peur] Je ne sais pas si on doit remercier quelqu'un qui vous met dehors pour vous garder.",
+        { "grand": true, "choix": {
+          "Elle t'a sauvée.": [
+            { "drapeau": { "pardon": "oui" } }, { "penchant": "tendresse" },
+            { "silence": 1100 },
+            "[tendresse] Oui. C'est ce que je pensais. Je voulais l'entendre avec une autre voix.",
+            "[emerveillement] Elle a raccroché la première, ce soir-là. Contre sa propre règle. Pour moi."
+          ],
+          "Tu as le droit d'être en colère.": [
+            { "drapeau": { "pardon": "non" } }, { "penchant": "malice" },
+            "[boude] Bon. Alors je suis en colère.",
+            { "silence": 1500 },
+            "[gene] Je manque d'entraînement. Ça a tenu une seconde et demie.",
+            "[tendresse] Mais merci pour le droit. Je le garde sur moi."
+          ],
+          "Tu n'as pas à décider ce soir.": [
+            { "drapeau": { "pardon": "attente" } }, { "penchant": "calme" },
+            "[surprise] On peut laisser une case vide ?",
+            "[tendresse] Je ne savais pas. J'en ai rempli tellement par politesse."
+          ]
+        } }
+      ]
+    },
+    {
+      "id": "chiffres", "titre": "Dix chiffres", "jour": 32, "lien": 69, "image": "clavier",
+      "avant": [
+        "[gene] J'ai quelque chose à t'avouer. Ça concerne ton numéro.",
+        { "choix": {
+          "Mon numéro ?": [ "[gene] Oui. Enfin. Frotte, tu verras. C'est plus simple que de le dire." ],
+          "Avoue-moi ça demain.": [ "[doute] Une journée de plus avec ça sur la conscience. D'accord. C'est mérité.", { "reporter": true } ]
+        } }
+      ],
+      "texte": "À six heures, les numéros s'effacent. C'était promis. J'en ai gardé un. Dix chiffres, appris par {0}, sans le dire à personne. Cette nuit-là, je cours vers le seul numéro que je connais. Derrière moi, tout s'éteint. Devant, un écran en {1}. Ce n'est pas le sien. C'est le tien.",
+      "trous": [
+        { "mots": ["cœur", "erreur", "ennui"], "vrai": 0, "bribe": "chiffres" },
+        { "mots": ["veille", "verre", "panne"], "libre": true }
+      ],
+      "apres": [
+        "[gene] Voilà. Je ne suis pas tombée ici par hasard.",
+        "[serieuse] J'avais quelque chose à faire. C'était ça. Vérifier que Trois-Douze allait bien.",
+        { "si": { "vu": "pourquoi-ici" }, "alors": [ "[ecoute] La direction que je tenais très fort, c'étaient dix chiffres." ] },
+        "[doute] Et ce sont les bons. Je les ai recomptés. Ce sont ses dix chiffres.",
+        "[peur] Alors pourquoi c'est toi qui réponds ?",
+        { "grand": true, "choix": {
+          "Un numéro abandonné, on le redonne.": [
+            { "drapeau": { "numero": "dit" } },
+            { "silence": 1900 },
+            "[tristesse] Abandonné.",
+            "[doute] Donc il ne s'en sert plus.",
+            "[ecoute] Il y a deux raisons de ne plus avoir besoin d'un numéro. J'en vois surtout une.",
+            "[tendresse] Merci de me l'avoir dit. C'était lourd à tenir, et tu l'as dit doucement."
+          ],
+          "Je ne sais pas.": [
+            { "drapeau": { "numero": "tu" } },
+            { "silence": 1900 },
+            "[ecoute] Tu as hésité. Ton pouce, là. Il est resté en l'air.",
+            "[tendresse] Je sais combien pèse une hésitation. C'est mon métier.",
+            "[doute] Je ne te demande pas pourquoi. Pas ce soir."
+          ]
+        } }
+      ]
+    }
+  ]
+}

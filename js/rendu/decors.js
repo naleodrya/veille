@@ -297,6 +297,65 @@ vec3 decor(vec2 u){
   }
   return c;
 }` },
+
+  // Un bureau, une lampe, de la pluie au carreau. Il faut l'avoir mérité.
+  'piece-de-nuit': {
+    brume: 0.3, sol: 0.55, faisceau: 0.75,
+    code: `${COMMUN}
+float boite(vec2 p, vec2 c, vec2 d){ vec2 q = abs(p-c)-d; return length(max(q,0.))+min(max(q.x,q.y),0.); }
+float tube(float d){ d = abs(d); return exp(-d*420.)*1.1+exp(-d*60.)*.34; }
+vec3 decor(vec2 u){
+  vec3 c = vec3(0.);
+  float table = 1.655;
+  // La fenêtre : des lueurs floues, et la pluie qui tombe devant.
+  float f = boite(u, vec2(0.,.80), vec2(.455,.56));
+  if (f < 0.) {
+    for (int i=0;i<11;i++){
+      float n = float(i);
+      vec2 p = vec2(h1(n+1.3)-.5, .78+h1(n+6.1)*.55);
+      float r = .025+.045*h1(n+3.7), d = length(u-p);
+      vec3 k = mix(vec3(.12,.36,1.), vec3(1.,.55,.20), step(.62, h1(n+8.2)));
+      c += k*smoothstep(r, r*.7, d)*.20*(.6+.4*sin(uT*.4+n*1.9));
+    }
+    for (int k=0;k<2;k++){
+      float n = 46.+float(k)*37., col = floor(u.x*n), a = h1(col+float(k)*17.);
+      float y = fract(u.y*(1.1+float(k)*.5)-uT*(.42+a*.5)+a*13.);
+      float x = abs(fract(u.x*n)-.5);
+      c += vec3(.30,.58,1.)*smoothstep(.90,1.,y)*smoothstep(.42,.05,x)*step(.5,h1(col+4.4))*.20;
+    }
+    float m = smoothstep(.0035,.0,abs(u.x))+smoothstep(.0035,.0,abs(u.y-1.02));
+    c += vec3(.25,.5,1.)*m*.10;
+  }
+  c += vec3(.28,.56,1.)*(smoothstep(.005,.0,abs(f))*.22+exp(-abs(f)*70.)*.035);
+  // Une lune en tube de verre, accrochée près de la fenêtre. Elle a un faux contact.
+  vec2 l = u-vec2(.335,1.475);
+  float lune = max(length(l)-.052, .047-length(l-vec2(.027,-.014)));
+  c += vec3(1.,.34,.66)*tube(lune)*(h1(floor(uT*11.)) < .03 ? .35 : 1.)*.85;
+  // La lampe de bureau et ce qu'elle éclaire.
+  vec2 pied = vec2(-.375,table), coude = vec2(-.425,1.525), tete = vec2(-.325,1.435);
+  float bras = min(ligne(u,pied,coude), ligne(u,coude,tete));
+  c += vec3(.45,.72,1.)*(smoothstep(.0042,.0012,bras)*.75+exp(-bras*90.)*.10);
+  float socle = ligne(u,pied+vec2(-.035,-.002),pied+vec2(.035,-.002));
+  c += vec3(.45,.72,1.)*smoothstep(.0055,.0015,socle)*.7;
+  vec2 axe = normalize(vec2(.55,1.)), v = u-tete;
+  float le = dot(v,axe), tr = abs(dot(v,vec2(axe.y,-axe.x)));
+  float abat = max(tr-(.012+le*.62), max(-le, le-.055));
+  c += vec3(.55,.80,1.)*smoothstep(.0045,.0,abs(abat))*.8;
+  float cone = smoothstep(.0,-.09,tr-(.030+le*.74))*smoothstep(.03,.09,le)*smoothstep(.40,.04,le)*step(u.y,table);
+  c += vec3(1.,.66,.30)*cone*.24;
+  float nappe = exp(-pow((u.x+.21)/.17,2.))*exp(-max(u.y-table,0.)*52.)*step(table,u.y);
+  c += vec3(1.,.64,.28)*nappe*.55;
+  // Le bord de la table, et la tasse, beaucoup trop près.
+  float bord = smoothstep(.0035,.0,abs(u.y-table))*smoothstep(.31,.30,u.x);
+  c += vec3(.35,.62,1.)*bord*.55;
+  c += vec3(.35,.62,1.)*smoothstep(.0035,.0,abs(u.x-.305))*step(table,u.y)*smoothstep(1.80,table,u.y)*.35;
+  vec2 t = u-vec2(.262,table-.034);
+  float tasse = boite(t, vec2(0.), vec2(.030-t.y*.10,.032));
+  float anse = max(abs(length(t-vec2(-.040,.002))-.016), t.x+.032);
+  c += vec3(.62,.86,1.)*(smoothstep(.0038,.0,abs(tasse))+smoothstep(.0038,.0,anse))*.7;
+  float vapeur = smoothstep(.006,.0,abs(t.x-.010*sin(t.y*46.+uT*1.6)))*smoothstep(-.115,-.05,t.y)*step(t.y,-.040);
+  return c+vec3(.6,.8,1.)*vapeur*.20;
+}` },
 };
 
 export const NOMS_DECORS = Object.keys(DECORS);

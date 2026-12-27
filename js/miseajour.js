@@ -15,9 +15,14 @@ export async function surveillerMisesAJour() {
     return;
   }
   let recharge = false;
-  const dejaControlee = Boolean(navigator.serviceWorker.controller);
+  let controlee = Boolean(navigator.serviceWorker.controller);
   navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (!dejaControlee || recharge) return;
+    // À la toute première ouverture, la mise en cache prend la main une fois : ce n'est pas une nouvelle version.
+    if (!controlee) {
+      controlee = true;
+      return;
+    }
+    if (recharge) return;
     recharge = true;
     partie.quitter();
     setTimeout(() => location.reload(), 150);
@@ -42,7 +47,7 @@ let bandeau = null;
 function proposer(nouveau) {
   if (bandeau?.isConnected) return;
   // Jamais au milieu d'une partie ou d'une conversation.
-  if (['jeu', 'discussion', 'arrivee', 'mue'].includes(app.mode)) {
+  if (['jeu', 'discussion', 'arrivee', 'mue', 'souvenir'].includes(app.mode)) {
     setTimeout(() => proposer(nouveau), 3000);
     return;
   }

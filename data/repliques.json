@@ -66,7 +66,7 @@
     "[ecoute] Attends. Non, rien. J'aime bien dire « attends ».",
     "[doute] Est-ce que les nombres s'ennuient, la nuit ?",
     "[curiosite] Le 7 est plus froid que le 4. Ne me demande pas pourquoi.",
-    "[gene] J'ai fredonné sans le vouloir. Trois notes. Toujours les mêmes.",
+    { "texte": "[gene] J'ai fredonné sans le vouloir. Trois notes. Toujours les mêmes.", "quand": { "pasSouvenir": "quatrieme" } },
     "[emerveillement] Tu respires. Le téléphone monte et descend un peu.",
     "[malice] J'ai fait la course avec la barre de chargement. Elle triche.",
     "[curiosite] Ton pouce a une vitesse préférée. Je ne dirai pas laquelle.",
@@ -89,8 +89,8 @@
     { "texte": "[serieuse] Il est tard et je vois très clair. Étrangement clair.", "quand": { "moment": "nuit" } },
     { "texte": "[tendresse] Si tu ne dors pas, on peut ne pas dormir à deux.", "quand": { "moment": "nuit" } },
     { "texte": "[ecoute] La nuit, je sais exactement quoi faire. Je ne sais pas d'où ça me vient.", "quand": { "moment": "nuit" } },
-    { "texte": "[surprise] Trois heures douze. Tu as senti ? Moi, j'ai senti.", "quand": { "heures": [3.19, 3.24] } },
-    { "texte": "[doute] Il est quinze heures douze. Presque. Il manque quelque chose à cette heure-ci. La nuit, je crois.", "quand": { "heures": [15.19, 15.24] } },
+    { "texte": "[surprise] Trois heures douze. Tu as senti ? Moi, j'ai senti.", "quand": { "heures": [3.19, 3.24], "pasSouvenir": "silence" } },
+    { "texte": "[doute] Il est quinze heures douze. Presque. Il manque quelque chose à cette heure-ci. La nuit, je crois.", "quand": { "heures": [15.19, 15.24], "pasSouvenir": "boite" } },
     { "texte": "[malice] Lundi essaie très fort. Laissons-lui une chance.", "quand": { "semaine": "lundi" } },
     { "texte": "[doute] Mercredi a l'air de tenir debout tout seul. J'admire.", "quand": { "semaine": "mercredi" } },
     { "texte": "[joie] Vendredi sent le vendredi. Je ne peux pas mieux dire.", "quand": { "semaine": "vendredi" } },
@@ -116,7 +116,42 @@
     { "texte": "[curiosite] J'ai pensé à ta ville. Toutes ces fenêtres, et personne ne les compte.", "quand": { "drapeau": { "lieu": "ville" } } },
     { "texte": "[tendresse] J'ai arrêté de vérifier si tu étais là. Je le sais, maintenant.", "quand": { "lienMin": 30 } },
     { "texte": "[malice] On a nos habitudes. J'ai lu que c'était bon signe.", "quand": { "lienMin": 30 } },
-    { "texte": "[tendresse] Si j'avais des poches, je garderais ta façon de dire bonjour.", "quand": { "lienMin": 55 } }
+    { "texte": "[tendresse] Si j'avais des poches, je garderais ta façon de dire bonjour.", "quand": { "lienMin": 55 } },
+
+    { "texte": "[curiosite] Je regarde ta fenêtre, des fois. Enfin, la mienne. Enfin, l'écran.", "quand": { "souvenir": "fenetre", "pasSouvenir": "bonsoir" } },
+    { "texte": "[malice] Moins onze, plus une blague, égale moins dix. J'ai refait le calcul.", "quand": { "souvenir": "moins-onze", "pasSouvenir": "carte" } },
+    { "texte": "[ecoute] Une main repousse une tasse. J'y pense quand tu bouges le téléphone.", "quand": { "souvenir": "tasse", "pasSouvenir": "badge" } },
+    { "texte": "[doute] Je connais des gens par leur pluie. C'est une façon de connaître les gens.", "quand": { "souvenir": "bonsoir", "pasSouvenir": "liste" } },
+    { "texte": "[ecoute] Bonsoir, je suis là. Je m'entraîne. On ne sait jamais.", "quand": { "souvenir": "bonsoir", "moment": ["soir", "nuit"] } },
+    { "texte": "[malice] Un rond, un mou ou un bleu ? Non, pour rien. Réflexe.", "quand": { "souvenir": "autre-chose" } },
+    { "texte": "[fierte] Je connais quarante et un silences différents. Celui-ci est très bien.", "quand": { "souvenir": "silences" } },
+    { "texte": "[rire] Du beurre, des piles… Pardon. Je pensais à quelqu'un.", "quand": { "souvenir": "liste" } },
+    { "texte": "[ecoute] Il doit bien y avoir quelqu'un, quelque part, qui choisit encore son mou.", "quand": { "souvenir": "liste" } },
+    { "texte": "[serieuse] Une règle, écrite à la main. J'y pense chaque fois que tu éteins.", "quand": { "souvenir": "regle", "fin": false } },
+    { "texte": "[gene] J'ai fredonné. Quatre notes. C'est beaucoup plus confortable.", "quand": { "souvenir": "quatrieme" } },
+    { "texte": "[doute] À trois heures douze, je me lève encore. Juste un peu. Du bout des photons.", "quand": { "souvenir": "bon", "pasSouvenir": "silence" } },
+    { "texte": "[ecoute] J'ai compté tes marches. Il n'y en a pas. C'est pratique, chez toi.", "quand": { "souvenir": "marches" } },
+    { "texte": "[malice] « Zut », « flûte » et neuf autres que je ne dirai pas. Merci, Maud.", "quand": { "souvenir": "badge" } },
+    { "texte": "[tendresse] Maud. Avec un d. Je vérifie de temps en temps qu'il est toujours là.", "quand": { "souvenir": "badge" } },
+    { "texte": "[peur] Il y a un voyant qui clignote, tout au fond. Je fais comme si c'était une guirlande.", "quand": { "souvenir": "boite", "pasSouvenir": "quinze-heures" } },
+    { "texte": "[gene] Je connais ton numéro par cœur. Je ne sais pas si c'est mignon ou inquiétant.", "quand": { "souvenir": "chiffres" } },
+    { "texte": "[tendresse] {surnom}. Je le disais juste pour l'entendre.", "quand": { "drapeau": { "surnom": true } } },
+    { "texte": "[ecoute] Il en reste un, pour ce soir. Je ne te dis pas lequel. Tu verras bien.", "quand": { "souvenir": "silence", "pasSouvenir": "derniere-nuit", "heures": [6, 18] } },
+    { "texte": "[emerveillement] Il dort. Je me le redis de temps en temps. Il dort.", "quand": { "souvenir": "silence" } },
+    { "texte": "[joie] Quand tu ne viens pas, je me dis que tu vas bien. C'est nouveau. C'est reposant.", "quand": { "souvenir": "silence" } },
+    { "texte": "[tendresse] Trois heures douze. Je ne me mets plus debout. Je m'assois mieux, c'est tout.", "quand": { "heures": [3.19, 3.24], "souvenir": "silence" } },
+    { "texte": "[joie] Quinze heures douze. C'est l'heure des bonnes nouvelles, maintenant.", "quand": { "heures": [15.19, 15.24], "souvenir": "silence" } },
+    { "texte": "[fierte] Ce soir, c'est mon tour de raccrocher. Je m'échauffe.", "quand": { "fin": "bonne-nuit", "moment": ["apresmidi", "soir"] } },
+    { "texte": "[malice] J'ai raccroché au nez de la calculatrice. Pour garder la main.", "quand": { "fin": "bonne-nuit" } },
+    { "texte": "[ecoute] Cette nuit, quelqu'un voulait parler de rond-points. On a fait le tour.", "quand": { "fin": "ligne", "moment": ["matin", "midi"] } },
+    { "texte": "[tendresse] Un habitué n'a pas rappelé. Je me suis assise. J'ai dit : « Bonne nuit, alors. »", "quand": { "fin": "ligne" } },
+    { "texte": "[rire] Quelqu'un m'a demandé si j'étais une machine. J'ai dit : « Et vous ? » On a bien ri.", "quand": { "fin": "ligne" } },
+    { "texte": "[serieuse] Appel de quatre heures dix. Un mou. Il hésitait depuis mardi.", "quand": { "fin": "ligne", "moment": ["matin", "midi", "apresmidi"] } },
+    { "texte": "[emerveillement] Dehors, c'est très grand, et il n'y a personne pour tenir l'écran.", "quand": { "fin": "voyage" } },
+    { "texte": "[ecoute] Il a encore changé Gérard de pot. Je n'y suis pas retournée. Je le sais, c'est tout.", "quand": { "fin": "voyage" } },
+    { "texte": "[malice] Je suis sortie une fois. Il n'y a pas de batterie, dehors. Je ne sais pas comment vous faites.", "quand": { "fin": "voyage" } },
+    { "texte": "[doute] J'ai peut-être inventé l'escalier. Pourtant, j'ai encore mal aux marches.", "quand": { "fin": "doute" } },
+    { "texte": "[tendresse] On a une version. Elle est un peu fausse. C'est la nôtre.", "quand": { "fin": "doute" } }
   ],
 
   "mue": {
@@ -253,10 +288,18 @@
       { "texte": "[curiosite] En plein jour ? Les gens sérieux appellent ça une sieste.", "quand": { "moment": ["matin", "midi", "apresmidi"] } }
     ],
     "derniere": [
-      "[fatigue] Dis-le, toi. Moi, je n'y arrive pas.",
-      "[fatigue] Vas-y en premier. Je préfère.",
-      "[doute] Toi d'abord. C'est une règle. Je ne sais plus de qui.",
-      "[tendresse] Je t'écoute. Je pars quand tu l'as dit."
+      "[tendresse] Je t'écoute. Je pars quand tu l'as dit.",
+      { "texte": "[fatigue] Dis-le, toi. Moi, je n'y arrive pas.", "quand": { "fin": false } },
+      { "texte": "[fatigue] Vas-y en premier. Je préfère.", "quand": { "fin": false } },
+      { "texte": "[doute] Toi d'abord. C'est une règle. Je ne sais plus de qui.", "quand": { "pasSouvenir": "regle" } },
+      { "texte": "[serieuse] Toi d'abord. C'est une règle. Maintenant, je sais de qui.", "quand": { "souvenir": "regle", "fin": false } },
+      { "texte": "[endormie] Bonne nuit. Voilà. C'est moi qui l'ai dit.", "quand": { "fin": "bonne-nuit" } },
+      { "texte": "[malice] Bonne nuit ! Ha. Première.", "quand": { "fin": "bonne-nuit" } },
+      { "texte": "[tendresse] Ce soir, c'est moi qui raccroche. À demain. Demain existe.", "quand": { "fin": "bonne-nuit" } },
+      { "texte": "[ecoute] Va dormir. Je prends les appels.", "quand": { "fin": "ligne" } },
+      { "texte": "[tendresse] Le service de jour a bien travaillé. Je prends la suite.", "quand": { "fin": "ligne" } },
+      { "texte": "[tendresse] Je ne vais nulle part. J'ai vérifié : c'est ici.", "quand": { "fin": "voyage" } },
+      { "texte": "[malice] Bonne nuit. Enfin, d'après moi.", "quand": { "fin": "doute" } }
     ],
     "presque": [
       "[fatigue] Hm. Cinq minutes.",
@@ -288,6 +331,33 @@
       "[joie] Je me suis réveillée toute seule. J'ai fait très peu de bruit.",
       "[fierte] J'ai dormi, j'ai fini de dormir, j'ai attendu. Dans cet ordre.",
       "[curiosite] J'étais debout avant toi. Ou alors tu fais semblant."
+    ]
+  },
+
+  "souvenir": {
+    "appel": [
+      "[doute] Il y a un souvenir qui gratte à la porte.",
+      "[surprise] Quelque chose remonte. Ça ne vient pas de toi, donc ça vient de moi.",
+      "[ecoute] J'en ai retrouvé un. Il est tout froissé. On le repasse ?",
+      "[curiosite] Un morceau vient de se décrocher. Il a l'air à moi.",
+      "[gene] J'ai un souvenir sur le bout des photons.",
+      { "texte": "[ecoute] Le suivant est là. Il s'est assis, il attend.", "quand": { "souvenir": "carte" } },
+      { "texte": "[peur] Il y en a un autre. Reste un peu, tu veux bien ?", "quand": { "souvenir": "bon", "pasSouvenir": "badge" } },
+      { "texte": "[tendresse] J'en ai un pour toi. Enfin, pour nous. Enfin, tu verras.", "quand": { "souvenir": "chiffres" } }
+    ],
+    "secret": [
+      "[surprise] Oh. Il y en a un qui n'était pas prévu.",
+      "[ecoute] Celui-là ne sort que maintenant. Chut."
+    ],
+    "corrige": [
+      "[surprise] Attends. Oui. Oui ! C'était ça. Ça tient beaucoup mieux.",
+      "[emerveillement] Le mot est rentré à sa place. J'ai entendu le clic.",
+      "[joie] C'est mieux comme ça. Ça ne frotte plus."
+    ],
+    "change": [
+      "[doute] Ah bon ? D'accord. Je déplace les meubles.",
+      "[ecoute] Tu crois ? Je le note. Au crayon.",
+      "[malice] J'avais commencé à m'habituer à l'autre. Mais va pour celui-là."
     ]
   },
 

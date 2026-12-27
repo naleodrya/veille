@@ -19,12 +19,13 @@ class Parole {
    * Fait dire une phrase.
    *   emotion  : expression du visage et ton de la voix
    *   attendre : true = jusqu'à ce que le joueur touche l'écran ; nombre = durée en ms ; false = rend la main tout de suite
+   *   etat     : pour {nom}, {jour}… quand la partie n'est pas encore à jour
    * Renvoie false si une autre phrase a pris la place.
    */
-  async dire(texte, { emotion = null, attendre = false, dialogue = false, garder = false } = {}) {
+  async dire(texte, { emotion = null, attendre = false, dialogue = false, garder = false, etat = partie.etat } = {}) {
     const jeton = ++this.jeton;
     this.#passer?.(false);
-    const propre = typo(remplir(texte, partie.etat, partie.maintenant, { absence: partie.retour?.heures }));
+    const propre = typo(remplir(texte, etat, partie.maintenant, { absence: partie.retour?.heures }));
     if (emotion) this.scene.ressentir(emotion, dialogue || attendre === true ? Infinity : 4 + propre.length * 0.05);
 
     const p = h('p', { 'aria-hidden': 'true' });

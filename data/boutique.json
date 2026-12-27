@@ -156,6 +156,7 @@
     { "id": "serre", "nom": "Serre de minuit", "texte": "Les plantes poussent quand personne ne regarde.", "prix": 300, "niveau": 6 },
     { "id": "observatoire", "nom": "Observatoire", "texte": "Pour regarder loin sans bouger.", "prix": 340, "niveau": 8 },
     { "id": "archives", "nom": "Les archives", "texte": "Tout est classé. Personne ne sait comment.", "prix": 380, "niveau": 10 },
-    { "id": "aurores", "nom": "Grand Nord", "texte": "Elle a mis un pull. Il est imaginaire.", "prix": 420, "niveau": 12 }
+    { "id": "aurores", "nom": "Grand Nord", "texte": "Elle a mis un pull. Il est imaginaire.", "prix": 420, "niveau": 12 },
+    { "id": "piece-de-nuit", "nom": "La pièce de nuit", "texte": "Une lampe, un bureau, de la pluie. Elle connaît par cœur.", "prix": 312, "secret": true }
   ]
 }

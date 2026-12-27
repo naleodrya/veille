@@ -13,6 +13,7 @@ Créature virtuelle en PWA, pour iPhone (cible : 402×874, iOS 27). Aucun outil 
 - `core/` ne connaît ni l'écran, ni l'horloge : l'heure est toujours un paramètre, le hasard vient d'une graine rangée dans l'état.
 - Textes, objets et histoire vivent dans `data/`. Un nouveau type de contenu se déclare aussi dans `outils/verifier.mjs`.
 - Un mini-jeu (`js/jeux/`) ne touche ni à la page ni à la sauvegarde : il passe par `ctx`. Les robots de `outils/robots.mjs` y jouent pendant les tests.
+- Une scène de l'histoire (`js/souvenirs.js`, `js/fins.js`) ne garde rien avant sa fin : la quitter en route ne perd rien. `core/histoire.js` décide quel souvenir remonte.
 - Univers et visuels originaux : aucun nom, son ou image empruntés.
 - Dépôt public : aucune information personnelle.
 
@@ -41,4 +42,5 @@ npm run essai        http://localhost:5173 ; DOSSIER=site npm run essai pour tes
 1. Version jouable : créature, soins, temps, sauvegarde, discussions. **Faite (0.1).**
 2. Mini-jeux, monnaie, boutique, apparences, décors, niveaux, succès, objectifs du jour. **Faite (0.2).**
 3. Évolutions, 10 formes. **Faites (0.3).**
-4. Histoire (5 chapitres, environ 30 souvenirs, 6 grands choix, plusieurs fins), finitions.
+4. Histoire : 5 chapitres, 30 souvenirs et 3 cachés, 6 grands choix, 4 fins. **Faite (0.4).**
+5. Finitions : plus de discussions, équilibrage, retours d'essai sur le vrai iPhone.

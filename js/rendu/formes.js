@@ -28,7 +28,7 @@ export function attributs() {
   return g;
 }
 
-function construire(graine, { coque, noyau, anneau, halo }) {
+export function construire(graine, { coque, noyau, anneau, halo }) {
   const h = alea(graine);
   const p = new Float32Array(TOTAL * 3);
   let i = 0;
@@ -641,8 +641,9 @@ function tapir() {
  *   incline : 1 = l'anneau garde son axe penché ; 0 = il reste droit
  *   roule   : tourne dans le plan de l'écran
  *   flux    : direction et force de l'ondulation des parties qui flottent
+ *   net     : 1 = un objet dessiné, sans visage ni frémissement ; chaud : sa lueur est chaude
  */
-const NORMALE = { tourne: [1, 1, 1, 1], balance: 0, bascule: 0, incline: 1, roule: 0, flux: [0, -1, 0, 0], petale: 1 };
+const NORMALE = { tourne: [1, 1, 1, 1], balance: 0, bascule: 0, incline: 1, roule: 0, flux: [0, -1, 0, 0], petale: 1, net: 0, chaud: 0 };
 const allure = (plus) => ({ ...NORMALE, ...plus });
 
 export const ALLURES = {
@@ -656,7 +657,13 @@ export const ALLURES = {
   eclipse: allure({ tourne: [0, 0, 0, 0], incline: 0, roule: 0.055, petale: 0 }),
   tapir: allure({ tourne: [0, 1, 0, 1], balance: 0.09, incline: 0, petale: 0 }),
 };
-export const allureDe = (nom) => ALLURES[nom] ?? NORMALE;
+/** Les objets de ses souvenirs s'ajoutent ici (voir objets.js) : { points, allure }. */
+const inscrites = new Map();
+export const allureDe = (nom) => {
+  const i = inscrites.get(nom);
+  if (i) return (i.lue ??= allure(i.allure()));
+  return ALLURES[nom] ?? NORMALE;
+};
 
 const GENERATEURS = {
   etincelle, cocon, cristal, graine,
@@ -666,6 +673,13 @@ export const NOMS_FORMES = Object.keys(GENERATEURS);
 const pretes = new Map();
 
 export function forme(nom) {
-  if (!pretes.has(nom)) pretes.set(nom, (GENERATEURS[nom] ?? etincelle)());
+  if (!pretes.has(nom)) pretes.set(nom, (inscrites.get(nom)?.points ?? GENERATEURS[nom] ?? etincelle)());
   return pretes.get(nom);
 }
+
+/** Ajoute une forme : une fonction qui place les points, une autre qui donne son allure. */
+export function inscrireForme(nom, points, allureVoulue) {
+  inscrites.set(nom, { points, allure: allureVoulue });
+  pretes.delete(nom);
+}
+export const formeTapir = tapir;

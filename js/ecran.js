@@ -134,6 +134,7 @@ function placeSaisie(R) {
 
 /** Calcule la place de chaque chose pour une vue. Tout découle de la taille réelle de l'écran. */
 export function disposer(scene, vue, net = false) {
+  mesures.vue = vue;
   const { l, h: hauteur, haut, bas } = mesures;
   const utile = hauteur - haut - bas;
   const R = Math.min(l * 0.204, utile * 0.1055, 118);
@@ -156,12 +157,16 @@ export function disposer(scene, vue, net = false) {
   const rb = Math.min(R * 0.92, utile * 0.092);
   vues.boutique = { cy: haut + 44 + rb * 1.95, R: rb, solForce: 0.7, parole: haut + 44 + rb * 1.95 + rb * 1.5 + 8, comptoir: Math.round(haut + 44 + rb * 1.95 + rb * 1.5 + 88) };
   vues.boutique.sol = vues.boutique.cy + rb * 1.75;
+  // Souvenir : l'objet en haut, son texte dessous.
+  const rs = Math.min(l * 0.215, utile * 0.106, 124);
+  vues.souvenir = { cy: haut + 20 + rs * 1.36, R: rs, solForce: 0.06, texte: Math.round(haut + 20 + rs * 2.72 + 8) };
   const v = vues[vue] ?? vues.refuge;
   v.sol ??= solSous(v.cy, v.R * 1.9 + 92);
   v.parole ??= vue === 'discussion' || vue === 'arrivee' ? v.cy + v.R * 1.5 + 34 : v.cy + v.R * 1.9 + 60;
   scene.placer({ cx, cy: v.cy, R: v.R, sol: v.sol, solForce: v.solForce }, net);
   document.documentElement.style.setProperty('--parole-haut', `${Math.round(v.parole)}px`);
   document.documentElement.style.setProperty('--sol', `${Math.round(v.sol)}px`);
+  if (v.texte) document.documentElement.style.setProperty('--memoire-haut', `${v.texte}px`);
 
   if (vue === 'refuge' || vue === 'choix') {
     const r = anneau + 23;

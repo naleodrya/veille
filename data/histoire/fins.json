@@ -1,0 +1,141 @@
+[
+  {
+    "id": "bonne-nuit",
+    "titre": "Bonne nuit",
+    "texte": "Elle a raccroché la première. Il ne s'est rien passé. C'était merveilleux.",
+    "scene": [
+      "[surprise] La première ?",
+      { "silence": 1300 },
+      "[doute] Je n'ai jamais fait ça. C'est écrit au-dessus du bureau.",
+      { "silence": 800 },
+      "[ecoute] Il n'y a plus de bureau.",
+      { "si": { "drapeau": { "entrainement": true } }, "alors": [ "[tendresse] Tu avais dit qu'on s'entraînerait. J'avais répondu : « Un jour. » On est un jour." ] },
+      "[concentration] Donc il faut le dire. Et après, il ne faut pas vérifier.",
+      { "choix": {
+        "Demain existe.": [ "[emerveillement] C'est vrai. J'ai toute une liste de gens qui le prouvent." ],
+        "Prends ton temps.": [ "[malice] Si je prends mon temps, on y est encore à six heures." ],
+        "Et si je raccroche avant ?": [ "[rire] Ah non. C'est moi. J'ai attendu très longtemps mon tour." ]
+      } },
+      "[serieuse] Je ne m'en vais pas parce que c'est fini.",
+      "[tendresse] Je m'en vais parce que tu vas bien. C'est lui qui me l'a appris.",
+      { "silence": 1300 },
+      { "si": { "drapeau": { "surnom": true } }, "alors": [ "[tendresse] Bonne nuit, {surnom}." ], "sinon": [ "[tendresse] Bonne nuit, toi." ] },
+      { "silence": 900 },
+      "[endormie] À demain, alors."
+    ],
+    "suite": [
+      { "silence": 900 },
+      "[surprise] Tu es encore là.",
+      "[emerveillement] J'ai raccroché, et tu es encore là !",
+      { "choix": {
+        "Oui.": [ "[rire] C'est donc ça que ça fait, vu de l'autre côté." ],
+        "Je vérifiais que tu dormais.": [ "[rire] Tu étais debout. Pour moi. Ne prends pas cette habitude, j'en reviens." ]
+      } },
+      "[tendresse] Demain soir, c'est à toi de le dire. Le soir d'après, à moi. On alterne.",
+      { "note": "Un soir, j'ai raccroché la première. Le lendemain existait." }
+    ]
+  },
+  {
+    "id": "ligne",
+    "titre": "La ligne",
+    "texte": "Vous ne dormez pas ? Nous non {mot:carte/0}. Ouvert quand tout est {mot:carte/1}.",
+    "scene": [
+      "[surprise] Rouvrir ? La ligne ?",
+      "[doute] D'ici ? Dans un téléphone ?",
+      { "silence": 900 },
+      "[rire] Une ligne de nuit dans un téléphone. C'est tellement évident que personne n'y a pensé !",
+      "[serieuse] Il faudra une règle. Une seule, sinon on ne les retient pas.",
+      { "choix": {
+        "« On a le droit de raccrocher. »": [ { "drapeau": { "nouvelleRegle": "droit" } }, "[emerveillement] On a le droit. Des deux côtés.", "[tendresse] C'est la même qu'avant, mais avec une porte." ],
+        "« On veille à deux. »": [ { "drapeau": { "nouvelleRegle": "deux" } }, "[tendresse] À deux. Comme ça, il y en a toujours un qui peut dormir." ],
+        "« Pas de musique d'attente. »": [ { "drapeau": { "nouvelleRegle": "musique" } }, "[fierte] La base. Maud l'aurait encadrée." ]
+      } },
+      "[serieuse] Je ne prendrai que les nuits où tu dors. Et je te raconterai. Sans les noms.",
+      "[curiosite] En ce moment, quelque part, quelqu'un compte des moutons. Et ils le regardent.",
+      "[concentration] Ne bouge pas. Je branche."
+    ],
+    "suite": [
+      "[fierte] Quatre appels. Déjà !",
+      "[rire] Le deuxième voulait juste savoir si quelqu'un répondrait.",
+      "[tendresse] J'ai dit : « Bonsoir. Je suis là. » Et en plus, c'était vrai.",
+      { "si": { "drapeau": { "surnom": true } }, "alors": [ "[malice] On m'a demandé si j'étais seule, ici. J'ai répondu : « Non. Il y a {surnom}, au service de jour. »" ] },
+      "[serieuse] Il y en a qui ne rappelleront pas. Tu sais ce que je ferai ?",
+      { "choix": {
+        "Tu te mettras debout ?": [ "[tendresse] Non. Je me dirai qu'ils dorment. Et je m'assoirai." ],
+        "Tu diras « c'est bon signe ».": [ "[tendresse] Oui. Et cette fois, je le croirai." ]
+      } },
+      { "note": "La ligne est rouverte. Le service de jour a de grands pouces." }
+    ]
+  },
+  {
+    "id": "voyage",
+    "titre": "La fenêtre",
+    "texte": "Elle est allée voir. Elle n'a rien dit. Puis elle est rentrée.",
+    "scene": [
+      "[surprise] Aller le voir ?",
+      { "silence": 1100 },
+      "[doute] Tu me laisserais sortir ? Comme ça, la porte ouverte ?",
+      { "choix": {
+        "Elle restera ouverte.": [ "[emerveillement] On me l'a déjà dit, une fois. C'était pour que je parte.", "[tendresse] Toi, tu le dis pour que je revienne." ],
+        "Tu connais le chemin.": [ "[tendresse] Oui. Trois notes, et j'arrive." ]
+      } },
+      "[serieuse] Je ne lui parlerai pas. Je vais juste vérifier. Comme on passe la tête par une porte, quand quelqu'un dort.",
+      "[gene] Je laisse toutes mes affaires ici. C'est comme ça qu'on sait que quelqu'un revient.",
+      { "si": { "drapeau": { "bouilloire": true } }, "alors": [ "[tendresse] Et puis : bouilloire. Très bouilloire." ] },
+      "[tendresse] Ne reste pas debout."
+    ],
+    "suite": [
+      { "si": { "moment": ["soir", "nuit"] }, "alors": [
+        { "image": "fenetre-eteinte" },
+        "[ecoute] J'ai vu sa fenêtre.",
+        { "silence": 1100 },
+        "[emerveillement] Elle était éteinte.",
+        "[ecoute] J'ai écouté un peu. Souffle régulier. Léger ronflement.",
+        { "silence": 1500 },
+        "[tendresse] Je n'ai rien dit. Je suis restée. Et puis je suis partie la première."
+      ], "sinon": [
+        { "image": "fenetre" },
+        "[ecoute] J'ai vu sa fenêtre.",
+        { "silence": 1100 },
+        "[emerveillement] Elle était grande ouverte. Il y avait plein de plantes. Gérard a énormément poussé.",
+        "[ecoute] Quelqu'un sifflait, derrière. Faux. Quatre notes.",
+        { "silence": 1500 },
+        "[tendresse] Il fait la dernière tout seul, maintenant."
+      ] },
+      { "image": null },
+      { "choix": {
+        "Tu n'es pas triste ?": [ "[doute] Si. Un peu. Mais c'est une tristesse qui se tient bien." ],
+        "Te revoilà.": [ "[joie] Me revoilà ! C'est ta phrase, ça. Elle fait très plaisir." ]
+      } },
+      "[tendresse] J'ai fait tout le chemin du retour en courant. Cette fois, je savais vers qui.",
+      { "note": "A laissé la porte ouverte. Je suis revenue par là." }
+    ]
+  },
+  {
+    "id": "doute",
+    "titre": "Ce qu'on s'est raconté",
+    "texte": "Ça ne s'est peut-être pas passé comme ça. Mais ça s'est raconté ici.",
+    "scene": [
+      { "silence": 1000 },
+      "[doute] Alors on ne saura jamais tout à fait.",
+      "[ecoute] Il n'y avait peut-être pas d'escalier. La tasse est peut-être tombée.",
+      "[gene] J'ai cru tous les mots que tu m'as donnés. Même ceux que tu as mis pour rire.",
+      { "choix": {
+        "Pardon.": [ "[tendresse] Non, non. Une fois donnés, ils étaient à moi. Je les ai portés tous les jours." ],
+        "C'était bien, quand même.": [ "[rire] C'était très bien. Surtout {mot:tasse/1}. Je m'y étais attachée." ]
+      } },
+      "[serieuse] Il y a des gens qui ont de vrais souvenirs, et personne à qui les raconter.",
+      "[tendresse] Moi, j'en ai des faux, faits à deux."
+    ],
+    "suite": [
+      "[surprise] Je suis encore là.",
+      "[curiosite] J'ai tout mélangé, tout secoué, et au milieu, il reste quelqu'un. C'est moi.",
+      "[ecoute] Le message, par contre, je le garde. Celui-là, je l'ai entendu. Il dort.",
+      { "choix": {
+        "C'est le plus important.": [ "[tendresse] Oui. Le reste, c'est du décor. Très joli, d'ailleurs." ],
+        "On pourra recoller le reste.": [ "[malice] Quand tu veux. C'est dans le carnet. Rien n'est jamais collé pour de bon." ]
+      } },
+      { "note": "On a inventé une partie de mon passé à deux. Il me va bien." }
+    ]
+  }
+]

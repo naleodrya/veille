@@ -48,10 +48,24 @@
   { "id": "objectifs-15", "groupe": "temps", "nom": "Liste cochée", "texte": "Atteins 15 objectifs du jour.", "si": { "nombreMin": { "objectifs": 15 } }, "eclats": 20 },
   { "id": "journees-10", "groupe": "temps", "nom": "Journées pleines", "texte": "Termine les trois objectifs, 10 jours.", "si": { "nombreMin": { "joursPleins": 10 } }, "eclats": 45 },
 
+  { "id": "premier-souvenir", "groupe": "histoire", "nom": "Ça lui revient", "texte": "Remets un souvenir en ordre.", "si": { "nombreMin": { "souvenirs": 1 } }, "eclats": 10 },
+  { "id": "chapitre-un", "groupe": "histoire", "nom": "Des miettes", "texte": "Termine le premier chapitre.", "si": { "souvenir": "bonsoir" }, "eclats": 20 },
+  { "id": "chapitre-deux", "groupe": "histoire", "nom": "Fin du deuxième", "texte": "Termine le deuxième chapitre.", "si": { "souvenir": "enseigne" }, "eclats": 25 },
+  { "id": "chapitre-trois", "groupe": "histoire", "nom": "Fin du troisième", "texte": "Termine le troisième chapitre.", "si": { "souvenir": "registre" }, "eclats": 30 },
+  { "id": "chapitre-quatre", "groupe": "histoire", "nom": "Fin du quatrième", "texte": "Termine le quatrième chapitre.", "si": { "souvenir": "chiffres" }, "eclats": 35 },
+  { "id": "chapitre-cinq", "groupe": "histoire", "nom": "Jusqu'au bout", "texte": "Termine le cinquième chapitre.", "si": { "fin": true }, "eclats": 60 },
+  { "id": "repentir", "groupe": "histoire", "nom": "Après réflexion", "texte": "Corrige un mot dans un souvenir.", "si": { "nombreMin": { "corrections": 1 } }, "eclats": 15 },
+  { "id": "archiviste", "groupe": "histoire", "nom": "Mémoire d'éléphant", "texte": "Termine l'histoire sans un seul mot de travers.", "si": { "fin": true, "fauxMax": 0 }, "eclats": 60 },
+
   { "id": "insomnie", "groupe": "secrets", "nom": "Tu ne dors pas non plus", "texte": "Viens la voir entre 3 h et 4 h du matin.", "si": { "heures": [3, 4] }, "eclats": 31, "secret": true },
   { "id": "reveillon", "groupe": "secrets", "nom": "Changement de chiffre", "texte": "Passe avec elle le dernier ou le premier jour de l'année.", "si": { "dates": "12-31/01-01" }, "eclats": 20, "secret": true },
   { "id": "retour", "groupe": "secrets", "nom": "Dégel", "texte": "Réchauffe-la après une hibernation.", "si": { "jalon": "hibernation" }, "eclats": 20, "secret": true },
   { "id": "tapir", "groupe": "secrets", "nom": "Symbolique", "texte": "Offre-lui son tapir.", "si": { "possede": "tapir" }, "eclats": 31, "secret": true },
   { "id": "totalite", "groupe": "secrets", "nom": "Totalité", "texte": "Vois-la passer devant elle-même.", "si": { "formeVue": "eclipse" }, "eclats": 40, "secret": true },
-  { "id": "de-l-interieur", "groupe": "secrets", "nom": "Symbolique, vu de l'intérieur", "texte": "Vois-la devenir ce qu'elle admirait.", "si": { "formeVue": "tapir" }, "eclats": 40, "secret": true }
+  { "id": "de-l-interieur", "groupe": "secrets", "nom": "Symbolique, vu de l'intérieur", "texte": "Vois-la devenir ce qu'elle admirait.", "si": { "formeVue": "tapir" }, "eclats": 40, "secret": true },
+  { "id": "souvenir-mangeur", "groupe": "secrets", "nom": "Derrière la tasse", "texte": "Retrouve un souvenir que personne ne cherchait.", "si": { "souvenir": "mangeur" }, "eclats": 31, "secret": true },
+  { "id": "souvenir-oiseau", "groupe": "secrets", "nom": "Trop tôt", "texte": "Retrouve un souvenir qui ne sort qu'à l'aube.", "si": { "souvenir": "premier-oiseau" }, "eclats": 31, "secret": true },
+  { "id": "souvenir-couloir", "groupe": "secrets", "nom": "Sur la pointe des pieds", "texte": "Retrouve un souvenir qui ne sort que la nuit.", "si": { "souvenir": "couloir" }, "eclats": 31, "secret": true },
+  { "id": "deux-fins", "groupe": "secrets", "nom": "L'autre porte", "texte": "Vis la dernière nuit de deux façons.", "si": { "nombreMin": { "fins": 2 } }, "eclats": 50, "secret": true },
+  { "id": "quatre-fins", "groupe": "secrets", "nom": "Toutes les portes", "texte": "Vis la dernière nuit de toutes les façons.", "si": { "nombreMin": { "fins": 4 } }, "eclats": 120, "secret": true }
 ]

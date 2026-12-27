@@ -15,6 +15,8 @@ import { entrerRefuge, rafraichir } from './refuge.js';
 import { jouer } from './jeux/moteur.js';
 import { verifierProgres } from './progres.js';
 import { jouerMue } from './mue.js';
+import { vivreSouvenir } from './souvenirs.js';
+import { jouerFin } from './fins.js';
 
 let temoin = null;
 
@@ -47,6 +49,7 @@ export async function ouvrirAtelier() {
       `humeur         ${V.humeur(e)}   besoin ${V.besoin(e) ?? 'aucun'}`,
       `jour           ${V.jourDepuisArrivee(e, partie.maintenant)}   visites ${e.jours.visites}   lien du jour ${e.jour.lien.toFixed(2)}`,
       `discussions    ${Object.keys(e.discussions).length} vues sur ${donnees.discussions.length}   aujourd'hui ${e.jour.discussions}`,
+      `souvenirs      ${Object.keys(e.histoire.souvenirs).length} sur ${donnees.souvenirs.length}   mots de travers ${V.totalFaux(e)}   fin ${e.histoire.fin ?? 'aucune'}`,
       `niveau ${V.niveau(e).niveau}   éclats ${e.eclats}   xp ${e.xp}   penchants ${Object.entries(e.penchants).map(([k, v]) => `${k} ${v}`).join(', ')}`,
       `images/s       ${Math.round(app.scene.mesures.ips)}   finesse ${app.scene.qualite.toFixed(2)}`,
     ].join('\n');
@@ -161,6 +164,28 @@ export async function ouvrirAtelier() {
         jouerMue(f);
       })),
       puce('Oublier les formes', () => { partie.modifier((e) => { e.formes = V.creerEtat({ maintenant: e.creeLe }).formes; e.formes.vues.etincelle = e.creeLe; }); habiller(); maj(); })),
+    h('div.surtitre', {}, 'Souvenirs (ça dévoile l’histoire)'),
+    h('div.rangee', {},
+      ...donnees.souvenirs.map((s) => puce(`${partie.etat.histoire.souvenirs[s.id] ? '✓ ' : ''}${s.id}`, () => {
+        app.feuille.fermer();
+        vivreSouvenir(s);
+      })),
+      puce('Remplir jusqu’à la dernière nuit', () => {
+        for (const s of donnees.souvenirs) {
+          if (!s.secret && !s.derniere && !partie.etat.histoire.souvenirs[s.id]) partie.agir((e, t) => V.restaurer(e, t, s, (s.trous ?? []).map((x) => V.motJuste(x, e.drapeaux) ?? x.mots[0])));
+        }
+        rafraichir();
+        maj();
+      }),
+      puce('Oublier l’histoire', () => {
+        partie.modifier((e) => {
+          e.histoire = V.creerEtat({ maintenant: e.creeLe }).histoire;
+          delete e.drapeaux.fin;
+        });
+        rafraichir();
+        maj();
+      })),
+    h('div.rangee', {}, donnees.fins.map((f) => puce(`Fin : ${f.id}`, () => { app.feuille.fermer(); jouerFin(f.id); }))),
     h('div.surtitre', {}, 'Mini-jeux'),
     h('div.rangee', {}, donnees.jeux.map((j) => puce(j.nom, () => { app.feuille.fermer(); jouer(j); }))),
     h('div.surtitre', {}, 'Émotions'),

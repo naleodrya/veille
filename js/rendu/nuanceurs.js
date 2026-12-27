@@ -54,7 +54,7 @@ layout(location=0) in vec3 aA;
 layout(location=1) in vec3 aB;
 layout(location=2) in vec4 aG;
 uniform vec2 uTaille, uCentre;
-uniform float uR, uDpr, uT, uMorph, uEchelle, uPique, uAffaisse, uGlitch, uLum, uDisp, uPetale, uTremble, uVoix, uDessin, uBascule, uRoule;
+uniform float uR, uDpr, uT, uMorph, uEchelle, uPique, uAffaisse, uGlitch, uLum, uDisp, uPetale, uTremble, uVoix, uDessin, uBascule, uRoule, uNet, uChaud;
 uniform vec4 uAngles, uFlux;
 uniform mat3 uRot, uIncline;
 uniform vec4 uDoigt;
@@ -87,17 +87,17 @@ void main(){
   vec3 d = normalize(p + 1e-4);
   vec3 n = bruit(d*1.7 + vec3(0., uT*.24, 7.));
   if (coque) {
-    p += d*n.x*.075 + n.zxy*.035;
+    p += (d*n.x*.075 + n.zxy*.035)*(1.-uNet);
     vec3 s = bruit(d*3.6 + uT*vec3(.9,1.3,.7));
     p += d*pow(max(s.y, 0.), 1.6)*uPique*1.25;
     float az = atan(d.x, d.z);
     p += d*uPetale*pow(.5+.5*sin(az*5. + d.y*2.2 + uT*.5), 3.)*(1.-.6*abs(d.y));
   } else if (noyau) {
-    p += bruit(aG.xyz*9. + uT*.5)*.12;
+    p += bruit(aG.xyz*9. + uT*.5)*.12*(1.-uNet*.93);
   } else if (anneau) {
     p = uIncline*p;
   } else {
-    p += bruit(aG.xyz*13. + uT*.12)*.28;
+    p += bruit(aG.xyz*13. + uT*.12)*.28*(1.-uNet*.7);
   }
 
   // Fatigue : le bas s'alourdit, un peu de lumière goutte.
@@ -160,9 +160,12 @@ void main(){
   col = mix(col, uC3, smoothstep(.12, .75, n.z)*.7);
   float taille, i;
   if (coque) { taille = 1.75; i = mix(.10,.42,prof) + bord*.62; }
-  else if (noyau) { taille = 2.5; i = .34; col = mix(uC1, vec3(1.), .35); }
+  else if (noyau) { taille = 2.5; i = .34; col = mix(mix(uC1, vec3(1.), .35), vec3(1., .60, .26), uChaud); }
   else if (anneau) { taille = 1.5; i = mix(.22,.85,prof)*step(.22, fract(aG.y*7.)); col = mix(uC1, uC3, aG.x*.4); }
   else { taille = 1.3+aG.x*1.7; i = .20+.30*sin(uT*(1.+aG.y*2.)+aG.z*40.); i = mix(max(i,0.), goutte*.9, step(.001, goutte)); }
+
+  // Un objet dessiné : la lumière est concentrée sur ses traits, il en faut moins.
+  if (coque) i = mix(i, .20+.34*prof, uNet);
 
   // Zone du visage assombrie pour que les yeux ressortent.
   vec2 w = (p.xy-uVisage.xy)/uVisage.zw;

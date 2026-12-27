@@ -3,7 +3,7 @@ import * as V from '../core/index.js';
 import horloge from './horloge.js';
 import { app, dire } from './app.js';
 import { partie } from './partie.js';
-import { chargerDonnees } from './donnees.js';
+import { chargerDonnees, donnees } from './donnees.js';
 import { charger, proteger } from './stockage.js';
 import { son } from './son.js';
 import { parole } from './parole.js';
@@ -22,6 +22,8 @@ import { ouvrirCarnet, ouvrirReglages, ouvrirEtat, carnetNonLu, appliquerReglage
 import { ecranTitre, jouerArrivee } from './arrivee.js';
 import { montrerTemoin } from './atelier.js';
 import './mue.js';
+import './souvenirs.js';
+import { attendreRetour } from './fins.js';
 import { surveillerMisesAJour } from './miseajour.js';
 
 const parametres = new URLSearchParams(location.search);
@@ -78,6 +80,10 @@ async function demarrer() {
 /* ------------------------------- Accueil ------------------------------- */
 
 async function accueillir(retour) {
+  if (partie.etat.histoire.depart) {
+    attendreRetour();
+    return;
+  }
   if (partie.etat.hibernation.actif) {
     modeHibernation();
     return;
@@ -222,8 +228,10 @@ function redimensionner(force) {
     app.pause?.();
     return;
   }
-  const vue = { libre: 'refuge', choix: 'choix', discussion: 'discussion', arrivee: 'arrivee', mue: 'arrivee', recharge: 'recharge', sommeil: 'veille', hibernation: 'veille', bascule: 'veille', reparation: 'reparation', boutique: 'boutique', resultat: 'resultat' }[app.mode] ?? 'refuge';
+  // Une scène de l'histoire change de vue en route : on garde celle du moment.
+  const vue = app.mode === 'souvenir' ? mesures.vue : { libre: 'refuge', choix: 'choix', discussion: 'discussion', arrivee: 'arrivee', mue: 'arrivee', recharge: 'recharge', sommeil: 'veille', hibernation: 'veille', bascule: 'veille', reparation: 'reparation', boutique: 'boutique', resultat: 'resultat' }[app.mode] ?? 'refuge';
   disposer(app.scene, vue, true);
+  app.surTaille?.();
 }
 
 /** L'app revient à l'écran après un passage en arrière-plan. */
@@ -262,4 +270,4 @@ demarrer().catch((erreur) => {
 });
 
 // Accès pour les tests automatiques et la console.
-globalThis.veille = { app, partie, horloge, parole, son, V, mesures };
+globalThis.veille = { app, partie, donnees, horloge, parole, son, V, mesures };

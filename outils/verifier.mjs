@@ -5,11 +5,12 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import {
   creerEtat, creerLecteur, terminerDiscussion, proposer, journeeVide, compteDuJour,
-  CONDITIONS, NOMBRES, JALONS, PENCHANTS, HEURE, JOUR, JAUGES, NOMS_HUMEUR,
+  CONDITIONS, NOMBRES, JALONS, PENCHANTS, HEURE, JOUR, JAUGES, NOMS_HUMEUR, REGLAGES, restaurer, motJuste,
 } from '../core/index.js';
 import { EXPRESSIONS, GESTES } from '../js/rendu/expressions.js';
 import { DECORS } from '../js/rendu/decors.js';
 import { NOMS_FORMES } from '../js/rendu/formes.js';
+import { NOMS_OBJETS } from '../js/rendu/objets.js';
 import { NOMS_COMPAGNONS } from '../js/rendu/compagnons.js';
 import { ICONES, OBJETS } from '../js/icones.js';
 import { JEUX } from './robots.mjs';
@@ -49,20 +50,27 @@ function lire(chemin) {
 const emoji = /\p{Extended_Pictographic}/u;
 // Le joueur n'a pas de genre dans les textes.
 const genre = /\btu (?:es|étais|seras) (?:\w+ )?(?:allée?|venue?|partie?|restée?|arrivée?|rentrée?|tombée?|née?|prête?|seule?|contente?|sûre?|fatiguée?|revenue?|obligée?|perdue?)\b/iu;
+const BALISES = ['{nom}', '{jour}', '{heures}', '{heure}', '{visites}', '{surnom}', '{faux}'];
+const motsCites = [];
+const souvenirsCites = [];
+const finsCitees = [];
+const carnetCite = [];
 let mots = 0;
 let lignes = 0;
 
-function verifierLigne(texte, ou) {
+function verifierLigne(texte, ou, max = LIGNE_MAX) {
   if (typeof texte !== 'string') return err(ou, `attendu un texte, trouvé ${JSON.stringify(texte).slice(0, 60)}`);
   const m = /^\[([^\]]*)\]\s*/.exec(texte);
   if (m && !(m[1] in EXPRESSIONS)) err(ou, `émotion inconnue « ${m[1]} ». Possibles : ${Object.keys(EXPRESSIONS).join(', ')}`);
   const nu = m ? texte.slice(m[0].length) : texte;
   if (!nu.trim()) err(ou, 'ligne vide');
-  if (nu.length > LIGNE_MAX) avertir(ou, `ligne longue (${nu.length} signes) : « ${nu.slice(0, 50)}… »`);
+  if (nu.length > max) avertir(ou, `ligne longue (${nu.length} signes) : « ${nu.slice(0, 50)}… »`);
   if (emoji.test(nu)) err(ou, `emoji dans « ${nu} »`);
   if (genre.test(nu)) avertir(ou, `cette phrase donne peut-être un genre au joueur : « ${nu} »`);
   for (const balise of nu.match(/\{[^}]*\}/g) ?? []) {
-    if (!['{nom}', '{jour}', '{heures}', '{heure}'].includes(balise)) err(ou, `balise inconnue ${balise}`);
+    const m = /^\{mot:([\w-]+)\/(\d)\}$/.exec(balise);
+    if (m) motsCites.push([`${m[1]}/${m[2]}`, null, ou]);
+    else if (!BALISES.includes(balise)) err(ou, `balise inconnue ${balise}`);
   }
   lignes += 1;
   mots += nu.split(/\s+/).length;
@@ -105,6 +113,10 @@ function verifierQuand(quand, ou) {
     if (cle === 'jalon') inconnus(JALONS);
     if (cle === 'possede' || cle === 'porte') liste(v).forEach((id) => objetsCites.push([id, ou]));
     if (cle === 'forme' || cle === 'formeVue') liste(v).forEach((id) => formesCitees.push([id, ou]));
+    if (['souvenir', 'pasSouvenir', 'faux'].includes(cle)) liste(v).forEach((id) => souvenirsCites.push([id, ou]));
+    if (cle === 'mots') Object.entries(v).forEach(([trou, mot]) => liste(mot).forEach((x) => motsCites.push([trou, x, ou])));
+    if ((cle === 'fin' && typeof v !== 'boolean') || cle === 'pasFin') liste(v).forEach((id) => finsCitees.push([id, ou]));
+    if (cle === 'reve' || cle === 'bribe') liste(v).forEach((id) => carnetCite.push([cle, id, ou]));
   }
 }
 
@@ -115,7 +127,7 @@ function noterLecture(drapeau, valeur, ou) {
 
 /* --------------------------- Pas d'une discussion ----------------------- */
 
-const PAS = ['choix', 'si', 'alors', 'sinon', 'vers', 'fin', 'drapeau', 'effet', 'penchant', 'note', 'mot', 'sens', 'geste', 'silence', 'demande', 'hasard'];
+const PAS = ['choix', 'si', 'alors', 'sinon', 'vers', 'fin', 'drapeau', 'effet', 'penchant', 'note', 'mot', 'sens', 'geste', 'silence', 'demande', 'hasard', 'grand', 'image', 'reporter'];
 
 function verifierPas(pas, ou, suites) {
   if (typeof pas === 'string') return verifierLigne(pas, ou);
@@ -141,6 +153,7 @@ function verifierPas(pas, ou, suites) {
     else pas.hasard.forEach((b, i) => (Array.isArray(b) ? verifierSuite(b, `${ou} › hasard ${i + 1}`, suites) : err(ou, 'chaque branche de « hasard » doit être une liste [ … ]')));
   }
   if ('vers' in pas) verifierSuite(pas.vers, ou, suites);
+  if (pas.image && !NOMS_OBJETS.includes(pas.image)) err(ou, `image inconnue « ${pas.image} ». Possibles : ${NOMS_OBJETS.join(', ')}`);
   if (pas.geste && !GESTES.includes(pas.geste)) err(ou, `geste inconnu « ${pas.geste} ». Possibles : ${GESTES.join(', ')}`);
   if (pas.penchant && !PENCHANTS.includes(pas.penchant)) err(ou, `penchant inconnu « ${pas.penchant} ». Possibles : ${PENCHANTS.join(', ')}`);
   if ('silence' in pas && !(pas.silence > 0 && pas.silence <= 12000)) err(ou, '« silence » est une durée en millièmes de seconde, entre 1 et 12000');
@@ -201,7 +214,6 @@ for (const fichier of index?.fichiers ?? []) {
 for (const f of readdirSync(`${RACINE}data/discussions`)) {
   if (f.endsWith('.json') && f !== 'index.json' && !index?.fichiers.includes(f)) avertir('index.json', `le fichier ${f} existe mais n'est pas dans la liste : il ne sera pas chargé`);
 }
-for (const [id, ou] of idsCites) if (!vus.has(id)) err(ou, `cite la discussion « ${id} », qui n'existe pas`);
 
 /* ----------------------------- Autres textes ---------------------------- */
 
@@ -214,6 +226,7 @@ const ATTENDUES = [
   'boutique.accueil', 'boutique.pauvre', 'boutique.niveau', 'boutique.assez', 'boutique.teintes', 'boutique.regards', 'boutique.orbites', 'boutique.decors',
   'progres.niveau', 'progres.journee', 'mue.appel', 'mue.avant', 'mue.reprise',
   'veille.avant', 'veille.derniere', 'veille.presque', 'veille.parle', 'veille.tropTot', 'veille.reveil', 'veille.seule', 'discuter.rien',
+  'souvenir.appel', 'souvenir.secret', 'souvenir.corrige', 'souvenir.change',
 ];
 for (const chemin of ATTENDUES) {
   const l = chemin.split('.').reduce((o, c) => o?.[c], repliques);
@@ -360,6 +373,74 @@ for (const f of formes) {
 if (formes.filter((f) => f.depart).length !== 1) err('formes.json', 'une seule forme de départ attendue');
 for (const [id, ou] of formesCitees) if (!formes.some((f) => f.id === id)) err(ou, `cite la forme « ${id} », qui n'existe pas`);
 
+/* ------------------------------- Histoire ------------------------------- */
+
+const chapitres = ['chapitre-1', 'chapitre-2', 'chapitre-3', 'chapitre-4', 'chapitre-5', 'secrets'].map((c) => lire(`data/histoire/${c}.json`)).filter(Boolean);
+const souvenirs = new Map();
+let precedent = { jour: 0, lien: 0 };
+for (const c of chapitres) {
+  court(c.titre, 34, c.id);
+  if (!c.secret) court(c.fin, 74, c.id);
+  for (const s of c.souvenirs) {
+    const ou = `${c.id} › ${s.id}`;
+    for (const cle of Object.keys(s)) if (!['id', 'titre', 'jour', 'lien', 'si', 'image', 'soir', 'derniere', 'avant', 'texte', 'trous', 'apres', 'suites'].includes(cle)) err(ou, `mot-clé inconnu « ${cle} »`);
+    if (souvenirs.has(s.id)) err(ou, 'id déjà utilisé');
+    souvenirs.set(s.id, s);
+    court(s.titre, 26, ou);
+    if (!NOMS_OBJETS.includes(s.image)) err(ou, `image inconnue « ${s.image} ». Possibles : ${NOMS_OBJETS.join(', ')}`);
+    if (c.secret) {
+      if (!s.si) err(ou, 'un souvenir secret a besoin de « si »');
+      liste(s.si).forEach((q) => verifierQuand(q, ou));
+    } else {
+      if (!(entier(s.jour, 1) && entier(s.lien, 1))) err(ou, '« jour » et « lien » doivent être des nombres entiers');
+      if (s.jour < precedent.jour || s.lien < precedent.lien) err(ou, 'le jour et le lien ne peuvent pas baisser d’un souvenir au suivant');
+      precedent = s;
+    }
+    const nu = s.texte.replace(/\{\d\}/g, '');
+    verifierLigne(nu, ou, 320);
+    const trous = s.trous ?? [];
+    const cites = (s.texte.match(/\{\d\}/g) ?? []).map((x) => Number(x[1]));
+    if (cites.join() !== trous.map((_, i) => i).join()) err(ou, `le texte cite les trous ${cites.join(', ')}, et il y en a ${trous.length} (à partir de 0, dans l'ordre)`);
+    trous.forEach((t, i) => {
+      if (!(t.mots?.length >= 2 && t.mots.length <= 3) || new Set(t.mots).size !== t.mots.length) err(ou, `trou ${i} : deux ou trois mots différents attendus`);
+      t.mots?.forEach((m) => { verifierLigne(m, ou); if (m.length > 20) avertir(ou, `mot long « ${m} »`); });
+      if (t.libre && (t.vrai !== undefined || t.bribe)) err(ou, `trou ${i} : « libre » veut dire que tout convient, sans « vrai » ni « bribe »`);
+      if (!t.libre && t.vrai === undefined) err(ou, `trou ${i} : il manque « vrai » (ou « libre »)`);
+      if (typeof t.vrai === 'object') Object.keys(t.vrai).filter((k) => k !== 'drapeau').forEach((k) => noterLecture(t.vrai.drapeau, k, ou));
+      if (t.bribe) carnetCite.push(['bribe', t.bribe, ou]);
+      if (t.indice) verifierLigne(t.indice, ou);
+    });
+    for (const quoi of ['avant', 'apres']) {
+      if (!s[quoi]?.length) err(ou, `il manque « ${quoi} »`);
+      else s[quoi].forEach((p) => verifierPas(p, `${ou} › ${quoi}`, s.suites));
+    }
+    for (const [nom, suite] of Object.entries(s.suites ?? {})) verifierSuite(suite, `${ou} › suite ${nom}`, s.suites);
+  }
+}
+if ([...souvenirs.values()].filter((s) => s.derniere).length !== 1) err('histoire', 'un seul souvenir doit être marqué « derniere »');
+
+const fins = lire('data/histoire/fins.json') ?? [];
+uniques('fins.json', fins);
+for (const f of fins) {
+  const ou = `fins.json › ${f.id}`;
+  court(f.titre, 26, ou);
+  verifierLigne(f.texte, ou);
+  for (const quoi of ['scene', 'suite']) f[quoi]?.length ? f[quoi].forEach((p) => verifierPas(p, `${ou} › ${quoi}`, f.suites)) : err(ou, `il manque « ${quoi} »`);
+}
+for (const id of drapeauxPoses.get('fin') ?? []) if (!fins.some((f) => f.id === id)) err('histoire', `la fin « ${id} » n'existe pas dans fins.json`);
+if (!objets.has(REGLAGES.histoire.cadeau)) err('reglages.js', `le cadeau « ${REGLAGES.histoire.cadeau} » n'est pas dans la boutique`);
+
+for (const [id, ou] of idsCites) if (!vus.has(id)) err(ou, `cite la discussion « ${id} », qui n'existe pas`);
+for (const [id, ou] of souvenirsCites) if (!souvenirs.has(id)) err(ou, `cite le souvenir « ${id} », qui n'existe pas`);
+for (const [id, ou] of finsCitees) if (!fins.some((f) => f.id === id)) err(ou, `cite la fin « ${id} », qui n'existe pas`);
+for (const [quoi, id, ou] of carnetCite) if (!(quoi === 'reve' ? reves : bribes)?.some((x) => x.id === id)) err(ou, `cite ${quoi === 'reve' ? 'le rêve' : 'la bribe'} « ${id} », qui n'existe pas`);
+for (const [cle, mot, ou] of motsCites) {
+  const [id, i] = cle.split('/');
+  const trou = souvenirs.get(id)?.trous?.[i];
+  if (!trou) err(ou, `cite le trou « ${cle} », qui n'existe pas`);
+  else if (mot !== null && !trou.mots.includes(mot)) err(ou, `« ${cle} » ne propose pas le mot « ${mot} ». Possibles : ${trou.mots.join(', ')}`);
+}
+
 for (const [d, lectures] of drapeauxLus) {
   const poses = drapeauxPoses.get(d);
   for (const [valeur, ou] of lectures) {
@@ -376,14 +457,14 @@ base.nom = 'Essai';
 base.derniereVisite = base.dernierCalcul = maintenant;
 let chemins = 0;
 
-function explorer(d) {
+function explorer(d, etat = base) {
   // On rejoue la discussion depuis le début pour chaque suite de réponses possible.
   const file = [[]];
   let tours = 0;
   while (file.length && tours < 400) {
     tours += 1;
     const reponses = file.pop();
-    const lecteur = creerLecteur(d, base, maintenant);
+    const lecteur = creerLecteur(d, etat, maintenant);
     const reste = [...reponses];
     let dites = 0;
     for (let n = 0; ; n++) {
@@ -403,15 +484,41 @@ function explorer(d) {
       if (pas.type === 'fin') {
         chemins += 1;
         if (!dites) err(`${d.fichier} › ${d.id}`, 'un chemin se termine sans qu’elle ait dit un mot');
-        terminerDiscussion(base, maintenant, d, lecteur.bilan);
+        terminerDiscussion(etat, maintenant, d, lecteur.bilan);
+        if (reste.length) err(`${d.fichier} › ${d.id}`, 'des réponses en trop');
         break;
       }
     }
   }
 }
 if (!erreurs.length) {
-  discussions.forEach(explorer);
+  discussions.forEach((d) => explorer(d));
   formes.filter((f) => f.naissance).forEach((f) => explorer({ id: `naissance-${f.id}`, fichier: 'formes.json', debut: f.naissance }));
+  explorerHistoire();
+}
+
+/** Chaque souvenir et chaque fin, avec chaque mot possible et chaque chose qu'elle peut avoir retenue. */
+function explorerHistoire() {
+  let complet = base;
+  for (const s of souvenirs.values()) complet = restaurer(complet, maintenant, s, (s.trous ?? []).map((t) => motJuste(t, {}) ?? t.mots[0]));
+  const lus = (texte) => [...drapeauxPoses].flatMap(([d, valeurs]) => (texte.includes(`"${d}"`) ? [...valeurs].map((v) => ({ [d]: v })) : []));
+  const avec = (e, drapeaux) => ({ ...e, drapeaux: { ...e.drapeaux, ...drapeaux } });
+  for (const s of souvenirs.values()) {
+    const justes = (s.trous ?? []).map((t) => motJuste(t, {}) ?? t.mots[0]);
+    const essais = [justes, ...(s.trous ?? []).flatMap((t, i) => t.mots.map((m) => justes.map((x, k) => (k === i ? m : x))))];
+    for (const drapeaux of [{}, ...lus(JSON.stringify(s))]) {
+      const e = avec(complet, drapeaux);
+      explorer({ id: s.id, fichier: 'souvenir', debut: s.avant, suites: s.suites }, e);
+      for (const m of essais) explorer({ id: s.id, fichier: 'souvenir', debut: s.apres, suites: s.suites }, restaurer(e, maintenant, s, m));
+    }
+    explorer({ id: s.id, fichier: 'souvenir (déjà fini)', debut: s.avant, suites: s.suites }, { ...complet, histoire: { ...complet.histoire, fin: 'ligne' } });
+  }
+  for (const f of fins) {
+    for (const drapeaux of [{}, ...lus(JSON.stringify(f))]) {
+      explorer({ id: `scene-${f.id}`, fichier: 'fins.json', debut: f.scene, suites: f.suites }, avec(complet, drapeaux));
+      explorer({ id: `suite-${f.id}`, fichier: 'fins.json', debut: f.suite, suites: f.suites }, avec(complet, drapeaux));
+    }
+  }
 }
 
 /* ------------------------- Rythme sur trente jours ----------------------- */
@@ -444,6 +551,7 @@ function rythme() {
 
 for (const a of avis) console.log(`  avis    ${a}`);
 for (const e of erreurs) console.log(`  ERREUR  ${e}`);
+console.log(`${souvenirs.size} souvenirs, ${[...souvenirs.values()].flatMap((s) => s.trous ?? []).filter((t) => !t.libre).length} mots à retrouver, ${fins.length} fins.`);
 console.log(`${discussions.length} discussions, ${lignes} lignes, ${mots} mots, ${chemins} chemins explorés.`);
 if (!erreurs.length) console.log(`Nouvelles discussions par jour, en parlant six fois par jour : ${rythme().join(' ')}`);
 console.log(erreurs.length ? `${erreurs.length} erreur(s) à corriger.` : `Tout est bon${avis.length ? `, avec ${avis.length} avis` : ''}.`);

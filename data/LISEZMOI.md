@@ -102,10 +102,38 @@ Règles simples :
 | Taille d'une collection | `"nombreMin": { "mots": 12 }` (`notes` `mots` `reves` `bribes` `discussions` `jeux` `succes` `objectifs` `douceurs` `gouts` `objets` `formes` `soirees`…) |
 | Nombre de jours de visite | `"visitesMin": 7` |
 | Sa forme du moment, ou une forme déjà vue | `"forme": "corolle"`, `"formeVue": "corolle"` |
+| Un rêve ou une bribe dans le carnet | `"reve": "…"`, `"bribe": "…"` |
+| Un souvenir remis en ordre, ou pas encore | `"souvenir": "…"`, `"pasSouvenir": "…"` |
+| Après une fin, ou avant | `"fin": true`, `"fin": "…"`, `"pasFin": true` |
 
 Options : `"priorite"` (1 à 4 : passe devant les autres ; à partir de 3, même quand la journée a déjà été bavarde) et `"repetable": true` (peut revenir chaque jour).
 
 Pour ajouter un fichier de discussions, inscris son nom dans `discussions/index.json`.
+
+## Écrire un souvenir (spoilers)
+
+Les chapitres sont dans `histoire/chapitre-1.json` à `chapitre-5.json`, les souvenirs cachés dans `secrets.json`, les fins dans `fins.json`. Un souvenir ressemble à ceci :
+
+```json
+{
+  "id": "mon-souvenir",
+  "titre": "Son titre",
+  "jour": 12, "lien": 25,
+  "image": "tasse",
+  "avant": [ "Ce qu'elle dit avant." ],
+  "texte": "Un texte court, avec un premier {0} et un second {1}.",
+  "trous": [
+    { "mots": ["juste", "faux", "faux aussi"], "vrai": 0, "bribe": "onze" },
+    { "mots": ["un", "deux"], "libre": true }
+  ],
+  "apres": [ { "si": { "faux": "mon-souvenir" }, "alors": [ "…" ], "sinon": [ "…" ] } ]
+}
+```
+
+- `image` : un objet dessiné dans `js/rendu/objets.js`.
+- `bribe` : l'indice qui aide à trouver le mot. `libre` : tous les mots sont bons.
+- `avant` et `apres` s'écrivent comme une discussion. En plus : `"grand": true` dans un choix qui compte, `{ "image": "…" }` pour montrer un objet, `{ "reporter": true }` pour remettre au lendemain.
+- Balises : `{nom}`, `{jour}`, `{surnom}`, `{faux}`, et `{mot:mon-souvenir/0}` pour reprendre le mot choisi.
 
 ## Changer la boutique, les objectifs, les succès
 

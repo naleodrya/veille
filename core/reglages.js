@@ -64,6 +64,7 @@ export const REGLAGES = {
     veille: 0.6,
     discussion: 0.9,
     visite: 0.5,
+    souvenir: 1,
   },
 
   caresse: { stabilite: 0.7, curiosite: 0.15 },
@@ -80,6 +81,8 @@ export const REGLAGES = {
     veille: { eclats: 2, xp: 4 },
     visite: { eclats: 5, xp: 6 },
     evolution: { eclats: 30, xp: 30 },
+    souvenir: { eclats: 12, xp: 14 },
+    fin: { eclats: 100, xp: 60 },
   },
 
   // Mini-jeux. Les listes vont de 0 à 3 étoiles.
@@ -111,6 +114,10 @@ export const REGLAGES = {
     // Ce qu'on fait d'habitude en une journée : sert à savoir ce que tu fais le plus.
     rythme: { jeux: 3, discussions: 4.5, soins: 5 },
   },
+
+  // Souvenirs : un par jour ; deux quand au moins « retard » attendent. Le cadeau vient avec la première fin.
+  // voyage : au bout de combien de minutes elle revient seule ; soir : les heures de ceux qui préfèrent la nuit.
+  histoire: { parJour: 1, retard: 3, parJourEnRetard: 2, cadeau: 'piece-de-nuit', voyage: 10, soir: [18, 5] },
 
   // Après cette heure-là, une visite compte comme une soirée passée ensemble.
   heureTardive: 22,

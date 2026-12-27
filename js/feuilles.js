@@ -77,15 +77,24 @@ const VIDES = {
   bribes: 'Rien. Chaque fragment réparé peut laisser remonter une phrase dont elle ne sait rien.',
 };
 
-export function ouvrirCarnet(depart = 'toi') {
+/** Les pages ajoutées par d'autres fichiers : { cle, nom, vide, rendre(contenu, revenir) }. */
+const pagesPlus = [];
+export const ajouterPage = (page) => { pagesPlus.push(page); };
+
+export function ouvrirCarnet(depart = Object.keys(partie.etat.histoire.souvenirs).length ? 'souvenirs' : 'toi') {
   partie.modifier((e) => { e.carnet.vu = tailleCarnet(e); });
-  const onglets = [['toi', 'Toi'], ['mots', 'Mots'], ['reves', 'Rêves'], ['bribes', 'Bribes']];
+  const onglets = [...pagesPlus.map((p) => [p.cle, p.nom]), ['toi', 'Toi'], ['mots', 'Mots'], ['reves', 'Rêves'], ['bribes', 'Bribes']];
   const barre = h('div.onglets', { role: 'tablist' }, onglets.map(([cle, nom]) =>
     h('button.onglet', { role: 'tab', 'data-cle': cle, onclick: () => { son.touche(); montrer(cle); } }, nom)));
   const { contenu } = ouvrirFeuille('Carnet', { grande: true, avant: [barre] });
 
   function montrer(cle) {
     for (const o of barre.children) o.setAttribute('aria-selected', o.dataset.cle === cle);
+    const page = pagesPlus.find((p) => p.cle === cle);
+    if (page) {
+      page.rendre(contenu, () => montrer(cle));
+      return;
+    }
     const c = partie.etat.carnet;
     const parDate = (a, b) => b.le - a.le;
     const trouver = (liste, id) => liste.find((x) => x.id === id);
