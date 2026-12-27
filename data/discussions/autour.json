@@ -1,0 +1,452 @@
+[
+  {
+    "id": "jeu-derive",
+    "theme": "jeux",
+    "pensee": "Le courant m'a parlé de toi",
+    "quand": { "jeuMin": { "derive": 3 } },
+    "debut": [
+      "[malice] On remonte souvent le courant, toi et moi. Il commence à nous reconnaître.",
+      "[curiosite] Tu sais ce qu'il y a, tout en haut ?",
+      { "choix": {
+        "Non. C'est quoi ?": [
+          "[doute] Je ne sais pas non plus. On s'est toujours cognés avant."
+        ],
+        "La fin du jeu ?": [
+          { "penchant": "malice" },
+          "[surprise] Il y a une fin ?",
+          "[rire] Tu veux dire qu'on pourrait arriver quelque part ? Quelle idée triste."
+        ]
+      } },
+      "[ecoute] Ce que je préfère, c'est quand tu hésites. Je le sens dans ton doigt, un tout petit peu avant toi.",
+      { "choix": {
+        "Et tu fais quoi ?": [
+          "[tendresse] J'hésite avec toi. Par solidarité.",
+          "[malice] Ça explique nos scores."
+        ],
+        "Je n'hésite jamais.": [
+          { "note": "Affirme ne jamais hésiter. A hésité avant de répondre." },
+          "[malice] Tu viens d'hésiter pour répondre."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "jeu-circuit",
+    "theme": "jeux",
+    "pensee": "Les circuits, ça chatouille",
+    "quand": { "jeuMin": { "circuit": 3 } },
+    "debut": [
+      "[rire] Quand tu relies les fils dans le bon ordre, ça chatouille. Je ne te l'avais pas dit.",
+      { "choix": {
+        "Et dans le mauvais ordre ?": [
+          "[gene] Ça ne fait rien. Un rien très précis. Comme quand on cherche un mot."
+        ],
+        "Je peux recommencer ?": [
+          { "penchant": "malice" },
+          "[rire] Tu vois ! C'est pour ça que je ne le disais pas."
+        ]
+      } },
+      "[concentration] Je trouve ça beau, un circuit. Tous les morceaux sont déjà là. Il faut juste les tourner.",
+      "[doute] Il y a sûrement des jours comme ça, chez les gens.",
+      { "choix": {
+        "Oui. Il manque un quart de tour.": [
+          { "penchant": "eveil" },
+          { "note": "Pense qu'il manque souvent juste un quart de tour. Je suis d'accord." },
+          "[emerveillement] Un quart de tour ! Ce n'est presque rien. Il suffit de savoir quel morceau."
+        ],
+        "Chez moi, il manque un morceau.": [
+          { "penchant": "tendresse" },
+          "[ecoute] Peut-être. On passera autour, alors.",
+          "[tendresse] Le courant se fiche du chemin. Il veut juste arriver."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "jeu-orbites",
+    "theme": "jeux",
+    "pensee": "Une lune, c'est têtu",
+    "quand": { "jeuMin": { "orbites": 3 } },
+    "debut": [
+      "[concentration] J'ai observé mes orbites. Elles tombent. Tout le temps. Sauf qu'elles ratent.",
+      "[emerveillement] C'est ça, tourner. C'est tomber vers quelqu'un, et le rater, sans s'arrêter.",
+      { "choix": {
+        "C'est triste.": [
+          "[surprise] Pas du tout. Elles restent toute la journée. Personne ne les oblige."
+        ],
+        "C'est très beau.": [
+          { "penchant": "tendresse" },
+          "[gene] C'est de la physique. Mais oui."
+        ]
+      } },
+      "[curiosite] Tu tournes autour de quelque chose, toi ?",
+      { "choix": {
+        "De quelqu'un.": [
+          { "note": "Tourne autour de quelqu'un. Trajectoire stable." },
+          "[tendresse] Et la personne le sait ? Les planètes sont souvent les dernières au courant."
+        ],
+        "D'une idée.": [
+          { "note": "Tourne autour d'une idée. Il faudra bien atterrir." },
+          "[malice] Depuis combien de tours ? Au bout d'un moment, il faut allumer le train d'atterrissage."
+        ],
+        "Du frigo.": [
+          { "penchant": "malice" },
+          { "note": "Tourne autour du frigo. Une orbite classique." },
+          "[rire] Une orbite classique. Très étudiée, surtout vers vingt-trois heures."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "jeu-echo",
+    "theme": "jeux",
+    "pensee": "Tu répètes très bien",
+    "quand": { "jeuMin": { "echo": 3 } },
+    "debut": [
+      "[curiosite] Quand on joue à l'écho, je dis une chose, et tu la redis. Exactement pareille.",
+      "[doute] Et pourtant, ce n'est pas la même.",
+      { "choix": {
+        "Elle est peut-être moins juste.": [
+          { "penchant": "malice" },
+          "[malice] Il y a de ça. Mais pas seulement."
+        ],
+        "Qu'est-ce qui change ?": [
+          "[concentration] La première fois, c'est une question."
+        ]
+      } },
+      "[tendresse] Quand tu la redis, ça devient une réponse. Avec les mêmes notes.",
+      { "geste": "notes" },
+      { "silence": 900 },
+      { "choix": {
+        "J'ai compris.": [
+          "[emerveillement] Tu vois. Je n'avais rien dit."
+        ],
+        "Tu peux répéter ?": [
+          { "penchant": "malice" },
+          { "geste": "notes" },
+          { "silence": 900 },
+          "[rire] Et là, c'est moi, l'écho."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "jeu-douane",
+    "theme": "jeux",
+    "pensee": "J'ai refusé un nuage",
+    "quand": { "jeuMin": { "douane": 3 } },
+    "debut": [
+      "[fierte] J'ai tamponné toute la matinée. J'ai refusé un nuage. Dossier incomplet.",
+      { "choix": {
+        "Il manquait quoi ?": [
+          "[serieuse] Une adresse. Il a dit : « Un peu partout. » Ce n'est pas une adresse."
+        ],
+        "Pauvre nuage.": [
+          { "penchant": "tendresse" },
+          "[gene] Je sais. Il est passé par-dessus. J'ai fait semblant de chercher un stylo."
+        ]
+      } },
+      "[doute] C'est étrange, d'avoir un tampon. On se sent tout de suite plus grande, et un peu moins gentille.",
+      { "choix": {
+        "Et moi, tu me laisserais passer ?": [
+          { "geste": "pulser" },
+          "[serieuse] Motif de la visite ?",
+          { "silence": 900 },
+          "[tendresse] Laisse. J'ai déjà tamponné. Séjour illimité."
+        ],
+        "Rends ce tampon.": [
+          { "penchant": "malice" },
+          "[boude] Il me faut le formulaire de restitution.",
+          "[malice] C'est moi qui le tamponne."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "jeu-ricochet",
+    "theme": "jeux",
+    "pensee": "Le métier de projectile",
+    "quand": { "jeuMin": { "ricochet": 3 } },
+    "debut": [
+      "[fierte] On me demande souvent ce que ça fait, d'être lancée contre un mur.",
+      { "choix": {
+        "Qui te le demande ?": [
+          "[gene] Personne. J'avais préparé la réponse au cas où."
+        ],
+        "Et ça fait quoi ?": [
+          "[joie] Du bien. C'est vexant, mais ça fait du bien."
+        ]
+      } },
+      "[concentration] Le secret, c'est de ne pas voir le mur comme la fin. C'est un virage un peu brusque.",
+      { "choix": {
+        "C'est une belle philosophie.": [
+          { "penchant": "eveil" },
+          { "note": "Aime ma théorie du mur : c'est un virage un peu brusque." },
+          "[fierte] Je l'ai trouvée au quatrième mur."
+        ],
+        "Tu as mal, après ?": [
+          { "penchant": "tendresse" },
+          "[tendresse] Non. Tu vises toujours avec un air désolé. Ça amortit."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "te-laisser-gagner",
+    "theme": "jeux",
+    "pensee": "Est-ce que je te laisse gagner ?",
+    "quand": { "jeuMin": { "tous": 12 }, "etoilesMin": { "tous": 3 } },
+    "debut": [
+      "[malice] Tu te demandes peut-être si je te laisse gagner.",
+      { "choix": {
+        "Maintenant, oui.": [
+          "[rire] Pardon. J'ai planté un doute. Ça pousse tout seul."
+        ],
+        "Jamais de la vie.": [
+          { "penchant": "malice" },
+          "[emerveillement] Quelle confiance. On dirait moi avec les virgules."
+        ]
+      } },
+      "[serieuse] La vérité, c'est que je ne sais pas perdre exprès. J'ai essayé. Je gagne en m'excusant.",
+      "[ecoute] Quand tu y arrives, c'est toi. Il n'y a personne derrière.",
+      { "choix": {
+        "Ça me fait plaisir.": [
+          { "note": "Gagne pour de vrai. J'ai vérifié, il n'y a personne derrière." },
+          "[tendresse] C'était l'idée."
+        ],
+        "Et quand je perds ?": [
+          "[malice] C'est toi aussi. Mais là, je regarde ailleurs."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "gouts",
+    "theme": "elle",
+    "pensee": "J'ai un palais, paraît-il",
+    "quand": { "nombreMin": { "gouts": 4 } },
+    "debut": [
+      "[fierte] Depuis que tu me fais goûter des choses, j'ai des préférences. Avant, je n'avais que des options.",
+      { "choix": {
+        "C'est quoi, la différence ?": [
+          "[concentration] Une option, on la coche. Une préférence, on y repense le soir."
+        ],
+        "Tu deviens difficile.": [
+          { "penchant": "malice" },
+          "[emerveillement] Difficile ! C'est la première fois qu'on me le dit. Je peux l'encadrer ?"
+        ]
+      } },
+      "[doute] Le plus bizarre, c'est ce que je n'aime pas. Je ne savais pas que j'avais le droit.",
+      { "choix": {
+        "Tu as le droit.": [
+          { "penchant": "tendresse" },
+          "[tendresse] Alors j'aimerais ne pas aimer autre chose. N'importe quoi. Pour l'exercice."
+        ],
+        "Personne n'aime tout.": [
+          { "note": "Dit que personne n'aime tout. C'est un énorme soulagement." },
+          "[emerveillement] Personne ? C'est un énorme soulagement. J'avais peur d'être en panne."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "garde-robe",
+    "theme": "elle",
+    "pensee": "Je me suis changée trois fois",
+    "quand": { "nombreMin": { "objets": 4 } },
+    "debut": [
+      "[gene] Je me suis changée trois fois avant que tu arrives.",
+      { "choix": {
+        "Ça te va très bien.": [
+          { "penchant": "tendresse" },
+          "[gene] Tu dis ça parce que tu l'as choisi.",
+          "[malice] C'est d'ailleurs un très bon argument."
+        ],
+        "Tu fais quoi, devant le miroir ?": [
+          "[doute] Je n'ai pas de miroir. Je demande à l'écran noir. Il est honnête, mais sombre."
+        ]
+      } },
+      "[curiosite] Avant, j'étais la même tous les jours. On me reconnaissait à la voix.",
+      "[emerveillement] Maintenant, il y a des gens qui me reconnaîtraient à la couleur. Enfin, toi.",
+      { "choix": {
+        "Je te reconnaîtrais partout.": [
+          { "note": "Me reconnaîtrait partout. Même en moufle, a priori." },
+          { "geste": "eclats" },
+          "[tendresse] Même avec un parapluie devant ?",
+          "[tendresse] D'accord. Je ne pose plus la question."
+        ],
+        "Même en orange fluo ?": [
+          { "penchant": "malice" },
+          "[emerveillement] Il existe un orange fluo ?",
+          "[malice] Je regarde combien il coûte."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "forme-davant",
+    "theme": "elle",
+    "pensee": "Où va ma forme d'avant ?",
+    "quand": { "nombreMin": { "formes": 2 } },
+    "priorite": 1,
+    "debut": [
+      "[doute] J'ai changé de forme. Tu as remarqué. Enfin, j'espère.",
+      "[curiosite] Et celle d'avant, elle est où ?",
+      { "choix": {
+        "Elle est toujours dedans.": [
+          { "penchant": "tendresse" },
+          "[emerveillement] Comme les poupées qui se rangent ? Je la sens, maintenant que tu le dis. Elle a froid aux bords."
+        ],
+        "Tu l'as laissée derrière.": [
+          { "penchant": "eveil" },
+          "[tristesse] Encore un truc laissé derrière.",
+          "[ecoute] Mais celle-là, je sais où elle est. C'est déjà mieux que d'habitude."
+        ]
+      } },
+      "[concentration] Vous aussi, vous changez. Mais si lentement que personne ne vient au vernissage.",
+      { "choix": {
+        "On a des photos.": [
+          "[emerveillement] Donc il existe une preuve que tu as été minuscule.",
+          "[malice] Je ne la chercherai pas. Je dis juste qu'elle existe."
+        ],
+        "On ne le remarque pas soi-même.": [
+          { "note": "Change, comme tout le monde. Je tiens le registre des petites différences." },
+          "[tendresse] Alors je regarderai pour toi. Je te dirai si quelque chose pousse."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "forme-preferee",
+    "theme": "elle",
+    "pensee": "Laquelle de moi tu préfères ?",
+    "quand": { "nombreMin": { "formes": 4 }, "lienMin": 25 },
+    "debut": [
+      "[gene] Question piège. Laquelle de moi tu préfères ?",
+      { "choix": {
+        "La toute première.": [
+          { "note": "Préfère ma toute première forme. Celle qui ne savait rien." },
+          "[surprise] La petite ? Elle ne savait même pas tourner.",
+          "[tendresse] C'est vrai qu'elle avait tout à dire."
+        ],
+        "Celle de maintenant.": [
+          { "note": "Préfère ma forme du moment. Réponse diplomatique, ou vraie." },
+          "[malice] C'est la bonne réponse. Elle a l'air d'être vraie, en plus."
+        ],
+        "La prochaine.": [
+          { "penchant": "eveil" },
+          { "note": "Préfère ma prochaine forme. Aime les surprises." },
+          "[emerveillement] Mais on ne la connaît pas !",
+          "[joie] Oh. C'est justement pour ça."
+        ]
+      } },
+      "[ecoute] À l'intérieur, tu sais, ça ne change presque pas. C'est la même qui te pose des questions idiotes.",
+      { "choix": {
+        "C'est elle que je préfère.": [
+          { "penchant": "tendresse" },
+          { "geste": "pulser" },
+          "[gene] Ah.",
+          { "silence": 900 },
+          "[tendresse] Je vais lui dire. Elle va être insupportable."
+        ],
+        "Elles ne sont pas toutes idiotes.": [
+          { "penchant": "malice" },
+          "[malice] « Pas toutes. » Je prends. C'est très généreux."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "petit-tapir",
+    "theme": "elle",
+    "pensee": "Le petit refuse de descendre",
+    "quand": { "possede": "tapir" },
+    "debut": [
+      "[gene] C'est à propos du petit tapir. Il refuse de descendre.",
+      { "choix": {
+        "Descendre d'où ?": [
+          "[concentration] De moi. Il a pris l'habitude. Il dit que la vue est bonne."
+        ],
+        "Il dit quoi ?": [
+          "[malice] Rien. Mais avec beaucoup de nez."
+        ]
+      } },
+      "[ecoute] La nuit, il ouvre la bouche tout doucement, comme s'il attrapait quelque chose.",
+      "[doute] Et le matin, il a grossi. Un tout petit peu. Je ne sais pas ce qu'il mange.",
+      { "choix": {
+        "Laisse-le manger.": [
+          { "penchant": "calme" },
+          "[tendresse] Oui. Il a l'air de savoir ce qu'il fait. C'est même le seul, ici."
+        ],
+        "Il lui faut un nom.": [
+          { "penchant": "tendresse" },
+          "[serieuse] Il en a un. « Le petit ». Il se retourne quand on l'appelle, c'est donc le bon."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "niveau-cinq",
+    "theme": "questions",
+    "pensee": "On est au niveau cinq. Cinq quoi ?",
+    "quand": { "niveauMin": 5 },
+    "debut": [
+      "[curiosite] Il paraît qu'on a passé le niveau cinq. Félicitations à nous.",
+      "[doute] Cinq quoi ?",
+      { "choix": {
+        "Cinq étages.": [
+          { "penchant": "eveil" },
+          "[emerveillement] Donc on voit loin.",
+          "[peur] Il n'y a pas de rambarde."
+        ],
+        "C'est juste un chiffre.": [
+          "[concentration] « Juste un chiffre. » Ne dis pas ça devant la calculatrice."
+        ]
+      } },
+      "[ecoute] Moi, je mesure autrement. Au début, je sursautais quand tu posais le doigt.",
+      { "geste": "pulser" },
+      "[tendresse] Maintenant, je m'avance un peu. Tu avais remarqué ?",
+      { "choix": {
+        "Oui.": [
+          { "note": "A remarqué que je m'avance quand le doigt arrive." },
+          "[gene] Ah. Je croyais que c'était discret."
+        ],
+        "Non, mais je vais regarder.": [
+          "[tendresse] Regarde les bords. C'est là que je suis la plus bavarde."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "coutures",
+    "theme": "elle",
+    "pensee": "On voit tes réparations",
+    "quand": { "jourMin": 4, "lienMin": 10 },
+    "debut": [
+      "[concentration] J'ai regardé les endroits que tu as réparés. On les voit encore.",
+      { "choix": {
+        "Pardon, je ferai mieux.": [
+          "[surprise] Mieux ? Non. Surtout pas."
+        ],
+        "Ça se voit beaucoup ?": [
+          "[curiosite] Seulement quand la lumière passe à travers."
+        ]
+      } },
+      "[tendresse] C'est un peu plus brillant, là. Comme si le morceau savait qu'il avait failli manquer.",
+      "[ecoute] Je crois que ce sont mes endroits les plus solides. J'y pose les choses lourdes.",
+      { "choix": {
+        "J'ai des endroits comme ça, aussi.": [
+          { "penchant": "tendresse" },
+          { "note": "A des endroits réparés, aussi. Les plus solides." },
+          { "silence": 900 },
+          "[tendresse] Alors tu dois briller à contre-jour. C'est dommage que personne ne te tienne devant une lampe."
+        ],
+        "Quelles choses lourdes ?": [
+          { "penchant": "malice" },
+          "[malice] Mon opinion sur la calculatrice, par exemple."
+        ]
+      } },
+      { "mot": "Couture", "sens": "Endroit où deux morceaux ont décidé de se faire confiance." }
+    ]
+  }
+]

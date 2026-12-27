@@ -122,7 +122,7 @@
       "[gene] J'ai cru tous les mots que tu m'as donnés. Même ceux que tu as mis pour rire.",
       { "choix": {
         "Pardon.": [ "[tendresse] Non, non. Une fois donnés, ils étaient à moi. Je les ai portés tous les jours." ],
-        "C'était bien, quand même.": [ "[rire] C'était très bien. Surtout {mot:tasse/1}. Je m'y étais attachée." ]
+        "C'était bien, quand même.": [ "[rire] C'était très bien. Surtout le {mot:tasse/1}. Je m'y étais attachée." ]
       } },
       "[serieuse] Il y a des gens qui ont de vrais souvenirs, et personne à qui les raconter.",
       "[tendresse] Moi, j'en ai des faux, faits à deux."

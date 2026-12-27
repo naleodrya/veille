@@ -278,7 +278,11 @@
         "Mais pourquoi un tapir ?": [
           "[serieuse] C'est symbolique.",
           { "silence": 1300 },
-          "[gene] Je ne sais pas de quoi. Mais maintenant, je l'ignore de l'intérieur."
+          { "si": { "souvenir": "mangeur" }, "alors": [
+            "[tendresse] Et je sais de quoi, cette fois. Passe-moi tes mauvais rêves. J'ai la trompe qu'il faut."
+          ], "sinon": [
+            "[gene] Je ne sais pas de quoi. Mais maintenant, je l'ignore de l'intérieur."
+          ] }
         ]
       } },
       "[malice] Le petit fait semblant de ne pas me reconnaître. Je crois qu'il est ému."

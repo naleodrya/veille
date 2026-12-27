@@ -12,7 +12,7 @@ import { devenir } from './tenue.js';
 
 export const TEINTES_THEME = {
   voisins: '#6fa0ff', humains: '#5be3ff', toi: '#ff7ac6', elle: '#a98bff', jeux: '#5cffc9', nuit: '#7f8cff',
-  questions: '#c9a6ff', dates: '#eafaff', humeur: '#ff7ab0', petites: '#7f9cc4',
+  questions: '#c9a6ff', dates: '#eafaff', humeur: '#ff7ab0', petites: '#7f9cc4', souvenirs: '#ff9ed8',
 };
 
 /** Montre jusqu'à trois sujets qui lui trottent en tête. */

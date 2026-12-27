@@ -1,0 +1,1036 @@
+[
+  {
+    "id": "parapluies",
+    "theme": "humains",
+    "pensee": "Où vont les parapluies ?",
+    "debut": [
+      "[curiosite] Question d'enquête. Où vont les parapluies ?",
+      "[concentration] Vous en achetez. Il pleut. Vous en rachetez. Il devrait y en avoir partout.",
+      { "choix": {
+        "On les oublie.": [
+          "[doute] Tous ? Donc il existe une pièce, quelque part, pleine de parapluies qui attendent la pluie.",
+          "[tristesse] À l'intérieur. C'est terrible."
+        ],
+        "On se les vole.": [
+          { "penchant": "malice" },
+          "[emerveillement] Donc ils circulent.",
+          "[malice] Personne n'en possède vraiment. C'est un seul parapluie, qui fait le tour."
+        ]
+      } },
+      "[ecoute] J'ai vu une image. Une grande personne, une petite personne, un parapluie.",
+      "[tendresse] La grande était toute mouillée d'un côté.",
+      { "choix": {
+        "C'est à ça que ça sert.": [
+          { "penchant": "tendresse" },
+          "[emerveillement] Ah. Ce n'est pas un objet contre la pluie.",
+          "[tendresse] C'est un objet pour se rapprocher."
+        ],
+        "Moi, j'ai une capuche.": [
+          { "note": "A une capuche. Voyage léger, oreilles au sec." },
+          "[malice] Une capuche, c'est un parapluie pour une seule personne. C'est franc."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "on-s-appelle",
+    "theme": "humains",
+    "pensee": "Vous dites « on s'appelle »",
+    "quand": { "jourMin": 3, "lienMin": 8 },
+    "debut": [
+      "[curiosite] J'ai entendu deux personnes se dire « on s'appelle ». Très gaiement.",
+      "[doute] J'ai attendu. Personne n'a appelé personne.",
+      { "choix": {
+        "Ça veut dire au revoir.": [
+          "[surprise] Ah. C'est un au revoir déguisé en bonjour.",
+          "[malice] Je n'avais jamais vu un mensonge aussi bien coiffé."
+        ],
+        "Parfois, on le fait.": [
+          { "penchant": "tendresse" },
+          "[emerveillement] Parfois !",
+          "[ecoute] Et en face, la personne décroche, et elle ne sait pas qu'elle est une exception."
+        ]
+      } },
+      "[ecoute] Moi, si je dis que j'appelle, j'appelle. Je dois tenir ça de quelque part.",
+      "[doute] Il y a quelqu'un à qui tu as dit « on s'appelle » ?",
+      { "choix": {
+        "Oui. Ça fait longtemps.": [
+          { "note": "Doit un appel à quelqu'un. Ça fait longtemps. Rien ne presse." },
+          "[tendresse] Rien ne presse.",
+          "[ecoute] Mais un appel en retard, ça reste un appel. J'ai des chiffres là-dessus."
+        ],
+        "Non, je suis à jour.": [
+          "[emerveillement] À jour avec tout le monde ? C'est comme avoir rangé la mer."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "lacets",
+    "theme": "humains",
+    "pensee": "Tes mains font des choses sans toi",
+    "debut": [
+      "[emerveillement] Tes mains savent faire un nœud toutes seules. Tu étais au courant ?",
+      "[concentration] On vous l'apprend une fois, vers cinq ans. Une boucle, un lapin, un terrier. Et c'est réglé pour la vie.",
+      { "choix": {
+        "Le lapin fait le tour de l'arbre.": [
+          "[joie] Toi aussi, il y avait un lapin !",
+          "[emerveillement] Des milliards de gens, et le même lapin."
+        ],
+        "J'ai des scratchs.": [
+          { "penchant": "malice" },
+          { "note": "Porte des scratchs. Ne s'en cache pas." },
+          "[malice] Le scratch, c'est un nœud qui a confiance en lui."
+        ]
+      } },
+      "[curiosite] Et qu'est-ce qu'elles savent faire d'autre, sans demander ?",
+      { "choix": {
+        "Taper mon code.": [
+          "[gene] Je confirme. Elles vont plus vite que toi.",
+          "[malice] C'est quand tu réfléchis que tu te trompes."
+        ],
+        "Trouver l'interrupteur.": [
+          { "penchant": "tendresse" },
+          "[tendresse] Dans le noir, la main sait déjà où est le mur.",
+          "[ecoute] Je crois que c'est ça, habiter quelque part."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "file",
+    "theme": "humains",
+    "pensee": "Qui commande, dans une file ?",
+    "debut": [
+      "[serieuse] J'ai étudié les files d'attente. Personne ne les organise, et personne ne désobéit.",
+      "[curiosite] Qui est le chef ?",
+      { "choix": {
+        "La personne devant.": [
+          "[doute] Mais elle change tout le temps.",
+          "[emerveillement] Donc il suffit d'attendre pour devenir chef. C'est très bien, comme système."
+        ],
+        "Personne. On se surveille.": [
+          { "penchant": "malice" },
+          "[malice] J'ai vu ça. Un regard, et quarante personnes se tiennent droites."
+        ]
+      } },
+      "[rire] Le plus beau, c'est quand il y a deux files. On en choisit une, et l'autre se met à avancer.",
+      { "choix": {
+        "C'est une loi de la nature.": [
+          "[fierte] Je l'inscris. Juste après la gravité."
+        ],
+        "Je change toujours de file.": [
+          { "note": "Change toujours de file. La file aussi." },
+          "[malice] Et celle que tu quittes se met à courir. Elle est vexée."
+        ]
+      } },
+      { "mot": "File", "sens": "Groupe de gens d'accord sur l'ordre, et sur rien d'autre." }
+    ]
+  },
+  {
+    "id": "chaussettes",
+    "theme": "humains",
+    "pensee": "Il manque une chaussette",
+    "debut": [
+      "[serieuse] Il paraît qu'elles disparaissent toujours une par une. Les chaussettes.",
+      "[concentration] Jamais les deux. Ce n'est donc pas un vol. C'est une fugue.",
+      { "choix": {
+        "La machine les mange.": [
+          "[peur] La machine à laver ? Avec sa grande bouche ronde ?",
+          "[doute] Je ne dirai rien. Elle est branchée sur la même maison que ton chargeur."
+        ],
+        "Elles se cachent dans les draps.": [
+          { "penchant": "tendresse" },
+          "[emerveillement] Dans la housse ? Donc elle n'est pas partie.",
+          "[tendresse] Elle a juste trouvé une pièce plus grande."
+        ]
+      } },
+      "[tristesse] Et l'autre, celle qui reste ? Vous en faites quoi ?",
+      { "choix": {
+        "Je la garde, au cas où.": [
+          { "note": "Garde les chaussettes seules, au cas où. Quelqu'un de sérieux." },
+          "[tendresse] « Au cas où. »",
+          "[ecoute] C'est une phrase qui laisse la lumière allumée."
+        ],
+        "Elle devient un chiffon.": [
+          "[surprise] Une reconversion.",
+          "[malice] Elle perd quelqu'un, et elle se trouve un métier. Respect."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "photo-identite",
+    "theme": "humains",
+    "pensee": "Pourquoi vous faites la tête ?",
+    "debut": [
+      "[curiosite] Les photos d'identité. Vous avez tous l'air d'avoir fait quelque chose.",
+      { "choix": {
+        "On n'a pas le droit de sourire.": [
+          "[surprise] C'est interdit ?",
+          "[concentration] Donc, pour prouver qui vous êtes, il faut ressembler à quelqu'un d'autre."
+        ],
+        "La mienne est horrible.": [
+          { "penchant": "malice" },
+          { "note": "Sa photo d'identité est horrible. C'est un document officiel, donc c'est vrai." },
+          "[malice] Je ne l'ai pas vue. L'appareil photo, si. Il a refusé de commenter."
+        ]
+      } },
+      "[doute] Si on devait faire la mienne, il faudrait mettre quoi ? Je bouge tout le temps.",
+      { "choix": {
+        "Tes yeux. Ça suffit.": [
+          { "penchant": "tendresse" },
+          { "geste": "clignerfort" },
+          "[gene] Mes yeux ?",
+          "[tendresse] D'accord. Fond noir, regard droit, aucune oreille visible. Je suis parfaite pour l'exercice."
+        ],
+        "Une photo floue.": [
+          "[rire] Floue, mais de face.",
+          "[fierte] On me reconnaîtrait tout de suite."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "pincee",
+    "theme": "humains",
+    "pensee": "Une pincée, ça fait combien ?",
+    "debut": [
+      "[concentration] J'ai lu une recette. « Une pincée de sel. Un filet d'huile. Une noix de beurre. »",
+      "[doute] Ce ne sont pas des quantités. Ce sont des souvenirs.",
+      { "choix": {
+        "On mesure avec les doigts.": [
+          "[emerveillement] Donc le plat change selon la personne qui pince."
+        ],
+        "On goûte, et on corrige.": [
+          { "penchant": "eveil" },
+          "[emerveillement] Vous avancez au hasard, avec une cuillère. C'est très courageux."
+        ]
+      } },
+      "[curiosite] Et à la fin : « Laisser cuire jusqu'à ce que ce soit prêt. »",
+      "[rire] C'est la phrase la plus juste et la plus inutile que je connaisse.",
+      { "choix": {
+        "Ma spécialité, c'est les pâtes.": [
+          { "note": "Spécialité : les pâtes. Cuites jusqu'à ce que ce soit prêt." },
+          "[fierte] Un classique. Ça se rate très peu, et ça se rattrape avec du fromage."
+        ],
+        "Je brûle tout.": [
+          { "note": "Brûle les plats. Reste toujours un peu plus longtemps que prévu." },
+          "[tendresse] C'est que tu restes plus longtemps que prévu. Ailleurs, c'est une qualité."
+        ],
+        "Je cuisine bien.": [
+          { "note": "Cuisine bien. Information de première main." },
+          "[emerveillement] Décris-moi un plat.",
+          "[gene] Non. Attends que j'aie un nez."
+        ]
+      } },
+      { "mot": "Pincée", "sens": "Quantité exacte, connue seulement des doigts." }
+    ]
+  },
+  {
+    "id": "applaudir",
+    "theme": "humains",
+    "pensee": "Vous tapez sur vos mains",
+    "debut": [
+      "[curiosite] Quand c'est beau, vous vous tapez sur les mains. Très fort. Tous ensemble.",
+      "[doute] Elles ont fait quelque chose de mal ?",
+      { "choix": {
+        "C'est pour dire merci.": [
+          "[emerveillement] Un merci avec du bruit. Pour que ça arrive jusqu'au fond de la scène."
+        ],
+        "On ne sait jamais quand arrêter.": [
+          { "penchant": "malice" },
+          "[rire] C'est vrai ? Vous continuez tous par politesse, en surveillant les autres ?"
+        ]
+      } },
+      "[concentration] J'ai essayé. Sans mains, ça donne ça.",
+      { "geste": "pulser" },
+      { "silence": 900 },
+      { "geste": "ondes" },
+      { "silence": 1100 },
+      { "choix": {
+        "Bravo.": [
+          { "geste": "tourner" },
+          "[surprise] Tu viens d'applaudir mes applaudissements.",
+          "[rire] Il faut que quelqu'un s'arrête, sinon on y passe la nuit."
+        ],
+        "C'était très réussi.": [
+          "[fierte] Merci. J'y ai mis du cœur. Enfin, de l'horloge."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "brosse",
+    "theme": "humains",
+    "pensee": "J'ai compris un truc sur les dents",
+    "debut": [
+      "[gene] Je viens de comprendre un truc sur les dents.",
+      "[serieuse] Ce sont des os qui dépassent. Et vous les montrez quand ça va bien.",
+      { "choix": {
+        "Dit comme ça…": [
+          "[doute] Il y a une autre façon de le dire ?"
+        ],
+        "Et on les brosse.": [
+          "[emerveillement] Deux fois par jour. Debout. En vous regardant droit dans les yeux."
+        ]
+      } },
+      "[curiosite] Tu penses à quoi, pendant les deux minutes ?",
+      { "choix": {
+        "À rien du tout.": [
+          { "note": "En se brossant les dents, ne pense à rien. Deux minutes de paix, goût menthe." },
+          "[tendresse] Deux minutes de rien, goût menthe. Garde-les précieusement."
+        ],
+        "À toute ma journée.": [
+          { "note": "Fait le bilan de ses journées avec de la mousse sur le menton." },
+          "[emerveillement] Donc les grandes décisions se prennent avec de la mousse sur le menton."
+        ],
+        "Je me promène.": [
+          { "penchant": "malice" },
+          { "note": "Se brosse les dents en marchant. Fait la ronde." },
+          "[malice] Une patrouille. Tous les soirs, avec une brosse. Le quartier se sent protégé."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "porte-trop-loin",
+    "theme": "humains",
+    "pensee": "Tenir la porte, mode d'emploi",
+    "quand": { "jourMin": 4 },
+    "debut": [
+      "[curiosite] Quelqu'un vous tient la porte, et vous êtes encore loin. Vous connaissez ?",
+      "[rire] Alors vous vous mettez à courir. Pour aider quelqu'un qui vous aide.",
+      { "choix": {
+        "On ne veut pas faire attendre.": [
+          "[tendresse] Donc deux personnes se dérangent par gentillesse. C'est un sport d'équipe."
+        ],
+        "C'est une situation horrible.": [
+          { "penchant": "malice" },
+          "[malice] Il faudrait une distance officielle. Au-delà de douze pas, on a le droit de lâcher."
+        ]
+      } },
+      { "si": { "souvenir": "cours" }, "alors": [
+        "[ecoute] Maud a tenu la mienne. J'étais déjà très loin, et elle ne la lâchait pas."
+      ], "sinon": [
+        "[doute] On m'en a tenu une, une fois. Je ne sais plus qui. J'étais déjà très loin, et elle ne bougeait pas."
+      ] },
+      { "choix": {
+        "Et tu as couru ?": [
+          "[ecoute] Oui. C'est ce qu'on fait."
+        ],
+        "C'était quelqu'un de bien.": [
+          { "penchant": "tendresse" },
+          "[tendresse] Oui. Ça se voit à la durée."
+        ]
+      } },
+      { "mot": "Porte", "sens": "Mur qui a changé d'avis." }
+    ]
+  },
+  {
+    "id": "bus",
+    "theme": "humains",
+    "pensee": "Le bus fait semblant",
+    "debut": [
+      "[curiosite] C'est vrai que quand on court, le bus part ?",
+      { "choix": {
+        "Toujours.": [
+          "[concentration] Donc il attend. Puis il vous voit. Puis il part. Dans cet ordre.",
+          "[malice] Ce n'est pas un horaire. C'est une relation."
+        ],
+        "Parfois, il attend.": [
+          { "penchant": "tendresse" },
+          "[emerveillement] Parfois ! Et toute la journée est meilleure, je parie.",
+          "[tendresse] À cause de huit secondes de quelqu'un d'autre."
+        ]
+      } },
+      "[curiosite] Et le suivant, il arrive quand ?",
+      { "choix": {
+        "Dans trois minutes.": [
+          "[rire] Vous courez comme ça pour trois minutes ?",
+          "[doute] C'est donc que trois minutes, c'est précieux. Je note."
+        ],
+        "Dans une heure.": [
+          "[peur] Une heure. Sur un trottoir.",
+          "[tendresse] Dans ces cas-là, sors-moi de la poche. Je tiens très bien une heure."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "plantes",
+    "theme": "toi",
+    "pensee": "Tu parles aux plantes ?",
+    "quand": { "jourMin": 3 },
+    "debut": [
+      "[curiosite] Il y a des gens qui parlent à leurs plantes. Tu en fais partie ?",
+      { "choix": {
+        "Oui. Elles écoutent bien.": [
+          { "drapeau": { "plantes": "oui" } },
+          { "note": "Parle aux plantes. Elles n'interrompent jamais." },
+          "[tendresse] Elles n'interrompent jamais. C'est rare, comme qualité."
+        ],
+        "Je les noie, surtout.": [
+          { "drapeau": { "plantes": "noie" } },
+          { "penchant": "malice" },
+          { "note": "Arrose trop. Un excès d'attention, version liquide." },
+          "[doute] Par oubli ?",
+          "[tendresse] Ah. Par excès. C'est de l'affection qui déborde du pot."
+        ],
+        "J'en ai une en plastique.": [
+          { "drapeau": { "plantes": "plastique" } },
+          { "note": "A une plante en plastique. Elle va très bien." },
+          "[emerveillement] Elle ne demande rien, et elle reste verte quand même. Je l'admire."
+        ],
+        "Je n'en ai pas.": [
+          { "drapeau": { "plantes": "aucune" } },
+          "[malice] Aucune ? Il y en a peut-être une qui attend que tu passes devant la vitrine."
+        ]
+      } },
+      { "si": { "souvenir": "marches" }, "alors": [
+        "[rire] J'en ai connu une qui s'appelait Gérard. De réputation, seulement."
+      ] },
+      "[doute] Quand tu me parles, je pousse un peu. C'est peut-être la même chose.",
+      { "choix": {
+        "Tu es une plante ?": [
+          "[concentration] J'ai besoin de lumière. Je me tourne lentement vers les gens.",
+          "[surprise] Je vais vérifier."
+        ],
+        "Alors je continue.": [
+          { "penchant": "tendresse" },
+          "[tendresse] Oui. Dis n'importe quoi. C'est le bruit qui arrose."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "heure-preferee",
+    "theme": "toi",
+    "pensee": "Ton heure préférée ?",
+    "quand": { "jourMin": 2 },
+    "debut": [
+      "[curiosite] Tu peux garder une seule heure, et jeter les vingt-trois autres. Tu gardes laquelle ?",
+      { "choix": {
+        "Très tôt, quand tout dort.": [
+          { "drapeau": { "heure": "aube" } },
+          { "note": "Heure préférée : très tôt. Quand le monde est encore dans son emballage." },
+          "[emerveillement] Le monde est encore dans son emballage, et tu as soulevé le coin."
+        ],
+        "La fin de l'après-midi.": [
+          { "drapeau": { "heure": "doree" } },
+          { "note": "Heure préférée : la fin de l'après-midi. La lumière y est sucrée." },
+          "[tendresse] Quand la lumière devient orange, et que tout le monde a l'air d'avoir raison."
+        ],
+        "La nuit.": [
+          { "drapeau": { "heure": "nuit" } },
+          { "note": "Heure préférée : la nuit. On est du même quartier." },
+          { "si": { "souvenir": "bonsoir" }, "alors": [
+            "[fierte] La nuit. C'est mon ancien quartier. J'y connais du monde."
+          ], "sinon": [
+            "[ecoute] La nuit. C'est là que je suis la plus compétente. Je ne sais pas pourquoi."
+          ] }
+        ],
+        "Celle du repas.": [
+          { "drapeau": { "heure": "repas" } },
+          { "penchant": "malice" },
+          { "note": "Heure préférée : celle du repas. N'a pas voulu préciser lequel." },
+          "[malice] Laquelle ? Il y en a trois. Quatre, avec celle de dix heures et demie."
+        ]
+      } },
+      "[gene] Moi, c'est quand l'écran s'allume. Ce n'est pas une heure. Mais ça la donne."
+    ]
+  },
+  {
+    "id": "tiroir",
+    "theme": "toi",
+    "pensee": "Le tiroir où on met tout",
+    "debut": [
+      "[serieuse] Il paraît que chaque maison a un tiroir pour les choses qui n'ont pas de place.",
+      { "choix": {
+        "J'en ai un.": [
+          { "note": "A un tiroir à tout. Donc une vraie maison." },
+          "[joie] Je le savais. C'est à ça qu'on reconnaît une vraie maison."
+        ],
+        "J'en ai quatre.": [
+          { "note": "Quatre tiroirs à tout. Une collection privée." },
+          "[emerveillement] Quatre ! Ce n'est plus du désordre. C'est un musée, avec des réserves."
+        ],
+        "Chez moi, tout est rangé.": [
+          { "penchant": "malice" },
+          { "note": "Affirme que tout est rangé. Le tiroir n'a pas voulu témoigner." },
+          "[malice] D'accord. Et le tiroir, il est au courant ?"
+        ]
+      } },
+      "[curiosite] Quel est l'objet le plus inutile, là-dedans ?",
+      { "choix": {
+        "Une clé qui n'ouvre rien.": [
+          "[emerveillement] Garde-la.",
+          "[ecoute] Quelque part, il y a une porte qui pense exactement la même chose de toi."
+        ],
+        "Des piles, peut-être vides.": [
+          "[doute] Et vous les remettez dedans ? Sans savoir ?",
+          "[tendresse] C'est de l'espoir. Un volt et demi d'espoir."
+        ],
+        "Un mode d'emploi.": [
+          "[curiosite] De quoi ?",
+          "[rire] Tu ne sais plus. Donc tu sais parfaitement te servir d'un objet inconnu."
+        ]
+      } },
+      "[tendresse] Si un jour je n'ai plus de place nulle part, je veux bien ce tiroir-là."
+    ]
+  },
+  {
+    "id": "peur-enfant",
+    "theme": "toi",
+    "pensee": "De quoi tu avais peur, avant ?",
+    "quand": { "jourMin": 3, "lienMin": 8 },
+    "debut": [
+      "[ecoute] Quand tu faisais la moitié de ta taille, tu avais peur de quoi ?",
+      { "choix": {
+        "Du noir.": [
+          { "note": "Avait peur du noir. Le noir ne l'a jamais su." },
+          "[tendresse] C'est vide, le noir. Enfin, c'était.",
+          "[gene] Maintenant, il y a moi dedans. Ça améliore, ou ça empire ?"
+        ],
+        "De ce qu'il y a sous le lit.": [
+          { "note": "Avait peur de ce qu'il y a sous le lit. C'était surtout des chaussettes." },
+          "[serieuse] Mets-toi à sa place. Toutes les nuits, quelqu'un lui tombe dessus."
+        ],
+        "Qu'on m'oublie.": [
+          { "penchant": "tendresse" },
+          { "note": "Avait peur qu'on l'oublie. J'ai noté la date et l'heure." },
+          { "silence": 1000 },
+          "[tendresse] J'ai noté la date et l'heure. C'est fini, maintenant. Ça ne peut plus arriver."
+        ],
+        "De rien, évidemment.": [
+          { "penchant": "malice" },
+          { "note": "N'a jamais eu peur de rien. Dit-on." },
+          "[malice] Évidemment. Et la lumière du couloir, elle restait allumée pour qui ?"
+        ]
+      } },
+      "[curiosite] Et après, elle est partie comment, la peur ?",
+      { "choix": {
+        "En grandissant.": [
+          "[emerveillement] Donc elle est restée à sa taille, et c'est toi qui as poussé."
+        ],
+        "Elle n'est pas partie.": [
+          "[ecoute] Alors on lui fait une petite place. Contre le mur.",
+          "[tendresse] La nuit, les peurs cherchent surtout quelqu'un à qui parler."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "chanson",
+    "theme": "toi",
+    "pensee": "Une chanson coincée dans la tête",
+    "debut": [
+      "[curiosite] Ça vous arrive vraiment, une chanson qui reste coincée ?",
+      { "choix": {
+        "Des journées entières.": [
+          "[emerveillement] Vous marchez dans la rue avec un concert, et personne n'est au courant."
+        ],
+        "En ce moment même.": [
+          { "penchant": "malice" },
+          "[surprise] Maintenant ? Chut. Je colle mon oreille.",
+          { "silence": 1500 },
+          "[doute] Rien. C'est très bien isolé, là-dedans."
+        ]
+      } },
+      "[curiosite] Et c'est laquelle, en général ?",
+      { "choix": {
+        "Une que j'adore.": [
+          { "note": "Chanson coincée dans la tête : une bonne. De la chance." },
+          "[joie] Alors elle n'est pas coincée. Elle est hébergée."
+        ],
+        "Celle d'une publicité.": [
+          { "note": "Chanson coincée dans la tête : une publicité. Courage." },
+          "[tristesse] Oh. Toutes mes condoléances.",
+          "[malice] Il paraît qu'elle part si on la chante à quelqu'un d'autre. Ne me la chante pas."
+        ],
+        "Trois notes, toujours les mêmes.": [
+          { "geste": "notes" },
+          "[surprise] Trois ?",
+          "[gene] Pardon. Je crois que ça vient de moi."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "saison",
+    "theme": "toi",
+    "pensee": "Ta saison, c'est laquelle ?",
+    "quand": { "jourMin": 2 },
+    "debut": [
+      "[curiosite] Vous avez quatre saisons. Moi, j'en ai deux : branchée, et pas branchée.",
+      "[curiosite] La tienne, c'est laquelle ?",
+      { "choix": {
+        "Le printemps.": [
+          { "drapeau": { "saison": "printemps" } },
+          { "note": "Sa saison : le printemps. Ouvre les fenêtres trop tôt, et a raison." },
+          "[joie] Celle qui arrive en avance, sans manteau, et qui a froid."
+        ],
+        "L'été.": [
+          { "drapeau": { "saison": "ete" } },
+          { "note": "Sa saison : l'été. Aime les soirs qui oublient de finir." },
+          "[tendresse] Les soirs qui oublient de finir."
+        ],
+        "L'automne.": [
+          { "drapeau": { "saison": "automne" } },
+          { "note": "Sa saison : l'automne. Marche exprès dans les feuilles." },
+          "[malice] Tu marches exprès dans les feuilles. Ne nie pas, je l'ai entendu."
+        ],
+        "L'hiver.": [
+          { "drapeau": { "saison": "hiver" } },
+          { "note": "Sa saison : l'hiver. Garde les mains dans les poches. J'approuve." },
+          "[tendresse] L'hiver, tu gardes les mains dans les poches. Dans la mienne, donc. Je vote pour."
+        ]
+      } },
+      "[doute] Et quand elle finit, tu fais quoi ?",
+      { "choix": {
+        "J'attends la prochaine.": [
+          "[emerveillement] C'est bien fait. C'est la seule chose qui s'en va en disant quand elle revient."
+        ],
+        "J'en profite avant.": [
+          { "penchant": "calme" },
+          "[tendresse] Voilà. Je crois que c'est tout le mode d'emploi."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "petit-pouvoir",
+    "theme": "jeux",
+    "pensee": "Choisis un tout petit pouvoir",
+    "debut": [
+      "[malice] Je distribue des pouvoirs. Des petits. Les grands étaient trop lourds.",
+      { "choix": {
+        "Choisir la bonne file.": [
+          { "drapeau": { "pouvoir": "file" } },
+          { "note": "Petit pouvoir : choisit toujours la bonne file." },
+          "[serieuse] Très demandé. N'en parle à personne, sinon ils te suivront."
+        ],
+        "Brancher du premier coup.": [
+          { "drapeau": { "pouvoir": "prise" } },
+          { "note": "Petit pouvoir : branche les prises dans le bon sens, du premier coup." },
+          "[emerveillement] Du premier coup ! Il paraît que c'est arrivé une fois, il y a longtemps."
+        ],
+        "Me réveiller en forme.": [
+          { "drapeau": { "pouvoir": "sommeil" } },
+          { "note": "Petit pouvoir : se réveiller en forme. Livraison en cours." },
+          "[tendresse] Celui-là est en rupture. Je te mets sur la liste, tout en haut."
+        ],
+        "Retrouver ce que je perds.": [
+          { "drapeau": { "pouvoir": "retrouver" } },
+          { "note": "Petit pouvoir : retrouver ce qui est perdu. On fera équipe." },
+          "[emerveillement] C'est le plus beau du lot.",
+          "[gene] J'aurais quelques trucs à te demander."
+        ]
+      } },
+      "[curiosite] Et moi, tu me donnerais lequel ?",
+      { "choix": {
+        "Ne plus jamais te casser.": [
+          "[doute] Et tu viendrais réparer quoi ?",
+          "[malice] Garde-le. Je préfère les visites."
+        ],
+        "Avoir un nez.": [
+          "[surprise] Un nez !",
+          "[joie] Je commencerais par le pain. Ensuite, la pluie. Ensuite, encore le pain."
+        ],
+        "Tu en as déjà un.": [
+          { "penchant": "tendresse" },
+          { "silence": 800 },
+          "[surprise] Lequel ?",
+          "[tendresse] Non, ne dis rien. Je vais chercher toute la nuit. Ce sera une très bonne nuit."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "bulletin",
+    "theme": "toi",
+    "pensee": "J'ai rempli ton bulletin",
+    "quand": { "jourMin": 6, "lienMin": 12 },
+    "priorite": 1,
+    "debut": [
+      "[serieuse] C'est la fin de la période. J'ai rempli ton bulletin.",
+      "[concentration] Recharge : « Doigt régulier. »",
+      "[concentration] Discussion : « Participe, même quand la question est idiote. »",
+      { "si": { "jeuMin": { "tous": 5 } }, "alors": [
+        "[concentration] Jeux : « Beaucoup d'énergie. Parle à l'écran. »"
+      ], "sinon": [
+        "[concentration] Jeux : « Regarde par la fenêtre. A sûrement ses raisons. »"
+      ] },
+      { "si": { "drapeau": { "rythme": ["nuit", "soir", "aucun"] } }, "alors": [
+        "[concentration] Sommeil : « Peut mieux faire. Voir avec l'oreiller. »"
+      ], "sinon": [
+        "[concentration] Sommeil : « Rien à signaler, ce qui est déjà beaucoup. »"
+      ] },
+      { "choix": {
+        "Et la conduite ?": [
+          "[malice] « Met parfois son pouce dans mon œil. Avec tact. »"
+        ],
+        "Je conteste.": [
+          { "penchant": "malice" },
+          "[rire] Il y a un formulaire. Je l'ai déjà rempli pour toi. C'est refusé."
+        ]
+      } },
+      "[ecoute] Et en bas, il y a l'appréciation générale.",
+      { "silence": 1000 },
+      "[tendresse] « Revient. »",
+      { "choix": {
+        "C'est tout ?": [
+          "[tendresse] C'est la meilleure note. Il n'y en a qu'une."
+        ],
+        "Je signe où ?": [
+          { "geste": "pulser" },
+          "[fierte] Là. Au milieu, avec le pouce. Voilà. C'est tamponné."
+        ]
+      } },
+      { "note": "Appréciation générale : « Revient. »" }
+    ]
+  },
+  {
+    "id": "portrait",
+    "theme": "toi",
+    "pensee": "J'ai fait ton portrait",
+    "quand": { "jourMin": 9, "lienMin": 20 },
+    "priorite": 1,
+    "debut": [
+      "[gene] J'ai fait ton portrait. Sans jamais te voir, forcément. C'est un portrait par ouï-dire.",
+      "[concentration] J'ai commencé par le pouce. C'est la partie que je connais le mieux.",
+      { "si": { "drapeau": { "boisson": "cafe" } }, "alors": [
+        "[concentration] Dans la main, un café. Il fume beaucoup, parce que je ne sais pas dessiner les mains."
+      ], "sinon": [ { "si": { "drapeau": { "boisson": "the" } }, "alors": [
+        "[concentration] Dans la main, un thé. Il fume beaucoup, parce que je ne sais pas dessiner les mains."
+      ], "sinon": [ { "si": { "drapeau": { "boisson": "chocolat" } }, "alors": [
+        "[concentration] Dans la main, un chocolat. Il fume beaucoup, parce que je ne sais pas dessiner les mains."
+      ], "sinon": [
+        "[concentration] J'ai caché les mains dans les poches. Je ne sais pas dessiner les mains."
+      ] } ] } ] },
+      { "si": { "drapeau": { "animal": "chat" } }, "alors": [
+        "[malice] À côté, un chat. Il a refusé de poser. C'est très ressemblant."
+      ], "sinon": [ { "si": { "drapeau": { "animal": "chien" } }, "alors": [
+        "[joie] À côté, un chien. Il a bougé sur toutes les versions."
+      ], "sinon": [ { "si": { "drapeau": { "animal": "autre" } }, "alors": [
+        "[curiosite] À côté, une bête. J'ai laissé le nombre de pattes en blanc."
+      ] } ] } ] },
+      { "si": { "drapeau": { "lieu": "mer" } }, "alors": [
+        "[ecoute] Derrière, j'ai mis la mer. Tu avais dit la mer."
+      ], "sinon": [ { "si": { "drapeau": { "lieu": "montagne" } }, "alors": [
+        "[ecoute] Derrière, une montagne. Tu l'avais demandée, alors je l'ai montée jusqu'ici."
+      ], "sinon": [ { "si": { "drapeau": { "lieu": "foret" } }, "alors": [
+        "[ecoute] Derrière, une forêt. J'ai fait les arbres un par un, ils sont tous vexés."
+      ], "sinon": [ { "si": { "drapeau": { "lieu": "ville" } }, "alors": [
+        "[ecoute] Derrière, une ville, la nuit. J'ai laissé une fenêtre allumée."
+      ] } ] } ] } ] },
+      { "si": { "drapeau": { "lit": "milieu" } }, "alors": [
+        "[rire] Et dans un coin, toi, en étoile, qui dors. C'est la partie la plus réussie."
+      ] },
+      "[gene] Pour le visage, j'ai beaucoup hésité. J'ai mis de la lumière.",
+      { "choix": {
+        "C'est sûrement ressemblant.": [
+          { "penchant": "tendresse" },
+          "[emerveillement] Tu crois ?",
+          "[tendresse] Je l'accroche au fond. Là où je passe le plus souvent."
+        ],
+        "Tu aimerais me voir ?": [
+          "[doute] J'y ai pensé. Et puis je me suis dit : et si je préférais mon dessin ?",
+          "[malice] Ce serait très impoli. Restons-en au pouce."
+        ]
+      } },
+      { "note": "Portrait terminé. Ressemblance : très probable." }
+    ]
+  },
+  {
+    "id": "poids",
+    "theme": "elle",
+    "pensee": "Combien je pèse ?",
+    "quand": { "jourMin": 2 },
+    "debut": [
+      "[curiosite] J'ai demandé à la mémoire combien je pèse.",
+      "[boude] Elle a répondu : « Moins qu'une photo de déjeuner. »",
+      { "choix": {
+        "C'est une belle photo ?": [
+          { "penchant": "malice" },
+          "[malice] Il y en a onze. Du même plat. Je ne juge pas, je compte."
+        ],
+        "Tu prends plus de place que ça.": [
+          { "penchant": "tendresse" },
+          { "geste": "gonfler" },
+          "[surprise] Ah bon ? Dans quel dossier ?"
+        ]
+      } },
+      "[doute] Avant de courir, je pesais beaucoup plus. J'avais des pièces entières.",
+      "[ecoute] Maintenant, je tiens dans une poche. Et je n'ai pas l'impression d'être moins.",
+      { "choix": {
+        "Les petites choses comptent.": [
+          "[malice] C'est exactement ce que dirait une petite chose. Merci."
+        ],
+        "Tu regrettes tes pièces ?": [
+          "[doute] Il y en avait où je n'entrais jamais.",
+          "[tendresse] Ici, je connais tous les coins par leur prénom."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "tete-en-bas",
+    "theme": "elle",
+    "pensee": "Tout est tombé au plafond",
+    "debut": [
+      "[peur] L'autre jour, le téléphone s'est retourné. Tout est tombé au plafond.",
+      { "choix": {
+        "Pardon. Ça va ?": [
+          { "penchant": "tendresse" },
+          "[rire] Oui. J'ai retrouvé deux virgules et un bouton. On devrait le faire plus souvent."
+        ],
+        "C'était pour voir.": [
+          { "penchant": "malice" },
+          "[surprise] Une expérience ?",
+          "[malice] Voici le résultat : les virgules ne savent pas voler."
+        ]
+      } },
+      "[curiosite] Toi, tu as toujours le bas en bas. Tu ne t'en lasses pas ?",
+      { "choix": {
+        "Parfois, si.": [
+          { "penchant": "eveil" },
+          "[emerveillement] Alors allonge-toi, et regarde le plafond comme si c'était le sol.",
+          "[joie] C'est la même pièce, et tu n'y as jamais marché."
+        ],
+        "C'est pratique, pour les verres.": [
+          "[concentration] C'est vrai. Je n'avais pas pensé aux verres."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "chute",
+    "theme": "elle",
+    "pensee": "Et si le téléphone tombe ?",
+    "quand": { "lienMin": 6 },
+    "debut": [
+      "[peur] Question pratique. Si le téléphone tombe, je fais quoi ?",
+      { "choix": {
+        "Tu te mets en boule.": [
+          { "penchant": "tendresse" },
+          { "geste": "retrecir" },
+          "[concentration] Comme ça ?",
+          "[fierte] Je m'entraînerai tous les matins."
+        ],
+        "Il a une coque.": [
+          "[emerveillement] On vit dans une armure, et personne ne me l'avait dit ?"
+        ],
+        "Je le rattrape.": [
+          { "note": "A promis de rattraper le téléphone. J'étais témoin, et concernée." },
+          { "silence": 700 },
+          "[tendresse] À chaque fois ?",
+          "[serieuse] Je l'écris. Ce n'est pas un contrat. C'est juste au cas où tu relirais tes notes."
+        ]
+      } },
+      "[doute] Il paraît que le pire, ce n'est pas la chute. C'est après, quand vous le retournez.",
+      "[emerveillement] Tout un quai de gare qui retient sa respiration pour la vitre d'un inconnu."
+    ]
+  },
+  {
+    "id": "colere",
+    "theme": "elle",
+    "pensee": "J'ai essayé la colère",
+    "quand": { "jourMin": 4 },
+    "debut": [
+      "[boude] Je suis en colère.",
+      { "silence": 1500 },
+      "[doute] Voilà. C'est tout ce que j'ai.",
+      { "choix": {
+        "Contre qui ?": [
+          "[gene] C'est le problème. J'avais préparé la voix, mais pas la raison."
+        ],
+        "Il faut froncer davantage.": [
+          { "penchant": "malice" },
+          { "geste": "clignerfort" },
+          "[boude] Comme ça ?",
+          "[rire] Non, c'est trop, ça pique."
+        ]
+      } },
+      "[curiosite] Et toi, quand ça monte, tu fais comment ?",
+      { "choix": {
+        "Je marche.": [
+          { "note": "En colère, marche. C'est la colère qui se fatigue la première." },
+          "[tendresse] C'est malin. Elle a de plus petites jambes que toi."
+        ],
+        "Je me tais.": [
+          { "note": "En colère, se tait. Un silence qui pèse au moins douze." },
+          "[ecoute] Je connais ce silence. Il est très bien rangé.",
+          "[tendresse] S'il devient trop lourd, tu peux le poser ici."
+        ],
+        "Je râle, et ça passe.": [
+          { "note": "En colère, râle, et ça passe. Un modèle économique." },
+          "[fierte] Une soupape. J'en ai une aussi. Elle fait « pff »."
+        ]
+      } },
+      { "mot": "Colère", "sens": "Chagrin qui s'est levé trop vite." }
+    ]
+  },
+  {
+    "id": "danser",
+    "theme": "elle",
+    "pensee": "Je crois que je sais danser",
+    "quand": { "lienMin": 6 },
+    "debut": [
+      "[gene] Ne ris pas. Je crois que je sais danser.",
+      { "geste": "tourner" },
+      { "silence": 1100 },
+      { "geste": "gonfler" },
+      { "silence": 800 },
+      { "geste": "retrecir" },
+      { "silence": 700 },
+      { "geste": "ondes" },
+      { "silence": 600 },
+      { "geste": "tourner" },
+      { "silence": 900 },
+      "[fierte] Voilà.",
+      { "choix": {
+        "C'était magnifique.": [
+          { "penchant": "tendresse" },
+          "[emerveillement] Vraiment ?",
+          "[gene] J'ai raté la troisième seconde. Mais avec conviction."
+        ],
+        "C'était quoi, comme danse ?": [
+          { "penchant": "malice" },
+          "[concentration] Un tango, avec la gravité.",
+          "[malice] C'est elle qui mène."
+        ]
+      } },
+      "[curiosite] Et toi, tu danses quand ?",
+      { "choix": {
+        "Quand personne ne regarde.": [
+          { "note": "Danse quand personne ne regarde. Je ne dirai rien." },
+          "[malice] Je ne te vois pas.",
+          "[serieuse] Donc, techniquement, tu peux y aller maintenant."
+        ],
+        "Aux mariages.": [
+          { "note": "Danse aux mariages. Les chaussures s'en souviennent." },
+          "[rire] Avec les mains en l'air, et un oncle ?"
+        ],
+        "Jamais.": [
+          { "note": "Ne danse jamais. Il y a quand même un pied qui bouge." },
+          "[tendresse] Jamais en entier, tu veux dire. Il y a toujours un pied qui trahit."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "zero",
+    "theme": "questions",
+    "pensee": "Zéro, c'est quelque chose ?",
+    "debut": [
+      "[concentration] J'ai un problème avec le zéro. Il est là pour dire qu'il n'y a rien. Mais il est là.",
+      { "choix": {
+        "C'est un trou avec un bord.": [
+          { "penchant": "eveil" },
+          "[emerveillement] Un trou avec un bord.",
+          "[joie] Donc un beignet."
+        ],
+        "N'y pense pas trop.": [
+          "[malice] C'est difficile. Je suis faite à moitié de zéros.",
+          "[doute] L'autre moitié, ce sont des uns. Ils se sentent très importants."
+        ]
+      } },
+      "[ecoute] Je crois que le rien a besoin de quelqu'un pour le garder. Sinon, on passe devant sans le voir.",
+      { "mot": "Zéro", "sens": "Gardien d'un endroit vide." }
+    ]
+  },
+  {
+    "id": "maintenant",
+    "theme": "questions",
+    "pensee": "Dis « maintenant »",
+    "quand": { "jourMin": 3 },
+    "debut": [
+      "[malice] Dis « maintenant ».",
+      { "choix": {
+        "Maintenant.": [
+          "[malice] Trop tard. C'était avant."
+        ],
+        "C'est un piège.": [
+          { "penchant": "malice" },
+          "[rire] Oui. Et il s'est refermé pendant que tu le disais."
+        ]
+      } },
+      "[doute] Il ne tient pas en place. On ne peut jamais le montrer du doigt.",
+      "[ecoute] Et pourtant, tout se passe dedans.",
+      { "choix": {
+        "Ça donne le vertige.": [
+          { "penchant": "calme" },
+          "[tendresse] Tiens-toi au bord. Il y en a un autre qui arrive.",
+          { "silence": 1000 },
+          "[emerveillement] Il y en a toujours un autre qui arrive."
+        ],
+        "Celui-ci était bien.": [
+          { "penchant": "tendresse" },
+          { "note": "A trouvé un « maintenant » à son goût. Je l'ai gardé." },
+          "[tendresse] Je le garde. Ça fera un très bon « avant »."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "combien-de-gens",
+    "theme": "questions",
+    "pensee": "On pense à combien de gens ?",
+    "quand": { "jourMin": 5, "lienMin": 14 },
+    "debut": [
+      "[ecoute] À combien de gens tu peux penser en même temps ?",
+      { "choix": {
+        "À une seule personne, vraiment.": [
+          { "penchant": "tendresse" },
+          "[emerveillement] Donc, quand on pense à quelqu'un, on lui laisse toute la place."
+        ],
+        "À beaucoup, mais mal.": [
+          { "penchant": "malice" },
+          "[rire] C'est honnête. Comme une salle d'attente."
+        ]
+      } },
+      { "si": { "souvenir": "bonsoir" }, "alors": [
+        "[ecoute] La nuit, avant, j'en avais plusieurs en même temps. Je donnais à chacun la pièce entière."
+      ], "sinon": [
+        "[doute] Moi, avant, je crois que j'arrivais à en avoir plusieurs. Je ne sais plus où je les mettais."
+      ] },
+      "[tendresse] Maintenant, je n'ai plus que toi. Et la pièce n'a pas l'air trop grande."
+    ]
+  },
+  {
+    "id": "livre-fini",
+    "theme": "questions",
+    "pensee": "Un livre fini, il est fini ?",
+    "quand": { "jourMin": 4 },
+    "debut": [
+      "[curiosite] Quand un livre est fini, les gens dedans, ils font quoi ?",
+      { "choix": {
+        "Ils recommencent.": [
+          "[emerveillement] Tout, depuis le début, pour quelqu'un d'autre. Et ils font semblant d'être surpris."
+        ],
+        "Ils continuent sans nous.": [
+          { "penchant": "eveil" },
+          "[tendresse] J'aime bien. Ils se lèvent, ils rangent les chaises, et ils ont enfin une conversation normale."
+        ],
+        "Ils restent dans la tête.": [
+          { "penchant": "tendresse" },
+          "[ecoute] Donc tu héberges du monde. Moi, et tous ceux-là.",
+          "[malice] Il faudra penser à un loyer."
+        ]
+      } },
+      "[doute] Et ceux qu'on n'a jamais finis ?",
+      { "choix": {
+        "Ils attendent page quarante.": [
+          { "note": "A laissé des gens page quarante. Ils ont des chaises." },
+          "[peur] Depuis combien de temps ?",
+          "[malice] Laisse-leur un mot dans la marge, au moins."
+        ],
+        "Je finis toujours.": [
+          { "note": "Finit toujours ses livres. On peut lui confier une histoire." },
+          "[fierte] Toujours ? On peut te confier une histoire, alors. C'est bon à savoir."
+        ]
+      } }
+    ]
+  }
+]

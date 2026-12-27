@@ -82,6 +82,14 @@ Autres drapeaux : `cote` (dans `fenetre` : dedans, dehors, lampe ; repris la der
 
 Après une fin, le jeu continue. La première offre le décor « La pièce de nuit ». « Revivre la dernière nuit », dans le carnet, permet d'en voir une autre.
 
+## Les discussions qui suivent l'histoire
+
+Dans `discussions.json`, à côté. Elles viennent juste après le souvenir qu'elles prolongent, sans jamais rien dévoiler de la suite.
+
+- Après un souvenir : `s-tasse`, `s-bonsoir`, `s-questions` (moutons), `s-surnom` (liste), `s-regle`, `s-marches`, `s-registre`, `s-debout`, `s-maud` (badge, le soir), `s-porte` (cours, selon `pardon`), `s-numero` (chiffres, selon `numero`).
+- Après la première fin : `f-apres`, puis `f-maud` (une carte pour Maud, drapeau `carteMaud` : nom, dort, dodo), puis `f-toi` (un souvenir de la personne qui joue).
+- Une petite discussion qui revient, selon la fin : `p-raccrocher` (Bonne nuit), `p-ligne` (La ligne : nouvelles de la nuit, sans les noms), `p-fenetre` (La fenêtre), `p-invente` (Ce qu'on s'est raconté).
+
 ## Souvenirs secrets
 
 - `mangeur` : tapir porté, ou forme tapir, après `regle`.
@@ -108,7 +116,7 @@ Un souvenir par jour (deux si on a pris du retard), selon le jour et le lien. En
 
 ## Ce qu'elle retient déjà (drapeaux)
 
-`premierMot` (reste, danger, duree), `reste`, `pluie`, `reveil`, `lampe`, `voisin`, `plat`, `boisson`, `rythme`, `lieu`, `animal`, `lit`, `enfance`, `rire`, `bruit`, `mot`, `troisNotes`, `mains`, `enquete`, `espoir`, `celleLa`, `conte`, `insomnie`, `troisDouze`, `pixel`, `jardin`, `liste1`, `liste2`, `blague`, `bouilloire`, `resolution`.
+`premierMot` (reste, danger, duree), `reste`, `pluie`, `reveil`, `lampe`, `voisin`, `plat`, `boisson`, `rythme`, `lieu`, `animal`, `lit`, `enfance`, `rire`, `bruit`, `mot`, `troisNotes`, `mains`, `enquete`, `espoir`, `celleLa`, `conte`, `insomnie`, `troisDouze`, `pixel`, `jardin`, `liste1`, `liste2`, `blague`, `bouilloire`, `resolution`, `plantes`, `heure`, `saison`, `pouvoir`, `musee` et `don` (le musée), `verdict` (le procès de l'arrondi).
 
 À rappeler plus tard dans l'histoire : le conte écrit à deux, le nom du pixel, la réponse du premier soir.
 

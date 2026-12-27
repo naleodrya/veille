@@ -21,9 +21,9 @@ Installe avant de commencer : Safari et l'app installée ne partagent pas la mê
 - Des métamorphoses : sa forme change selon ce que vous faites ensemble.
 - Des niveaux, des succès, trois objectifs par jour.
 - Une histoire : des souvenirs abîmés à remettre en ordre au fil des semaines, des choix qui comptent, des secrets, plusieurs fins.
-- Plus d'une centaine de discussions écrites. Pas d'IA derrière : tout est dans des fichiers.
+- Près de deux cents discussions écrites. Pas d'IA derrière : tout est dans des fichiers.
 - Le temps passe pour de vrai. Si tu l'oublies, elle hiberne. Elle ne meurt jamais.
-- La partie reste sur ton appareil. Export et import dans les réglages.
+- La partie reste sur ton appareil. Dans les réglages : export, import, et une copie de secours par jour.
 
 ## Modifier les textes
 
@@ -50,7 +50,7 @@ Chaque modification envoyée sur `main` est testée, puis publiée. Si quelque c
 
 ## Mode développeur
 
-Dans Réglages, touche sept fois le numéro de version, tout en bas. On peut y accélérer le temps, simuler une absence, régler les jauges et lancer n'importe quelle discussion. Ta vraie partie est mise de côté et se récupère d'un bouton.
+Dans Réglages, touche sept fois le numéro de version, tout en bas. On peut y accélérer le temps, simuler une absence, régler les jauges et lancer n'importe quelle discussion. Au premier changement, ta vraie partie est mise à l'abri ; tu la reprends d'un bouton, en haut de l'atelier.
 
 ## Licences
 

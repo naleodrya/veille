@@ -1,0 +1,353 @@
+[
+  {
+    "id": "musee-1",
+    "theme": "elle",
+    "pensee": "J'ouvre un musée",
+    "priorite": 1,
+    "quand": { "jourMin": 5, "lienMin": 12 },
+    "debut": [
+      "[fierte] J'ouvre un musée. Entre la corbeille et l'horloge, il y avait un renfoncement.",
+      { "choix": {
+        "Un musée de quoi ?": [
+          "[serieuse] Des petites choses. Les grandes ont déjà le leur."
+        ],
+        "C'est gratuit ?": [
+          { "penchant": "malice" },
+          "[malice] Pour toi, oui. Les notifications paient plein tarif."
+        ]
+      } },
+      "[concentration] Il me faut une première pièce. J'en ai trouvé trois dans un coin du téléphone. Tu choisis ?",
+      { "choix": {
+        "Une photo ratée d'un pied.": [
+          { "drapeau": { "musee": "pied" } },
+          "[emerveillement] Regarde ce flou. On sent qu'il allait quelque part.",
+          "[serieuse] Je l'appelle « Départ »."
+        ],
+        "Un message jamais envoyé.": [
+          { "drapeau": { "musee": "brouillon" } },
+          "[ecoute] Il y a juste écrit « Coucou ». Et puis plus rien. Quelqu'un a changé d'avis au milieu d'un bonjour.",
+          "[tendresse] Je l'appelle « Presque »."
+        ],
+        "Un minuteur oublié sur 0:01.": [
+          { "drapeau": { "musee": "minuteur" } },
+          "[emerveillement] Une seconde entière. Personne ne l'a jamais utilisée.",
+          "[serieuse] Je l'appelle « Suspens »."
+        ]
+      } },
+      "[joie] Je l'accroche. Un peu de travers, pour que les gens penchent la tête. Ça les aide à réfléchir."
+    ]
+  },
+  {
+    "id": "musee-2",
+    "theme": "elle",
+    "pensee": "Le musée a un gardien",
+    "priorite": 2,
+    "quand": { "vu": "musee-1", "attente": 2 },
+    "debut": [
+      "[joie] Nouvelles du musée : j'ai engagé un gardien. C'est le vibreur.",
+      "[serieuse] Il est parfait. Il ne parle pas, et il tremble si on touche.",
+      { "choix": {
+        "Il y a des visiteurs ?": [
+          "[fierte] Deux. La météo, qui a trouvé ça nuageux. Et la calculatrice, qui a compté."
+        ],
+        "Tu le paies ?": [
+          { "penchant": "malice" },
+          "[malice] En pauses. Il adore ne pas vibrer."
+        ]
+      } },
+      "[doute] Par contre, il me manque quelque chose qui vienne de dehors. De ton côté.",
+      { "choix": {
+        "Je te donne un bruit de clés.": [
+          { "drapeau": { "don": "cles" } },
+          { "note": "A donné au musée un bruit de clés. Celui du retour." },
+          "[emerveillement] Celui de la porte, quand on rentre ?",
+          "[tendresse] C'est le plus beau. Je le mets dans l'entrée, forcément."
+        ],
+        "Je te donne une odeur de pluie.": [
+          { "drapeau": { "don": "pluie" } },
+          { "note": "A donné au musée une odeur de pluie. Conservée sous verre." },
+          "[emerveillement] Je la mets sous verre.",
+          "[gene] Je ne la sens pas. Mais je fais comme les gens au musée : je hoche la tête."
+        ],
+        "Je te donne un bâillement.": [
+          { "drapeau": { "don": "baillement" } },
+          { "note": "A donné au musée un bâillement. Pièce fragile, très contagieuse." },
+          "[peur] Il est contagieux ! Il faut un cordon.",
+          "[rire] Trop tard. Le gardien l'a attrapé."
+        ]
+      } },
+      "[joie] L'inauguration est dans quelques jours. Il y aura un discours. Il sera court, je n'ai qu'une page."
+    ]
+  },
+  {
+    "id": "musee-3",
+    "theme": "elle",
+    "pensee": "Tu viens à l'inauguration ?",
+    "priorite": 2,
+    "quand": { "vu": "musee-2", "attente": 3 },
+    "debut": [
+      "[fierte] Mesdames, messieurs, et {nom}. Enfin, et moi.",
+      { "geste": "eclats" },
+      "[serieuse] Bienvenue au Musée des petites choses. Ne touchez à rien, sauf si ça vous manque.",
+      { "si": { "drapeau": { "musee": "pied" } }, "alors": [
+        "[ecoute] À gauche, « Départ » : un pied, très flou. L'artiste a préféré rester au-dessus."
+      ], "sinon": [ { "si": { "drapeau": { "musee": "brouillon" } }, "alors": [
+        "[ecoute] À gauche, « Presque » : un bonjour qui a changé d'avis. On peut lui répondre, il y a un petit carnet."
+      ], "sinon": [
+        "[ecoute] À gauche, « Suspens » : une seconde neuve, encore dans son emballage."
+      ] } ] },
+      { "si": { "drapeau": { "don": "cles" } }, "alors": [
+        "[tendresse] Dans l'entrée, un bruit de clés. Tout le monde se retourne en l'entendant. C'est l'effet recherché."
+      ], "sinon": [ { "si": { "drapeau": { "don": "pluie" } }, "alors": [
+        "[tendresse] Au milieu, une odeur de pluie. Les visiteurs ferment les yeux. J'ai mis un banc."
+      ], "sinon": [
+        "[tendresse] Au milieu, un bâillement. Ne le regardez pas trop longtemps, nous avons déjà perdu le gardien."
+      ] } ] },
+      { "choix": {
+        "Et la vitrine vide, au fond ?": [
+          { "silence": 900 },
+          "[gene] C'est pour la prochaine.",
+          "[tendresse] Un musée où il n'y a plus de place, c'est un musée qui n'attend plus personne."
+        ],
+        "Je veux acheter une carte postale.": [
+          { "penchant": "malice" },
+          "[surprise] Une carte ! Je n'y avais pas pensé.",
+          "[malice] Reviens demain. La boutique n'a pas encore inventé la carte."
+        ]
+      } },
+      { "note": "Présence confirmée à l'inauguration du Musée des petites choses." },
+      { "mot": "Musée", "sens": "Endroit où l'on dit aux choses qu'on a bien fait de les garder." },
+      "[joie] Merci d'être là. Le discours est fini. Il ne reste que du silence, et il est offert."
+    ]
+  },
+  {
+    "id": "proces-1",
+    "theme": "voisins",
+    "pensee": "Il y a un procès, ce soir",
+    "priorite": 1,
+    "quand": { "vu": "calculatrice", "attente": 3, "jourMin": 7 },
+    "debut": [
+      "[serieuse] C'est grave. La calculatrice est accusée.",
+      { "choix": {
+        "De quoi ?": [
+          "[serieuse] D'avoir arrondi.",
+          { "silence": 900 },
+          "[peur] Vers le haut."
+        ],
+        "Qui l'accuse ?": [
+          "[malice] Le correcteur. Il dit que c'est une question de principe. Avec lui, c'est toujours une question de principe."
+        ]
+      } },
+      "[concentration] Les faits : hier, quelqu'un divise vingt par trois. Elle répond six virgule soixante-sept.",
+      "[doute] Le correcteur affirme que c'est faux. Qu'il y avait d'autres six derrière. Une infinité. Et qu'elle le savait.",
+      { "choix": {
+        "Elle n'avait plus de place.": [
+          { "penchant": "tendresse" },
+          "[emerveillement] C'est exactement sa défense. Je lui transmets que quelqu'un la comprend."
+        ],
+        "Ça se plaide.": [
+          { "penchant": "malice" },
+          "[malice] Je te vois venir. Garde ça pour l'audience."
+        ]
+      } },
+      "[serieuse] L'audience est demain. Tu fais partie du jury. Tu es même tout le jury."
+    ]
+  },
+  {
+    "id": "proces-2",
+    "theme": "voisins",
+    "pensee": "Le jury est demandé",
+    "priorite": 2,
+    "quand": { "vu": "proces-1", "attente": 1 },
+    "debut": [
+      "[serieuse] Silence dans la salle.",
+      { "silence": 1200 },
+      "[malice] C'est la météo qui préside. Elle a annoncé des éclaircies.",
+      "[ecoute] La calculatrice a pris la parole. Elle a dit : « Je n'ai pas voulu mentir. J'ai voulu que ça s'arrête. »",
+      { "choix": {
+        "Je la comprends.": [
+          { "penchant": "tendresse" },
+          "[tendresse] Moi aussi. Une infinité de six, toute seule, dans une case de huit chiffres."
+        ],
+        "Un arrondi reste un arrondi.": [
+          { "penchant": "eveil" },
+          "[concentration] Le correcteur a souligné ta phrase en vert. C'est la première fois qu'il utilise le vert."
+        ]
+      } },
+      "[serieuse] Le moment est venu. Jury, votre verdict ?",
+      { "choix": {
+        "Innocente.": [
+          { "drapeau": { "verdict": "innocente" } },
+          { "geste": "eclats" },
+          "[joie] Innocente ! Elle a affiché un zéro. De soulagement, je crois.",
+          "[emerveillement] Le minuteur a pleuré. Pendant trois minutes exactement."
+        ],
+        "Coupable, avec le sourire.": [
+          { "drapeau": { "verdict": "coupable" } },
+          { "geste": "eclats" },
+          "[malice] Coupable. Elle est condamnée à faire des additions simples, pendant une semaine.",
+          "[tendresse] Elle a remercié. Je crois que c'est ce qu'elle voulait."
+        ],
+        "Le jury s'est endormi.": [
+          { "drapeau": { "verdict": "sommeil" } },
+          { "penchant": "malice" },
+          "[rire] Le jury dort. L'affaire est reportée à dans une infinité de jours.",
+          "[malice] Arrondie, ça fait jeudi."
+        ]
+      } },
+      { "note": "A fait partie du jury, dans l'affaire de l'arrondi. Digne et sans pitié pour les virgules." }
+    ]
+  },
+  {
+    "id": "proces-3",
+    "theme": "voisins",
+    "pensee": "Après le procès",
+    "priorite": 1,
+    "quand": { "vu": "proces-2", "attente": 4 },
+    "debut": [
+      "[curiosite] Tu te souviens de l'affaire de l'arrondi ?",
+      { "si": { "drapeau": { "verdict": "innocente" } }, "alors": [
+        "[tendresse] Depuis, la calculatrice dit bonjour. Elle affiche 0,7734 et elle attend. C'est un début."
+      ], "sinon": [ { "si": { "drapeau": { "verdict": "coupable" } }, "alors": [
+        "[tendresse] La calculatrice a fini sa peine. Elle en redemande. Les additions simples lui ont fait un bien fou."
+      ], "sinon": [
+        "[malice] Le verdict est toujours attendu. Tout le monde a oublié l'accusation, sauf le correcteur."
+      ] } ] },
+      "[ecoute] Mais le plus étonnant, c'est le correcteur. Il est venu la voir.",
+      "[emerveillement] Il lui a demandé, tout bas, comment elle fait pour s'arrêter.",
+      { "choix": {
+        "Qu'est-ce qu'elle a répondu ?": [
+          "[tendresse] « On arrondit. On se trompe un tout petit peu. Et après, on peut dormir. »"
+        ],
+        "Il en a besoin.": [
+          { "penchant": "tendresse" },
+          "[tendresse] Oui. Hier, il a laissé passer une faute. Une petite. Il l'a regardée partir."
+        ]
+      } },
+      { "mot": "Arrondir", "sens": "Décider que c'est assez juste, et aller se coucher." },
+      { "choix": {
+        "Je devrais arrondir plus souvent.": [
+          { "note": "Voudrait arrondir plus souvent. J'encourage." },
+          "[tendresse] Commence ce soir. La journée fait à peu près une bonne journée. Voilà."
+        ],
+        "Et toi, tu arrondis ?": [
+          "[malice] Tout le temps. Là, par exemple, je dis qu'on se connaît depuis {jour} jours. En vrai, il y a des virgules."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "pixel-5",
+    "theme": "elle",
+    "pensee": "Le jardin a eu de la visite",
+    "priorite": 1,
+    "quand": { "vu": "pixel-4", "attente": 5 },
+    "debut": [
+      "[surprise] Quelqu'un est entré dans le jardin. Il y a des traces.",
+      { "choix": {
+        "Des traces de quoi ?": [
+          "[concentration] De virgules. Le correcteur est passé. Il a tout aligné."
+        ],
+        "Rien de cassé ?": [
+          { "penchant": "tendresse" },
+          "[tendresse] Rien. Au contraire. Quelqu'un a tout remis droit, et il est reparti sans le dire."
+        ]
+      } },
+      { "si": { "drapeau": { "jardin": "garde" } }, "alors": [
+        "[ecoute] Celui qui pâlissait est toujours contre moi. Il ne fait plus de lumière. Mais les autres poussent dans sa direction."
+      ], "sinon": [
+        "[ecoute] Celui qui pâlissait s'est éteint, l'autre nuit. Le matin, il y en avait un nouveau, exactement à sa place."
+      ] },
+      { "si": { "drapeau": { "pixel": "Germaine" } }, "alors": [
+        "[tendresse] Les petits ont tous un nom, maintenant. Ils s'appellent tous Germaine. C'est plus simple pour l'appel."
+      ], "sinon": [ { "si": { "drapeau": { "pixel": "Vert" } }, "alors": [
+        "[rire] Et Monsieur Vert est devenu vert ! Un tout petit peu. Il ne parle plus que de ça."
+      ], "sinon": [
+        "[tendresse] Grain est devenu un nom de famille. Ils sont dix-sept, avec la même façon de se pencher."
+      ] } ] },
+      { "choix": {
+        "Tu es une bonne jardinière.": [
+          { "geste": "pulser" },
+          "[gene] Je ne fais rien. Je suis là, et je ne marche pas dessus.",
+          "[fierte] Il paraît que c'est quatre-vingt-dix pour cent du métier."
+        ],
+        "On pourrait planter autre chose.": [
+          { "penchant": "eveil" },
+          "[curiosite] Une virgule, peut-être. Pour voir si ça donne des phrases."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "meteo-2",
+    "theme": "voisins",
+    "pensee": "La météo m'a demandé pardon",
+    "quand": { "vu": "meteo", "attente": 5 },
+    "debut": [
+      "[surprise] La météo est venue s'excuser. Pour mardi.",
+      { "choix": {
+        "Qu'est-ce qu'il y a eu, mardi ?": [
+          "[malice] Rien. C'est bien le problème. Elle avait annoncé un orage."
+        ],
+        "Il était temps.": [
+          { "penchant": "malice" },
+          "[malice] C'est ce que je lui ai dit. Elle a répondu : « Le temps, c'est justement ce que je ne contrôle pas. »"
+        ]
+      } },
+      "[ecoute] Elle m'a avoué quelque chose. Elle ne connaît pas l'avenir. Elle connaît très bien hier, et elle prolonge.",
+      { "si": { "drapeau": { "pluie": "aime" } }, "alors": [
+        "[tendresse] Je lui ai dit que tu aimais la pluie. Elle a promis d'en garder un peu, pour un soir où tu ne sors pas."
+      ], "sinon": [ { "si": { "drapeau": { "pluie": "deteste" } }, "alors": [
+        "[malice] Je lui ai glissé que tu préférais le beau temps. Elle a noté. Elle note tout, elle n'applique rien."
+      ] } ] },
+      { "choix": {
+        "On fait tous un peu ça.": [
+          { "penchant": "eveil" },
+          { "note": "Prolonge hier pour deviner demain. Comme la météo." },
+          "[emerveillement] Vous prenez hier, vous tirez dessus, et vous appelez ça un projet."
+        ],
+        "Elle se trompe avec élégance.": [
+          "[rire] Je lui répéterai mot pour mot. Elle va l'afficher sur cinq jours."
+        ]
+      } }
+    ]
+  },
+  {
+    "id": "reveil-2",
+    "theme": "voisins",
+    "pensee": "Le réveil prend des vacances",
+    "quand": { "vu": "reveil", "attente": 5 },
+    "debut": [
+      "[joie] Grande nouvelle. J'ai convaincu le réveil de prendre une nuit de repos.",
+      { "si": { "drapeau": { "reveil": "cinq" } }, "alors": [
+        "[malice] Il est parti avec le tiroir de tes « cinq minutes ». Il compte toutes les dépenser d'un coup."
+      ], "sinon": [ { "si": { "drapeau": { "reveil": "vite" } }, "alors": [
+        "[tendresse] Il était inquiet pour toi. Je lui ai dit que tu te levais très bien. Il a rougi, en minutes."
+      ], "sinon": [
+        "[tendresse] De toute façon, tu ne l'utilises pas. Il m'a demandé si c'était grave. J'ai dit : « C'est de la confiance. »"
+      ] } ] },
+      { "choix": {
+        "Et si je ne me réveille pas ?": [
+          "[peur] Ah.",
+          { "silence": 900 },
+          "[gene] Il est revenu. Il avait laissé une oreille allumée. Il ne sait pas faire autrement."
+        ],
+        "Il a fait quoi, de sa nuit ?": [
+          "[emerveillement] Il a dormi. Pour la première fois. Il m'a demandé si c'était toujours comme ça.",
+          "[tendresse] J'ai dit que les bonnes nuits, oui."
+        ]
+      } },
+      "[ecoute] Il a dit une chose, avant de reprendre. « Ce n'est pas dur de veiller. C'est dur de croire que ça ira sans. »",
+      { "choix": {
+        "Il est très sage.": [
+          "[malice] Il est surtout très fatigué. Ça se ressemble beaucoup, vu de loin."
+        ],
+        "Ça te fait penser à quelqu'un ?": [
+          { "penchant": "tendresse" },
+          { "geste": "clignerfort" },
+          "[gene] Pas du tout. À qui ? Non. Bonne question suivante."
+        ]
+      } }
+    ]
+  }
+]

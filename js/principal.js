@@ -4,7 +4,7 @@ import horloge from './horloge.js';
 import { app, dire } from './app.js';
 import { partie } from './partie.js';
 import { chargerDonnees, donnees } from './donnees.js';
-import { charger, proteger } from './stockage.js';
+import { charger, proteger, reconnaitreEssai } from './stockage.js';
 import { son } from './son.js';
 import { parole } from './parole.js';
 import { Scene } from './rendu/scene.js';
@@ -36,6 +36,7 @@ async function demarrer() {
   } catch { /* réglages par défaut */ }
 
   const [sauvegarde] = await Promise.all([charger(), chargerDonnees()]);
+  if (horloge.truquee) await reconnaitreEssai();
 
   app.scene = new Scene(document.getElementById('scene'), {
     qualite: Number(parametres.get('finesse')) || 1,
@@ -139,7 +140,7 @@ function battre() {
     if (lu) p?.remove();
     else if (!p) el.carnet.append(h('span.pastille.point'));
   }
-  if (horloge.truquee || document.querySelector('.drapeau-temps')) montrerTemoin();
+  montrerTemoin();
   if (Date.now() % 20000 < 1000) partie.garder();
 }
 

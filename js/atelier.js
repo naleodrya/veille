@@ -7,7 +7,8 @@ import { donnees } from './donnees.js';
 import { el, message, mesures } from './ecran.js';
 import { h, typo } from './outils.js';
 import { ouvrirFeuille } from './feuilles.js';
-import { mettreDeCote, reprendreDeCote } from './stockage.js';
+import { commencerEssai, enEssai, finirEssai, lireDeCote } from './stockage.js';
+import { reprendreCopie, decrire } from './copies.js';
 import { EXPRESSIONS, HUMEURS } from './rendu/expressions.js';
 import { jouerDiscussion } from './discussion.js';
 import { habiller } from './tenue.js';
@@ -20,26 +21,71 @@ import { jouerFin } from './fins.js';
 
 let temoin = null;
 
-/** Rappelle à l'écran que l'heure du jeu n'est pas l'heure réelle. */
+/** Rappelle à l'écran que ce n'est pas la vraie partie, ou pas l'heure réelle. */
 export function montrerTemoin() {
-  if (!horloge.truquee) {
+  if (!horloge.truquee && !enEssai()) {
     temoin?.remove();
     temoin = null;
     return;
   }
   if (!temoin) {
     temoin = h('div.drapeau-temps');
-    el.app.append(temoin);
+    el.app.prepend(temoin); // sous les panneaux
+  }
+  if (!horloge.truquee) {
+    temoin.textContent = 'Partie d’essai';
+    return;
   }
   const d = new Date(partie.maintenant);
   temoin.textContent = `Temps modifié : ${d.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' })} ${d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}${horloge.vitesse > 1 ? `, x${horloge.vitesse}` : ''}`;
 }
 
-export async function ouvrirAtelier() {
-  // La vraie partie est mise à l'abri la première fois qu'on touche au temps.
-  if (!horloge.truquee) await mettreDeCote(partie.etat, partie.maintenant, 'avant-atelier');
+export function ouvrirAtelier() {
   const { contenu } = ouvrirFeuille('Atelier', { grande: true, classe: '.atelier' });
-  const puce = (texte, action, active) => h(`button.puce${active ? '.active' : ''}`, { onclick: action }, texte);
+
+  // Avant le premier changement, la vraie partie est mise à l'abri ; elle y reste jusqu'à ce qu'on la reprenne.
+  const essayer = (action) => async (...a) => {
+    if (!await commencerEssai(partie.etat, partie.maintenant)) {
+      message('Impossible de mettre ta partie à l’abri. Exporte-la d’abord.');
+      return;
+    }
+    await action(...a);
+    majAbri();
+    montrerTemoin();
+  };
+  const puce = (texte, action, active) => {
+    const b = h(`button.puce${active ? '.active' : ''}`, { onclick: () => essayer(action)(b) }, texte);
+    return b;
+  };
+  const apercu = (texte, action) => h('button.puce', { onclick: action }, texte); // ne change rien à la partie
+
+  const abri = h('div.abri');
+  const majAbri = async () => {
+    const essai = enEssai();
+    if (abri.dataset.essai === String(essai)) return;
+    abri.dataset.essai = String(essai);
+    if (!essai) {
+      abri.replaceChildren(h('p', {}, typo('Rien n’est changé pour l’instant. Au premier essai, ta vraie partie est mise à l’abri, et tu la reprends ici.')));
+      return;
+    }
+    const copie = await lireDeCote('avant-essai');
+    abri.replaceChildren(
+      h('strong', {}, 'Partie d’essai'),
+      h('p', {}, typo(copie ? `Ta vraie partie est à l’abri : ${decrire(copie)}.` : 'La copie de ta vraie partie est introuvable. Regarde dans Réglages, Copies de secours.')),
+      ...(copie ? [h('button.verre.plein', { onclick: () => reprendreCopie(copie) }, 'Rendre ma vraie partie')] : []),
+      h('button.verre.discret', {
+        onclick: () => {
+          horloge.revenirAuReel();
+          finirEssai();
+          partie.etat = V.avancer(partie.etat, partie.maintenant);
+          partie.garder();
+          rafraichir();
+          maj();
+          majAbri();
+          message('C’est ta partie, maintenant.');
+        },
+      }, 'Garder celle-ci à la place'));
+  };
 
   const etatTexte = h('pre');
   const maj = () => {
@@ -78,11 +124,11 @@ export async function ouvrirAtelier() {
   const jauges = ['energie', 'stabilite', 'curiosite', 'lien'].map((cle) => {
     const input = h('input', { type: 'range', min: 0, max: 100, 'aria-label': cle });
     const sortie = h('span');
-    input.addEventListener('input', () => {
+    input.addEventListener('input', essayer(() => {
       partie.modifier((e) => { e.jauges[cle] = Number(input.value); });
       rafraichir();
       maj();
-    });
+    }));
     curseurs[cle] = { input, sortie };
     return h('label', {}, cle, input, sortie);
   });
@@ -103,36 +149,18 @@ export async function ouvrirAtelier() {
   recherche.addEventListener('input', filtrer);
 
   contenu.append(
+    abri,
     h('div.surtitre', {}, 'Vitesse du temps'),
-    h('div.rangee', {}, [[1, 'x1'], [60, 'x60'], [600, 'x600'], [3600, 'x3600']].map(([v, t]) => puce(t, (ev) => {
+    h('div.rangee', {}, [[1, 'x1'], [60, 'x60'], [600, 'x600'], [3600, 'x3600']].map(([v, t]) => puce(t, (choisie) => {
       horloge.accelerer(v);
-      for (const b of ev.currentTarget.parentNode.children) b.classList.toggle('active', b === ev.currentTarget);
+      for (const b of choisie.parentNode.children) b.classList.toggle('active', b === choisie);
       maj();
     }, horloge.vitesse === v))),
     h('div.surtitre', {}, 'Avancer, en restant là'),
-    h('div.rangee', {}, puce('+1 h', () => passer(1)), puce('+6 h', () => passer(6)), puce('+1 jour', () => passer(24))),
+    h('div.rangee', {}, puce('+1 h', () => passer(1)), puce('+6 h', () => passer(6)), puce('+1 jour', () => passer(24)),
+      puce('Heure réelle', () => { horloge.revenirAuReel(); passer(0); })),
     h('div.surtitre', {}, 'Partir, puis revenir'),
     h('div.rangee', {}, puce('2 h', () => absent(2)), puce('1 jour', () => absent(24)), puce('2 jours', () => absent(48)), puce('5 jours (hiberne)', () => absent(120))),
-    h('div.surtitre', {}, 'Retour à la normale'),
-    h('div.rangee', {},
-      puce('Heure réelle', () => {
-        horloge.revenirAuReel();
-        partie.etat = V.avancer(partie.etat, partie.maintenant);
-        partie.garder();
-        rafraichir();
-        maj();
-      }),
-      puce('Rendre ma vraie partie', async () => {
-        const ancienne = await reprendreDeCote('avant-atelier');
-        if (!ancienne) {
-          message('Aucune copie mise de côté.');
-          return;
-        }
-        horloge.revenirAuReel();
-        partie.etat = ancienne;
-        partie.quitter();
-        setTimeout(() => location.reload(), 250);
-      })),
     h('div.surtitre', {}, 'Jauges'), ...jauges,
     h('div.rangee', {},
       puce('+1 fragment', () => { partie.modifier((e) => V.ajouterFragment(e)); rafraichir(); maj(); }),
@@ -189,15 +217,16 @@ export async function ouvrirAtelier() {
     h('div.surtitre', {}, 'Mini-jeux'),
     h('div.rangee', {}, donnees.jeux.map((j) => puce(j.nom, () => { app.feuille.fermer(); jouer(j); }))),
     h('div.surtitre', {}, 'Émotions'),
-    h('div.rangee', {}, Object.keys(EXPRESSIONS).map((n) => puce(n, () => app.scene.ressentir(n, 6)))),
+    h('div.rangee', {}, Object.keys(EXPRESSIONS).map((n) => apercu(n, () => app.scene.ressentir(n, 6)))),
     h('div.surtitre', {}, 'Humeurs (aperçu)'),
-    h('div.rangee', {}, Object.keys(HUMEURS).map((n) => puce(n, () => app.scene.humeur(n)))),
+    h('div.rangee', {}, Object.keys(HUMEURS).map((n) => apercu(n, () => app.scene.humeur(n)))),
     h('div.surtitre', {}, 'Discussions'), recherche, liste,
     h('div.surtitre', {}, 'État'), etatTexte,
     h('div.surtitre', { style: 'margin-top:14px' }, 'Diagnostic de l’écran'), h('pre', {}, diagnostic()),
   );
   filtrer();
   maj();
+  majAbri();
   const minuterie = setInterval(() => (contenu.isConnected ? maj() : clearInterval(minuterie)), 500);
 }
 

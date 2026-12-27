@@ -526,7 +526,7 @@ function explorerHistoire() {
 function rythme() {
   let e = { ...base, discussions: {}, drapeaux: {} };
   const parJour = [];
-  for (let j = 1; j <= 30; j++) {
+  for (let j = 1; j <= 45; j++) {
     const t = e.creeLe + j * JOUR + (j % 3 === 0 ? 1 : 0) * HEURE;
     e.jauges = { ...e.jauges, energie: 70, stabilite: 65, curiosite: 60, lien: Math.min(100, 4 + j * 3) };
     e.jour = journeeVide(-j);

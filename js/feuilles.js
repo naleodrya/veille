@@ -1,6 +1,7 @@
 // Les panneaux de verre : le carnet, son état détaillé, les réglages.
 import * as V from '../core/index.js';
 import { app } from './app.js';
+import horloge from './horloge.js';
 import { partie } from './partie.js';
 import { donnees } from './donnees.js';
 import { son } from './son.js';
@@ -221,7 +222,8 @@ export function ouvrirReglages() {
     h('div.pile', {},
       h('button.verre', { onclick: exporterFichier }, 'Exporter la partie'),
       h('button.verre', { onclick: copierCode }, 'Copier le code de la partie'),
-      h('button.verre', { onclick: ouvrirImport }, 'Importer une partie')),
+      h('button.verre', { onclick: ouvrirImport }, 'Importer une partie'),
+      h('button.verre', { onclick: () => import('./copies.js').then((m) => m.ouvrirCopies()) }, 'Copies de secours')),
     ...(!mesures.installee ? [h('div.groupe.surtitre', {}, 'Installer'), h('p', { style: 'color:var(--texte);font-size:16px' }, typo(estIPhone()
       ? 'Dans Safari : touche Partager, puis « Sur l’écran d’accueil ». Exporte ta partie avant : l’app installée démarre avec une mémoire vide.'
       : 'Sur iPhone, ouvre cette adresse dans Safari, puis Partager et « Sur l’écran d’accueil ».'))] : []),
@@ -296,7 +298,7 @@ export function ouvrirImport() {
       resultat.replaceChildren(
         h('p', { style: 'font-size:18px;color:var(--vif);text-align:center;margin-top:6px' },
           typo(`${etat.nom || 'Sans nom'}, jour ${V.jourDepuisArrivee(etat, Math.max(le, etat.derniereVisite))}, lien ${Math.round(etat.jauges.lien)} %`)),
-        ...(partie.etat?.arriveeFinie ? [h('p', { style: 'font-size:15px;color:var(--doux);text-align:center' }, typo(`Elle remplacera ${partie.etat.nom}. Une copie de ta partie actuelle est gardée de côté.`))] : []),
+        ...(partie.etat?.arriveeFinie ? [h('p', { style: 'font-size:15px;color:var(--doux);text-align:center' }, typo(`Elle remplacera ${partie.etat.nom}. Ta partie actuelle restera dans tes copies de secours.`))] : []),
         h('button.verre.plein', { onclick: () => remplacer(etat) }, 'Reprendre cette partie'));
     } catch (erreur) {
       son.refuser();
@@ -321,6 +323,7 @@ function confirmerEffacement() {
       h('button.verre.danger', {
         onclick: async () => {
           partie.etat = null;
+          horloge.revenirAuReel();
           await toutEffacer();
           location.reload();
         },

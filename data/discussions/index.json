@@ -10,6 +10,10 @@
     "dates.json",
     "humeurs.json",
     "suites.json",
-    "petites.json"
+    "petites.json",
+    "encore.json",
+    "autour.json",
+    "feuilletons.json",
+    "../histoire/discussions.json"
   ]
 }

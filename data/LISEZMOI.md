@@ -5,7 +5,7 @@ Tout ce qu'elle dit est dans ce dossier. Pas besoin de toucher au code.
 | Fichier | Contenu |
 | --- | --- |
 | `discussions/*.json` | Les discussions, rangées par thème |
-| `discussions/index.json` | La liste des fichiers de discussions à charger |
+| `discussions/index.json` | La liste des fichiers de discussions à charger (le dernier est dans `histoire/`, pour ne rien dévoiler) |
 | `repliques.json` | Ses phrases courtes : accueil, soins, pensées à voix haute |
 | `reves.json` | Ce qu'elle raconte au réveil |
 | `boutique.json` | Douceurs, teintes, regards, compagnons et décors : noms, prix, réactions |
@@ -104,9 +104,9 @@ Règles simples :
 | Sa forme du moment, ou une forme déjà vue | `"forme": "corolle"`, `"formeVue": "corolle"` |
 | Un rêve ou une bribe dans le carnet | `"reve": "…"`, `"bribe": "…"` |
 | Un souvenir remis en ordre, ou pas encore | `"souvenir": "…"`, `"pasSouvenir": "…"` |
-| Après une fin, ou avant | `"fin": true`, `"fin": "…"`, `"pasFin": true` |
+| Après une fin, ou avant | `"fin": true`, `"fin": false` |
 
-Options : `"priorite"` (1 à 4 : passe devant les autres ; à partir de 3, même quand la journée a déjà été bavarde) et `"repetable": true` (peut revenir chaque jour).
+Options : `"priorite"` (1 à 4 : passe devant les autres ; à partir de 3, même quand la journée a déjà été bavarde) et `"repetable": true` (peut revenir chaque jour, ou tous les trois jours avec `"delai": 3`).
 
 Pour ajouter un fichier de discussions, inscris son nom dans `discussions/index.json`.
 

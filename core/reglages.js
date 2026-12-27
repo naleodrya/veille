@@ -70,7 +70,7 @@ export const REGLAGES = {
   caresse: { stabilite: 0.7, curiosite: 0.15 },
   agacement: { stabilite: -1.5 },
 
-  discussions: { parJour: 5, enMemeTemps: 3 },
+  discussions: { parJour: 4, enMemeTemps: 3 },
 
   // Monnaie (éclats) et expérience (xp) gagnées par les soins.
   gains: {
@@ -112,7 +112,7 @@ export const REGLAGES = {
     ensuite: 7,
     repos: 2,            // jours au moins entre deux métamorphoses
     // Ce qu'on fait d'habitude en une journée : sert à savoir ce que tu fais le plus.
-    rythme: { jeux: 3, discussions: 4.5, soins: 5 },
+    rythme: { jeux: 3, discussions: 3.6, soins: 5 },
   },
 
   // Souvenirs : un par jour ; deux quand au moins « retard » attendent. Le cadeau vient avec la première fin.

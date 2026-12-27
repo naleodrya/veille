@@ -8,9 +8,10 @@ Créature virtuelle en PWA, pour iPhone (cible : 402×874, iOS 27). Aucun outil 
 - **Sa voix.** Elle parle d'elle au féminin, à la première personne, en phrases courtes. Logique littérale, humour décalé, parfois une phrase profonde par accident. Jamais mièvre, jamais enfantine. Pas d'emoji.
 - **La personne qui joue n'a pas de genre** : « Te revoilà », pas « Tu es revenu ». Elle ne la voit pas : seulement un pouce, une vitesse, une chaleur.
 - **Elle ne meurt jamais, on ne punit pas une absence.** Le lien ne baisse jamais.
-- **La sauvegarde survit à tout.** Tout changement de l'état passe par `mettreANiveau` (`core/etat.js`) ou une migration (`core/sauvegarde.js`), avec un test.
+- **La sauvegarde survit à tout.** Tout changement de l'état passe par `mettreANiveau` (`core/etat.js`) ou une migration (`core/sauvegarde.js`), avec un test. Avant une action risquée, `mettreDeCote` (`js/stockage.js`) ; dans l'atelier, tout ce qui change la partie passe par `puce` ou `essayer`, qui met la vraie à l'abri.
 - Une forme se dessine avec un nombre fixe de points (`js/rendu/formes.js`) ; rien de brillant devant le visage. `ALLURES` dit comment elle bouge.
 - `core/` ne connaît ni l'écran, ni l'horloge : l'heure est toujours un paramètre, le hasard vient d'une graine rangée dans l'état.
+- Les discussions qui parlent de l'histoire vont dans `data/histoire/discussions.json`, pas dans `data/discussions/` : ce dossier-là se lit sans rien dévoiler.
 - Textes, objets et histoire vivent dans `data/`. Un nouveau type de contenu se déclare aussi dans `outils/verifier.mjs`.
 - Un mini-jeu (`js/jeux/`) ne touche ni à la page ni à la sauvegarde : il passe par `ctx`. Les robots de `outils/robots.mjs` y jouent pendant les tests.
 - Une scène de l'histoire (`js/souvenirs.js`, `js/fins.js`) ne garde rien avant sa fin : la quitter en route ne perd rien. `core/histoire.js` décide quel souvenir remonte.
@@ -43,4 +44,5 @@ npm run essai        http://localhost:5173 ; DOSSIER=site npm run essai pour tes
 2. Mini-jeux, monnaie, boutique, apparences, décors, niveaux, succès, objectifs du jour. **Faite (0.2).**
 3. Évolutions, 10 formes. **Faites (0.3).**
 4. Histoire : 5 chapitres, 30 souvenirs et 3 cachés, 6 grands choix, 4 fins. **Faite (0.4).**
-5. Finitions : plus de discussions, équilibrage, retours d'essai sur le vrai iPhone.
+5. Finitions : 185 discussions (quatre nouvelles par jour, de quoi tenir plus de cinq semaines), copies de secours. **Faites (0.5).**
+6. Ensuite : retours d'essai sur le vrai iPhone.
