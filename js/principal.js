@@ -17,6 +17,7 @@ import { ouvrirJournal } from './journal.js';
 import { ouvrirJeux } from './jeux/moteur.js';
 import { ouvrirBoutique } from './boutique.js';
 import { ouvrirPensees } from './discussion.js';
+import { ouvrirCauserie } from './causerie.js';
 import { modeRecharge, modeReparation, modeVeille, modeSommeil, modeHibernation, raconterReve } from './soins.js';
 import { ouvrirCarnet, ouvrirReglages, ouvrirEtat, carnetNonLu, appliquerReglages } from './feuilles.js';
 import { ecranTitre, jouerArrivee } from './arrivee.js';
@@ -24,6 +25,7 @@ import { montrerTemoin } from './atelier.js';
 import './mue.js';
 import './souvenirs.js';
 import { attendreRetour } from './fins.js';
+import './trouvailles.js'; // en dernier : la métamorphose et les souvenirs passent devant
 import { surveillerMisesAJour } from './miseajour.js';
 
 const parametres = new URLSearchParams(location.search);
@@ -152,7 +154,9 @@ function brancher() {
   let doigt = null;
   c.addEventListener('pointerdown', (ev) => {
     son.reveiller();
-    if (doigt != null) return;
+    // Un doigt « principal » veut dire qu'aucun autre n'est posé : si iOS a oublié
+    // d'annoncer qu'un doigt s'était levé, on ne reste pas bloqué dessus.
+    if (doigt != null && !ev.isPrimary) return;
     doigt = ev.pointerId;
     try { c.setPointerCapture(ev.pointerId); } catch { /* sans importance */ }
     app.gestes?.bas?.(ev.clientX, ev.clientY);
@@ -182,6 +186,7 @@ function brancher() {
   el.soin.recharger.addEventListener('click', seulementLibre(modeRecharge));
   el.soin.reparer.addEventListener('click', seulementLibre(modeReparation));
   el.soin.discuter.addEventListener('click', seulementLibre(ouvrirPensees));
+  el.soin.causer.addEventListener('click', seulementLibre(ouvrirCauserie));
   el.soin.jouer.addEventListener('click', seulementLibre(() => (V.peutJouer(partie.etat) ? ouvrirJeux() : dire('jeux.fatigue'))));
   el.soin.veille.addEventListener('click', seulementLibre(modeVeille));
   el.jour.addEventListener('click', seulementLibre(() => ouvrirJournal()));

@@ -5,7 +5,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import {
   creerEtat, creerLecteur, terminerDiscussion, proposer, journeeVide, compteDuJour,
-  CONDITIONS, NOMBRES, JALONS, PENCHANTS, HEURE, JOUR, JAUGES, NOMS_HUMEUR, REGLAGES, restaurer, motJuste,
+  CATEGORIES, CONDITIONS, NOMBRES, JALONS, PENCHANTS, HEURE, JOUR, JAUGES, NOMS_HUMEUR, REGLAGES, restaurer, motJuste,
 } from '../core/index.js';
 import { EXPRESSIONS, GESTES } from '../js/rendu/expressions.js';
 import { DECORS } from '../js/rendu/decors.js';
@@ -219,7 +219,7 @@ for (const f of readdirSync(`${RACINE}data/discussions`)) {
 
 const repliques = lire('data/repliques.json') ?? {};
 const ATTENDUES = [
-  'accueil.court', 'accueil.jour', 'accueil.long', 'pensees', 'toucher.simple', 'toucher.oeil', 'toucher.trop', 'toucher.caresse',
+  'accueil.court', 'accueil.jour', 'accueil.long', 'pensees', 'toucher.simple', 'toucher.oeil', 'toucher.trop', 'toucher.caresse', 'toucher.calin',
   'recharge.parfait', 'recharge.bien', 'recharge.court', 'recharge.deborde', 'recharge.pleine', 'recharge.finie',
   'reparation.rien', 'reparation.un', 'reparation.finie',
   'jeux.fatigue', 'jeux.abandon', 'jeux.record', 'jeux.etoiles0', 'jeux.etoiles1', 'jeux.etoiles2', 'jeux.etoiles3', ...Object.keys(JEUX).map((j) => `jeux.${j}`),
@@ -262,6 +262,39 @@ uniques('bribes.json', bribes);
 const arrivee = lire('data/arrivee.json');
 arrivee?.rencontre?.debut?.forEach((p) => verifierPas(p, 'arrivee.json', arrivee.rencontre.suites));
 if (arrivee && !JSON.stringify(arrivee.rencontre).includes('"demande":"nom"')) err('arrivee.json', 'la rencontre doit contenir { "demande": "nom" }');
+
+/* ------------------------- Causer et trouvailles ------------------------- */
+
+// Ces échanges ne sont pas enregistrés : rien de ce qu'ils poseraient ne serait retenu.
+const retenu = /"(note|mot|drapeau|effet|penchant|image|demande)":/;
+let echanges = 0;
+for (const { cle } of CATEGORIES) {
+  const nom = `causerie/${cle}.json`;
+  const l = lire(`data/${nom}`) ?? [];
+  uniques(nom, l);
+  if (!l.length) err(nom, 'la liste est vide');
+  echanges += l.length;
+  for (const x of l) {
+    const ou = `${nom} › ${x.id}`;
+    if (retenu.test(JSON.stringify(x))) err(ou, 'une causerie ne peut rien retenir : ni note, ni mot, ni drapeau, ni effet, ni penchant');
+    if (cle === 'demandes') {
+      if (!x.question || x.question.length > REPONSE_MAX) err(ou, `« question » : un texte de ${REPONSE_MAX} signes au plus`);
+      (x.reponses?.length ? x.reponses : ['']).forEach((r) => verifierLigne(r, ou));
+    } else if (cle === 'inventions') {
+      if (!x.morceaux?.every((m) => m.length)) err(ou, '« morceaux » : des listes non vides');
+      x.morceaux?.forEach((m, i) => m.forEach((t) => verifierLigne(i ? t : `[${x.emotion}] ${t}`, ou)));
+    } else if (cle === 'chifoumi') x.lignes?.forEach((t) => verifierLigne(t, ou));
+    else (x.debut ?? []).forEach((p) => verifierPas(p, ou));
+  }
+}
+const trouvailles = lire('data/trouvailles.json') ?? [];
+uniques('trouvailles.json', trouvailles);
+for (const o of trouvailles) {
+  const ou = `trouvailles.json › ${o.id}`;
+  if (![1, 2, 3].includes(o.rarete)) err(ou, '« rarete » vaut 1, 2 ou 3');
+  if (!o.nom || o.nom.length > 32) err(ou, '« nom » : 32 signes au plus');
+  verifierLigne(o.texte, ou);
+}
 
 /* --------------------- Jeux, objectifs, succès, boutique ------------------ */
 

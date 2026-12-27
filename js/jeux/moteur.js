@@ -21,8 +21,11 @@ import circuit from './circuit.js';
 import echo from './echo.js';
 import douane from './douane.js';
 import ricochet from './ricochet.js';
+import lucioles from './lucioles.js';
+import paires from './paires.js';
+import tour from './tour.js';
 
-export const JEUX = { derive, orbites, circuit, echo, douane, ricochet };
+export const JEUX = { derive, orbites, circuit, echo, douane, ricochet, lucioles, paires, tour };
 
 /* ============================== Choisir un jeu ============================== */
 
@@ -210,10 +213,10 @@ export async function jouer(jeu) {
       jouer(jeu);
       return;
     }
+    app.gestes = attente;
     await decompter(2);
     if (etat !== 'pause' || panneau) return;
-    etat = 'joue';
-    app.gestes = gestes;
+    lancer();
   }
   function quitter() {
     etat = 'fini';
@@ -245,6 +248,20 @@ export async function jouer(jeu) {
     bouge: (x, y) => regles.bouge?.(x, y),
     haut: (x, y) => regles.haut?.(x, y),
   };
+  // Un doigt posé pendant le compte à rebours ne doit pas être perdu.
+  let pose = null;
+  const attente = {
+    bas: (x, y) => { pose = [x, y]; },
+    bouge: (x, y) => { if (pose) pose = [x, y]; },
+    haut: () => { pose = null; },
+  };
+  const lancer = () => {
+    etat = 'joue';
+    app.gestes = gestes;
+    // Pour les jeux où l'on glisse ; ailleurs, ce toucher serait un coup joué par erreur.
+    if (pose && regles.glisse) gestes.bas(...pose);
+    pose = null;
+  };
 
   /* La toute première fois : trois lignes d'explication. */
   if (!partie.etat.jeux[jeu.id]) {
@@ -259,10 +276,10 @@ export async function jouer(jeu) {
     });
     if (etat === 'fini') return;
   }
+  app.gestes = attente;
   await decompter(3);
   if (etat !== 'avant' || app.mode !== 'jeu') return;
-  etat = 'joue';
-  app.gestes = gestes;
+  lancer();
   if (document.hidden) mettreEnPause();
 
   /* Fin de partie */

@@ -7,6 +7,7 @@ export const ICONES = {
   recharger: svg('<path d="M12.8 3.2 7.6 12.6h4.1l-.6 8.2 5.3-9.6h-4.2z"/><path d="M4.4 8.2a8.6 8.6 0 0 0-.4 6.6M19.6 15.8a8.6 8.6 0 0 0 .4-6.6"/>'),
   reparer: svg('<path d="M12 3.4 19.4 7.7v3.1M19.4 15.2v1.1L12 20.6l-7.4-4.3V7.7l3.5-2"/><circle cx="19.4" cy="13" r="1.1" fill="currentColor" stroke="none"/><path d="m9 12.2 2.1 2.1 4-4.4"/>'),
   discuter: svg('<path d="M12 4.2c4.6 0 8.2 2.9 8.2 6.7s-3.6 6.7-8.2 6.7c-.8 0-1.6-.1-2.3-.3L6 19.8l.5-3.6c-1.7-1.2-2.7-3-2.7-5.3 0-3.8 3.6-6.7 8.2-6.7z"/><path d="M8.7 11h.01M12 11h.01M15.3 11h.01" stroke-width="2"/>'),
+  causer: svg('<path d="M3.800 9.600c0-3 2.700-5.200 6-5.200s6 2.200 6 5.200-2.700 5.200-6 5.200c-.6 0-1.200-.1-1.700-.2L5.200 16.300l.4-2.700c-1.100-1-1.8-2.4-1.8-4z"/><path d="M17.800 10.200c1.500.9 2.400 2.300 2.400 4 0 1.300-.6 2.500-1.600 3.400l.3 2.300-2.500-1.400c-1.900.5-4 .1-5.300-.9"/>'),
   veille: svg('<path d="M3.6 10.4c2 3 5 4.7 8.4 4.7s6.4-1.7 8.4-4.7"/><path d="m5.7 13.3-1.5 2M9.6 15l-.7 2.4M14.4 15l.7 2.4M18.3 13.3l1.5 2"/>'),
   eveiller: svg('<path d="M3.4 12.6C5.4 9 8.5 7.2 12 7.2s6.6 1.8 8.6 5.4c-2 3.6-5.1 5.4-8.6 5.4s-6.6-1.8-8.6-5.4z"/><circle cx="12" cy="12.6" r="2.3"/><path d="M12 2.6v1.8M6.4 4.2l.9 1.6M17.6 4.2l-.9 1.6"/>'),
   jouer: svg('<path d="M9.700 8.300v7.400l6.300-3.700z"/><path d="M17.100 5.300A8.400 8.400 0 1 0 20.400 12"/><circle cx="19.300" cy="8.300" r="1.150" fill="currentColor" stroke="none"/>'),
@@ -39,6 +40,9 @@ export const ICONES = {
   jeu_orbites: svg('<circle cx="12" cy="12" r="8.600"/><circle cx="12" cy="12" r="4.600"/><circle cx="18.100" cy="5.900" r="2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.200" fill="currentColor" stroke="none"/>'),
   jeu_echo: svg('<circle cx="12" cy="12" r="1.700" fill="currentColor" stroke="none"/><path d="M8.600 8.600a4.800 4.800 0 0 0 0 6.800M15.400 8.600a4.800 4.800 0 0 1 0 6.800M5.800 5.800a8.800 8.800 0 0 0 0 12.400M18.200 5.800a8.800 8.800 0 0 1 0 12.400"/>'),
   jeu_douane: svg('<path d="M9.600 13.600c.4-2.200-1.500-3.500-1.500-6a3.900 3.900 0 0 1 7.800 0c0 2.500-1.900 3.800-1.500 6"/><path d="M5.400 17.200v-1.400a2.200 2.200 0 0 1 2.200-2.200h8.800a2.200 2.200 0 0 1 2.200 2.200v1.400zM5.400 20.400h13.200"/>'),
+  jeu_lucioles: svg('<circle cx="7" cy="15" r="2.2" fill="currentColor" stroke="none"/><circle cx="16.500" cy="8" r="1.700" fill="currentColor" stroke="none"/><path d="M7 9.800v-2M2.800 15h-.2M3.800 11.600 2.600 10.400M16.500 3.800v-.2M20.600 8h.2M19.400 5.100l1-1"/><circle cx="15.500" cy="17.500" r="2.600"/>'),
+  jeu_paires: svg('<rect x="3.500" y="6" width="9" height="12.500" rx="2"/><path d="M12.500 5.500h5.500a2 2 0 0 1 2 2v8.500a2 2 0 0 1-2 2h-2.500"/><path d="m8 9.500 2 2.800-2 2.800-2-2.800z"/>'),
+  jeu_tour: svg('<rect x="4.500" y="16.500" width="15" height="4" rx="1.200"/><rect x="6.500" y="11.500" width="11" height="4" rx="1.200"/><rect x="9.500" y="6.500" width="8" height="4" rx="1.200"/><path d="M5 4h6"/>'),
   jeu_ricochet: svg('<path d="M3.600 20.400 9.200 8.600l5 7.400 6.200-11.600"/><path d="m16.200 4.900 4.300-.7.900 4.200"/><circle cx="9.200" cy="6.200" r="1.400" fill="currentColor" stroke="none"/>'),
   ajouter: svg('<rect x="4.400" y="4.400" width="15.200" height="15.200" rx="3.200"/><path d="M12 8.400v7.200M8.400 12h7.200"/>'),
 };

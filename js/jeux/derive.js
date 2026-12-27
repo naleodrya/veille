@@ -125,6 +125,7 @@ export default function derive(ctx) {
   }
 
   return {
+    glisse: true,
     vies: 3,
     demarrer() {
       scene.placer({ cx: elle.x, cy: elle.y, R, solForce: 0 });

@@ -20,6 +20,7 @@ let appel = null;
 const annonces = new Set();
 let contact = null;
 let coups = [];
+let calin = 0;
 
 export function entrerRefuge() {
   app.mode = 'libre';
@@ -142,6 +143,19 @@ const gestes = {
     contact = { x, y, x0: x, y0: y, debut: performance.now(), parcours: 0, reste: 0, sur: d < 1.3, caresse: false };
     if (contact.sur) app.scene.toucher(x, y, 0.75);
     else app.scene.gerbe(x, y, 5, [0.5, 0.8, 1], 0.35);
+    // Un doigt qui reste posé sur elle, sans bouger : un câlin.
+    clearTimeout(calin);
+    const c = contact;
+    if (c.sur) calin = setTimeout(() => {
+      if (contact !== c || c.caresse || !c.sur || app.mode !== 'libre' || app.feuille) return;
+      c.caresse = true;
+      programmerPensee();
+      partie.agir(V.caresser);
+      app.scene.ressentir('tendresse', Infinity);
+      app.scene.geste('pulser');
+      app.scene.gerbe(c.x, c.y, 14, [1, 0.55, 0.82], 0.5);
+      dire('toucher.calin', { emotion: 'tendresse' });
+    }, 1100);
   },
 
   bouge(x, y) {
@@ -160,6 +174,7 @@ const gestes = {
     app.scene.toucher(x, y, 0.9);
     contact.parcours += pas;
     contact.reste += pas;
+    if (contact.parcours > 26) clearTimeout(calin);
     if (!contact.caresse && contact.parcours > 26) {
       contact.caresse = true;
       programmerPensee();
@@ -179,6 +194,7 @@ const gestes = {
     if (!contact) return;
     const c = contact;
     contact = null;
+    clearTimeout(calin);
     son.caresse(0);
     app.scene.lacher();
     app.scene.regarder(null);

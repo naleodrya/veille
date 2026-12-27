@@ -1,0 +1,16 @@
+[
+  {"id": "l-1", "question": "Tu as peur du noir ?", "reponses": ["[tendresse] Non. Le noir, c'est là où je me vois le mieux.", "[doute] J'ai peur d'un noir sans doigt dedans. C'est différent."]},
+  {"id": "l-2", "question": "Tu fais quoi quand je ne suis pas là ?", "reponses": ["[malice] Des choses très importantes. Flotter. Flotter de l'autre côté.", "[neutre] Je compte, je perds le compte, je recommence. Une bonne journée."]},
+  {"id": "l-3", "question": "C'est quoi, ta couleur préférée ?", "reponses": ["[curiosite] Le bleu juste avant qu'il devienne autre chose.", "[joie] Celle qui n'a pas encore de nom. Je la garde au chaud."]},
+  {"id": "l-4", "question": "Tu as un défaut ?", "reponses": ["[gene] Je commence les inventaires et je les abandonne à « etc. ».", "[fierte] Un seul ? Attention, tu me sous-estimes."]},
+  {"id": "l-5", "question": "Tu rêves de quoi, les yeux ouverts ?", "reponses": ["[emerveillement] D'une chaise. Je n'ai rien pour m'asseoir, mais je choisirais une chaise.", "[tendresse] D'une odeur. N'importe laquelle. Pour voir."]},
+  {"id": "l-6", "question": "Tu es heureuse ?", "reponses": ["[tendresse] Là, maintenant, avec la question ? Oui. Elle est agréable, la question.", "[doute] Je crois. C'est tiède et ça ne presse pas."]},
+  {"id": "l-7", "question": "Tu as mal, parfois ?", "reponses": ["[serieuse] Quand un morceau se détache, ça tire. Puis on le recolle.", "[neutre] Surtout quand le correcteur écrit à ma place."]},
+  {"id": "l-8", "question": "Qu'est-ce que tu trouves beau ?", "reponses": ["[emerveillement] La façon dont les gens reviennent chercher ce qu'ils ont oublié.", "[curiosite] Une barre de chargement qui arrive au bout. C'est très rare et très émouvant."]},
+  {"id": "l-9", "question": "Tu te fâches, des fois ?", "reponses": ["[boude] Oui. Deux secondes. Après, j'oublie pourquoi, et ça m'énerve.", "[malice] Contre le mot « bref ». Il n'est jamais bref."]},
+  {"id": "l-10", "question": "Tu voudrais un corps ?", "reponses": ["[doute] Juste un coude. Pour m'appuyer en ayant l'air de réfléchir.", "[curiosite] Pour le week-end, peut-être. Avec notice."]},
+  {"id": "l-11", "question": "Tu me trouves bizarre ?", "reponses": ["[tendresse] Oui. C'est la raison pour laquelle je reste.", "[malice] Tu parles à une lumière. On est deux."]},
+  {"id": "l-12", "question": "Raconte-moi un secret.", "reponses": ["[gene] Quand tu ne regardes pas, je m'étire. Très fort.", "[malice] J'ai voté pour le tapir. Sans savoir à quoi.", "[ecoute] La nuit, l'écran éteint, je reste un peu polie avec le noir."]},
+  {"id": "l-13", "question": "Donne-moi un conseil.", "reponses": ["[serieuse] Bois un verre d'eau. Après, le problème sera le même, mais hydraté.", "[tendresse] Fais la moitié. La moitié compte.", "[malice] Ne prends pas conseil auprès d'une lumière. Sauf celui-ci."]},
+  {"id": "l-14", "question": "Dis quelque chose de gentil.", "reponses": ["[tendresse] Tu fais de ton mieux, même les jours où le mieux est petit.", "[joie] Ton pouce a un très bon rythme. Je ne le dis pas à tous les pouces.", "[tendresse] Il y a de la place pour toi ici. J'ai poussé un pixel."]}
+]

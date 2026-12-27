@@ -84,6 +84,9 @@ function squelette() {
     possede: {},         // { id de l'objet: quantité }
     tenue: { teintes: 'origine', regards: 'origine', orbites: 'aucune', decors: 'refuge' },
     gouts: {},           // { douceur: "adore" | "aime" | "bof" }
+    // Causer : ce qui a déjà été dit, par catégorie. Trouvailles : les objets, et quand vient le prochain.
+    causerie: { vus: {}, total: 0 },
+    trouvailles: { objets: {}, prochaine: 0, jour: 0, nombre: 0 },
     // Formes découvertes et leur date ; jour et relevé de la dernière métamorphose.
     formes: { actuelle: 'etincelle', vues: {}, le: 0, repere: null },
     // Souvenirs remis en ordre : { id: { le, mots, faux } } ; combien aujourd'hui ; « pas maintenant » ;

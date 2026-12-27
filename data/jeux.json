@@ -82,5 +82,47 @@
     "niveau": 7,
     "paliers": [250, 800, 1800],
     "penchant": "malice"
+  },
+  {
+    "id": "lucioles",
+    "nom": "Lucioles",
+    "genre": "Réflexe",
+    "texte": "Attrape la lumière avant qu'elle s'éteigne.",
+    "notice": [
+      "Touche les lumières avant qu'elles s'éteignent.",
+      "Les roses hérissées, on les laisse.",
+      "Les dorées valent beaucoup. Elles sont pressées."
+    ],
+    "niveau": 1,
+    "paliers": [3000, 6500, 10000],
+    "penchant": "eveil"
+  },
+  {
+    "id": "paires",
+    "nom": "Paires",
+    "genre": "Mémoire",
+    "texte": "Elle a mélangé ses signes.",
+    "notice": [
+      "Regarde bien, les cartes vont se cacher.",
+      "Retournes-en deux pareilles.",
+      "Chaque grille finie rend un peu de temps."
+    ],
+    "niveau": 1,
+    "paliers": [800, 1900, 3000],
+    "penchant": "calme"
+  },
+  {
+    "id": "tour",
+    "nom": "Tour",
+    "genre": "Précision",
+    "texte": "Elle veut voir de plus haut.",
+    "notice": [
+      "Un toucher pose le palier.",
+      "Ce qui dépasse tombe.",
+      "Les poses parfaites rapportent plus. Elle applaudit."
+    ],
+    "niveau": 1,
+    "paliers": [250, 800, 2500],
+    "penchant": "tendresse"
   }
 ]

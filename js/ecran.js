@@ -22,6 +22,7 @@ export const SOINS = [
   { cle: 'recharger', nom: 'Recharger' },
   { cle: 'reparer', nom: 'Réparer' },
   { cle: 'discuter', nom: 'Discuter' },
+  { cle: 'causer', nom: 'Causer' },
   { cle: 'jouer', nom: 'Jouer' },
   { cle: 'veille', nom: 'Veille' },
 ];

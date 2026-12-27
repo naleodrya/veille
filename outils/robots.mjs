@@ -11,8 +11,11 @@ import circuit from '../js/jeux/circuit.js';
 import echo from '../js/jeux/echo.js';
 import douane from '../js/jeux/douane.js';
 import ricochet from '../js/jeux/ricochet.js';
+import lucioles from '../js/jeux/lucioles.js';
+import paires from '../js/jeux/paires.js';
+import tour from '../js/jeux/tour.js';
 
-export const JEUX = { derive, orbites, circuit, echo, douane, ricochet };
+export const JEUX = { derive, orbites, circuit, echo, douane, ricochet, lucioles, paires, tour };
 
 /** Une fausse scène et de faux sons : ils acceptent tout. */
 const muet = () => new Proxy({}, { get: (o, k) => (k in o ? o[k] : () => {}), set: (o, k, v) => { o[k] = v; return true; } });
@@ -181,6 +184,57 @@ const ROBOTS = {
       jeu.bas(v.zone.cx, 0);
       jeu.bouge(v.zone.cx + (admettre ? 90 : -90), 0);
       jeu.haut(v.zone.cx, 0);
+    };
+  },
+
+  lucioles(jeu, adresse, hasard) {
+    let attente = 0;
+    return (dt) => {
+      attente -= dt;
+      if (attente > 0) return;
+      const cible = jeu.voir().points.find((p) => !p.rose && p.age > 0.5 - 0.3 * adresse);
+      if (!cible) return;
+      jeu.bas(cible.x, cible.y);
+      attente = 0.55 - 0.35 * adresse + hasard() * 0.15;
+    };
+  },
+
+  paires(jeu, adresse, hasard) {
+    const retenues = new Map(); // carte -> signe
+    let attente = 0;
+    let vues = null;
+    return (dt) => {
+      const v = jeu.voir();
+      if (v.cartes !== vues) {
+        vues = v.cartes;
+        retenues.clear();
+      }
+      for (const i of v.ouvertes) retenues.set(i, v.cartes[i].signe);
+      attente -= dt;
+      if (attente > 0 || !v.prete) return;
+      const libres = v.cartes.map((k, i) => i).filter((i) => !v.cartes[i].trouvee && !v.ouvertes.includes(i));
+      if (!libres.length) return;
+      const sait = (signe) => hasard() < 0.25 + 0.7 * adresse && libres.find((i) => retenues.get(i) === signe);
+      let choix = v.ouvertes.length ? sait(v.cartes[v.ouvertes[0]].signe) : libres.find((i) => libres.some((j) => j !== i && retenues.get(j) === retenues.get(i) && retenues.has(i)));
+      if (typeof choix !== 'number') choix = libres[Math.floor(hasard() * libres.length)];
+      jeu.bas(v.cartes[choix].x, v.cartes[choix].y);
+      attente = 1.1 - 0.7 * adresse;
+    };
+  },
+
+  tour(jeu, adresse, hasard) {
+    let attente = 0.5;
+    let vise = 0;
+    return (dt) => {
+      const v = jeu.voir();
+      attente -= dt;
+      if (attente > 0 || !v.mobile) return;
+      // Il touche quand le palier passe près du but, avec une erreur qui dépend de l'adresse.
+      const ecart = v.mobile.x - v.dessus.x - vise;
+      if (Math.abs(ecart) > Math.abs(v.mobile.v) * dt) return;
+      jeu.bas(0, 0);
+      attente = 0.35;
+      vise = (hasard() - 0.5) * 90 * (1.05 - adresse);
     };
   },
 

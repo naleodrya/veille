@@ -16,7 +16,9 @@ Installe avant de commencer : Safari et l'app installée ne partagent pas la mê
 
 - Une créature de lumière qui réagit au doigt, à l'heure, à ton absence et à la façon dont tu t'en occupes.
 - Cinq jauges, quatre soins : recharger, réparer, discuter, mettre en veille.
-- Six mini-jeux d'une à deux minutes, de réflexe et de réflexion. Ils rapportent des éclats.
+- Neuf mini-jeux d’une à deux minutes, de réflexe, de mémoire et de réflexion. Ils rapportent des éclats.
+- « Causer » : de la conversation sans limite, qui ne pèse pas sur l’histoire.
+- De temps en temps, elle trouve un petit objet à collectionner.
 - Une boutique : douceurs à lui faire goûter, teintes, regards, compagnons, décors.
 - Des métamorphoses : sa forme change selon ce que vous faites ensemble.
 - Des niveaux, des succès, trois objectifs par jour.

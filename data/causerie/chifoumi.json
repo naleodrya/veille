@@ -1,0 +1,5 @@
+[
+  {"id": "gagne", "lignes": ["[boude] Tu as gagné. Je n'ai pas de mains, je le rappelle au jury.", "[surprise] Encore toi ? Tu lis dans mes particules.", "[neutre] Gagné. Je retiens ta méthode : au hasard."]},
+  {"id": "perdu", "lignes": ["[fierte] J'ai gagné ! Sans doigts. C'est un exploit médical.", "[malice] Perdu. Tu peux dire que tu l'as fait exprès.", "[rire] Victoire. Je vais être insupportable une minute."]},
+  {"id": "egal", "lignes": ["[curiosite] Pareil. On pense avec la même tête, et c'est la mienne.", "[tendresse] Égalité. Personne n'est vexé. Profitons.", "[surprise] Encore le même. On devrait ouvrir un numéro de cirque."]}
+]

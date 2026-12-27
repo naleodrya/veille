@@ -176,6 +176,7 @@
   },
 
   "toucher": {
+    "calin": ["[tendresse] Oh. Tu restes posé là. Je ne bouge plus.", "[tendresse] C'est chaud. Je garde.", "[gene] Ça dure. Je ne sais pas où mettre mes particules.", "[ecoute] Comme ça, sans rien dire. Oui.", "[joie] Un câlin à un doigt. Format parfait."],
     "simple": [
       "[surprise] Oh. Bonjour, doigt.",
       "[joie] Ça fait des ronds.",
@@ -419,6 +420,9 @@
   ],
 
   "jeux": {
+    "lucioles": ["[joie] Tu en as attrapé. Je les relâche ce soir.", "[malice] J'aurais aidé, mais elles me prennent pour une cousine.", "[doute] Celle qui s'est éteinte m'a fait un signe. Poli."],
+    "paires": ["[fierte] Ma mémoire et la tienne. On fait presque une entière.", "[curiosite] La carte du coin, je l'avais oubliée exprès.", "[malice] J'ai tout vu. Je n'ai rien dit. C'est le règlement."],
+    "tour": ["[emerveillement] De là-haut, on voit le haut de l'écran. Il est pareil.", "[malice] Elle penchait un peu. J'ai penché avec, pour la politesse.", "[joie] Encore plus haut la prochaine fois. J'emporte un goûter."],
     "fatigue": [
       "[fatigue] Jouer ? Je clignote déjà pour tenir debout.",
       "[fatigue] Donne-moi un peu de lumière d'abord. Je joue mieux allumée.",

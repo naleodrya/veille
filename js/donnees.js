@@ -1,4 +1,5 @@
 // Charge les fichiers de textes. Un fichier mal écrit donne un message clair, pas un écran noir.
+import * as V from '../core/index.js';
 
 async function lire(chemin) {
   let reponse;
@@ -30,6 +31,8 @@ export const donnees = {
   histoire: [],   // les chapitres, dans l'ordre
   souvenirs: [],  // tous, avec leur chapitre ; les secrets à la fin
   fins: [],
+  causerie: {},    // par catégorie
+  trouvailles: [],
 };
 
 /** Chaque fichier de textes, et sa place dans « donnees ». */
@@ -44,6 +47,7 @@ const FICHIERS = {
   boutique: 'data/boutique.json',
   formes: 'data/formes.json',
   fins: 'data/histoire/fins.json',
+  trouvailles: 'data/trouvailles.json',
 };
 const CHAPITRES = ['chapitre-1', 'chapitre-2', 'chapitre-3', 'chapitre-4', 'chapitre-5', 'secrets'];
 
@@ -52,7 +56,9 @@ export async function chargerDonnees() {
   const discussions = lire('data/discussions/index.json')
     .then((index) => Promise.all(index.fichiers.map((f) => lire(`data/discussions/${f}`))));
   const chapitres = Promise.all(CHAPITRES.map((c) => lire(`data/histoire/${c}.json`)));
-  const [paquets, histoire, ...contenus] = await Promise.all([discussions, chapitres, ...noms.map((n) => lire(FICHIERS[n]))]);
+  const causerie = Promise.all(V.CATEGORIES.map(async ({ cle }) => [cle, await lire(`data/causerie/${cle}.json`)]));
+  const [paquets, histoire, paires, ...contenus] = await Promise.all([discussions, chapitres, causerie, ...noms.map((n) => lire(FICHIERS[n]))]);
+  donnees.causerie = Object.fromEntries(paires);
   donnees.discussions = paquets.flat();
   donnees.histoire = histoire;
   donnees.souvenirs = histoire.flatMap((chapitre) => chapitre.souvenirs.map((s) => Object.assign(s, { chapitre, secret: Boolean(chapitre.secret) })));

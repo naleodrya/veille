@@ -46,4 +46,5 @@ npm run essai        http://localhost:5173 ; DOSSIER=site npm run essai pour tes
 4. Histoire : 5 chapitres, 30 souvenirs et 3 cachés, 6 grands choix, 4 fins. **Faite (0.4).**
 5. Finitions : 185 discussions (quatre nouvelles par jour, de quoi tenir plus de cinq semaines), copies de secours. **Faites (0.5).**
 6. Widget (0.5.1) : `widget/widget.js` tourne dans l'app Claude, pas dans la PWA. Il ne lit pas la partie : on y colle `codeWidget` (`core/simulation.js`), et il charge `widget/images/` depuis le site publié. L'ordre des formes dans `data/formes.json` numérote ces images : ne pas le changer.
-7. Ensuite : retours d'essai sur le vrai iPhone.
+7. Causer (conversation sans limite, `data/causerie/`, ne pèse jamais sur l'histoire : ni lien, ni drapeau), trois mini-jeux, trouvailles, câlin, corrections du tactile. **Faits (0.6).**
+8. Ensuite : retours d'essai sur le vrai iPhone.

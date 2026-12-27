@@ -143,6 +143,7 @@ export default function ricochet(ctx) {
   };
 
   return {
+    glisse: true,
     vies: 0,
     demarrer() {
       scene.placer({ cx: depart.x, cy: depart.y, R, solForce: 0 });

@@ -6,6 +6,8 @@ Tout ce qu'elle dit est dans ce dossier. Pas besoin de toucher au code.
 | --- | --- |
 | `discussions/*.json` | Les discussions, rangées par thème |
 | `discussions/index.json` | La liste des fichiers de discussions à charger (le dernier est dans `histoire/`, pour ne rien dévoiler) |
+| `causerie/*.json` | Le bouton Causer : récits, questions, devinettes… Rien n'y est retenu |
+| `trouvailles.json` | Les petits objets qu'elle trouve : nom, commentaire, rareté (1 à 3) |
 | `repliques.json` | Ses phrases courtes : accueil, soins, pensées à voix haute |
 | `reves.json` | Ce qu'elle raconte au réveil |
 | `boutique.json` | Douceurs, teintes, regards, compagnons et décors : noms, prix, réactions |

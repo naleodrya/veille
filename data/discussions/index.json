@@ -14,6 +14,8 @@
     "encore.json",
     "autour.json",
     "feuilletons.json",
+    "menus.json",
+    "flaneries.json",
     "../histoire/discussions.json"
   ]
 }
