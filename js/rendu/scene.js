@@ -2,7 +2,7 @@
 // Ne connaît ni la simulation ni l'interface : on lui dit quoi montrer.
 import { programme, formatLumiere, toile, liberer } from './gl.js';
 import * as N from './nuanceurs.js';
-import { forme, attributs, TOTAL } from './formes.js';
+import { forme, attributs, allureDe, TOTAL } from './formes.js';
 import { EXPRESSIONS, HUMEURS, PALETTES, decliner } from './expressions.js';
 import { DECORS } from './decors.js';
 import { dessinerCompagnon } from './compagnons.js';
@@ -112,6 +112,10 @@ export class Scene {
     this.morph = 1;
     this.formeForcee = null;
     this.fileForme = null;
+    // Sa forme à elle, gagnée en évoluant. Le sommeil et l'hibernation passent devant.
+    this.base = 'etincelle';
+    this.allure = structuredClone(allureDe('etincelle'));
+    this.roulis = 0;
 
     this.mesures = { somme: 0, n: 0, ips: 60, essaye: false, moyennePrecedente: 0 };
 
@@ -265,13 +269,25 @@ export class Scene {
     if (nom === 'surprise') this.sursaut(0.7);
   }
 
+  /** Change sa forme de tous les jours. net = sans transition. */
+  incarner(nom, net = false) {
+    if (nom !== this.base) {
+      this.base = nom;
+      this.#choisirForme();
+    }
+    if (net) {
+      this.morph = 1;
+      this.allure = structuredClone(allureDe(this.formeB));
+    }
+  }
+
   imposerForme(nom) {
     this.formeForcee = nom;
     this.#choisirForme();
   }
 
   #choisirForme() {
-    const voulue = this.formeForcee ?? this.corps.forme;
+    const voulue = this.formeForcee ?? (this.corps.forme === 'etincelle' ? this.base : this.corps.forme);
     if (this.morph < 1) {
       this.fileForme = voulue;
       return;
@@ -390,6 +406,7 @@ export class Scene {
       this.morph = 1;
     }
     Object.assign(this.place, this.placeCible);
+    this.allure = structuredClone(allureDe(this.formeB));
     const x = EXPRESSIONS[this.emotion ?? this.corps.yeux];
     this.oeil.forEach((o, i) => {
       for (const k of CLES_OEIL) o[k] = { v: i === 1 && x.d[k] !== undefined ? x.d[k] : x[k], w: 0 };
@@ -518,10 +535,7 @@ export class Scene {
 
     this.phaseSouffle += dt * v.rythme * 1.25;
     this.tourbillon = approche(this.tourbillon, 0, 1.6, dt);
-    this.angles[0] += dt * (0.17 * v.vif + this.tourbillon);
-    this.angles[1] -= dt * 0.55 * v.vif;
-    this.angles[2] += dt * (0.34 * v.vif + this.tourbillon * 0.5);
-    this.angles[3] += dt * 0.05 * v.vif;
+    this.#animerAllure(dt, v.vif);
 
     this.dispersion = approche(this.dispersion, this.dispersionCible, 1.5, dt);
     this.lumiere = approche(this.lumiere, this.lumiereCible, 3.5, dt);
@@ -550,6 +564,33 @@ export class Scene {
 
     this.#animerYeux(dt);
     this.#animerEtincelles(dt);
+  }
+
+  /** Rotation, balancement et ondulation propres à la forme en cours. */
+  #animerAllure(dt, vif) {
+    const but = allureDe(this.formeB);
+    const a = this.allure;
+    for (const cle of ['balance', 'bascule', 'incline', 'roule', 'petale']) a[cle] = approche(a[cle], but[cle], 2.2, dt);
+    // La direction du flux ne tourne pas : elle s'efface avant de changer.
+    if (but.flux.some((x, i) => i < 3 && Math.abs(x - a.flux[i]) > 0.01)) {
+      a.flux[3] = approche(a.flux[3], 0, 5, dt);
+      if (a.flux[3] < 0.004) a.flux = [...but.flux.slice(0, 3), 0];
+    } else a.flux[3] = approche(a.flux[3], but.flux[3], 1.6, dt);
+    this.roulis = a.roule > 0.001 ? this.roulis + dt * a.roule * vif : approche(this.roulis, 0, 2, dt);
+
+    const vitesses = [0.17, -0.55, 0.34, 0.05];
+    const elans = [1, 0, 0.5, 0];
+    for (let i = 0; i < 4; i++) {
+      a.tourne[i] = approche(a.tourne[i], but.tourne[i], 2.2, dt);
+      const pousse = this.tourbillon * elans[i];
+      this.angles[i] += dt * (vitesses[i] * vif * a.tourne[i] + pousse);
+      // Une forme qui se montre de face revient toujours de face.
+      if (but.tourne[i] === 0 && pousse < 0.4) {
+        const face = Math.round(this.angles[i] / (Math.PI * 2)) * Math.PI * 2;
+        const cible = face + (i === 0 || i === 2 ? Math.sin(this.t * 0.55) * a.balance : 0);
+        this.angles[i] = approche(this.angles[i], cible, 2.4, dt);
+      }
+    }
   }
 
   #animerYeux(dt) {
@@ -719,7 +760,10 @@ export class Scene {
     gl.uniform1f(u.uGlitch, glitch);
     gl.uniform1f(u.uLum, lum);
     gl.uniform1f(u.uDisp, this.dispersion);
-    gl.uniform1f(u.uPetale, v.petale);
+    gl.uniform1f(u.uPetale, v.petale * this.allure.petale);
+    gl.uniform1f(u.uBascule, this.allure.bascule);
+    gl.uniform1f(u.uRoule, this.roulis);
+    gl.uniform4fv(u.uFlux, this.allure.flux);
     gl.uniform1f(u.uTremble, this.mouvementReduit ? 0 : v.tremble + this.tremblement);
     gl.uniform1f(u.uVoix, this.voix);
     // Toute petite, elle garde moins de points : sinon la lumière sature.
@@ -727,7 +771,9 @@ export class Scene {
     gl.uniform4fv(u.uAngles, this.angles);
     const rot = rotation(-g.y * 0.32, g.x * 0.48, this.penche);
     gl.uniformMatrix3fv(u.uRot, false, rot);
-    gl.uniformMatrix3fv(u.uIncline, false, rotation(0.36 + Math.sin(this.t * 0.21) * 0.08, 0, -0.30 + Math.sin(this.t * 0.16) * 0.1));
+    const pente = this.allure.incline;
+    gl.uniformMatrix3fv(u.uIncline, false, rotation(
+      (0.36 + Math.sin(this.t * 0.21) * 0.08) * pente + this.allure.bascule * (1 - pente), 0, (-0.30 + Math.sin(this.t * 0.16) * 0.1) * pente));
     gl.uniform4f(u.uDoigt, this.doigt.x, this.doigt.y, this.doigt.z, 2.6);
     const ondes = new Float32Array(12).fill(-1);
     this.ondes.forEach((o, i) => ondes.set([...o.d, o.age], i * 4));

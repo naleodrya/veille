@@ -26,6 +26,7 @@ export const donnees = {
   objectifs: [],
   succes: [],
   boutique: null,
+  formes: [],
 };
 
 /** Chaque fichier de textes, et sa place dans « donnees ». */
@@ -38,6 +39,7 @@ const FICHIERS = {
   objectifs: 'data/objectifs.json',
   succes: 'data/succes.json',
   boutique: 'data/boutique.json',
+  formes: 'data/formes.json',
 };
 
 export async function chargerDonnees() {

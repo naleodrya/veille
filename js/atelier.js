@@ -14,6 +14,7 @@ import { habiller } from './tenue.js';
 import { entrerRefuge, rafraichir } from './refuge.js';
 import { jouer } from './jeux/moteur.js';
 import { verifierProgres } from './progres.js';
+import { jouerMue } from './mue.js';
 
 let temoin = null;
 
@@ -153,6 +154,13 @@ export async function ouvrirAtelier() {
         habiller();
         maj();
       })),
+    h('div.surtitre', {}, 'Évolutions'),
+    h('div.rangee', {},
+      ...donnees.formes.map((f) => puce(`${partie.etat.formes.vues[f.id] ? '✓ ' : ''}${f.nom}`, () => {
+        app.feuille.fermer();
+        jouerMue(f);
+      })),
+      puce('Oublier les formes', () => { partie.modifier((e) => { e.formes = V.creerEtat({ maintenant: e.creeLe }).formes; e.formes.vues.etincelle = e.creeLe; }); habiller(); maj(); })),
     h('div.surtitre', {}, 'Mini-jeux'),
     h('div.rangee', {}, donnees.jeux.map((j) => puce(j.nom, () => { app.feuille.fermer(); jouer(j); }))),
     h('div.surtitre', {}, 'Émotions'),

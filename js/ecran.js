@@ -161,6 +161,7 @@ export function disposer(scene, vue, net = false) {
   v.parole ??= vue === 'discussion' || vue === 'arrivee' ? v.cy + v.R * 1.5 + 34 : v.cy + v.R * 1.9 + 60;
   scene.placer({ cx, cy: v.cy, R: v.R, sol: v.sol, solForce: v.solForce }, net);
   document.documentElement.style.setProperty('--parole-haut', `${Math.round(v.parole)}px`);
+  document.documentElement.style.setProperty('--sol', `${Math.round(v.sol)}px`);
 
   if (vue === 'refuge' || vue === 'choix') {
     const r = anneau + 23;

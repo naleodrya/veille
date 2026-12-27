@@ -19,7 +19,11 @@ const recentes = new Map();
 export function replique(chemin) {
   let liste = donnees.repliques;
   for (const cle of chemin.split('.')) liste = liste?.[cle];
-  if (!Array.isArray(liste)) return null;
+  return Array.isArray(liste) ? piocher(chemin, liste) : null;
+}
+
+/** Pioche dans une liste, en évitant ce qui vient d'être dit. */
+export function piocher(chemin, liste) {
   const c = V.contexte(partie.etat, partie.maintenant, { absence: partie.retour?.heures });
   const deja = recentes.get(chemin) ?? [];
   const r = V.piocherReplique(liste, c, Math.random(), deja);
@@ -27,9 +31,9 @@ export function replique(chemin) {
   return r;
 }
 
-/** Dit une réplique, puis la laisse s'effacer. */
+/** Dit une réplique, puis la laisse s'effacer. Chemin, ou réplique déjà piochée. */
 export function dire(chemin, options = {}) {
-  const r = replique(chemin);
+  const r = typeof chemin === 'string' ? replique(chemin) : chemin;
   if (!r) return Promise.resolve(true);
   return parole.dire(r.texte, { emotion: r.emotion, attendre: 1700 + r.texte.length * 42, ...options });
 }

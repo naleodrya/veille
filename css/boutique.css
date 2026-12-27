@@ -57,6 +57,34 @@
 .succes small { display: block; margin-top: 2px; font-size: 14.5px; line-height: 1.35; color: var(--doux); }
 .succes time { display: block; margin-top: 4px; font: 500 12px/1.2 Jura, sans-serif; color: var(--efface); }
 
+/* -------------------------------- Formes --------------------------------- */
+.montee.naissance { bottom: calc(var(--bas) + 70px); gap: 9px; padding: 28px 24px 24px; }
+.nom-forme { font: 300 45px/1.08 Jura, sans-serif; letter-spacing: .02em; color: var(--vif); text-shadow: 0 0 26px rgba(110, 210, 255, .95), 0 0 80px rgba(60, 130, 255, .9); }
+.origine { font-size: 18px; line-height: 1.35; color: #cfe6ff; text-wrap: balance; }
+.montee.naissance .plus { margin-top: 5px; }
+
+.prochaine { padding: 2px 0 16px; }
+.prochaine p { font-size: 17px; line-height: 1.4; color: var(--texte); text-wrap: pretty; }
+.mesure { display: grid; grid-template-columns: 46px 1fr auto; align-items: center; gap: 12px; margin-top: 11px; font: 500 14.5px/1 Jura, sans-serif; color: var(--doux); }
+.mesure .barre { margin: 0; }
+.mesure b { font-weight: 600; color: var(--vif); }
+.formes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.forme {
+  position: relative; display: grid; justify-items: center; align-content: start; gap: 3px; min-height: 206px; padding: 12px 11px 15px; border-radius: 24px; text-align: center; overflow: hidden;
+  background: radial-gradient(ellipse 90% 60% at 50% 30%, rgba(70, 130, 255, .20), transparent 75%), rgba(90, 150, 255, .06); box-shadow: inset 0 0 0 1px rgba(118, 178, 255, .15);
+  animation: monte .45s var(--douceur) backwards; transition: transform .2s var(--elan), box-shadow .2s;
+}
+button.forme:active { transform: scale(.965); }
+.forme.actuelle { box-shadow: inset 0 0 0 1.6px var(--cyan), 0 0 24px rgba(91, 227, 255, .22); }
+.forme .portrait { position: relative; display: grid; place-items: center; width: 108px; height: 108px; }
+.forme.inconnue .portrait canvas { filter: blur(1.6px); }
+.forme .portrait span { position: absolute; font: 300 50px/1 Jura, sans-serif; color: rgba(150, 195, 255, .5); }
+.forme strong { font: 500 18px/1.2 Jura, sans-serif; color: var(--vif); }
+.forme.inconnue strong { color: var(--doux); }
+.forme small { font-size: 14px; line-height: 1.32; color: var(--doux); text-wrap: balance; }
+.forme em { margin-top: 5px; font: 500 12.5px/1.2 Jura, sans-serif; font-style: normal; color: var(--cyan); }
+.forme.inconnue em { color: #ffd9a0; }
+
 /* -------------------------------- Boutique ------------------------------- */
 .boutique-tete { position: absolute; top: calc(var(--haut) + 6px); left: 22px; right: 16px; display: flex; align-items: center; justify-content: space-between; pointer-events: none !important; animation: descend .5s var(--douceur); }
 .boutique-tete .outils { align-items: center; gap: 10px; pointer-events: auto; }

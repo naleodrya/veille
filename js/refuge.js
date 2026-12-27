@@ -1,14 +1,23 @@
 // L'écran principal : elle, son anneau, les soins, et le contact direct avec le doigt.
 import * as V from '../core/index.js';
-import { app, dire, distance } from './app.js';
+import { app, dire, piocher, distance } from './app.js';
 import { partie } from './partie.js';
 import { donnees } from './donnees.js';
 import { son } from './son.js';
 import { parole } from './parole.js';
 import { el, montrer, disposer, consigne, JAUGES_ANNEAU, TEINTES_HUMEUR } from './ecran.js';
-import { h, typo } from './outils.js';
+import { h, typo, sortir } from './outils.js';
 
 let prochainePensee = Infinity;
+
+/**
+ * Ce qui l'attend : une métamorphose, un souvenir… Chaque source renvoie null ou
+ * { cle, texte, icone, teinte, dit, action }. La première qui répond s'affiche au pied de la lumière.
+ */
+const sources = [];
+export const ajouterAppel = (source) => { sources.push(source); };
+let appel = null;
+const annonces = new Set();
 let contact = null;
 let coups = [];
 
@@ -52,7 +61,10 @@ export function rafraichir() {
     b.classList.toggle('basse', v < j.seuil && !e.sommeil.actif);
     b.setAttribute('aria-label', `${j.nom} : ${v} %`);
   }
-  if (app.mode !== 'libre') return;
+  if (app.mode !== 'libre') {
+    retirerAppel();
+    return;
+  }
 
   const besoin = V.besoin(e);
   for (const [cle, b] of Object.entries(el.soin)) b.classList.toggle('besoin', cle === besoin);
@@ -61,6 +73,41 @@ export function rafraichir() {
   partie.etat = etat;
   const neuves = propositions.filter((d) => !d.repetable).length;
   pastille(el.soin.discuter.firstChild, neuves || null);
+  montrerAppel();
+}
+
+/** L'invitation lumineuse au pied de la lumière. Elle disparaît dès qu'on quitte le refuge. */
+function montrerAppel() {
+  let a = null;
+  for (const s of sources) if ((a = s())) break;
+  if (a?.cle === appel?.cle && (!a || appel.bouton.isConnected)) return;
+  retirerAppel();
+  if (!a) return;
+  const bouton = h('button.appel', {
+    style: `--teinte:${a.teinte}`,
+    onclick: () => {
+      if (app.mode !== 'libre' || app.feuille) return;
+      son.valider();
+      retirerAppel();
+      a.action();
+    },
+  }, h('span', { html: a.icone }), typo(a.texte));
+  el.app.insertBefore(bouton, el.parole);
+  appel = { cle: a.cle, bouton };
+  if (a.dit && !annonces.has(a.cle)) {
+    annonces.add(a.cle);
+    setTimeout(() => {
+      if (app.mode !== 'libre' || app.feuille || !bouton.isConnected) return;
+      programmerPensee();
+      dire(a.dit);
+    }, 2600);
+  }
+}
+
+export function retirerAppel() {
+  if (!appel) return;
+  sortir(appel.bouton, 'sort', 240);
+  appel = null;
 }
 
 function pastille(parent, texte, classe = '') {
@@ -81,7 +128,9 @@ export function battementRefuge() {
   if (app.mode !== 'libre' || app.feuille || contact) return;
   if (performance.now() < prochainePensee) return;
   programmerPensee();
-  dire('pensees');
+  // Une fois sur quatre, une pensée que sa forme lui donne.
+  const forme = donnees.formes.find((f) => f.id === partie.etat.formes.actuelle);
+  dire(Math.random() < 0.25 && forme?.pensees?.length ? piocher(`forme.${forme.id}`, forme.pensees) : 'pensees');
 }
 
 /* ------------------------------ Le doigt ------------------------------ */

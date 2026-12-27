@@ -21,6 +21,7 @@ import { modeRecharge, modeReparation, modeVeille, modeSommeil, modeHibernation,
 import { ouvrirCarnet, ouvrirReglages, ouvrirEtat, carnetNonLu, appliquerReglages } from './feuilles.js';
 import { ecranTitre, jouerArrivee } from './arrivee.js';
 import { montrerTemoin } from './atelier.js';
+import './mue.js';
 import { surveillerMisesAJour } from './miseajour.js';
 
 const parametres = new URLSearchParams(location.search);
@@ -221,7 +222,7 @@ function redimensionner(force) {
     app.pause?.();
     return;
   }
-  const vue = { libre: 'refuge', choix: 'choix', discussion: 'discussion', arrivee: 'arrivee', recharge: 'recharge', sommeil: 'veille', hibernation: 'veille', bascule: 'veille', reparation: 'reparation', boutique: 'boutique', resultat: 'resultat' }[app.mode] ?? 'refuge';
+  const vue = { libre: 'refuge', choix: 'choix', discussion: 'discussion', arrivee: 'arrivee', mue: 'arrivee', recharge: 'recharge', sommeil: 'veille', hibernation: 'veille', bascule: 'veille', reparation: 'reparation', boutique: 'boutique', resultat: 'resultat' }[app.mode] ?? 'refuge';
   disposer(app.scene, vue, true);
 }
 

@@ -18,6 +18,8 @@ export function ouvrirFeuille(titre, { grande = false, classe = '', avant = [] }
   son.ouvrir();
   parole.effacer();
   el.messages.querySelectorAll('div.message').forEach((m) => m.remove());
+  // Une annonce encore à l'écran s'efface : elle cacherait le panneau.
+  el.app.querySelectorAll('.montee, .gagne-bandeau').forEach((b) => b.click());
   const voile = h('div.voile', { onclick: () => fermer() });
   const contenu = h('div.contenu');
   const poignee = h('div.poignee');

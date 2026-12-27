@@ -1,4 +1,4 @@
-// Le panneau « Aujourd'hui » : niveau, objectifs du jour, succès.
+// Le panneau « Aujourd'hui » : niveau, objectifs du jour, formes, succès.
 import * as V from '../core/index.js';
 import { partie } from './partie.js';
 import { donnees } from './donnees.js';
@@ -7,11 +7,14 @@ import { h, typo, dateTexte, nombre } from './outils.js';
 import { ICONES } from './icones.js';
 import { ouvrirFeuille } from './feuilles.js';
 import { deblocages } from './progres.js';
+import { app, dire } from './app.js';
+import { habiller } from './tenue.js';
+import { dessinerForme } from './rendu/apercu.js';
 
 const plus = (n) => h('span.plus', {}, h('span', { html: ICONES.eclat }), `+${n}`);
 
 export function ouvrirJournal(depart = 'jour') {
-  const onglets = [['jour', 'Aujourd’hui'], ['succes', 'Succès']];
+  const onglets = [['jour', 'Aujourd’hui'], ['formes', 'Formes'], ['succes', 'Succès']];
   const barre = h('div.onglets', { role: 'tablist' }, onglets.map(([cle, nom]) =>
     h('button.onglet', { role: 'tab', 'data-cle': cle, onclick: () => { son.touche(); montrer(cle); } }, nom)));
   const { contenu } = ouvrirFeuille('Progression', { grande: true, avant: [barre] });
@@ -19,7 +22,7 @@ export function ouvrirJournal(depart = 'jour') {
   function montrer(cle) {
     for (const o of barre.children) o.setAttribute('aria-selected', o.dataset.cle === cle);
     contenu.scrollTop = 0;
-    contenu.replaceChildren(...(cle === 'jour' ? pageDuJour() : pageDesSucces()));
+    contenu.replaceChildren(...{ jour: pageDuJour, formes: pageDesFormes, succes: pageDesSucces }[cle]());
   }
   montrer(depart);
 }
@@ -59,7 +62,64 @@ function pageDuJour() {
   ];
 }
 
-const GROUPES = { soins: 'Soins', lien: 'Entre vous', jeux: 'Mini-jeux', chambre: 'Sa chambre', temps: 'Au fil des jours', histoire: 'Mémoire', secrets: 'Secrets' };
+/* ------------------------------ Ses formes ------------------------------ */
+
+function pageDesFormes() {
+  const e = partie.etat;
+  const { formes } = donnees;
+  const t = partie.maintenant;
+  const prete = V.mueEnVue(e, t, formes);
+  const prochaine = V.prochaineMue(e, formes);
+  const proche = V.tendance(e, formes);
+  const jours = V.jourDepuisArrivee(e, t);
+  const lien = Math.floor(e.jauges.lien);
+
+  let tete;
+  if (prete) tete = [h('p', {}, typo('Elle est prête à changer. Touche la lumière, à ses pieds.'))];
+  else if (!prochaine) tete = [h('p', {}, typo('Elle a pris toutes les formes qu’on lui connaissait. Reste les autres.'))];
+  else {
+    const mesure = (nom, a, b, suffixe = '') => h('div.mesure', {}, h('span', {}, nom),
+      h('div.barre', { style: '--teinte:var(--cyan)' }, h('i', { style: `width:${Math.min(100, (a / b) * 100)}%` })),
+      h('span', {}, h('b', {}, String(Math.min(a, b))), typo(` / ${b}${suffixe}`)));
+    tete = [
+      h('p', {}, typo('Elle change en vivant avec toi, selon ce que vous faites le plus. Prochaine métamorphose :')),
+      mesure('Jours', jours, prochaine.jour), mesure('Lien', lien, prochaine.lien, ' %'),
+    ];
+  }
+
+  const cartes = formes.map((f, i) => {
+    const connue = Boolean(e.formes.vues[f.id]);
+    const actuelle = e.formes.actuelle === f.id;
+    const toile = document.createElement('canvas');
+    const secrete = f.secret && !connue;
+    if (!secrete) dessinerForme(toile, f.id, { taille: 108, ombre: !connue });
+    return h(`${connue ? 'button' : 'div'}.forme${connue ? '' : '.inconnue'}${actuelle ? '.actuelle' : ''}`, {
+      style: `animation-delay:${Math.min(i, 7) * 45}ms`,
+      onclick: connue && !actuelle ? () => reprendre(f) : null,
+    },
+      h('div.portrait', {}, secrete ? h('span', {}, '?') : toile),
+      h('strong', {}, connue ? f.nom : '? ? ?'),
+      h('small', {}, typo(connue ? f.texte : f.indice)),
+      actuelle ? h('em', {}, 'Sa forme actuelle') : connue ? h('em', {}, 'Reprendre') : f === proche && jours > 1 ? h('em', {}, 'Elle s’en approche') : null);
+  });
+  const vues = formes.filter((f) => e.formes.vues[f.id]).length;
+  return [h('div.prochaine', {}, tete), h('div.groupe.surtitre', { style: 'margin:4px 0 12px' }, typo(`${vues} sur ${formes.length}`)), h('div.formes', {}, cartes)];
+}
+
+/** Elle reprend une forme déjà vécue : le panneau se ferme pour la voir faire. */
+function reprendre(f) {
+  son.valider();
+  partie.agir((e) => V.reprendreForme(e, f.id));
+  app.feuille?.fermer();
+  setTimeout(() => {
+    habiller();
+    app.scene.geste('ondes');
+    app.scene.gerbe(app.scene.place.cx, app.scene.place.cy, 50, [0.6, 0.9, 1], 0.9);
+    if (app.mode === 'libre') dire('mue.reprise');
+  }, 320);
+}
+
+const GROUPES = { soins: 'Soins', lien: 'Entre vous', jeux: 'Mini-jeux', chambre: 'Sa chambre', formes: 'Métamorphoses', temps: 'Au fil des jours', histoire: 'Mémoire', secrets: 'Secrets' };
 
 function pageDesSucces() {
   const e = partie.etat;

@@ -11,6 +11,7 @@ Tout ce qu'elle dit est dans ce dossier. Pas besoin de toucher au code.
 | `boutique.json` | Douceurs, teintes, regards, compagnons et décors : noms, prix, réactions |
 | `objectifs.json` | Les objectifs du jour |
 | `succes.json` | Les succès |
+| `formes.json` | Ses formes : nom, indice, premiers mots, pensées. **Spoilers** sur les formes cachées |
 | `jeux.json` | Les mini-jeux : nom, explications, scores pour une, deux et trois étoiles |
 | `arrivee.json` | La toute première rencontre |
 | `histoire/` | **Attention, spoilers.** N'ouvre pas ce dossier si tu veux garder la surprise |
@@ -98,8 +99,9 @@ Règles simples :
 | Niveau | `"niveauMin": 4` |
 | Mini-jeux | `"jeuMin": { "derive": 3 }`, `"etoilesMin": { "tous": 4 }`, `"recordMin": { "echo": 2000 }` |
 | Ce qu'elle possède ou porte | `"possede": "lune"`, `"porte": "parapluie"` |
-| Taille d'une collection | `"nombreMin": { "mots": 12 }` (`notes` `mots` `reves` `bribes` `discussions` `jeux` `succes` `objectifs` `douceurs` `gouts` `objets`…) |
+| Taille d'une collection | `"nombreMin": { "mots": 12 }` (`notes` `mots` `reves` `bribes` `discussions` `jeux` `succes` `objectifs` `douceurs` `gouts` `objets` `formes` `soirees`…) |
 | Nombre de jours de visite | `"visitesMin": 7` |
+| Sa forme du moment, ou une forme déjà vue | `"forme": "corolle"`, `"formeVue": "corolle"` |
 
 Options : `"priorite"` (1 à 4 : passe devant les autres ; à partir de 3, même quand la journée a déjà été bavarde) et `"repetable": true` (peut revenir chaque jour).
 
@@ -111,5 +113,6 @@ Pour ajouter un fichier de discussions, inscris son nom dans `discussions/index.
 - Une teinte : trois couleurs, de la plus claire à la plus sombre, puis celle des reflets.
 - Un objectif : `compte` dit ce qu'on compte dans la journée (`recharge`, `reparation`, `caresse`, `discussion`, `jeux`, `jeu:derive`, `douceurs`…), `cible` combien.
 - Un succès : `si` prend les mêmes conditions que les discussions.
+- Une forme : ses textes sont dans `formes.json`, son dessin dans `js/rendu/formes.js`. `nait` dit ce qui la fait venir. Les jours et le lien demandés sont dans `core/reglages.js` (`evolution`).
 
 Le vérificateur signale ce qui manque.

@@ -272,6 +272,23 @@ textarea { min-height: 96px; resize: none; word-break: break-all; font-size: 16p
 .idee { padding: 9px 15px; border-radius: 18px; font: 500 15px/1.2 Jura, sans-serif; color: #bfe0ff; background: var(--verre); box-shadow: inset 0 0 0 1px var(--bord); transition: transform .2s var(--elan); }
 .idee:active { transform: scale(.93); background: rgba(91, 160, 255, .3); }
 
+/* ------------------------ Ce qui l'attend, au refuge ----------------------- */
+.appel {
+  position: absolute; top: var(--sol); left: 50%; display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 9px 20px 9px 13px; border-radius: 23px; white-space: nowrap;
+  font: 500 16px/1.2 Jura, sans-serif; letter-spacing: .02em; color: var(--vif); transform: translate(-50%, -50%);
+  background: linear-gradient(180deg, rgba(120, 190, 255, .36), rgba(48, 104, 240, .26)), rgba(8, 18, 46, .78);
+  box-shadow: inset 0 0 0 1.4px var(--teinte), 0 0 30px color-mix(in srgb, var(--teinte) 45%, transparent);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); animation: appel .7s var(--elan), souffle-appel 2.8s ease-in-out .7s infinite;
+}
+.appel span { width: 26px; height: 26px; color: var(--teinte); filter: drop-shadow(0 0 7px var(--teinte)); }
+.appel:active { background: rgba(91, 160, 255, .5); }
+.appel.sort { opacity: 0; transform: translate(-50%, -50%) scale(.9); transition: all .24s; }
+@keyframes appel { from { opacity: 0; transform: translate(-50%, 20%) scale(.7); } }
+@keyframes souffle-appel { 50% { box-shadow: inset 0 0 0 1.4px var(--teinte), 0 0 54px color-mix(in srgb, var(--teinte) 72%, transparent); } }
+
+.eclair { position: absolute; inset: 0; pointer-events: none !important; background: radial-gradient(circle at var(--x) var(--y), rgba(240, 252, 255, .98) 0, rgba(140, 215, 255, .75) 22%, rgba(50, 120, 255, .3) 52%, transparent 78%); animation: eclair 1.25s ease-out forwards; }
+@keyframes eclair { 0% { opacity: 0; } 9% { opacity: 1; } 100% { opacity: 0; } }
+
 /* ------------------------------- Réparation ------------------------------ */
 .glyphe { position: absolute; touch-action: none; animation: parait .4s; }
 .glyphe svg { overflow: visible; }

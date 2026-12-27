@@ -42,7 +42,7 @@ let bandeau = null;
 function proposer(nouveau) {
   if (bandeau?.isConnected) return;
   // Jamais au milieu d'une partie ou d'une conversation.
-  if (['jeu', 'discussion', 'arrivee'].includes(app.mode)) {
+  if (['jeu', 'discussion', 'arrivee', 'mue'].includes(app.mode)) {
     setTimeout(() => proposer(nouveau), 3000);
     return;
   }

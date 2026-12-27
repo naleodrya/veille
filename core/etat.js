@@ -25,6 +25,7 @@ export function creerEtat({ maintenant, decalage = 0, graine }) {
   e.prochainFragment = e.fragments.length + 1;
   recalculerIntegrite(e);
   e.jalons.arrivee = maintenant;
+  e.formes.vues.etincelle = maintenant;
   return e;
 }
 
@@ -40,6 +41,7 @@ export const journeeVide = (numero = 0) => ({
   douceurs: 0,
   objectifs: [],       // [{ id, fait }]
   objectifsFinis: false,
+  tard: false,         // passée avec elle après 22 h
 });
 
 function squelette() {
@@ -76,12 +78,14 @@ function squelette() {
     eclats: 0,
     xp: 0,
     niveauVu: 1,         // dernier niveau fêté
-    totaux: { objectifs: 0, joursPleins: 0, depenses: 0, douceurs: 0 },
+    totaux: { objectifs: 0, joursPleins: 0, depenses: 0, douceurs: 0, soirees: 0 },
     jeux: {},            // { derive: { parties, record, etoiles } }
     succes: {},          // { id: date }
     possede: {},         // { id de l'objet: quantité }
     tenue: { teintes: 'origine', regards: 'origine', orbites: 'aucune', decors: 'refuge' },
     gouts: {},           // { douceur: "adore" | "aime" | "bof" }
+    // Formes découvertes et leur date ; jour et relevé de la dernière métamorphose.
+    formes: { actuelle: 'etincelle', vues: {}, le: 0, repere: null },
   };
 }
 
@@ -148,6 +152,7 @@ export function mettreANiveau(brut) {
     e.jauges[cle] = Number.isFinite(valeur) ? borner(valeur, 0, 100) : REGLAGES.depart[cle] ?? 50;
   }
   recalculerIntegrite(e);
+  e.formes.vues.etincelle ??= e.creeLe;
   return e;
 }
 

@@ -1,11 +1,12 @@
 // Le premier lancement : le titre, l'arrivée, le premier contact, le nom.
-import { app, distance } from './app.js';
+import { app } from './app.js';
 import { partie } from './partie.js';
 import { donnees } from './donnees.js';
 import { son } from './son.js';
 import { el, montrer, disposer, consigne, mesures, estIPhone } from './ecran.js';
 import { h, typo, attendre, sortir } from './outils.js';
 import { ICONES } from './icones.js';
+import { garderLeDoigt } from './contact.js';
 import { jouerDiscussion } from './discussion.js';
 import { entrerRefuge, rafraichir } from './refuge.js';
 import { nettoyerNom, ouvrirImport } from './feuilles.js';
@@ -102,79 +103,46 @@ export async function jouerArrivee() {
 }
 
 /** Poser le doigt sur la lumière : elle prend forme et ouvre les yeux. */
-function premierContact(v) {
+async function premierContact(v) {
   const { scene } = app;
   consigne('Pose ton doigt sur la lumière, et garde-le.', `top:${v.cy + 130}px`);
-  let force = 0;
-  let doigt = null;
-  let palier = 0;
-  return new Promise((resoudre) => {
-    app.gestes = {
-      bas(x, y) {
-        if (distance(x, y) > 1.8) return;
-        doigt = { x, y, prochain: 0 };
-      },
-      bouge(x, y) { if (doigt) Object.assign(doigt, { x, y }); },
-      haut() {
-        doigt = null;
-        son.finCharge();
-      },
-    };
-    app.surImage = (dt) => {
-      force = Math.max(0, force + (doigt ? dt / 3.4 : -dt / 5));
-      scene.lumiereCible = 0.32 + force * 0.9;
-      if (doigt) {
-        son.charge(force * 0.95);
-        const t = performance.now();
-        if (t > doigt.prochain) {
-          doigt.prochain = t + 55;
-          scene.flux(doigt.x, doigt.y, 2, CYAN);
-          scene.converger(1 + Math.round(force * 5), CYAN);
-        }
-      }
-      if (force > 0.35 && palier === 0) {
-        palier = 1;
+  await garderLeDoigt({
+    chaque: (force) => { scene.lumiereCible = 0.32 + force * 0.9; },
+    etapes: [
+      [0.35, () => {
         consigne(null);
         scene.onde();
         son.noeud(1);
-      }
-      if (force > 0.62 && palier === 1) {
-        palier = 2;
+      }],
+      [0.62, () => {
         scene.imposerForme('etincelle');
         scene.onde();
         son.noeud(4);
-      }
-      if (force >= 1) terminer();
-    };
-    async function terminer() {
-      app.surImage = null;
-      app.gestes = null;
-      consigne(null);
-      scene.imposerForme(null);
-      son.finCharge('parfait');
-      scene.lumiereCible = 1;
-      scene.geste('ondes');
-      scene.gerbe(scene.place.cx, scene.place.cy, 70, CYAN, 1);
-      await attendre(1300);
-      // Premier regard.
-      scene.ressentir('peur', Infinity);
-      scene.yeuxOuvertsCible = 0.25;
-      await attendre(650);
-      scene.yeuxOuvertsCible = 0;
-      await attendre(420);
-      scene.yeuxOuvertsCible = 1;
-      son.petitCri('curiosite');
-      await attendre(550);
-      scene.fixer(-0.75, 0.1);
-      await attendre(700);
-      scene.fixer(0.75, 0.2);
-      await attendre(700);
-      scene.fixer(0, 0);
-      scene.cligner(2);
-      await attendre(700);
-      resoudre();
-    }
+      }],
+    ],
   });
+  consigne(null);
+  scene.imposerForme(null);
+  scene.lumiereCible = 1;
+  scene.geste('ondes');
+  scene.gerbe(scene.place.cx, scene.place.cy, 70, CYAN, 1);
+  await attendre(1300);
+  // Premier regard.
+  scene.ressentir('peur', Infinity);
+  scene.yeuxOuvertsCible = 0.25;
+  await attendre(650);
+  scene.yeuxOuvertsCible = 0;
+  await attendre(420);
+  scene.yeuxOuvertsCible = 1;
+  son.petitCri('curiosite');
+  await attendre(550);
+  scene.fixer(-0.75, 0.1);
+  await attendre(700);
+  scene.fixer(0.75, 0.2);
+  await attendre(700);
+  scene.fixer(0, 0);
+  scene.cligner(2);
+  await attendre(700);
 }
 
 function demanderNom() {

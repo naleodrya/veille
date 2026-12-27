@@ -9,6 +9,7 @@ import {
 } from '../core/index.js';
 import { EXPRESSIONS, GESTES } from '../js/rendu/expressions.js';
 import { DECORS } from '../js/rendu/decors.js';
+import { NOMS_FORMES } from '../js/rendu/formes.js';
 import { NOMS_COMPAGNONS } from '../js/rendu/compagnons.js';
 import { ICONES, OBJETS } from '../js/icones.js';
 import { JEUX } from './robots.mjs';
@@ -75,6 +76,7 @@ const liste = (v) => (Array.isArray(v) ? v : [v]);
 const drapeauxLus = new Map();
 const drapeauxPoses = new Map();
 const idsCites = [];
+const formesCitees = [];
 const objetsCites = [];
 
 function verifierQuand(quand, ou) {
@@ -102,6 +104,7 @@ function verifierQuand(quand, ou) {
     if (['jeuMin', 'etoilesMin', 'recordMin'].includes(cle)) cles([...Object.keys(JEUX), 'tous'], 'jeu inconnu');
     if (cle === 'jalon') inconnus(JALONS);
     if (cle === 'possede' || cle === 'porte') liste(v).forEach((id) => objetsCites.push([id, ou]));
+    if (cle === 'forme' || cle === 'formeVue') liste(v).forEach((id) => formesCitees.push([id, ou]));
   }
 }
 
@@ -209,7 +212,7 @@ const ATTENDUES = [
   'reparation.rien', 'reparation.un', 'reparation.finie',
   'jeux.fatigue', 'jeux.abandon', 'jeux.record', 'jeux.etoiles0', 'jeux.etoiles1', 'jeux.etoiles2', 'jeux.etoiles3', ...Object.keys(JEUX).map((j) => `jeux.${j}`),
   'boutique.accueil', 'boutique.pauvre', 'boutique.niveau', 'boutique.assez', 'boutique.teintes', 'boutique.regards', 'boutique.orbites', 'boutique.decors',
-  'progres.niveau', 'progres.journee',
+  'progres.niveau', 'progres.journee', 'mue.appel', 'mue.avant', 'mue.reprise',
   'veille.avant', 'veille.derniere', 'veille.presque', 'veille.parle', 'veille.tropTot', 'veille.reveil', 'veille.seule', 'discuter.rien',
 ];
 for (const chemin of ATTENDUES) {
@@ -288,7 +291,7 @@ const succes = lire('data/succes.json') ?? [];
 uniques('succes.json', succes);
 for (const s of succes) {
   const ou = `succes.json › ${s.id}`;
-  if (!['soins', 'lien', 'jeux', 'chambre', 'temps', 'histoire', 'secrets'].includes(s.groupe)) err(ou, `groupe inconnu « ${s.groupe} »`);
+  if (!['soins', 'lien', 'jeux', 'chambre', 'formes', 'temps', 'histoire', 'secrets'].includes(s.groupe)) err(ou, `groupe inconnu « ${s.groupe} »`);
   court(s.nom, 30, ou);
   court(s.texte, 62, ou);
   if (!s.si) err(ou, 'il manque « si »');
@@ -328,6 +331,34 @@ for (const rayon of ['douceurs', 'teintes', 'regards', 'orbites', 'decors']) {
   }
 }
 for (const [id, ou] of objetsCites) if (!objets.has(id)) err(ou, `cite l'objet « ${id} », qui n'existe pas`);
+
+/* -------------------------------- Formes -------------------------------- */
+
+const formes = lire('data/formes.json') ?? [];
+uniques('formes.json', formes);
+const ACTIVITES = [...PENCHANTS, 'jeux', 'discussions', 'soins'];
+for (const f of formes) {
+  const ou = `formes.json › ${f.id}`;
+  if (!NOMS_FORMES.includes(f.id)) err(ou, 'cette forme n’est pas dessinée dans js/rendu/formes.js');
+  court(f.nom, 16, ou);
+  court(f.texte, 66, ou);
+  court(f.origine, 44, ou);
+  if (!f.pensees?.length) err(ou, 'il manque « pensees »');
+  else f.pensees.forEach((l) => verifierLigne(l, `${ou} › pensees`));
+  if (f.depart) continue;
+  court(f.indice, 74, ou);
+  if (!f.naissance?.length) err(ou, 'il manque « naissance »');
+  else f.naissance.forEach((p) => verifierPas(p, `${ou} › naissance`));
+  if (f.secret) {
+    if (!f.si) err(ou, 'une forme secrète a besoin de « si »');
+    verifierQuand(f.si, ou);
+  } else {
+    if (!ACTIVITES.includes(f.nait)) err(ou, `« nait » inconnu « ${f.nait} ». Possibles : ${ACTIVITES.join(', ')}`);
+    if (![1, 2].includes(f.rang)) err(ou, '« rang » vaut 1 ou 2');
+  }
+}
+if (formes.filter((f) => f.depart).length !== 1) err('formes.json', 'une seule forme de départ attendue');
+for (const [id, ou] of formesCitees) if (!formes.some((f) => f.id === id)) err(ou, `cite la forme « ${id} », qui n'existe pas`);
 
 for (const [d, lectures] of drapeauxLus) {
   const poses = drapeauxPoses.get(d);
@@ -378,7 +409,10 @@ function explorer(d) {
     }
   }
 }
-if (!erreurs.length) discussions.forEach(explorer);
+if (!erreurs.length) {
+  discussions.forEach(explorer);
+  formes.filter((f) => f.naissance).forEach((f) => explorer({ id: `naissance-${f.id}`, fichier: 'formes.json', debut: f.naissance }));
+}
 
 /* ------------------------- Rythme sur trente jours ----------------------- */
 

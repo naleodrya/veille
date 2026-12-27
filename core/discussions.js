@@ -66,6 +66,8 @@ export const NOMBRES = {
   gouts: (e) => Object.keys(e.gouts).length,
   objets: (e) => Object.keys(e.possede).length,
   depenses: (e) => e.totaux.depenses,
+  formes: (e) => Object.keys(e.formes.vues).length,
+  soirees: (e) => e.totaux.soirees,
 };
 
 export const CONDITIONS = {
@@ -101,6 +103,9 @@ export const CONDITIONS = {
   jalon: (v, c) => enListe(v).every((cle) => c.etat.jalons[cle]),
   possede: (v, c) => enListe(v).every((id) => c.etat.possede[id] > 0),
   porte: (v, c) => enListe(v).some((id) => Object.values(c.etat.tenue).includes(id)),
+  // La forme qu'elle a en ce moment, ou une forme déjà découverte.
+  forme: (v, c) => enListe(v).includes(c.etat.formes.actuelle),
+  formeVue: (v, c) => enListe(v).every((id) => c.etat.formes.vues[id]),
   drapeau: (v, c) => drapeauxOk(v, c.etat.drapeaux),
   pasDrapeau: (v, c) => enListe(v).every((cle) => !c.etat.drapeaux[cle]),
 };

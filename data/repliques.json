@@ -119,6 +119,27 @@
     { "texte": "[tendresse] Si j'avais des poches, je garderais ta façon de dire bonjour.", "quand": { "lienMin": 55 } }
   ],
 
+  "mue": {
+    "appel": [
+      "[surprise] Il se passe quelque chose. En moi, je veux dire. Dehors, je ne sais pas.",
+      "[gene] Je ne tiens plus dans mes bords. Tu as un moment ?",
+      "[emerveillement] Ça pousse. Je ne sais pas quoi, mais ça pousse.",
+      "[curiosite] J'ai un pli que je n'avais pas hier. Viens voir."
+    ],
+    "avant": [
+      "[doute] Ça tire un peu. Dans le bon sens, je crois.",
+      "[gene] Je ne sais pas ce que je vais devenir. Il paraît que c'est normal.",
+      "[ecoute] Reste là. Je préfère changer devant quelqu'un.",
+      "[peur] Si je ressors avec des roues, ne dis rien tout de suite."
+    ],
+    "reprise": [
+      "[joie] Celle-ci, je l'avais gardée pliée dans un coin.",
+      "[malice] Elle me va encore. J'ai vérifié les coutures.",
+      "[curiosite] C'est drôle, de redevenir. Ça ne recule pas. Ça tourne.",
+      "[neutre] Voilà. Celle-là, je la connais par cœur."
+    ]
+  },
+
   "toucher": {
     "simple": [
       "[surprise] Oh. Bonjour, doigt.",

@@ -1,7 +1,7 @@
 // Le cœur de la simulation : ce qui se passe pendant que le temps s'écoule.
 // Aucune dépendance à l'écran. Un widget peut appeler avancer() puis apercu().
 import { REGLAGES, PALIERS_LIEN } from './reglages.js';
-import { MINUTE, HEURE, numeroJour, momentDe } from './temps.js';
+import { MINUTE, HEURE, numeroJour, momentDe, heureLocale } from './temps.js';
 import { copier, borner, recalculerIntegrite, changerJauge, gagnerLien, gagner, journeeVide } from './etat.js';
 import { tirer } from './hasard.js';
 
@@ -128,6 +128,7 @@ export function visiter(etat, maintenant, decalage) {
     gagnerLien(e, REGLAGES.lien.visite);
     gagner(e, 'visite');
   }
+  noterSoiree(e, maintenant);
   e.derniereVisite = maintenant;
 
   return {
@@ -151,9 +152,19 @@ export function presence(etat, maintenant) {
       e.jours.visites += 1;
       e.jours.dernier = e.jour.numero;
     }
+    noterSoiree(e, maintenant);
   }
   e.derniereVisite = maintenant;
   return e;
+}
+
+/** Une visite tardive compte une fois par jour. */
+function noterSoiree(e, maintenant) {
+  if (e.jour.tard || !e.arriveeFinie) return;
+  const h = heureLocale(maintenant, e.decalage);
+  if (h < REGLAGES.heureTardive && h >= REGLAGES.heureNouveauJour) return;
+  e.jour.tard = true;
+  e.totaux.soirees += 1;
 }
 
 /** Elle sort d'hibernation. Aucune punition : ses jauges repartent d'un minimum confortable. */
@@ -240,6 +251,7 @@ export function apercu(etat, maintenant) {
     fragments: e.fragments.length,
     jour: jourDepuisArrivee(e, maintenant),
     moment: momentDe(maintenant, e.decalage),
+    forme: e.formes.actuelle,
   };
 }
 

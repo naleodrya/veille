@@ -54,8 +54,8 @@ layout(location=0) in vec3 aA;
 layout(location=1) in vec3 aB;
 layout(location=2) in vec4 aG;
 uniform vec2 uTaille, uCentre;
-uniform float uR, uDpr, uT, uMorph, uEchelle, uPique, uAffaisse, uGlitch, uLum, uDisp, uPetale, uTremble, uVoix, uDessin;
-uniform vec4 uAngles;
+uniform float uR, uDpr, uT, uMorph, uEchelle, uPique, uAffaisse, uGlitch, uLum, uDisp, uPetale, uTremble, uVoix, uDessin, uBascule, uRoule;
+uniform vec4 uAngles, uFlux;
 uniform mat3 uRot, uIncline;
 uniform vec4 uDoigt;
 uniform vec4 uOndes[3];
@@ -73,6 +73,16 @@ void main(){
   bool coque = g < .5, noyau = g > .5 && g < 1.5, anneau = g > 1.5 && g < 2.5;
   float angle = coque ? uAngles.x : noyau ? uAngles.y : anneau ? uAngles.z : uAngles.w;
   p.xz = r2(angle)*p.xz;
+  p.xy = r2(uRoule)*p.xy;
+
+  // Ce qui flotte : filaments, chevelure, fils.
+  float loin = max(0., dot(p, uFlux.xyz) - .62)*uFlux.w;
+  if (loin > 0.) {
+    vec3 a1 = normalize(cross(uFlux.xyz, vec3(.31,.07,1.))), a2 = cross(uFlux.xyz, a1);
+    float q = dot(p, uFlux.xyz);
+    p += (a1*sin(q*3.1 - uT*1.9 + aG.z*.7 + angle) + a2*cos(q*2.3 - uT*1.5 + aG.z*.6))*loin*1.5;
+  }
+  p.yz = r2(uBascule)*p.yz;
 
   vec3 d = normalize(p + 1e-4);
   vec3 n = bruit(d*1.7 + vec3(0., uT*.24, 7.));

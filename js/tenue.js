@@ -1,4 +1,4 @@
-// Ce qu'elle porte : teinte, regard, compagnon, décor. L'état dit quoi, la scène le montre.
+// Ce qu'elle porte et la forme qu'elle a. L'état dit quoi, la scène le montre.
 import { app } from './app.js';
 import { partie } from './partie.js';
 import { donnees } from './donnees.js';
@@ -18,4 +18,5 @@ export function habiller(tenue = partie.etat.tenue, net = false) {
   scene.styleYeux = trouver('regards').style;
   scene.compagnon = trouver('orbites').id;
   scene.decorer(trouver('decors').id, net);
+  scene.incarner(partie.etat.formes.actuelle, net);
 }

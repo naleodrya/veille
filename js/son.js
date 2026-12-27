@@ -227,6 +227,13 @@ export const son = {
   piece() { [17, 20].forEach((n, i) => note(degre(n), 0.32, 0.045, 'sine', 0.6, i * 0.07)); },
   niveau() { [5, 8, 10, 13, 15, 18, 20].forEach((n, i) => note(degre(n), 0.9, 0.05, i % 2 ? 'sine' : 'triangle', 1, i * 0.07)); },
 
+  /** Un battement sourd, de plus en plus haut quand la métamorphose approche. */
+  battement(force) { note(degre(Math.round(force * 5)) / 2, 0.34, 0.16, 'sine', 0.35); note(degre(Math.round(force * 5)) / 2, 0.22, 0.1, 'sine', 0.3, 0.14); },
+  eclosion() {
+    souffle(1.5, 0.09, 2400);
+    [0, 5, 7, 10, 12, 15, 17, 20, 22].forEach((n, i) => note(degre(n), 2.4, 0.045, i % 2 ? 'sine' : 'triangle', 1.3, i * 0.055));
+  },
+
   /** Trois notes. Elle les connaît sans savoir d'où. */
   troisNotes() { [[17, 0], [20, 0.42], [15, 0.84]].forEach(([d, q]) => note(demiTons(d + 7), 1.3, 0.07, 'sine', 1.1, q)); },
 

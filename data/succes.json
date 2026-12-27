@@ -37,6 +37,10 @@
   { "id": "critique", "groupe": "chambre", "nom": "Critique gastronomique", "texte": "Fais-lui goûter 12 douceurs différentes.", "si": { "nombreMin": { "gouts": 12 } }, "eclats": 40 },
   { "id": "gourmandise", "groupe": "chambre", "nom": "Raisonnable", "texte": "Offre-lui 40 douceurs.", "si": { "nombreMin": { "douceurs": 40 } }, "eclats": 30 },
 
+  { "id": "premiere-mue", "groupe": "formes", "nom": "Faire peau neuve", "texte": "Assiste à sa première métamorphose.", "si": { "nombreMin": { "formes": 2 } }, "eclats": 20 },
+  { "id": "quatre-formes", "groupe": "formes", "nom": "Garde-robe", "texte": "Découvre 4 de ses formes.", "si": { "nombreMin": { "formes": 4 } }, "eclats": 40 },
+  { "id": "huit-formes", "groupe": "formes", "nom": "Toutes celles qu'elle est", "texte": "Découvre 8 de ses formes.", "si": { "nombreMin": { "formes": 8 } }, "eclats": 100 },
+
   { "id": "trois-jours", "groupe": "temps", "nom": "Elle s'habitue", "texte": "Viens la voir 3 jours différents.", "si": { "visitesMin": 3 }, "eclats": 10 },
   { "id": "sept-jours", "groupe": "temps", "nom": "Une semaine entière", "texte": "Viens la voir 7 jours différents.", "si": { "visitesMin": 7 }, "eclats": 20 },
   { "id": "vingt-jours", "groupe": "temps", "nom": "Colocation", "texte": "Viens la voir 20 jours différents.", "si": { "visitesMin": 20 }, "eclats": 40 },
@@ -47,5 +51,7 @@
   { "id": "insomnie", "groupe": "secrets", "nom": "Tu ne dors pas non plus", "texte": "Viens la voir entre 3 h et 4 h du matin.", "si": { "heures": [3, 4] }, "eclats": 31, "secret": true },
   { "id": "reveillon", "groupe": "secrets", "nom": "Changement de chiffre", "texte": "Passe avec elle le dernier ou le premier jour de l'année.", "si": { "dates": "12-31/01-01" }, "eclats": 20, "secret": true },
   { "id": "retour", "groupe": "secrets", "nom": "Dégel", "texte": "Réchauffe-la après une hibernation.", "si": { "jalon": "hibernation" }, "eclats": 20, "secret": true },
-  { "id": "tapir", "groupe": "secrets", "nom": "Symbolique", "texte": "Offre-lui son tapir.", "si": { "possede": "tapir" }, "eclats": 31, "secret": true }
+  { "id": "tapir", "groupe": "secrets", "nom": "Symbolique", "texte": "Offre-lui son tapir.", "si": { "possede": "tapir" }, "eclats": 31, "secret": true },
+  { "id": "totalite", "groupe": "secrets", "nom": "Totalité", "texte": "Vois-la passer devant elle-même.", "si": { "formeVue": "eclipse" }, "eclats": 40, "secret": true },
+  { "id": "de-l-interieur", "groupe": "secrets", "nom": "Symbolique, vu de l'intérieur", "texte": "Vois-la devenir ce qu'elle admirait.", "si": { "formeVue": "tapir" }, "eclats": 40, "secret": true }
 ]

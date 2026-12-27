@@ -18,12 +18,13 @@ Installe avant de commencer : Safari et l'app installée ne partagent pas la mê
 - Cinq jauges, quatre soins : recharger, réparer, discuter, mettre en veille.
 - Six mini-jeux d'une à deux minutes, de réflexe et de réflexion. Ils rapportent des éclats.
 - Une boutique : douceurs à lui faire goûter, teintes, regards, compagnons, décors.
+- Des métamorphoses : sa forme change selon ce que vous faites ensemble.
 - Des niveaux, des succès, trois objectifs par jour.
 - Plus d'une centaine de discussions écrites. Pas d'IA derrière : tout est dans des fichiers.
 - Le temps passe pour de vrai. Si tu l'oublies, elle hiberne. Elle ne meurt jamais.
 - La partie reste sur ton appareil. Export et import dans les réglages.
 
-En préparation : évolutions, histoire complète.
+En préparation : l'histoire complète.
 
 ## Modifier les textes
 

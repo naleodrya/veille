@@ -79,6 +79,7 @@ export const REGLAGES = {
     discussion: { eclats: 4, xp: 8 },
     veille: { eclats: 2, xp: 4 },
     visite: { eclats: 5, xp: 6 },
+    evolution: { eclats: 30, xp: 30 },
   },
 
   // Mini-jeux. Les listes vont de 0 à 3 étoiles.
@@ -101,6 +102,18 @@ export const REGLAGES = {
   objectifs: { parJour: 3, eclats: 10, xp: 10, bonus: { eclats: 15, xp: 15 } },
 
   douceurs: { parJour: 5, adore: 1.5, bof: 0.5, lien: 0.35 },
+
+  // Métamorphoses : jour et lien demandés pour chacune, puis une tous les « ensuite » jours.
+  evolution: {
+    etapes: [{ jour: 4, lien: 10 }, { jour: 10, lien: 26 }, { jour: 17, lien: 42 }, { jour: 25, lien: 58 }, { jour: 33, lien: 70 }],
+    ensuite: 7,
+    repos: 2,            // jours au moins entre deux métamorphoses
+    // Ce qu'on fait d'habitude en une journée : sert à savoir ce que tu fais le plus.
+    rythme: { jeux: 3, discussions: 4.5, soins: 5 },
+  },
+
+  // Après cette heure-là, une visite compte comme une soirée passée ensemble.
+  heureTardive: 22,
 
   // Le « jour » du jeu change à 4 h du matin, pour les couche-tard.
   heureNouveauJour: 4,
