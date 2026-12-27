@@ -6,7 +6,7 @@ export { VERSION, creerEtat, mettreANiveau, copier, borner, journeeVide } from '
 export { niveau, xpPourNiveau } from './niveaux.js';
 export {
   avancer, visiter, presence, sortirHibernation, humeur, NOMS_HUMEUR, palierLien,
-  jourDepuisArrivee, besoin, apercu, ajouterFragment, verifierJour,
+  jourDepuisArrivee, codeWidget, besoin, apercu, ajouterFragment, verifierJour,
 } from './simulation.js';
 export {
   recharger, estPleine, reparer, caresser, agacer, endormir, reveiller, prendreReve, prendreBribe,

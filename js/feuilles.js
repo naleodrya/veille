@@ -224,6 +224,9 @@ export function ouvrirReglages() {
       h('button.verre', { onclick: copierCode }, 'Copier le code de la partie'),
       h('button.verre', { onclick: ouvrirImport }, 'Importer une partie'),
       h('button.verre', { onclick: () => import('./copies.js').then((m) => m.ouvrirCopies()) }, 'Copies de secours')),
+    h('div.groupe.surtitre', {}, 'Widget'),
+    h('p', { style: 'color:var(--texte);font-size:16px;margin-bottom:12px' }, 'Le widget ne lit pas ta partie. Recopie ce code quand elle change de forme.'),
+    h('div.pile', {}, h('button.verre', { onclick: copierCodeWidget }, 'Copier le code du widget')),
     ...(!mesures.installee ? [h('div.groupe.surtitre', {}, 'Installer'), h('p', { style: 'color:var(--texte);font-size:16px' }, typo(estIPhone()
       ? 'Dans Safari : touche Partager, puis « Sur l’écran d’accueil ». Exporte ta partie avant : l’app installée démarre avec une mémoire vide.'
       : 'Sur iPhone, ouvre cette adresse dans Safari, puis Partager et « Sur l’écran d’accueil ».'))] : []),
@@ -263,14 +266,17 @@ async function exporterFichier() {
   message('Partie exportée.');
 }
 
-async function copierCode() {
-  const code = V.versCode(partie.etat, { le: partie.maintenant });
+const copierCode = () => copier(V.versCode(partie.etat, { le: partie.maintenant }), 'Code de la partie', 'Code copié. Colle-le dans une note pour le garder.');
+
+const copierCodeWidget = () => copier(V.codeWidget(partie.etat, donnees.formes), 'Code du widget', 'Code copié. Colle-le dans les réglages du widget.');
+
+async function copier(code, titre, fait) {
   try {
     await navigator.clipboard.writeText(code);
     son.valider();
-    message('Code copié. Colle-le dans une note pour le garder.');
+    message(fait);
   } catch {
-    const { contenu } = ouvrirFeuille('Code de la partie');
+    const { contenu } = ouvrirFeuille(titre);
     const zone = h('textarea', { readonly: true, style: 'min-height:200px' });
     zone.value = code;
     contenu.append(h('p', { style: 'margin-bottom:12px' }, 'Sélectionne tout, puis copie.'), zone);

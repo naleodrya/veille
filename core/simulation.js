@@ -226,6 +226,10 @@ export function palierLien(lien) {
 export const jourDepuisArrivee = (e, maintenant) =>
   Math.max(1, numeroJour(maintenant, e.decalage) - e.jours.premier + 1);
 
+/** Ce que le widget doit savoir d'elle, en une ligne à coller : « veille-<rang de la forme>-<jour d'arrivée>-<nom> ». */
+export const codeWidget = (e, formes) =>
+  `veille-${Math.max(0, formes.findIndex((f) => f.id === e.formes.actuelle))}-${e.jours.premier}-${e.nom}`;
+
 /** Ce dont elle a le plus besoin, ou null si tout va bien. */
 export function besoin(e) {
   if (e.hibernation.actif) return 'eveil';

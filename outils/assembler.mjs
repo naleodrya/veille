@@ -7,9 +7,9 @@ import { fileURLToPath } from 'node:url';
 
 const RACINE = fileURLToPath(new URL('..', import.meta.url));
 const SITE = join(RACINE, 'site');
-const CONTENU = ['index.html', 'manifest.webmanifest', 'css', 'js', 'core', 'data', 'polices', 'icones'];
+const CONTENU = ['index.html', 'manifest.webmanifest', 'css', 'js', 'core', 'data', 'polices', 'icones', 'widget/images'];
 // Utiles à l'installation seulement : l'iPhone les garde lui-même.
-const SANS_CACHE = /^icones\/(demarrage-|icone-512|masque-512)/;
+const SANS_CACHE = /^(icones\/(demarrage-|icone-512|masque-512)|widget\/)/;
 
 rmSync(SITE, { recursive: true, force: true });
 mkdirSync(SITE);
