@@ -1,0 +1,86 @@
+[
+  {
+    "id": "derive",
+    "nom": "Dérive",
+    "genre": "Adresse",
+    "texte": "Elle remonte le courant.",
+    "notice": [
+      "Glisse ton doigt n'importe où : elle suit ton geste.",
+      "Prends la lumière, évite ce qui est rose.",
+      "Frôler rapporte aussi. Elle trouve ça grisant."
+    ],
+    "niveau": 1,
+    "paliers": [900, 3000, 6500],
+    "penchant": "eveil"
+  },
+  {
+    "id": "circuit",
+    "nom": "Circuit",
+    "genre": "Réflexion",
+    "texte": "Fais monter le courant jusqu'à elle.",
+    "notice": [
+      "Touche une pièce pour la tourner.",
+      "Relie la prise du bas au fil du haut.",
+      "Chaque circuit réparé te rend du temps."
+    ],
+    "niveau": 1,
+    "paliers": [400, 1000, 2000],
+    "penchant": "eveil"
+  },
+  {
+    "id": "orbites",
+    "nom": "Orbites",
+    "genre": "Adresse",
+    "texte": "Un toucher, une orbite.",
+    "notice": [
+      "Elle tourne toute seule.",
+      "Touche l'écran pour changer d'orbite.",
+      "Ramasse les lumières sans croiser les barrières."
+    ],
+    "niveau": 1,
+    "paliers": [500, 1500, 3000],
+    "penchant": "calme"
+  },
+  {
+    "id": "echo",
+    "nom": "Écho",
+    "genre": "Mémoire",
+    "texte": "Rejoue la mélodie qu'elle invente.",
+    "notice": [
+      "Regarde et écoute la suite de lumières.",
+      "Puis rejoue-la, dans le même ordre.",
+      "Attention : parfois elle change les règles."
+    ],
+    "niveau": 1,
+    "paliers": [900, 2500, 4500],
+    "penchant": "tendresse"
+  },
+  {
+    "id": "douane",
+    "nom": "Douane",
+    "genre": "Réflexion",
+    "texte": "Elle a trouvé un tampon.",
+    "notice": [
+      "Lis le règlement, en haut.",
+      "Glisse à droite pour admettre, à gauche pour refuser.",
+      "Le règlement change. Le tapir, lui, passe toujours."
+    ],
+    "niveau": 4,
+    "paliers": [400, 1400, 3000],
+    "penchant": "malice"
+  },
+  {
+    "id": "ricochet",
+    "nom": "Ricochet",
+    "genre": "Adresse",
+    "texte": "Elle insiste pour servir de projectile.",
+    "notice": [
+      "Tire vers l'arrière, vise, relâche.",
+      "Elle rebondit et casse la corruption.",
+      "Plus elle enchaîne sans s'arrêter, plus ça rapporte."
+    ],
+    "niveau": 7,
+    "paliers": [250, 800, 1800],
+    "penchant": "malice"
+  }
+]

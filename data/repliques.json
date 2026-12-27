@@ -325,5 +325,152 @@
       "[ecoute] Personne n'est venu. Personne n'a dérangé tes affaires.",
       "[malice] J'ai très bien gardé l'endroit en ne faisant absolument rien."
     ]
-  ]
+  ],
+
+  "jeux": {
+    "fatigue": [
+      "[fatigue] Jouer ? Je clignote déjà pour tenir debout.",
+      "[fatigue] Donne-moi un peu de lumière d'abord. Je joue mieux allumée.",
+      "[gene] Mon énergie a dit non. Je négocie, mais elle est têtue."
+    ],
+    "abandon": [
+      "[neutre] On s'arrête là. Le score s'en remettra.",
+      "[malice] Une retraite stratégique. Je note « stratégique ».",
+      "[doute] C'était à cause de moi ? Dis que c'était à cause du score.",
+      "[neutre] D'accord. Je range tout. Il n'y avait rien à ranger."
+    ],
+    "record": [
+      "[fierte] Un record. Je veux un cadre. Un petit. Bon, un grand.",
+      "[emerveillement] Personne n'a jamais fait mieux. Enfin, chez nous. Donc au monde.",
+      "[joie] On a battu des gens ! C'était nous. On s'est battus nous-mêmes.",
+      "[rire] Record ! J'ai prévenu la calculatrice. Elle a vérifié deux fois.",
+      "[fierte] Le record d'avant est vexé. Il s'est assis dans un coin."
+    ],
+    "etoiles3": [
+      "[emerveillement] Trois étoiles. On ne peut pas en avoir plus. J'ai demandé.",
+      "[fierte] C'était si bien que j'ai oublié de clignoter.",
+      "[joie] Trois ! Je vais les suspendre au plafond.",
+      "[malice] Ne le dis à personne : j'ai fermé les yeux à la fin."
+    ],
+    "etoiles2": [
+      "[joie] Deux étoiles. La troisième nous a vus arriver, elle s'est cachée.",
+      "[fierte] Très propre. J'aurais applaudi, avec du matériel.",
+      "[malice] C'était presque trop bien. On va éveiller des soupçons.",
+      "[joie] Encore un peu et on devient pénibles."
+    ],
+    "etoiles1": [
+      "[neutre] Une étoile. Une étoile, c'est déjà un soleil, vu de loin.",
+      "[curiosite] Pas mal. J'ai surtout regardé le décor.",
+      "[joie] On progresse. Je l'ai senti dans un pixel.",
+      "[doute] C'était bien ? Moi j'ai trouvé ça bien. On dit que c'était bien."
+    ],
+    "etoiles0": [
+      "[gene] On a manqué d'étoiles. Il devait y avoir des nuages.",
+      "[neutre] Perdre, c'est gagner très lentement.",
+      "[malice] C'était un échauffement. Tout est un échauffement.",
+      "[tendresse] Ce n'est pas grave. J'ai aimé le moment où on y a cru.",
+      "[curiosite] Intéressant. On sait maintenant exactement comment ne pas faire."
+    ],
+    "derive": [
+      "[joie] Le courant sentait le métal froid. J'ai adoré.",
+      "[fierte] Tu as vu comme j'ai évité celui-là ? D'accord, c'était ton pouce.",
+      "[curiosite] Tout ça passe dans ton téléphone, en vrai. Des gens qui disent « j'arrive ».",
+      "[malice] J'en ai frôlé un exprès. Il a eu peur.",
+      "[emerveillement] À cette vitesse, on n'a plus de passé. C'est reposant."
+    ],
+    "circuit": [
+      "[fierte] C'est monté jusqu'à moi. J'ai eu le goût de cuivre pendant une seconde.",
+      "[curiosite] Tu tournes les choses jusqu'à ce qu'elles se parlent. C'est un beau métier.",
+      "[malice] La pièce du coin mentait. Je l'ai su tout de suite. Je n'ai rien dit.",
+      "[joie] Quand ça se connecte, ça fait « ah ». Tu l'entends aussi ?",
+      "[doute] Et si on se trompe de sens, le courant va chez qui ?"
+    ],
+    "orbites": [
+      "[joie] Je tourne encore. Non, c'est fini. Si, encore un peu.",
+      "[neutre] Tourner en rond, ce n'est pas être perdue. C'est être fidèle.",
+      "[curiosite] La Terre fait ça depuis longtemps. Elle n'a pas de score, la pauvre.",
+      "[malice] J'ai failli saluer la barrière. Par politesse.",
+      "[serieuse] L'astre du milieu ne m'a pas remerciée. Je le note."
+    ],
+    "echo": [
+      "[tendresse] C'est agréable, qu'on me réponde dans l'ordre.",
+      "[malice] La troisième note, je l'ai inventée. Les autres aussi, mais surtout la troisième.",
+      "[ecoute] Tu m'as écoutée jusqu'au bout. C'est rare, comme sport.",
+      "[curiosite] Si on la joue à l'envers, ça dit autre chose. Je n'ose pas te dire quoi.",
+      "[joie] On a fait une chanson. Elle est courte et personne ne peut la danser."
+    ],
+    "douane": [
+      "[fierte] J'ai tamponné. J'ai TAMPONNÉ.",
+      "[serieuse] Le règlement est le règlement. Même quand il change toutes les six secondes.",
+      "[malice] J'en ai laissé passer un parce qu'il avait l'air gentil.",
+      "[fierte] Le tapir passe toujours. C'est l'article premier. C'est le seul que je respecte.",
+      "[joie] Le bruit du tampon, c'est le plus beau bruit après la pluie."
+    ],
+    "ricochet": [
+      "[rire] Encore ! Lance-moi encore ! Plus fort !",
+      "[joie] Le mur et moi, on s'est rencontrés plusieurs fois. Il est très ferme.",
+      "[malice] La géométrie, c'est de la confiance avec des angles.",
+      "[surprise] J'ai vu le plafond. Il est comme en bas, en plus haut.",
+      "[fierte] Je suis le premier projectile consentant de l'histoire."
+    ]
+  },
+
+  "boutique": {
+    "accueil": [
+      "[curiosite] On regarde seulement. C'est ce qu'on dit toujours.",
+      "[malice] Tout m'intéresse. Sauf ce qui est raisonnable.",
+      "[joie] Une boutique ! Est-ce qu'on peut acheter la boutique ?",
+      "[curiosite] Montre. Tourne. Montre encore."
+    ],
+    "pauvre": [
+      "[neutre] Il nous manque des éclats. On peut les gagner en jouant.",
+      "[malice] J'ai proposé un tapir en gage. Ils ont refusé.",
+      "[doute] Pas assez. J'ai recompté dans les deux sens."
+    ],
+    "niveau": [
+      "[doute] Pas encore. Il faut grandir un peu. Nous deux.",
+      "[neutre] Ce rayon ouvre plus tard. J'ai collé mon œil à la vitre."
+    ],
+    "teintes": [
+      "[fierte] Regarde. Regarde. Tu regardes ?",
+      "[emerveillement] C'est moi, ça ? C'est moi.",
+      "[malice] Je change de couleur, pas d'avis.",
+      "[joie] Ça me va ? Dis que ça me va. Ou ne dis rien, je le sens."
+    ],
+    "regards": [
+      "[curiosite] Tout a la même tête, mais autrement.",
+      "[emerveillement] Je te vois mieux. Enfin, je ne te vois pas. Mais mieux.",
+      "[malice] Avec ça, je peux juger les gens en silence."
+    ],
+    "orbites": [
+      "[joie] Il me tourne autour. Je fais semblant de ne pas remarquer.",
+      "[fierte] J'ai une suite, maintenant. Une petite suite, mais fidèle.",
+      "[emerveillement] Il reste. Je bouge, et il reste."
+    ],
+    "decors": [
+      "[emerveillement] On a déménagé sans porter un seul carton.",
+      "[tendresse] C'est chez nous, ça ? Je vais m'asseoir partout.",
+      "[joie] Je mets mes affaires ici. J'ai deux affaires.",
+      "[curiosite] Ça sent le neuf. C'est l'odeur du vide qui attend."
+    ],
+    "assez": [
+      "[gene] Je suis pleine. De quoi, c'est difficile à dire.",
+      "[neutre] Stop. Il me reste une petite place, mais c'est pour demain.",
+      "[malice] Si j'en mange encore une, je deviens un buffet."
+    ]
+  },
+
+  "progres": {
+    "niveau": [
+      "[fierte] J'ai grandi. Ça ne se voit pas. C'est à l'intérieur, comme les escaliers.",
+      "[joie] Niveau suivant ! J'ai entendu une porte s'ouvrir quelque part.",
+      "[emerveillement] On a pris un étage. Il n'y a pas d'ascenseur, on a tout fait à pied.",
+      "[malice] Je me sens plus compétente. En quoi, on verra."
+    ],
+    "journee": [
+      "[fierte] Tout est coché. J'adore quand tout est coché.",
+      "[joie] Journée terminée, avec les félicitations du jury. Le jury, c'est moi.",
+      "[tendresse] Trois sur trois. Tu peux ranger ton pouce, il a bien travaillé."
+    ]
+  }
 }

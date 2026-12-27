@@ -1,0 +1,103 @@
+/* Mini-jeux : choix, tableau de bord, pause, résultat. */
+
+.cartes-jeux { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-top: 2px; }
+.carte-jeu {
+  position: relative; display: grid; justify-items: start; align-content: start; gap: 2px; min-height: 126px; padding: 14px 15px; border-radius: 22px; text-align: left;
+  background: linear-gradient(165deg, rgba(110, 170, 255, .17), rgba(40, 80, 200, .07)), rgba(6, 13, 32, .5); box-shadow: inset 0 0 0 1px var(--bord);
+  animation: monte .45s var(--douceur) backwards; transition: transform .22s var(--elan), box-shadow .22s;
+}
+.carte-jeu:active { transform: scale(.965); box-shadow: inset 0 0 0 1.5px var(--cyan), 0 0 26px rgba(91, 227, 255, .35); }
+.carte-jeu .icone-jeu { width: 34px; height: 34px; margin-bottom: 5px; color: var(--cyan); filter: drop-shadow(0 0 7px rgba(91, 227, 255, .75)); }
+.carte-jeu strong { font: 500 18px/1.2 Jura, sans-serif; letter-spacing: .02em; color: var(--vif); }
+.carte-jeu small { font-size: 13.5px; line-height: 1.3; color: var(--doux); }
+.carte-jeu .etoiles { position: absolute; top: 18px; right: 13px; }
+.carte-jeu .record { position: absolute; right: 15px; bottom: 15px; font: 500 12px/1.2 Jura, sans-serif; color: var(--efface); }
+.carte-jeu.fermee { opacity: .55; }
+.carte-jeu.fermee .icone-jeu { color: var(--doux); filter: none; }
+.carte-jeu:disabled { cursor: default; }
+.sans-energie { margin: 0 0 14px; font-size: 16px; color: #ffc3df; }
+
+.etoiles { display: flex; gap: 2px; }
+.etoiles i { width: 17px; height: 17px; color: rgba(130, 170, 240, .5); }
+.etoiles i.pleine { color: #ffe9a8; filter: drop-shadow(0 0 5px rgba(255, 210, 110, .9)); }
+.etoiles i.pleine svg { fill: currentColor; }
+
+/* ---------------------------- Pendant la partie --------------------------- */
+.jeu { position: absolute; inset: 0; pointer-events: none !important; }
+.tableau { position: absolute; top: calc(var(--haut) + 6px); left: 14px; right: 18px; display: grid; grid-template-columns: 74px 1fr 74px; align-items: center; min-height: 46px; }
+.tableau .outil { pointer-events: auto; }
+.tableau .centre { display: flex; justify-content: center; align-items: baseline; gap: 8px; }
+.score { font: 400 34px/1 Jura, sans-serif; letter-spacing: .02em; color: var(--vif); text-shadow: 0 0 18px rgba(91, 180, 255, .7); font-variant-numeric: tabular-nums; }
+.fois { min-width: 0; font: 600 18px/1 Jura, sans-serif; color: #ffe9a8; text-shadow: 0 0 12px rgba(255, 200, 100, .8); animation: apparait .35s var(--elan); }
+.reste { justify-self: end; display: flex; gap: 6px; font: 500 24px/1 Jura, sans-serif; color: #b9d8ff; font-variant-numeric: tabular-nums; }
+.reste i { width: 10px; height: 10px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 11px var(--cyan); transition: all .35s; }
+.reste i.perdue { background: none; box-shadow: inset 0 0 0 1.4px rgba(255, 90, 165, .8); transform: scale(.8); }
+.reste.presse { color: #ffd089; text-shadow: 0 0 14px rgba(255, 180, 80, .8); }
+.chrono { position: absolute; top: calc(var(--haut) + 56px); left: 24px; right: 24px; height: 3px; border-radius: 2px; background: rgba(90, 140, 230, .2); overflow: hidden; }
+.chrono i { display: block; height: 100%; border-radius: 2px; background: var(--cyan); box-shadow: 0 0 10px var(--cyan); transform-origin: left; }
+
+.regle { position: absolute; left: 24px; right: 24px; text-align: center; animation: monte .35s var(--douceur); }
+.regle small { display: block; margin-bottom: 4px; font: 500 12px/1.2 Jura, sans-serif; letter-spacing: .15em; text-transform: uppercase; color: var(--doux); }
+.regle strong { display: block; font: 500 25px/1.22 Jura, sans-serif; letter-spacing: .01em; color: var(--vif); text-shadow: 0 0 18px rgba(91, 180, 255, .7), 0 0 6px rgba(3, 5, 11, .9); text-wrap: balance; }
+
+.flottants { position: absolute; inset: 0; }
+.flottants span { position: absolute; font: 600 17px/1 Jura, sans-serif; color: #e6f8ff; text-shadow: 0 0 12px rgba(91, 200, 255, .95), 0 1px 5px rgba(3, 5, 11, .9); white-space: nowrap; animation: flotte .85s ease-out forwards; }
+.flottants .temps { color: #a4ffd9; text-shadow: 0 0 12px rgba(80, 255, 180, .9); font-size: 19px; }
+.flottants .annonce-jeu { font: 400 31px/1 Jura, sans-serif; letter-spacing: .06em; animation: annonce 1.35s var(--douceur) forwards; }
+.flottants .tampon { padding: 7px 14px; border: 3px solid; border-radius: 9px; font: 700 27px/1 Jura, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #ff7fb8; text-shadow: 0 0 14px rgba(255, 60, 150, .9); box-shadow: 0 0 20px rgba(255, 60, 150, .35), inset 0 0 14px rgba(255, 60, 150, .25); background: rgba(3, 5, 11, .45); animation: tampon .62s ease-out forwards; }
+.flottants .tampon.admis { color: #8dffd2; text-shadow: 0 0 14px rgba(60, 255, 170, .9); box-shadow: 0 0 20px rgba(60, 255, 170, .35), inset 0 0 14px rgba(60, 255, 170, .25); }
+
+.jeu.choc { animation: choc .32s; }
+.jeu.choc::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 45%, rgba(255, 40, 130, .38)); animation: parait .3s reverse forwards; }
+.jeu.fin .tableau, .jeu.fin .regle, .jeu.fin .chrono { opacity: 0; transition: opacity .5s .3s; }
+
+.decompte { position: absolute; left: 0; right: 0; top: 40%; text-align: center; font: 300 118px/1 Jura, sans-serif; color: var(--vif); text-shadow: 0 0 34px rgba(91, 190, 255, .95), 0 0 100px rgba(40, 100, 255, .9); animation: decompte .52s ease-out forwards; }
+
+.jeu-pause { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 12px; background: rgba(2, 4, 10, .72); backdrop-filter: blur(9px); -webkit-backdrop-filter: blur(9px); animation: parait .25s; }
+.jeu-pause h2 { margin-bottom: 14px; font: 300 40px/1 Jura, sans-serif; letter-spacing: .06em; color: var(--vif); text-shadow: 0 0 24px rgba(91, 180, 255, .8); }
+.jeu-pause .verre { width: 262px; }
+
+.jeu-notice { position: absolute; left: 22px; right: 22px; bottom: calc(var(--bas) + 18px); display: grid; justify-items: center; gap: 9px; padding: 24px 22px 14px; border-radius: 32px; animation: monte .5s var(--douceur); }
+.jeu-notice:active { transform: none; box-shadow: inset 0 0 0 1px var(--bord), inset 0 1px 0 rgba(190, 224, 255, .22), 0 6px 22px rgba(3, 8, 28, .5); }
+.jeu-notice .icone-jeu { width: 46px; height: 46px; color: var(--cyan); filter: drop-shadow(0 0 9px rgba(91, 227, 255, .85)); }
+.jeu-notice h2 { font: 400 28px/1.1 Jura, sans-serif; letter-spacing: .03em; }
+.jeu-notice ol { display: grid; gap: 9px; margin: 6px 0 12px; padding: 0; list-style: none; counter-reset: l; text-align: left; font-size: 17px; line-height: 1.38; color: var(--texte); }
+.jeu-notice li { display: grid; grid-template-columns: 26px 1fr; align-items: baseline; }
+.jeu-notice li::before { counter-increment: l; content: counter(l); font: 600 16px/1 Jura, sans-serif; color: var(--cyan); }
+.jeu-notice .verre { width: 100%; }
+
+/* -------------------------------- Résultat -------------------------------- */
+.resultat { position: absolute; left: 0; right: 0; display: grid; justify-items: center; gap: 8px; pointer-events: none !important; animation: monte .5s var(--douceur); }
+.resultat .etoiles { gap: 10px; margin: 5px 0 3px; }
+.resultat .etoiles i { width: 42px; height: 42px; transition: color .2s; }
+.resultat .etoiles i.pleine { animation: etoile .5s var(--elan); }
+.grand-score { font: 300 66px/1 Jura, sans-serif; letter-spacing: .01em; color: var(--vif); text-shadow: 0 0 26px rgba(91, 190, 255, .85); font-variant-numeric: tabular-nums; }
+.ligne-record { font: 500 15px/1.3 Jura, sans-serif; letter-spacing: .03em; color: var(--doux); }
+.gain { display: flex; align-items: center; gap: 7px; margin-top: 4px; padding: 8px 17px; border-radius: 20px; background: var(--verre); box-shadow: inset 0 0 0 1px var(--bord); opacity: 0; transform: scale(.7); transition: all .4s var(--elan); }
+.gain.vu { opacity: 1; transform: none; }
+.gain span { width: 21px; height: 21px; color: var(--cyan); filter: drop-shadow(0 0 6px rgba(91, 227, 255, .9)); }
+.gain b { font: 600 19px/1 Jura, sans-serif; color: var(--vif); }
+.pied { position: absolute; left: 22px; right: 22px; bottom: calc(var(--bas) + 14px); display: grid; gap: 10px; animation: monte .5s var(--douceur) .1s backwards; }
+.pied .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+@keyframes flotte { from { opacity: 0; transform: translate(-50%, -30%) scale(.7); } 22% { opacity: 1; transform: translate(-50%, -60%) scale(1.1); } to { opacity: 0; transform: translate(-50%, -260%) scale(1); } }
+@keyframes annonce { from { opacity: 0; transform: translate(-50%, -50%) scale(1.35); } 20%, 65% { opacity: 1; transform: translate(-50%, -50%) scale(1); } to { opacity: 0; transform: translate(-50%, -50%) scale(.94); } }
+@keyframes tampon { from { opacity: 0; transform: translate(-50%, -50%) rotate(-11deg) scale(1.9); } 22% { opacity: 1; transform: translate(-50%, -50%) rotate(-11deg) scale(.95); } 30%, 68% { opacity: 1; transform: translate(-50%, -50%) rotate(-11deg) scale(1); } to { opacity: 0; transform: translate(-50%, -50%) rotate(-11deg) scale(1.02); } }
+@keyframes decompte { from { opacity: 0; transform: scale(1.7); } 30% { opacity: 1; transform: scale(1); } 75% { opacity: 1; } to { opacity: 0; transform: scale(.82); } }
+@keyframes choc { 20% { transform: translate(-6px, 3px); } 45% { transform: translate(5px, -3px); } 70% { transform: translate(-3px, 1px); } }
+@keyframes etoile { from { transform: scale(.2) rotate(-40deg); } 60% { transform: scale(1.3) rotate(6deg); } }
+
+@media (max-height: 720px) {
+  .grand-score { font-size: 48px; }
+  .resultat { gap: 5px; }
+  .resultat .etoiles i { width: 32px; height: 32px; }
+  .carte-jeu { min-height: 112px; padding: 12px 13px; }
+}
+@media (min-width: 560px) {
+  .pied, .jeu-notice { left: 50%; right: auto; width: 440px; margin-left: -220px; }
+}
+/* Mouvements réduits : les textes de jeu restent lisibles, sans zoom ni secousse. */
+.calme .flottants span, .calme .decompte { animation-duration: .7s !important; animation-name: fondu !important; transform: translate(-50%, -50%); }
+.calme .decompte { transform: none; }
+.calme .jeu.choc { animation: none !important; }
+@keyframes fondu { from, to { opacity: 0; } 15%, 75% { opacity: 1; } }

@@ -3,8 +3,15 @@
 // Une erreur bloque la publication ; un avertissement est seulement signalé.
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { creerEtat, creerLecteur, terminerDiscussion, proposer, CONDITIONS, PENCHANTS, HEURE, JOUR, JAUGES, NOMS_HUMEUR } from '../core/index.js';
+import {
+  creerEtat, creerLecteur, terminerDiscussion, proposer, journeeVide, compteDuJour,
+  CONDITIONS, NOMBRES, JALONS, PENCHANTS, HEURE, JOUR, JAUGES, NOMS_HUMEUR,
+} from '../core/index.js';
 import { EXPRESSIONS, GESTES } from '../js/rendu/expressions.js';
+import { DECORS } from '../js/rendu/decors.js';
+import { NOMS_COMPAGNONS } from '../js/rendu/compagnons.js';
+import { ICONES, OBJETS } from '../js/icones.js';
+import { JEUX } from './robots.mjs';
 
 const RACINE = fileURLToPath(new URL('..', import.meta.url));
 const LIGNE_MAX = 128;
@@ -68,6 +75,7 @@ const liste = (v) => (Array.isArray(v) ? v : [v]);
 const drapeauxLus = new Map();
 const drapeauxPoses = new Map();
 const idsCites = [];
+const objetsCites = [];
 
 function verifierQuand(quand, ou) {
   if (quand == null) return;
@@ -88,6 +96,12 @@ function verifierQuand(quand, ou) {
     if (cle === 'attente' && !quand.vu) err(ou, '« attente » a besoin de « vu »');
     if (cle === 'drapeau') for (const [d, val] of Object.entries(v)) noterLecture(d, val, ou);
     if (cle === 'pasDrapeau') liste(v).forEach((d) => noterLecture(d, true, ou));
+    const cles = (permis, quoi) => Object.keys(v).filter((x) => !permis.includes(x)).forEach((x) => err(ou, `« ${cle} » : ${quoi} « ${x} ». Possibles : ${permis.join(', ')}`));
+    if (cle === 'penchantMin') cles(PENCHANTS, 'penchant inconnu');
+    if (cle === 'nombreMin') cles(Object.keys(NOMBRES), 'compteur inconnu');
+    if (['jeuMin', 'etoilesMin', 'recordMin'].includes(cle)) cles([...Object.keys(JEUX), 'tous'], 'jeu inconnu');
+    if (cle === 'jalon') inconnus(JALONS);
+    if (cle === 'possede' || cle === 'porte') liste(v).forEach((id) => objetsCites.push([id, ou]));
   }
 }
 
@@ -193,6 +207,9 @@ const ATTENDUES = [
   'accueil.court', 'accueil.jour', 'accueil.long', 'pensees', 'toucher.simple', 'toucher.oeil', 'toucher.trop', 'toucher.caresse',
   'recharge.parfait', 'recharge.bien', 'recharge.court', 'recharge.deborde', 'recharge.pleine', 'recharge.finie',
   'reparation.rien', 'reparation.un', 'reparation.finie',
+  'jeux.fatigue', 'jeux.abandon', 'jeux.record', 'jeux.etoiles0', 'jeux.etoiles1', 'jeux.etoiles2', 'jeux.etoiles3', ...Object.keys(JEUX).map((j) => `jeux.${j}`),
+  'boutique.accueil', 'boutique.pauvre', 'boutique.niveau', 'boutique.assez', 'boutique.teintes', 'boutique.regards', 'boutique.orbites', 'boutique.decors',
+  'progres.niveau', 'progres.journee',
   'veille.avant', 'veille.derniere', 'veille.presque', 'veille.parle', 'veille.tropTot', 'veille.reveil', 'veille.seule', 'discuter.rien',
 ];
 for (const chemin of ATTENDUES) {
@@ -229,6 +246,88 @@ uniques('bribes.json', bribes);
 const arrivee = lire('data/arrivee.json');
 arrivee?.rencontre?.debut?.forEach((p) => verifierPas(p, 'arrivee.json', arrivee.rencontre.suites));
 if (arrivee && !JSON.stringify(arrivee.rencontre).includes('"demande":"nom"')) err('arrivee.json', 'la rencontre doit contenir { "demande": "nom" }');
+
+/* --------------------- Jeux, objectifs, succès, boutique ------------------ */
+
+const entier = (n, min = 0) => Number.isInteger(n) && n >= min;
+const court = (texte, max, ou) => {
+  if (typeof texte !== 'string' || !texte) err(ou, 'il manque un texte');
+  else if (texte.length > max) avertir(ou, `texte long (${texte.length} signes, ${max} conseillés) : « ${texte} »`);
+};
+
+const jeux = lire('data/jeux.json') ?? [];
+uniques('jeux.json', jeux);
+for (const j of jeux) {
+  const ou = `jeux.json › ${j.id}`;
+  if (!(j.id in JEUX)) err(ou, 'aucun jeu de ce nom dans js/jeux/');
+  if (!ICONES[`jeu_${j.id}`]) err(ou, `il manque l'icône jeu_${j.id} dans js/icones.js`);
+  if (!(j.paliers?.length === 3 && j.paliers.every((p, i) => entier(p, 1) && (!i || p > j.paliers[i - 1])))) err(ou, '« paliers » : trois scores qui augmentent');
+  if (!PENCHANTS.includes(j.penchant)) err(ou, `penchant inconnu « ${j.penchant} »`);
+  if (j.notice?.length !== 3) err(ou, '« notice » : trois lignes attendues');
+  j.notice?.forEach((l) => verifierLigne(l, ou));
+}
+for (const nom of Object.keys(JEUX)) if (!jeux.some((j) => j.id === nom)) err('jeux.json', `le jeu « ${nom} » n'y est pas`);
+
+const objectifs = lire('data/objectifs.json') ?? [];
+uniques('objectifs.json', objectifs);
+const temoin = creerEtat({ maintenant: 0, graine: 1 });
+for (const o of objectifs) {
+  const ou = `objectifs.json › ${o.id}`;
+  if (!['soin', 'lien', 'jeu'].includes(o.famille)) err(ou, `famille inconnue « ${o.famille} »`);
+  court(o.texte, 42, ou);
+  if (!entier(o.cible, 1)) err(ou, '« cible » doit être un nombre entier');
+  const [genre, quoi] = String(o.compte).split(':');
+  if (!['jeux', 'differents', 'etoiles', 'jeu', 'score', 'discussions', 'douceurs'].includes(genre) && !(genre in temoin.soins)) err(ou, `compteur inconnu « ${o.compte} »`);
+  if (quoi && !(quoi in JEUX)) err(ou, `jeu inconnu « ${quoi} »`);
+  if (!Number.isFinite(compteDuJour(temoin, o.compte))) err(ou, 'compteur illisible');
+  verifierQuand(o.quand, ou);
+}
+for (const f of ['soin', 'lien', 'jeu']) if (!objectifs.some((o) => o.famille === f && !o.quand)) err('objectifs.json', `la famille « ${f} » n'a aucun objectif sans condition`);
+
+const succes = lire('data/succes.json') ?? [];
+uniques('succes.json', succes);
+for (const s of succes) {
+  const ou = `succes.json › ${s.id}`;
+  if (!['soins', 'lien', 'jeux', 'chambre', 'temps', 'histoire', 'secrets'].includes(s.groupe)) err(ou, `groupe inconnu « ${s.groupe} »`);
+  court(s.nom, 30, ou);
+  court(s.texte, 62, ou);
+  if (!s.si) err(ou, 'il manque « si »');
+  verifierQuand(s.si, ou);
+}
+
+const boutique = lire('data/boutique.json') ?? {};
+const couleursCss = readFileSync(`${RACINE}css/boutique.css`, 'utf8');
+const objets = new Map();
+for (const rayon of ['douceurs', 'teintes', 'regards', 'orbites', 'decors']) {
+  const l = boutique[rayon] ?? [];
+  if (!l.length) err('boutique.json', `le rayon « ${rayon} » est vide`);
+  uniques(`boutique.json › ${rayon}`, l);
+  if (rayon !== 'douceurs' && l.filter((o) => o.prix === 0).length !== 1) err('boutique.json', `« ${rayon} » : un seul objet gratuit, celui du départ`);
+  for (const o of l) {
+    const ou = `boutique.json › ${o.id}`;
+    if (o.prix > 0 && objets.has(o.id)) err(ou, `id déjà utilisé dans le rayon « ${objets.get(o.id)} »`);
+    objets.set(o.id, rayon);
+    court(o.nom, 26, ou);
+    court(o.texte, 74, ou);
+    if (!entier(o.prix)) err(ou, '« prix » doit être un nombre entier');
+    if (o.niveau !== undefined && !entier(o.niveau, 1)) err(ou, '« niveau » doit être un nombre entier');
+    if (rayon === 'teintes' && !(o.couleurs?.length === 3 && o.couleurs.every((c) => /^#[0-9a-f]{6}$/i.test(c)))) err(ou, '« couleurs » : trois couleurs comme "#5cccff"');
+    if (rayon === 'regards' && !entier(o.style)) err(ou, 'il manque « style »');
+    if (rayon === 'regards' && !OBJETS[`regard_${o.id}`]) err(ou, `il manque le dessin regard_${o.id} dans js/icones.js`);
+    if (rayon === 'orbites' && o.prix && !NOMS_COMPAGNONS.includes(o.id)) err(ou, 'il manque dans js/rendu/compagnons.js');
+    if ((rayon === 'orbites' || rayon === 'douceurs') && !OBJETS[o.id]) err(ou, 'il manque son dessin dans js/icones.js');
+    if (rayon === 'decors' && !DECORS[o.id]) err(ou, 'il manque dans js/rendu/decors.js');
+    if (rayon === 'decors' && !couleursCss.includes(`.decor-${o.id} `)) err(ou, `il manque .decor-${o.id} dans css/boutique.css`);
+    if (rayon === 'douceurs') {
+      Object.keys(o.effet ?? {}).filter((j) => !JAUGES.includes(j)).forEach((j) => err(ou, `effet : jauge inconnue « ${j} »`));
+      for (const a of ['adore', 'aime', 'bof']) {
+        if (!o.reactions?.[a]?.length) err(ou, `il manque la réaction « ${a} »`);
+        else o.reactions[a].forEach((x) => verifierLigne(x, ou));
+      }
+    }
+  }
+}
+for (const [id, ou] of objetsCites) if (!objets.has(id)) err(ou, `cite l'objet « ${id} », qui n'existe pas`);
 
 for (const [d, lectures] of drapeauxLus) {
   const poses = drapeauxPoses.get(d);
@@ -289,7 +388,7 @@ function rythme() {
   for (let j = 1; j <= 30; j++) {
     const t = e.creeLe + j * JOUR + (j % 3 === 0 ? 1 : 0) * HEURE;
     e.jauges = { ...e.jauges, energie: 70, stabilite: 65, curiosite: 60, lien: Math.min(100, 4 + j * 3) };
-    e.jour = { numero: -j, lien: 0, discussions: 0, propositions: [], soins: {} };
+    e.jour = journeeVide(-j);
     e.fragments = [];
     let n = 0;
     for (let k = 0; k < 6; k++) {

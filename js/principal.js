@@ -11,6 +11,11 @@ import { Scene } from './rendu/scene.js';
 import { el, construireEcran, mesurer, mesurerClavier, disposer, message, mesures, JAUGES_ANNEAU } from './ecran.js';
 import { h, typo, attendre } from './outils.js';
 import { entrerRefuge, rafraichir, battementRefuge, expliquerJauge } from './refuge.js';
+import { habiller } from './tenue.js';
+import { verifierProgres, montrerCompteurs } from './progres.js';
+import { ouvrirJournal } from './journal.js';
+import { ouvrirJeux } from './jeux/moteur.js';
+import { ouvrirBoutique } from './boutique.js';
 import { ouvrirPensees } from './discussion.js';
 import { modeRecharge, modeReparation, modeVeille, modeSommeil, modeHibernation, raconterReve } from './soins.js';
 import { ouvrirCarnet, ouvrirReglages, ouvrirEtat, carnetNonLu, appliquerReglages } from './feuilles.js';
@@ -49,6 +54,8 @@ async function demarrer() {
   if (!premiere) {
     // Pendant le titre, elle est déjà là, telle qu'elle est vraiment.
     partie.visiter();
+    habiller(partie.etat.tenue, true);
+    montrerCompteurs();
     rafraichir();
     disposer(app.scene, 'refuge', true);
     app.scene.figer();
@@ -118,6 +125,7 @@ function battre() {
   if (partie.etat.arriveeFinie) {
     rafraichir();
     battementRefuge();
+    verifierProgres();
     app.surBattement?.();
     const lu = !carnetNonLu(partie.etat);
     const p = el.carnet.querySelector('.pastille');
@@ -159,14 +167,17 @@ function brancher() {
     });
   }
   document.addEventListener('touchmove', (ev) => {
-    if (!ev.target.closest?.('.contenu')) ev.preventDefault();
+    if (!ev.target.closest?.('.contenu, .onglets')) ev.preventDefault();
   }, { passive: false });
 
   const seulementLibre = (f) => () => { if (app.mode === 'libre' && !app.feuille) f(); };
   el.soin.recharger.addEventListener('click', seulementLibre(modeRecharge));
   el.soin.reparer.addEventListener('click', seulementLibre(modeReparation));
   el.soin.discuter.addEventListener('click', seulementLibre(ouvrirPensees));
+  el.soin.jouer.addEventListener('click', seulementLibre(() => (V.peutJouer(partie.etat) ? ouvrirJeux() : dire('jeux.fatigue'))));
   el.soin.veille.addEventListener('click', seulementLibre(modeVeille));
+  el.jour.addEventListener('click', seulementLibre(() => ouvrirJournal()));
+  el.eclats.addEventListener('click', seulementLibre(() => ouvrirBoutique()));
   el.carnet.addEventListener('click', () => ouvrirCarnet());
   el.reglages.addEventListener('click', () => ouvrirReglages());
   el.identite.addEventListener('click', () => ouvrirEtat());
@@ -190,6 +201,7 @@ function brancher() {
 
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
+      app.pause?.();
       partie.quitter();
       son.suspendre();
     } else revenir();
@@ -205,7 +217,11 @@ function redimensionner(force) {
   if (nouvelle === taille && force !== true) return;
   taille = nouvelle;
   app.scene.redimensionner(m.l, m.h, devicePixelRatio, m.haut);
-  const vue = { libre: 'refuge', choix: 'choix', discussion: 'discussion', arrivee: 'arrivee', recharge: 'recharge', sommeil: 'veille', hibernation: 'veille', bascule: 'veille', reparation: 'reparation' }[app.mode] ?? 'refuge';
+  if (app.mode === 'jeu') {
+    app.pause?.();
+    return;
+  }
+  const vue = { libre: 'refuge', choix: 'choix', discussion: 'discussion', arrivee: 'arrivee', recharge: 'recharge', sommeil: 'veille', hibernation: 'veille', bascule: 'veille', reparation: 'reparation', boutique: 'boutique', resultat: 'resultat' }[app.mode] ?? 'refuge';
   disposer(app.scene, vue, true);
 }
 

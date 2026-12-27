@@ -10,7 +10,10 @@ import { ouvrirFeuille } from './feuilles.js';
 import { mettreDeCote, reprendreDeCote } from './stockage.js';
 import { EXPRESSIONS, HUMEURS } from './rendu/expressions.js';
 import { jouerDiscussion } from './discussion.js';
+import { habiller } from './tenue.js';
 import { entrerRefuge, rafraichir } from './refuge.js';
+import { jouer } from './jeux/moteur.js';
+import { verifierProgres } from './progres.js';
 
 let temoin = null;
 
@@ -43,7 +46,7 @@ export async function ouvrirAtelier() {
       `humeur         ${V.humeur(e)}   besoin ${V.besoin(e) ?? 'aucun'}`,
       `jour           ${V.jourDepuisArrivee(e, partie.maintenant)}   visites ${e.jours.visites}   lien du jour ${e.jour.lien.toFixed(2)}`,
       `discussions    ${Object.keys(e.discussions).length} vues sur ${donnees.discussions.length}   aujourd'hui ${e.jour.discussions}`,
-      `éclats ${e.eclats}   xp ${e.xp}   penchants ${Object.entries(e.penchants).map(([k, v]) => `${k} ${v}`).join(', ')}`,
+      `niveau ${V.niveau(e).niveau}   éclats ${e.eclats}   xp ${e.xp}   penchants ${Object.entries(e.penchants).map(([k, v]) => `${k} ${v}`).join(', ')}`,
       `images/s       ${Math.round(app.scene.mesures.ips)}   finesse ${app.scene.qualite.toFixed(2)}`,
     ].join('\n');
     for (const [cle, champ] of Object.entries(curseurs)) {
@@ -130,12 +133,28 @@ export async function ouvrirAtelier() {
     h('div.rangee', {},
       puce('+1 fragment', () => { partie.modifier((e) => V.ajouterFragment(e)); rafraichir(); maj(); }),
       puce('Remettre le jour à zéro', () => {
-        partie.modifier((e) => { e.jour.discussions = 0; e.jour.propositions = []; e.jour.lien = 0; });
+        partie.modifier((e) => { e.jour = V.journeeVide(e.jour.numero); });
+        verifierProgres();
         rafraichir();
         maj();
       }),
       puce('Oublier les discussions', () => { partie.modifier((e) => { e.discussions = {}; e.jour.propositions = []; e.jour.discussions = 0; }); rafraichir(); maj(); }),
       puce('Rejouer l’arrivée', () => { partie.modifier((e) => { e.arriveeFinie = false; }); partie.garderMaintenant(); setTimeout(() => location.reload(), 200); })),
+    h('div.surtitre', {}, 'Récompenses'),
+    h('div.rangee', {},
+      puce('+500 éclats', () => { partie.modifier((e) => { e.eclats += 500; }); maj(); }),
+      puce('+1 niveau', () => {
+        partie.modifier((e) => { const n = V.niveau(e); e.xp += n.pour - n.dans; });
+        verifierProgres();
+        maj();
+      }),
+      puce('Oublier les achats', () => {
+        partie.modifier((e) => { e.possede = {}; e.gouts = {}; e.tenue = V.creerEtat({ maintenant: 0 }).tenue; });
+        habiller();
+        maj();
+      })),
+    h('div.surtitre', {}, 'Mini-jeux'),
+    h('div.rangee', {}, donnees.jeux.map((j) => puce(j.nom, () => { app.feuille.fermer(); jouer(j); }))),
     h('div.surtitre', {}, 'Émotions'),
     h('div.rangee', {}, Object.keys(EXPRESSIONS).map((n) => puce(n, () => app.scene.ressentir(n, 6)))),
     h('div.surtitre', {}, 'Humeurs (aperçu)'),

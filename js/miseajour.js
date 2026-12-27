@@ -41,6 +41,11 @@ export async function surveillerMisesAJour() {
 let bandeau = null;
 function proposer(nouveau) {
   if (bandeau?.isConnected) return;
+  // Jamais au milieu d'une partie ou d'une conversation.
+  if (['jeu', 'discussion', 'arrivee'].includes(app.mode)) {
+    setTimeout(() => proposer(nouveau), 3000);
+    return;
+  }
   bandeau = h('button.message', {
     onclick: () => {
       son.valider();

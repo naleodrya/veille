@@ -8,6 +8,10 @@ Tout ce qu'elle dit est dans ce dossier. Pas besoin de toucher au code.
 | `discussions/index.json` | La liste des fichiers de discussions à charger |
 | `repliques.json` | Ses phrases courtes : accueil, soins, pensées à voix haute |
 | `reves.json` | Ce qu'elle raconte au réveil |
+| `boutique.json` | Douceurs, teintes, regards, compagnons et décors : noms, prix, réactions |
+| `objectifs.json` | Les objectifs du jour |
+| `succes.json` | Les succès |
+| `jeux.json` | Les mini-jeux : nom, explications, scores pour une, deux et trois étoiles |
 | `arrivee.json` | La toute première rencontre |
 | `histoire/` | **Attention, spoilers.** N'ouvre pas ce dossier si tu veux garder la surprise |
 
@@ -91,7 +95,21 @@ Règles simples :
 | Après une autre discussion | `"vu": "voisin-1", "attente": 1` (le lendemain) |
 | Quelque chose qu'elle sait | `"drapeau": { "boisson": "the" }` |
 | Absence, en heures | `"absenceMin": 26` |
+| Niveau | `"niveauMin": 4` |
+| Mini-jeux | `"jeuMin": { "derive": 3 }`, `"etoilesMin": { "tous": 4 }`, `"recordMin": { "echo": 2000 }` |
+| Ce qu'elle possède ou porte | `"possede": "lune"`, `"porte": "parapluie"` |
+| Taille d'une collection | `"nombreMin": { "mots": 12 }` (`notes` `mots` `reves` `bribes` `discussions` `jeux` `succes` `objectifs` `douceurs` `gouts` `objets`…) |
+| Nombre de jours de visite | `"visitesMin": 7` |
 
 Options : `"priorite"` (1 à 4 : passe devant les autres ; à partir de 3, même quand la journée a déjà été bavarde) et `"repetable": true` (peut revenir chaque jour).
 
 Pour ajouter un fichier de discussions, inscris son nom dans `discussions/index.json`.
+
+## Changer la boutique, les objectifs, les succès
+
+- Une douceur : copie un bloc existant dans `boutique.json`, change l'`id`, le nom, le prix (en éclats), l'`effet` sur les jauges et ses trois réactions. Son dessin se trouve dans `js/icones.js`.
+- Une teinte : trois couleurs, de la plus claire à la plus sombre, puis celle des reflets.
+- Un objectif : `compte` dit ce qu'on compte dans la journée (`recharge`, `reparation`, `caresse`, `discussion`, `jeux`, `jeu:derive`, `douceurs`…), `cible` combien.
+- Un succès : `si` prend les mêmes conditions que les discussions.
+
+Le vérificateur signale ce qui manque.

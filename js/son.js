@@ -208,6 +208,25 @@ export const son = {
     toneCaresse.g.gain.setTargetAtTime(0.05, ctx.currentTime, 0.12);
   },
 
+  /* ---------------- Mini-jeux et récompenses ---------------- */
+  /** Une lumière attrapée : la note monte avec la série, puis redescend d'une octave. */
+  etincelle(n) { note(degre(10 + (n % 10)), 0.28, 0.05, 'sine', 0.45); note(degre(15 + (n % 10)), 0.14, 0.018, 'triangle', 0.4); },
+  echo(i) { note(degre(8 + i * 2), 0.62, 0.085, 'triangle', 0.7); note(degre(13 + i * 2), 0.4, 0.026, 'sine', 0.9); },
+  bonus() { [12, 15, 19].forEach((n, i) => note(degre(n), 0.42, 0.055, 'triangle', 0.7, i * 0.05)); },
+  frole() { note(degre(19), 0.07, 0.03, 'sine', 0.3); },
+  saut(haut) { if (pret()) glisse(degre(haut ? 9 : 12), degre(haut ? 12 : 9), 0.08, 0.055); },
+  vague() { [10, 13, 15, 18].forEach((n, i) => note(degre(n), 0.5, 0.045, 'sine', 0.9, i * 0.055)); },
+  cran(n) { note(degre(6 + Math.min(n, 14)), 0.12, 0.06, 'triangle', 0.25); },
+  tampon() { souffle(0.06, 0.16, 420); note(degre(0), 0.12, 0.13, 'triangle', 0.15); },
+  briser() { souffle(0.16, 0.05, 4600); note(degre(17), 0.3, 0.04, 'sine', 0.8); },
+  rebond() { note(degre(5), 0.09, 0.05, 'triangle', 0.3); },
+  lancer(force = 1) { if (pret()) glisse(degre(5), degre(5) * (1.6 + force), 0.16, 0.07); },
+  decompte(n) { note(degre([10, 13, 17][n] ?? 10), n === 2 ? 0.4 : 0.12, 0.055, 'triangle', 0.4); },
+  finPartie() { [13, 10, 8, 5].forEach((n, i) => note(degre(n), 0.5, 0.05, 'triangle', 0.8, i * 0.1)); },
+  etoile(i) { note(degre(12 + i * 2), 0.6, 0.06, 'triangle', 0.8); note(degre(17 + i * 2), 0.4, 0.025, 'sine', 0.9, 0.03); },
+  piece() { [17, 20].forEach((n, i) => note(degre(n), 0.32, 0.045, 'sine', 0.6, i * 0.07)); },
+  niveau() { [5, 8, 10, 13, 15, 18, 20].forEach((n, i) => note(degre(n), 0.9, 0.05, i % 2 ? 'sine' : 'triangle', 1, i * 0.07)); },
+
   /** Trois notes. Elle les connaît sans savoir d'où. */
   troisNotes() { [[17, 0], [20, 0.42], [15, 0.84]].forEach(([d, q]) => note(demiTons(d + 7), 1.3, 0.07, 'sine', 1.1, q)); },
 

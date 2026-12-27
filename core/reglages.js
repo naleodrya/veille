@@ -5,6 +5,9 @@ export const JAUGES = ['energie', 'integrite', 'stabilite', 'curiosite', 'lien']
 
 export const PENCHANTS = ['tendresse', 'malice', 'eveil', 'calme'];
 
+// Moments notés une fois pour toutes dans etat.jalons.
+export const JALONS = ['arrivee', 'hibernation'];
+
 export const REGLAGES = {
   // La simulation avance par pas fixes : même résultat qu'on la calcule
   // en une fois au retour, ou minute par minute.
@@ -68,7 +71,7 @@ export const REGLAGES = {
 
   discussions: { parJour: 5, enMemeTemps: 3 },
 
-  // Monnaie et expérience : comptées dès maintenant, utilisées par la boutique.
+  // Monnaie (éclats) et expérience (xp) gagnées par les soins.
   gains: {
     recharge: { eclats: 2, xp: 3 },
     parfait: { eclats: 2, xp: 2 },
@@ -77,6 +80,27 @@ export const REGLAGES = {
     veille: { eclats: 2, xp: 4 },
     visite: { eclats: 5, xp: 6 },
   },
+
+  // Mini-jeux. Les listes vont de 0 à 3 étoiles.
+  jeux: {
+    energieMin: 8,
+    energie: -3,
+    curiosite: 6,
+    lien: 0.25,
+    eclats: [2, 4, 6, 9],
+    xp: [4, 6, 8, 11],
+    bonusRecord: 3,
+    bonusEtoile: 5,      // la première fois qu'une étoile est gagnée
+    plafondEclats: 60,   // par jour ; au-delà, un seul éclat par partie
+    penchantChaque: 3,   // une partie sur trois oriente son caractère
+  },
+
+  // Passer du niveau n au suivant demande premier + pas x (n - 1).
+  niveaux: { premier: 40, pas: 22, eclats: 12 },
+
+  objectifs: { parJour: 3, eclats: 10, xp: 10, bonus: { eclats: 15, xp: 15 } },
+
+  douceurs: { parJour: 5, adore: 1.5, bof: 0.5, lien: 0.35 },
 
   // Le « jour » du jeu change à 4 h du matin, pour les couche-tard.
   heureNouveauJour: 4,

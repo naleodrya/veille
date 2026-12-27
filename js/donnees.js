@@ -22,17 +22,30 @@ export const donnees = {
   reves: [],
   bribes: [],
   arrivee: null,
+  jeux: [],
+  objectifs: [],
+  succes: [],
+  boutique: null,
+};
+
+/** Chaque fichier de textes, et sa place dans « donnees ». */
+const FICHIERS = {
+  repliques: 'data/repliques.json',
+  reves: 'data/reves.json',
+  bribes: 'data/histoire/bribes.json',
+  arrivee: 'data/arrivee.json',
+  jeux: 'data/jeux.json',
+  objectifs: 'data/objectifs.json',
+  succes: 'data/succes.json',
+  boutique: 'data/boutique.json',
 };
 
 export async function chargerDonnees() {
-  const [index, repliques, reves, bribes, arrivee] = await Promise.all([
-    lire('data/discussions/index.json'),
-    lire('data/repliques.json'),
-    lire('data/reves.json'),
-    lire('data/histoire/bribes.json'),
-    lire('data/arrivee.json'),
-  ]);
-  const paquets = await Promise.all(index.fichiers.map((f) => lire(`data/discussions/${f}`)));
-  Object.assign(donnees, { discussions: paquets.flat(), repliques, reves, bribes, arrivee });
+  const noms = Object.keys(FICHIERS);
+  const discussions = lire('data/discussions/index.json')
+    .then((index) => Promise.all(index.fichiers.map((f) => lire(`data/discussions/${f}`))));
+  const [paquets, ...contenus] = await Promise.all([discussions, ...noms.map((n) => lire(FICHIERS[n]))]);
+  donnees.discussions = paquets.flat();
+  noms.forEach((n, i) => { donnees[n] = contenus[i]; });
   return donnees;
 }

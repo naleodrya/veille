@@ -191,11 +191,81 @@ void main(){
 }`;
 
 /* ---------------------------------------------------------------- */
+/* Les néons : formes simples des mini-jeux et des objets en orbite    */
+/* ---------------------------------------------------------------- */
+// aA : x, y, demi-largeur, demi-hauteur (points CSS)
+// aB : genre, rotation (sens horaire), épaisseur du trait (0 = plein), paramètre
+// aC : couleur, intensité
+export const NEON_V = `${ENTETE}
+layout(location=0) in vec4 aA;
+layout(location=1) in vec4 aB;
+layout(location=2) in vec4 aC;
+uniform vec2 uTaille;
+out vec2 vP; flat out vec4 vA; flat out vec4 vB; flat out vec4 vC;
+void main(){
+  vec2 c = vec2(gl_VertexID & 1, gl_VertexID >> 1)*2.-1.;
+  vec2 p = c*(aA.zw+(aB.x > 5.5 ? 0. : 13.));
+  float s = sin(aB.y), k = cos(aB.y);
+  vec2 n = (aA.xy+vec2(p.x*k-p.y*s, p.x*s+p.y*k))/uTaille*2.-1.;
+  gl_Position = vec4(n.x, -n.y, 0., 1.);
+  vP = p; vA = aA; vB = aB; vC = aC;
+}`;
+
+export const NEON_F = `${ENTETE}
+in vec2 vP; flat in vec4 vA; flat in vec4 vB; flat in vec4 vC;
+out vec4 o; uniform float uDpr;
+float boite(vec2 p, vec2 b, float r){ vec2 q = abs(p)-b+r; return length(max(q,0.))+min(max(q.x,q.y),0.)-r; }
+float hexagone(vec2 p, float r){
+  const vec3 k = vec3(-.8660254, .5, .5773503);
+  p = abs(p); p -= 2.*min(dot(k.xy,p),0.)*k.xy;
+  p -= vec2(clamp(p.x,-k.z*r,k.z*r), r);
+  return length(p)*sign(p.y);
+}
+float triangle(vec2 p, float r){
+  const float k = 1.7320508;
+  p.y = -p.y; p.x = abs(p.x)-r; p.y += r/k;
+  if (p.x+k*p.y > 0.) p = vec2(p.x-k*p.y, -k*p.x-p.y)*.5;
+  p.x -= clamp(p.x, -2.*r, 0.);
+  return -length(p)*sign(p.y);
+}
+float losange(vec2 p, vec2 b){
+  p = abs(p);
+  vec2 q = b-2.*p;
+  float h = clamp((q.x*b.x-q.y*b.y)/dot(b,b), -1., 1.);
+  return length(p-.5*b*vec2(1.-h,1.+h))*sign(p.x*b.y+p.y*b.x-b.x*b.y);
+}
+float arc(vec2 p, float r, float demi){
+  p.x = abs(p.x); p.y = -p.y;
+  vec2 sc = vec2(sin(demi), cos(demi));
+  return sc.y*p.x > sc.x*p.y ? length(p-sc*r) : abs(length(p)-r);
+}
+void main(){
+  int g = int(vB.x+.5);
+  vec2 p = vP, b = vA.zw;
+  if (g == 6) { float l = length(p/b); float k = max(0., 1.-l); o = vec4(vC.rgb*vC.a*k*k, 0.); return; }
+  float d;
+  if (g == 0) d = length(p)-b.x;
+  else if (g == 1) d = boite(p, b, min(vB.w, min(b.x,b.y)));
+  else if (g == 2) d = hexagone(p, b.x*.94);
+  else if (g == 3) d = triangle(p, b.x);
+  else if (g == 4) { vec2 q = abs(p)/b; d = (pow(q.x,.6)+pow(q.y,.6)-1.)*min(b.x,b.y)*.62; }
+  else d = arc(p, b.x, vB.w);
+  float e = vB.z;
+  float f = g == 5 ? d-e*.5 : e > 0. ? abs(d)-e*.5 : d;
+  float aa = .8/uDpr;
+  float plein = smoothstep(aa, -aa, f);
+  float ext = max(f, 0.);
+  float bord = max(0., 1.-ext/12.);
+  o = vec4(vC.rgb*vC.a*(plein+exp(-ext*.34)*.26*bord*bord*(1.-plein)), 0.);
+}`;
+
+/* ---------------------------------------------------------------- */
 /* Le fond : la pièce où elle vit                                     */
 /* ---------------------------------------------------------------- */
-export const FOND_F = `${ENTETE}
+/** decor : { brume, sol, faisceau, code }, voir decors.js */
+export const fondPour = (decor) => `${ENTETE}
 in vec2 vPos; in vec2 vUv; out vec4 o;
-uniform vec2 uTaille, uCentre; uniform float uR, uT, uSol, uAmb, uLum, uHaut, uSolForce;
+uniform vec2 uTaille, uCentre; uniform float uR, uT, uSol, uAmb, uLum, uHaut, uSolForce, uDecor;
 uniform vec3 uFond, uC1, uC2, uC3;
 ${HASARD}
 float nuage(vec2 p){
@@ -204,6 +274,8 @@ float nuage(vec2 p){
   return s*.5+.5;
 }
 float trait(float x, float e){ float w = max(fwidth(x), 1e-4); return 1.-smoothstep(e*.5, e*.5+w*1.4, abs(x)); }
+const float BRUME = ${decor.brume.toFixed(2)}, SOL = ${decor.sol.toFixed(2)}, FAISCEAU = ${decor.faisceau.toFixed(2)};
+${decor.code}
 void main(){
   vec2 q = (vPos-uCentre)/uR;
   float ech = uTaille.x;
@@ -212,7 +284,8 @@ void main(){
   // Brume lointaine
   float br = nuage(vPos/ech*vec2(2.4,1.7) + vec2(uT*.012, -uT*.008));
   float loin = exp(-dot(q*vec2(.27,.21), q*vec2(.27,.21)));
-  c += mix(uC2, uC3, br*.55)*br*br*loin*.20*uAmb;
+  c += mix(uC2, uC3, br*.55)*br*br*loin*.20*uAmb*BRUME;
+  c += decor(vec2((vPos.x-uTaille.x*.5)/ech, vPos.y/ech))*uAmb*uDecor*(1.-.6*smoothstep(.80,.96,vPos.y/uTaille.y));
   c += uC2*exp(-pow((vPos.y-uSol)/(ech*.20), 2.))*.055*uAmb;
 
   // Lueur propre de la créature
@@ -235,7 +308,7 @@ void main(){
     sol += uC2*exp(-d*d*17.)*.42*uLum*uAmb*smoothstep(-.02,.06,y);
     float rayons = pow(.5+.5*sin(az*18.), 12.)*exp(-pow(d-.31,2.)*260.);
     sol += uC1*rayons*.10*uAmb*ext;
-    c += sol*uSolForce;
+    c += sol*uSolForce*SOL;
   }
 
   // Faisceau qui la porte
@@ -247,7 +320,7 @@ void main(){
     float cote = abs(q.x)/large;
     float fais = exp(-cote*cote*2.6)*smoothstep(.10,.55,t)*(1.-smoothstep(.93,1.,t));
     float lignes = .72+.28*sin((vPos.y+uT*16.)*1.35);
-    c += uC1*fais*lignes*.085*uAmb*(.5+.5*uLum)*(.35+.65*uSolForce);
+    c += uC1*fais*lignes*.085*uAmb*(.5+.5*uLum)*(.35+.65*uSolForce)*FAISCEAU;
   }
 
   // Fondu exact vers la couleur unie du haut et du bas de l'écran
@@ -261,6 +334,7 @@ void main(){
 export const YEUX_F = `${ENTETE}
 in vec2 vQ; out vec4 o;
 uniform float uR, uT, uLum, uGlitch, uRougeur, uIris;
+uniform int uStyle; // 0 d'origine, 1 billes, 2 pixels, 3 anneaux, 4 losanges, 5 étoiles
 uniform vec4 uA[2], uB[2], uD[2];
 uniform vec3 uOeil, uC1, uRose, uCg;
 // uA : centre x, centre y, demi-largeur, demi-hauteur
@@ -283,15 +357,26 @@ void main(){
     float ro = uD[i].y, co = cos(ro), si = sin(ro);
     p = mat2(co,si,-si,co)*p;
     vec2 b = uA[i].zw;
+    if (uStyle == 1) b = vec2(mix(b.x, b.y, .5)*1.06, b.y*.84);
+    if (uStyle == 2) p = (floor(p/.043)+.5)*.043;
     float xn = p.x/max(b.x,.001);
     p.y -= uD[i].z*(1.-xn*xn);
     float s = pilule(p, b);
+    if (uStyle == 1) s = (length(p/b)-1.)*min(b.x,b.y);
+    else if (uStyle == 2) s = max(abs(p.x)-b.x, abs(p.y)-b.y);
+    else if (uStyle == 3) s = max(s, -(s+min(b.x,b.y)*.46));
+    else if (uStyle == 4) { vec2 q = abs(p)/(b*vec2(1.24,1.12)); s = (q.x+q.y-1.)*min(b.x,b.y)*.80; }
     // Paupières : deux courbes qui coupent la pilule.
     float hautL = b.y*(1.-2.*uB[i].x) - uB[i].y*p.x*cote + uB[i].z*(1.-xn*xn)*b.y;
     float basL = -b.y*(1.-2.*uB[i].w) + uD[i].x*(1.-xn*xn)*b.y;
     float k = min(.085, b.y*.6+.002);
     s = doux(s, p.y-hautL, k);
     s = doux(s, basL-p.y, k);
+    if (uStyle == 5 && b.y > .05) {
+      // Une étoile à quatre branches découpée dans la lumière
+      vec2 q = abs(p-vec2(uD[i].w*b.x*.22, .015))/(min(b.x,b.y)*vec2(.62,.80));
+      s = max(s, -(pow(q.x,.62)+pow(q.y,.62)-1.)*min(b.x,b.y)*.5);
+    }
     float plein = smoothstep(aa, -aa, s);
     float ext = max(s, 0.);
     float grad = .70+.62*pow(clamp(-p.y/max(b.y,.05)*.5+.5, 0., 1.), 1.3);
@@ -302,6 +387,7 @@ void main(){
     float ri = min(b.x,b.y)*.62;
     float iris = smoothstep(ri+aa*2., ri-aa, ir)*(1.-smoothstep(ri*.46+aa, ri*.46-aa, ir));
     float reflet = smoothstep(ri*.34, 0., length(ip-vec2(-ri*.42, ri*.52)));
+    if (uStyle >= 2) { iris = 0.; reflet = 0.; }
     float interieur = grad*balayage*(1.-uIris*.30*iris)+uIris*.6*reflet;
     vec3 teinte = mix(uOeil, uCg, tr*.85);
     teinte = mix(teinte, uC1*vec3(.42,.62,1.), iris*uIris*.92);

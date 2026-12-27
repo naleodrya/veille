@@ -6,6 +6,7 @@ import { copier, gagnerLien, gagner, changerJauge } from './etat.js';
 import { humeur, jourDepuisArrivee } from './simulation.js';
 import { appliquerEffet } from './soins.js';
 import { empreinte, melanger, choisir } from './hasard.js';
+import { niveau } from './niveaux.js';
 
 const enListe = (v) => (v == null ? [] : Array.isArray(v) ? v : [v]);
 
@@ -46,6 +47,27 @@ function drapeauxOk(attendu, drapeaux) {
   );
 }
 
+const surJeux = (etat, jeu, cle) =>
+  jeu === 'tous'
+    ? Object.values(etat.jeux).reduce((s, x) => s + (x[cle] || 0), 0)
+    : etat.jeux[jeu]?.[cle] ?? 0;
+
+export const NOMBRES = {
+  notes: (e) => e.carnet.notes.length,
+  mots: (e) => e.carnet.mots.length,
+  reves: (e) => e.carnet.reves.length,
+  bribes: (e) => e.carnet.bribes.length,
+  discussions: (e) => Object.keys(e.discussions).length,
+  jeux: (e) => Object.keys(e.jeux).length,
+  succes: (e) => Object.keys(e.succes).length,
+  objectifs: (e) => e.totaux.objectifs,
+  joursPleins: (e) => e.totaux.joursPleins,
+  douceurs: (e) => e.totaux.douceurs,
+  gouts: (e) => Object.keys(e.gouts).length,
+  objets: (e) => Object.keys(e.possede).length,
+  depenses: (e) => e.totaux.depenses,
+};
+
 export const CONDITIONS = {
   lienMin: (v, c) => c.etat.jauges.lien >= v,
   lienMax: (v, c) => c.etat.jauges.lien <= v,
@@ -65,6 +87,20 @@ export const CONDITIONS = {
   pasVu: (v, c) => enListe(v).every((id) => !c.etat.discussions[id]),
   // Jours à attendre après la dernière des discussions citées dans « vu ».
   attente: (v, c, quand) => enListe(quand.vu).every((id) => depuisJours(c, id) >= v),
+  niveauMin: (v, c) => niveau(c.etat).niveau >= v,
+  visitesMin: (v, c) => c.etat.jours.visites >= v,
+  fragmentsMin: (v, c) => c.etat.fragments.length >= v,
+  penchantMin: (v, c) => Object.entries(v).every(([p, n]) => (c.etat.penchants[p] || 0) >= n),
+  // Mini-jeux : parties jouées, étoiles et records, par jeu ou au total ("tous").
+  jeuMin: (v, c) => Object.entries(v).every(([j, n]) => surJeux(c.etat, j, 'parties') >= n),
+  etoilesMin: (v, c) => Object.entries(v).every(([j, n]) => surJeux(c.etat, j, 'etoiles') >= n),
+  recordMin: (v, c) => Object.entries(v).every(([j, n]) => surJeux(c.etat, j, 'record') >= n),
+  // Tailles : combien d'entrées dans une collection du carnet, de succès, d'objets…
+  nombreMin: (v, c) => Object.entries(v).every(([quoi, n]) => (NOMBRES[quoi]?.(c.etat) ?? 0) >= n),
+  // Moments marquants, notés une fois pour toutes : "hibernation"…
+  jalon: (v, c) => enListe(v).every((cle) => c.etat.jalons[cle]),
+  possede: (v, c) => enListe(v).every((id) => c.etat.possede[id] > 0),
+  porte: (v, c) => enListe(v).some((id) => Object.values(c.etat.tenue).includes(id)),
   drapeau: (v, c) => drapeauxOk(v, c.etat.drapeaux),
   pasDrapeau: (v, c) => enListe(v).every((cle) => !c.etat.drapeaux[cle]),
 };

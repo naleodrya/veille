@@ -27,6 +27,9 @@ export function typo(texte) {
     .replace(/(\d) (h|min|jours?|heures?|minutes?|secondes?)\b/g, '$1\u00a0$2');
 }
 
+/** 12 450, avec une espace fine insécable. */
+export const nombre = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, '\u202f');
+
 export const attendre = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export const borner = (v, a, b) => Math.min(b, Math.max(a, v));

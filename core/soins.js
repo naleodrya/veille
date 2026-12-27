@@ -19,7 +19,7 @@ export function recharger(etat, maintenant, duree) {
   changerJauge(e, 'energie', r.gainMin + (r.gainMax - r.gainMin) * part + (parfait ? r.bonusParfait : 0));
   if (parfait) {
     changerJauge(e, 'stabilite', 2);
-    e.soins.parfait += 1;
+    compter(e, 'parfait');
     gagner(e, 'parfait');
   }
   if (deborde) changerJauge(e, 'stabilite', -2);

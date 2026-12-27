@@ -1,0 +1,273 @@
+// Des joueurs automatiques pour les mini-jeux : ils jouent sans écran, à toute vitesse.
+// Servent aux tests (rien ne plante, tout se termine) et à régler les paliers d'étoiles.
+//   node outils/robots.mjs            tous les jeux, trois niveaux d'adresse
+//   node outils/robots.mjs derive 60  un seul jeu, 60 parties
+import { fileURLToPath } from 'node:url';
+import { readFileSync } from 'node:fs';
+import { melanger } from '../core/hasard.js';
+import derive from '../js/jeux/derive.js';
+import orbites from '../js/jeux/orbites.js';
+import circuit from '../js/jeux/circuit.js';
+import echo from '../js/jeux/echo.js';
+import douane from '../js/jeux/douane.js';
+import ricochet from '../js/jeux/ricochet.js';
+
+export const JEUX = { derive, orbites, circuit, echo, douane, ricochet };
+
+/** Une fausse scène et de faux sons : ils acceptent tout. */
+const muet = () => new Proxy({}, { get: (o, k) => (k in o ? o[k] : () => {}), set: (o, k, v) => { o[k] = v; return true; } });
+
+const borner = (v, a, b) => Math.min(b, Math.max(a, v));
+
+/* Chaque robot reçoit (jeu, adresse de 0 à 1, hasard) et renvoie ce qu'il fait à chaque image. */
+const ROBOTS = {
+  derive(jeu, adresse, hasard) {
+    let voulu = null;
+    let reflexion = 0;
+    let bruit = 0;
+    return (dt) => {
+      const v = jeu.voir();
+      reflexion -= dt;
+      if (reflexion <= 0) {
+        reflexion = 0.30 - 0.20 * adresse;
+        bruit = (hasard() - 0.5) * 46 * (1 - adresse);
+        let meilleur = Infinity;
+        for (let i = 0; i <= 26; i++) {
+          const x = v.gauche + ((v.droite - v.gauche) * i) / 26;
+          let cout = Math.abs(x - v.elle.x) * 0.05;
+          for (const o of v.dangers) {
+            const dy = v.elle.y - o.y;
+            const bord = o.r + v.touche + 10;
+            if (dy < -bord || dy > 260 + 190 * adresse) continue;
+            const temps = Math.max(0, dy - bord) / v.vitesse;
+            // Traverser un obstacle qui est à sa hauteur, c'est le toucher.
+            if (o.genre !== 'porte' && dy < bord + 30 && (o.x - v.elle.x) * (o.x - x) < 0) cout += 900;
+            const marge = o.genre === 'porte' ? o.trou / 2 - v.touche - 6 - Math.abs(x - o.x) : Math.abs(x - o.x) - o.r - v.touche - 8;
+            if (marge < 0) cout += (260 + Math.min(0, marge) * -3) / (0.3 + temps);
+            // Peut-on y arriver à temps ?
+            if (Math.abs(x - v.elle.x) / 640 > temps + 0.05 && marge < 0) cout += 200;
+          }
+          for (const l of v.lumieres) {
+            const dy = v.elle.y - l.y;
+            if (dy > 0 && dy < 330 && Math.abs(l.x - x) < 24) cout -= 13 / (0.4 + dy / v.vitesse);
+          }
+          if (cout < meilleur) {
+            meilleur = cout;
+            voulu = x;
+          }
+        }
+      }
+      const pas = (520 + 700 * adresse) * dt;
+      jeu.haut();
+      jeu.bas(0, 0);
+      jeu.bouge(borner(voulu + bruit - v.cible.x, -pas, pas) / 1.25, 0);
+    };
+  },
+
+  orbites(jeu, adresse, hasard) {
+    let delai = 0;
+    return (dt) => {
+      const v = jeu.voir();
+      delai -= dt;
+      if (delai > 0) return;
+      const devant = (k) => {
+        let danger = Infinity;
+        for (const b of v.barres) {
+          if (b.k !== k || b.fin !== undefined) continue;
+          const d = v.ecartAngle(b.a, v.a) * v.sens;
+          if (d > -b.demi - 0.3 && d < 2) danger = Math.min(danger, d - b.demi - (v.R * 0.42) / v.rayons[k]);
+        }
+        let lumiere = Infinity;
+        for (const l of v.lumieres) {
+          const d = v.ecartAngle(l.a, v.a) * v.sens;
+          if (l.k === k && d > 0) lumiere = Math.min(lumiere, d);
+        }
+        return { danger, lumiere };
+      };
+      const ici = devant(v.orbite);
+      const la = devant(1 - v.orbite);
+      const reaction = v.w * (0.20 + 0.10 * (1 - adresse));
+      const passage = v.w * 0.17;
+      const sur = la.danger > passage + 0.12;
+      let change = false;
+      if (ici.danger < reaction + 0.18 && la.danger > ici.danger) change = true;
+      else if (sur && la.lumiere < ici.lumiere && la.lumiere < 0.75 && la.lumiere > passage && la.danger > la.lumiere + 0.1) change = true;
+      if (!change) return;
+      if (hasard() < 0.10 * (1 - adresse)) { delai = 0.22; return; } // il hésite
+      jeu.bas(0, 0);
+      delai = 0.17 + 0.12 * (1 - adresse);
+    };
+  },
+
+  circuit(jeu, adresse, hasard) {
+    let vu = null;
+    let plan = [];
+    let attente = 0;
+    const V = [[0, -1], [1, 0], [0, 1], [-1, 0]];
+    function resoudre(g, tourner) {
+      const pris = new Set();
+      const tours = new Map();
+      const aller = (x, y, entree) => {
+        const i = y * g.n + x;
+        if (x < 0 || y < 0 || x >= g.n || y >= g.m || pris.has(i)) return false;
+        pris.add(i);
+        const c = g.cases[i];
+        for (let q = 0; q < (c.fixe ? 1 : 4); q++) {
+          const tour = c.tour + q;
+          const m = tourner(c.masque, tour);
+          if (!(m & (1 << entree))) continue;
+          tours.set(i, q);
+          if (y === 0 && x === g.sortie && m & 1) return true;
+          for (let d = 0; d < 4; d++) {
+            if (d === entree || !(m & (1 << d))) continue;
+            if (aller(x + V[d][0], y + V[d][1], (d + 2) % 4)) return true;
+          }
+          tours.delete(i);
+        }
+        pris.delete(i);
+        return false;
+      };
+      return aller(g.depart, g.m - 1, 2) ? tours : null;
+    }
+    return (dt) => {
+      const { grille: g, resolu, tourner } = jeu.voir();
+      if (!g || resolu) return;
+      if (g !== vu) {
+        vu = g;
+        const tours = resoudre(g, tourner);
+        if (!tours) throw new Error('Circuit : grille sans solution');
+        plan = [...tours].flatMap(([i, q]) => Array(q).fill(i));
+        // Un humain tâtonne : quelques gestes en trop, et du temps pour comprendre.
+        const trop = Math.round(plan.length * (1 - adresse) * 0.9);
+        for (let k = 0; k < trop; k++) plan.splice(Math.floor(hasard() * plan.length), 0, ...Array(4).fill(plan[Math.floor(hasard() * plan.length)] ?? 0));
+        attente = 0.5 + (1.5 - adresse) * 0.16 * g.n * g.m;
+      }
+      attente -= dt;
+      if (attente > 0 || !plan.length) return;
+      const i = plan.shift();
+      jeu.bas(g.x0 + ((i % g.n) + 0.5) * g.cote, g.y0 + (Math.floor(i / g.n) + 0.5) * g.cote);
+      attente = 0.40 - 0.24 * adresse;
+    };
+  },
+
+  echo(jeu, adresse, hasard) {
+    let attente = 0;
+    return (dt) => {
+      const v = jeu.voir();
+      if (v.etape !== 'joue') { attente = 0.45; return; }
+      attente -= dt;
+      if (attente > 0) return;
+      const n = v.suite.length;
+      const oubli = Math.max(0.004, (n - (4 + 5 * adresse)) * 0.014);
+      const i = hasard() < oubli ? (v.attendu + 1) % 6 : v.attendu;
+      jeu.bas(...v.place(i));
+      attente = 0.5 - 0.22 * adresse;
+    };
+  },
+
+  douane(jeu, adresse, hasard) {
+    let vu = null;
+    let decision = 0;
+    return () => {
+      const v = jeu.voir();
+      if (!v.paquet) return;
+      if (v.paquet !== vu) {
+        vu = v.paquet;
+        decision = 1.25 - 0.62 * adresse + hasard() * 0.45;
+      }
+      if (v.paquet.age < Math.min(decision, v.paquet.limite - 0.06 + (hasard() - adresse) * 0.05)) return;
+      const erreur = 0.10 - 0.075 * adresse + (v.paquet.limite < 1.7 ? 0.05 : 0);
+      const admettre = hasard() < erreur ? !v.paquet.admis : v.paquet.admis;
+      jeu.bas(v.zone.cx, 0);
+      jeu.bouge(v.zone.cx + (admettre ? 90 : -90), 0);
+      jeu.haut(v.zone.cx, 0);
+    };
+  },
+
+  ricochet(jeu, adresse, hasard) {
+    let attente = 0;
+    return (dt) => {
+      const v = jeu.voir();
+      if (v.etape !== 'vise') { attente = 0.7; return; }
+      attente -= dt;
+      if (attente > 0) return;
+      attente = 0.7;
+      let mieux = null;
+      const essais = Math.round(3 + adresse * 22);
+      for (let k = 0; k < essais; k++) {
+        const a = -Math.PI / 2 + (hasard() - 0.5) * 2.4;
+        const b = { x: v.depart.x, y: v.depart.y, vx: Math.cos(a) * v.VITESSE, vy: Math.sin(a) * v.VITESSE };
+        let touches = 0;
+        for (let i = 0; i < 420 && touches < 1 + adresse * 4; i++) if (v.pas(b, 0.004, true) === 'cristal') touches += 1;
+        if (!mieux || touches > mieux.touches) mieux = { a, touches };
+      }
+      const a = mieux.a + (hasard() - 0.5) * 0.16 * (1 - adresse);
+      jeu.bas(200, 500);
+      jeu.bouge(200 - Math.cos(a) * 130, 500 - Math.sin(a) * 130);
+      jeu.haut(0, 0);
+    };
+  },
+};
+
+/** Joue une partie entière. Renvoie { score, duree, fini }. robot = null : personne ne touche l'écran. */
+export function jouerPartie(nom, { graine = 1, adresse = 0.5, robot = true, zone, limite = 900, pas = 1 / 60, surImage } = {}) {
+  let g = graine * 7919 + 13;
+  const hasard = () => melanger((g = (g + 0x6d2b79f5) | 0));
+  zone ??= { x: 0, y: 126, l: 402, h: 708 };
+  zone = { ...zone, cx: zone.x + zone.l / 2, cy: zone.y + zone.h / 2 };
+  const scene = muet();
+  scene.place = { cx: 200, cy: 300, R: 40 };
+  const p = { score: 0, vies: 0, temps: 0, fini: false, duree: 0, blessures: 0, essais: 0 };
+  const ctx = {
+    scene, zone, son: muet(), hasard,
+    get temps() { return p.temps; },
+    enCours: () => !p.fini,
+    marquer(n) {
+      if (!Number.isFinite(n) || n < 0) throw new Error(`${nom} : points invalides (${n})`);
+      if (!p.fini) p.score += n;
+    },
+    multiplier() {}, annoncer() {}, consigne() {}, tampon() {},
+    blesser() {
+      p.blessures += 1;
+      p.vies -= 1;
+      if (p.vies <= 0) p.fini = true;
+    },
+    essais(n) { p.essais = n; },
+    gagnerTemps(s) { p.temps = Math.min(p.temps + s, 99); },
+    terminer() { p.fini = true; },
+  };
+  const jeu = JEUX[nom](ctx);
+  p.vies = jeu.vies ?? 0;
+  p.temps = jeu.duree ?? 0;
+  jeu.demarrer();
+  const agir = typeof robot === 'function' ? robot(jeu, adresse, hasard) : robot ? ROBOTS[nom](jeu, adresse, hasard) : () => {};
+  while (!p.fini && p.duree < limite) {
+    p.duree += pas;
+    if (jeu.duree) {
+      p.temps -= pas;
+      if (p.temps <= 0) p.fini = true;
+    }
+    agir(pas);
+    if (!p.fini) jeu.image(pas);
+    surImage?.(jeu, p);
+  }
+  return p;
+}
+
+/* ------------------------------ Étalonnage ------------------------------ */
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const [, , seul, combien = '40'] = process.argv;
+  const fiches = JSON.parse(readFileSync(new URL('../data/jeux.json', import.meta.url), 'utf8'));
+  for (const nom of seul ? [seul] : Object.keys(JEUX)) {
+    const { paliers } = fiches.find((j) => j.id === nom);
+    console.log(`\n${nom}  paliers ${paliers.join(' / ')}`);
+    for (const [qui, adresse] of [['débute', 0.1], ['moyen', 0.45], ['habile', 0.75], ['expert', 1]]) {
+      const parties = Array.from({ length: Number(combien) }, (_, i) => jouerPartie(nom, { graine: i + 1, adresse })).sort((a, b) => a.score - b.score);
+      const q = (k) => parties[Math.floor((parties.length - 1) * k)];
+      const duree = [...parties].sort((a, b) => a.duree - b.duree)[Math.floor(parties.length / 2)].duree;
+      const etoiles = [1, 2, 3].map((n) => `${Math.round((parties.filter((x) => x.score >= paliers[n - 1]).length / parties.length) * 100)} %`);
+      console.log(`  ${qui.padEnd(7)} score ${String(q(0.1).score).padStart(6)} ${String(q(0.5).score).padStart(6)} ${String(q(0.9).score).padStart(6)}   ${Math.round(duree)} s   étoiles ${etoiles.join(' ')}`);
+    }
+  }
+}

@@ -22,6 +22,7 @@ export const SOINS = [
   { cle: 'recharger', nom: 'Recharger' },
   { cle: 'reparer', nom: 'Réparer' },
   { cle: 'discuter', nom: 'Discuter' },
+  { cle: 'jouer', nom: 'Jouer' },
   { cle: 'veille', nom: 'Veille' },
 ];
 
@@ -84,6 +85,13 @@ export function construireEcran() {
   el.reglages = h('button.outil', { 'aria-label': 'Réglages', html: ICONES.reglages });
   el.entete = h('div.entete.retrait', {}, el.identite, h('div.outils', {}, el.carnet, el.reglages));
 
+  // Sous l'en-tête : les objectifs du jour à gauche, les éclats à droite.
+  el.points = h('span.points');
+  el.jour = h('button.puce-tete', { 'aria-label': 'Aujourd’hui' }, el.points, h('span', {}, 'Aujourd’hui'));
+  el.nbEclats = h('b', {}, '0');
+  el.eclats = h('button.puce-tete.eclats', { 'aria-label': 'Boutique' }, h('span.icone', { html: ICONES.eclat }), el.nbEclats);
+  el.sousTete = h('div.sous-tete.retrait', {}, el.jour, el.eclats);
+
   el.jauges = h('div.jauges.retrait');
   el.jauge = {};
   for (const j of JAUGES_ANNEAU) {
@@ -102,13 +110,14 @@ export function construireEcran() {
     el.soins.append(el.soin[s.cle]);
   }
   el.messages = h('div.messages', { 'aria-live': 'polite' });
-  app.append(el.entete, el.jauges, el.parole, el.annonce, el.soins, el.messages,
+  app.append(el.entete, el.sousTete, el.jauges, el.parole, el.annonce, el.soins, el.messages,
     h('div.tourner', {}, h('p', {}, 'Remets ton téléphone à la verticale.'), h('small', {}, 'Elle glisse.')));
 }
 
 /** Montre ou cache les groupes permanents. */
 export function montrer({ entete = false, jauges = false, soins = false }) {
   el.entete.classList.toggle('retrait', !entete);
+  el.sousTete.classList.toggle('retrait', !(entete && soins));
   el.jauges.classList.toggle('retrait', !jauges);
   el.soins.classList.toggle('retrait', !soins);
   el.messages.classList.toggle('haut', !entete);
@@ -141,7 +150,12 @@ export function disposer(scene, vue, net = false) {
     veille: { cy: haut + utile * 0.42, R: R * 1.06, solForce: 0.7, parole: haut + utile * 0.42 + R * 1.06 * 1.5 + 36 },
     arrivee: { cy: haut + utile * 0.43, R: R * 1.12, solForce: 0.55 },
     saisie: placeSaisie(R),
+    resultat: { cy: haut + 58 + R * 1.42, R: R * 0.94, solForce: 0.15, parole: haut + 58 + R * 2.95 },
   };
+  // Boutique : de la place au-dessus d'elle (parapluie, couronne) et le comptoir dessous.
+  const rb = Math.min(R * 0.92, utile * 0.092);
+  vues.boutique = { cy: haut + 44 + rb * 1.95, R: rb, solForce: 0.7, parole: haut + 44 + rb * 1.95 + rb * 1.5 + 8, comptoir: Math.round(haut + 44 + rb * 1.95 + rb * 1.5 + 88) };
+  vues.boutique.sol = vues.boutique.cy + rb * 1.75;
   const v = vues[vue] ?? vues.refuge;
   v.sol ??= solSous(v.cy, v.R * 1.9 + 92);
   v.parole ??= vue === 'discussion' || vue === 'arrivee' ? v.cy + v.R * 1.5 + 34 : v.cy + v.R * 1.9 + 60;

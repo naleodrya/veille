@@ -3,10 +3,15 @@
 import { programme, formatLumiere, toile, liberer } from './gl.js';
 import * as N from './nuanceurs.js';
 import { forme, attributs, TOTAL } from './formes.js';
-import { EXPRESSIONS, HUMEURS, PALETTES } from './expressions.js';
+import { EXPRESSIONS, HUMEURS, PALETTES, decliner } from './expressions.js';
+import { DECORS } from './decors.js';
+import { dessinerCompagnon } from './compagnons.js';
 
 const MAX_ETINCELLES = 720;
 const POUSSIERES = 64;
+const MAX_NEONS = 700;
+/** Genres de néons : voir NEON_F. */
+export const NEON = { disque: 0, boite: 1, hexagone: 2, triangle: 3, eclat: 4, arc: 5, halo: 6 };
 const CLES_OEIL = ['l', 'h', 'e', 'y', 'ph', 'ah', 'ch', 'pb', 'cb', 'rot', 'pli'];
 const CLES_VISAGE = ['iris', 'rouge'];
 const PENCHES = {
@@ -41,6 +46,16 @@ export class Scene {
     this.couleurs = structuredClone(PALETTES.bleu);
     this.emotion = null;
     this.finEmotion = 0;
+
+    // Ce qui se choisit en boutique.
+    this.palettes = PALETTES;
+    this.styleYeux = 0;
+    this.compagnon = 'aucune';
+    this.nomDecor = 'refuge';
+    this.decorSuivant = null;
+    this.decorVu = 1;
+    this.decorForce = 1;
+    this.decorForceVue = 1;
 
     this.oeil = [0, 1].map(() => Object.fromEntries(CLES_OEIL.map((k) => [k, { v: EXPRESSIONS.neutre[k], w: 0 }])));
     this.visage = Object.fromEntries(CLES_VISAGE.map((k) => [k, { v: EXPRESSIONS.neutre[k], w: 0 }]));
@@ -89,6 +104,9 @@ export class Scene {
     this.poussieres = [];
     this.donneesEtincelles = new Float32Array(MAX_ETINCELLES * 8);
 
+    // Deux couches de néons, vidées à chaque image : derrière et devant elle.
+    this.neons = [0, 1].map(() => ({ donnees: new Float32Array(MAX_NEONS * 12), n: 0 }));
+
     this.formeA = 'etincelle';
     this.formeB = 'etincelle';
     this.morph = 1;
@@ -118,15 +136,17 @@ export class Scene {
     this.gl = gl;
     this.format = formatLumiere(gl);
     this.prog = {
-      fond: programme(gl, N.PLEIN, N.FOND_F),
       corps: programme(gl, N.CORPS_V, N.POINT_F),
       etincelles: programme(gl, N.ETINCELLE_V, N.POINT_F),
+      neon: programme(gl, N.NEON_V, N.NEON_F),
       yeux: programme(gl, N.CARRE, N.YEUX_F),
       anneau: programme(gl, N.CARRE, N.ANNEAU_F),
       reduire: programme(gl, N.PLEIN, N.REDUIRE_F),
       agrandir: programme(gl, N.PLEIN, N.AGRANDIR_F),
       final: programme(gl, N.PLEIN, N.FINAL_F),
     };
+    this.fonds = new Map();
+    this.#fond(this.nomDecor);
     this.vide = gl.createVertexArray();
 
     this.vaoCorps = gl.createVertexArray();
@@ -154,9 +174,26 @@ export class Scene {
     gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 32, 0);
     gl.enableVertexAttribArray(1);
     gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 32, 16);
+
+    this.vaoNeons = gl.createVertexArray();
+    gl.bindVertexArray(this.vaoNeons);
+    this.tamponNeons = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.tamponNeons);
+    gl.bufferData(gl.ARRAY_BUFFER, this.neons[0].donnees.byteLength, gl.DYNAMIC_DRAW);
+    for (let i = 0; i < 3; i++) {
+      gl.enableVertexAttribArray(i);
+      gl.vertexAttribPointer(i, 4, gl.FLOAT, false, 48, i * 16);
+      gl.vertexAttribDivisor(i, 1);
+    }
     gl.bindVertexArray(null);
     this.cibles = null;
     this.pret = true;
+  }
+
+  /** Le programme d'un décor, préparé la première fois qu'on en a besoin. */
+  #fond(nom) {
+    if (!this.fonds.has(nom)) this.fonds.set(nom, programme(this.gl, N.PLEIN, N.fondPour(DECORS[nom] ?? DECORS.refuge)));
+    return this.fonds.get(nom);
   }
 
   /** l, h en points CSS ; haut : bande unie en haut de l'écran (barre d'état). */
@@ -196,6 +233,22 @@ export class Scene {
   placer(cible, net = false) {
     Object.assign(this.placeCible, cible);
     if (net) Object.assign(this.place, this.placeCible);
+  }
+
+  /** Couleurs de la boutique : trois couleurs « #rrggbb », ou null pour celles d'origine. */
+  teinter(couleurs) {
+    const lire = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16) / 255);
+    this.palettes = couleurs ? decliner(couleurs.map(lire)) : PALETTES;
+  }
+
+  /** Change la pièce en douceur : l'ancienne s'éteint, la nouvelle s'allume. */
+  decorer(nom, net = false) {
+    const voulu = DECORS[nom] ? nom : 'refuge';
+    if (net) {
+      this.nomDecor = voulu;
+      this.decorSuivant = null;
+      this.decorVu = 1;
+    } else if (voulu !== (this.decorSuivant ?? this.nomDecor)) this.decorSuivant = voulu;
   }
 
   humeur(nom) {
@@ -329,7 +382,7 @@ export class Scene {
   /** Saute les transitions : utile au retour dans l'app et pour les tests. */
   figer() {
     this.corpsVu = { ...this.corps };
-    this.couleurs = structuredClone(PALETTES[this.corps.couleurs]);
+    this.couleurs = structuredClone(this.palettes[this.corps.couleurs]);
     this.morph = 1;
     if (this.fileForme) {
       this.fileForme = null;
@@ -348,6 +401,47 @@ export class Scene {
     this.yeuxOuverts = this.yeuxOuvertsCible;
     this.sombre = this.sombreCible;
     this.penche = PENCHES[this.emotion] ?? 0;
+  }
+
+  /* -------------------------------- Néons ------------------------------- */
+
+  /**
+   * Dessine une forme lumineuse pour cette image seulement.
+   *   genre : NEON.disque, .boite… ; l, h : demi-dimensions ; c : [r, v, b] ; i : intensité
+   *   e : épaisseur du trait (0 = plein) ; rot : radians ; p : rayon des coins (boîte) ou demi-ouverture (arc)
+   */
+  neon(genre, x, y, l, h, c, i = 1, { e = 0, rot = 0, p = 0, devant = false } = {}) {
+    const couche = this.neons[devant ? 1 : 0];
+    if (couche.n >= MAX_NEONS || i <= 0.003) return;
+    const d = couche.donnees;
+    const o = couche.n * 12;
+    d[o] = x; d[o + 1] = y; d[o + 2] = l; d[o + 3] = h;
+    d[o + 4] = genre; d[o + 5] = rot; d[o + 6] = e; d[o + 7] = p;
+    d[o + 8] = c[0]; d[o + 9] = c[1]; d[o + 10] = c[2]; d[o + 11] = i;
+    couche.n += 1;
+  }
+
+  /** Un segment lumineux entre deux points. */
+  trait(x1, y1, x2, y2, epaisseur, c, i = 1, devant = false) {
+    const l = Math.hypot(x2 - x1, y2 - y1);
+    this.neon(NEON.boite, (x1 + x2) / 2, (y1 + y2) / 2, l / 2 + epaisseur / 2, epaisseur / 2, c, i,
+      { rot: Math.atan2(y2 - y1, x2 - x1), p: epaisseur / 2, devant });
+  }
+
+  #dessinerNeons(couche) {
+    if (!couche.n) return;
+    const { gl, prog } = this;
+    gl.useProgram(prog.neon.p);
+    gl.uniform2f(prog.neon.u.uTaille, this.w, this.h);
+    gl.uniform1f(prog.neon.u.uDpr, this.echelle);
+    gl.bindVertexArray(this.vaoNeons);
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.tamponNeons);
+    // Nouveau tampon à chaque envoi : la carte graphique n'attend pas l'ancien.
+    gl.bufferData(gl.ARRAY_BUFFER, couche.donnees.byteLength, gl.DYNAMIC_DRAW);
+    gl.bufferSubData(gl.ARRAY_BUFFER, 0, couche.donnees.subarray(0, couche.n * 12));
+    gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, couche.n);
+    gl.bindVertexArray(this.vide);
+    couche.n = 0;
   }
 
   /* ------------------------------ Étincelles ---------------------------- */
@@ -408,7 +502,7 @@ export class Scene {
     for (const cle of ['echelle', 'souffle', 'rythme', 'vif', 'lum', 'pique', 'affaisse', 'glitch', 'petale', 'tremble', 'ambiance']) {
       v[cle] = approche(v[cle], c[cle], 1.8, dt);
     }
-    const pal = PALETTES[c.couleurs];
+    const pal = this.palettes[c.couleurs];
     for (const k of ['c1', 'c2', 'c3']) {
       for (let i = 0; i < 3; i++) this.couleurs[k][i] = approche(this.couleurs[k][i], pal[k][i], 1.5, dt);
     }
@@ -434,6 +528,12 @@ export class Scene {
     this.sombre = approche(this.sombre, this.sombreCible, 5, dt);
     this.voix = approche(this.voix, 0, 9, dt);
     this.anneau = approche(this.anneau, this.anneauCible, 4, dt);
+    this.decorVu = approche(this.decorVu, this.decorSuivant ? 0 : 1, this.decorSuivant ? 9 : 3, dt);
+    if (this.decorSuivant && this.decorVu < 0.03) {
+      this.nomDecor = this.decorSuivant;
+      this.decorSuivant = null;
+    }
+    this.decorForceVue = approche(this.decorForceVue, this.decorForce, 4, dt);
     this.modeCharge = approche(this.modeCharge, this.modeChargeCible, 7, dt);
     this.glitchBref = approche(this.glitchBref, 0, 2.4, dt);
     this.tremblement = approche(this.tremblement ?? 0, 0, 2, dt);
@@ -536,7 +636,10 @@ export class Scene {
   /* ------------------------------- Dessin ------------------------------- */
 
   dessiner(dt) {
-    if (!this.pret || !this.cibles) return;
+    if (!this.pret || !this.cibles) {
+      for (const c of this.neons) c.n = 0;
+      return;
+    }
     const pas = Math.min(dt, 0.05);
     this.#animer(pas);
     if (this.adaptative) this.#surveiller(dt);
@@ -556,8 +659,9 @@ export class Scene {
     gl.bindVertexArray(this.vide);
 
     // 1. La pièce
-    let { p: pr, u } = prog.fond;
+    let { p: pr, u } = this.#fond(this.nomDecor);
     gl.useProgram(pr);
+    gl.uniform1f(u.uDecor, this.decorVu * this.decorForceVue);
     gl.uniform2fv(u.uTaille, taille);
     gl.uniform2fv(u.uCentre, centre);
     gl.uniform1f(u.uR, p.R);
@@ -594,6 +698,11 @@ export class Scene {
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     }
 
+    if (this.compagnonVisible !== false && p.R > 44 && this.dispersion < 0.2 && lum > 0.2) {
+      dessinerCompagnon(this, this.compagnon, { x: centre[0], y: centre[1], R: p.R, t: this.t, c: [this.couleurs.c1, this.couleurs.c2] });
+    }
+    this.#dessinerNeons(this.neons[0]);
+
     // 3. Le corps
     const g = this.regard;
     ({ p: pr, u } = prog.corps);
@@ -613,7 +722,8 @@ export class Scene {
     gl.uniform1f(u.uPetale, v.petale);
     gl.uniform1f(u.uTremble, this.mouvementReduit ? 0 : v.tremble + this.tremblement);
     gl.uniform1f(u.uVoix, this.voix);
-    gl.uniform1f(u.uDessin, this.partParticules ?? 1);
+    // Toute petite, elle garde moins de points : sinon la lumière sature.
+    gl.uniform1f(u.uDessin, borne((p.R / 50) ** 1.5, 0.12, 1));
     gl.uniform4fv(u.uAngles, this.angles);
     const rot = rotation(-g.y * 0.32, g.x * 0.48, this.penche);
     gl.uniformMatrix3fv(u.uRot, false, rot);
@@ -645,6 +755,7 @@ export class Scene {
       gl.uniform1f(u.uGlitch, glitch);
       gl.uniform1f(u.uRougeur, borne(this.visage.rouge.v, 0, 1) * vis);
       gl.uniform1f(u.uIris, borne(this.visage.iris.v, 0, 1));
+      gl.uniform1i(u.uStyle, this.styleYeux);
       gl.uniform3f(u.uOeil, 0.80, 0.96, 1);
       gl.uniform3f(u.uRose, 1, 0.36, 0.66);
       gl.uniform3f(u.uCg, 1, 0.16, 0.56);
@@ -653,6 +764,8 @@ export class Scene {
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       gl.blendFunc(gl.ONE, gl.ONE);
     }
+
+    this.#dessinerNeons(this.neons[1]);
 
     // 5. Étincelles et poussières
     const n = this.#remplirEtincelles(lum);

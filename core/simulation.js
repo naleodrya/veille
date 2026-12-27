@@ -2,7 +2,7 @@
 // Aucune dépendance à l'écran. Un widget peut appeler avancer() puis apercu().
 import { REGLAGES, PALIERS_LIEN } from './reglages.js';
 import { MINUTE, HEURE, numeroJour, momentDe } from './temps.js';
-import { copier, borner, recalculerIntegrite, changerJauge, gagnerLien, gagner } from './etat.js';
+import { copier, borner, recalculerIntegrite, changerJauge, gagnerLien, gagner, journeeVide } from './etat.js';
 import { tirer } from './hasard.js';
 
 const PAS = REGLAGES.pasMinutes * MINUTE;
@@ -97,7 +97,7 @@ function entrerEnHibernation(e) {
 export function verifierJour(e, maintenant) {
   const n = numeroJour(maintenant, e.decalage);
   if (n === e.jour.numero) return false;
-  e.jour = { numero: n, lien: 0, discussions: 0, propositions: [], soins: {} };
+  e.jour = journeeVide(n);
   return true;
 }
 
@@ -161,6 +161,7 @@ export function sortirHibernation(etat, maintenant) {
   const e = copier(etat);
   const jours = Math.max(0, (maintenant - e.hibernation.depuis) / (24 * HEURE));
   e.hibernation = { actif: false, depuis: 0 };
+  e.jalons.hibernation ??= maintenant;
   e.dernierCalcul = maintenant;
   e.derniereVisite = maintenant;
   const mini = REGLAGES.hibernation.jaugesAuReveil;

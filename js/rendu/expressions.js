@@ -43,6 +43,23 @@ const COULEURS = {
   glace: { c1: [0.55, 0.84, 1.0], c2: [0.06, 0.18, 0.55], c3: [0.70, 0.88, 1.0] },
 };
 
+const meler = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
+const force = (a, k) => a.map((v) => v * k);
+
+/** Décline trois couleurs choisies en boutique pour toutes ses humeurs. */
+export function decliner([c1, c2, c3]) {
+  const gris = Array(3).fill((c1[0] + c1[1] + c1[2]) / 3);
+  return {
+    bleu: { c1, c2, c3 },
+    clair: { c1: meler(c1, [1, 1, 1], 0.26), c2: meler(c2, c1, 0.18), c3: meler(c3, [1, 1, 1], 0.28) },
+    curieux: { c1, c2: meler(c2, [0.3, 0.1, 1], 0.15), c3: meler(c3, [0.8, 0.5, 1], 0.3) },
+    sourd: { c1: force(meler(c1, gris, 0.25), 0.74), c2: force(c2, 0.62), c3: force(c3, 0.72) },
+    trouble: { c1: meler(c1, [0.5, 0.5, 1], 0.35), c2: meler(c2, [0.3, 0.05, 0.8], 0.5), c3: [0.86, 0.38, 1.0] },
+    nuit: { c1: force(meler(c1, [0.3, 0.4, 1], 0.3), 0.72), c2: force(meler(c2, [0.08, 0.1, 0.6], 0.4), 0.6), c3: force(c3, 0.7) },
+    glace: { c1: meler(c1, [0.6, 0.86, 1], 0.5), c2: force(c2, 0.55), c3: meler(c3, [0.75, 0.9, 1], 0.5) },
+  };
+}
+
 // Corps : souffle amplitude de respiration ; rythme sa vitesse ; vif vitesse générale ; lum lumière.
 const CALME = {
   forme: 'etincelle', echelle: 1, souffle: 0.028, rythme: 1, vif: 1, lum: 1, pique: 0, affaisse: 0,

@@ -16,11 +16,14 @@ Installe avant de commencer : Safari et l'app installée ne partagent pas la mê
 
 - Une créature de lumière qui réagit au doigt, à l'heure, à ton absence et à la façon dont tu t'en occupes.
 - Cinq jauges, quatre soins : recharger, réparer, discuter, mettre en veille.
+- Six mini-jeux d'une à deux minutes, de réflexe et de réflexion. Ils rapportent des éclats.
+- Une boutique : douceurs à lui faire goûter, teintes, regards, compagnons, décors.
+- Des niveaux, des succès, trois objectifs par jour.
 - Plus d'une centaine de discussions écrites. Pas d'IA derrière : tout est dans des fichiers.
 - Le temps passe pour de vrai. Si tu l'oublies, elle hiberne. Elle ne meurt jamais.
 - La partie reste sur ton appareil. Export et import dans les réglages.
 
-En préparation : mini-jeux, boutique, évolutions, histoire complète.
+En préparation : évolutions, histoire complète.
 
 ## Modifier les textes
 
@@ -39,9 +42,9 @@ npm run verifier    vérifie tous les textes
 | Dossier | Rôle |
 | --- | --- |
 | `core/` | La simulation : jauges, temps, sommeil, discussions, sauvegarde. Aucun lien avec l'écran, prête pour un widget |
-| `js/` | L'affichage, les sons, les gestes |
-| `data/` | Les textes |
-| `outils/` | Serveur d'essai, vérificateur de textes, assemblage du site |
+| `js/` | L'affichage, les sons, les gestes, les mini-jeux (`js/jeux/`) |
+| `data/` | Les textes, la boutique, les objectifs, les succès |
+| `outils/` | Serveur d'essai, vérificateur de textes, joueurs automatiques, assemblage du site |
 
 Chaque modification envoyée sur `main` est testée, puis publiée. Si quelque chose est cassé, l'ancienne version reste en ligne.
 

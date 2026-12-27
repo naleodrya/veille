@@ -28,6 +28,20 @@ export function creerEtat({ maintenant, decalage = 0, graine }) {
   return e;
 }
 
+/** Tout ce qui repart à zéro chaque jour. */
+export const journeeVide = (numero = 0) => ({
+  numero,
+  lien: 0,
+  discussions: 0,
+  propositions: [],
+  soins: {},
+  jeux: {},            // { derive: { parties: 2, meilleur: 340, etoiles: 1 } }
+  eclatsJeux: 0,
+  douceurs: 0,
+  objectifs: [],       // [{ id, fait }]
+  objectifsFinis: false,
+});
+
 function squelette() {
   const { depart } = REGLAGES;
   return {
@@ -52,7 +66,7 @@ function squelette() {
     hibernation: { actif: false, depuis: 0 },
     reveEnAttente: null,
     jours: { premier: 0, dernier: 0, visites: 0 },
-    jour: { numero: 0, lien: 0, discussions: 0, propositions: [], soins: {} },
+    jour: journeeVide(),
     soins: { recharge: 0, parfait: 0, reparation: 0, discussion: 0, veille: 0, caresse: 0 },
     penchants: Object.fromEntries(PENCHANTS.map((p) => [p, 0])),
     discussions: {},
@@ -61,6 +75,13 @@ function squelette() {
     jalons: {},
     eclats: 0,
     xp: 0,
+    niveauVu: 1,         // dernier niveau fêté
+    totaux: { objectifs: 0, joursPleins: 0, depenses: 0, douceurs: 0 },
+    jeux: {},            // { derive: { parties, record, etoiles } }
+    succes: {},          // { id: date }
+    possede: {},         // { id de l'objet: quantité }
+    tenue: { teintes: 'origine', regards: 'origine', orbites: 'aucune', decors: 'refuge' },
+    gouts: {},           // { douceur: "adore" | "aime" | "bof" }
   };
 }
 
