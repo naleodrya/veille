@@ -518,7 +518,16 @@ void main(){
   if (vPos.y > ys) {
     float dy = (vPos.y-ys)/uTaille.y;
     vec2 m = vec2(uv.x, 1.-(ys-(vPos.y-ys)*1.15)/uTaille.y);
-    c += texture(uFlou, m).rgb*.30*smoothstep(0., .05, dy)*exp(-dy*6.5);
+    // Net près du bord, plus doux en s'éloignant : douze points en spirale sur l'image en pleine finesse.
+    float rayon = .4+dy*11.;
+    vec3 r = vec3(0.);
+    for (int i = 0; i < 12; i++) {
+      float a = float(i)*2.39996;
+      vec2 d = vec2(cos(a), sin(a))*sqrt((float(i)+.5)/12.)*rayon;
+      r += max(texture(uImage, m+d/uTaille).rgb-uFond, 0.);
+    }
+    r = r/12. + texture(uFlou, m).rgb*.05;
+    c += r*.55*smoothstep(0., .035, dy)*exp(-dy*5.);
   }
   c = max(c, 0.);
   c = 1.-exp(-c*1.32);
