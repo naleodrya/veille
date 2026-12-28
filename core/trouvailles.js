@@ -1,6 +1,7 @@
 // Trouvailles : de temps en temps, elle tombe sur un petit objet. Il attend qu'on vienne le voir.
 import { REGLAGES } from './reglages.js';
 import { copier } from './etat.js';
+import { vivre } from './moments.js';
 import { numeroJour, HEURE } from './temps.js';
 import { empreinte, melanger } from './hasard.js';
 
@@ -31,5 +32,6 @@ export function ramasser(etat, maintenant, catalogue) {
   t.prochaine = maintenant + r.attente * HEURE;
   const eclats = r.eclats[objet.rarete - 1];
   e.eclats += eclats;
+  vivre(e, 'trouvaille');
   return { etat: e, objet, nouveau, eclats };
 }

@@ -3,8 +3,10 @@
 import { faitsDuJour, PAGES_MAX } from './journal.js';
 import { REGLAGES, PALIERS_LIEN } from './reglages.js';
 import { MINUTE, HEURE, numeroJour, momentDe, heureLocale } from './temps.js';
-import { copier, borner, recalculerIntegrite, changerJauge, gagnerLien, gagner, journeeVide } from './etat.js';
+import { copier, recalculerIntegrite, changerJauge, gagnerLien, gagner, journeeVide } from './etat.js';
 import { tirer } from './hasard.js';
+import { calmeAuRepos, dominante } from './emotions.js';
+import { vivre } from './moments.js';
 
 const PAS = REGLAGES.pasMinutes * MINUTE;
 const PAS_H = REGLAGES.pasMinutes / 60;
@@ -24,10 +26,9 @@ export function avancer(etat, maintenant) {
     e.dernierCalcul = maintenant;
     e.derniereVisite = Math.min(e.derniereVisite, maintenant);
     if (e.sommeil.actif) e.sommeil.depuis = Math.min(e.sommeil.depuis, maintenant);
-    // Sinon une sortie ou une plante attendrait que l'heure revienne.
+    // Sinon une sortie attendrait que l'heure revienne.
     const s = e.sorties.enCours;
     if (s && s.depart > maintenant) e.sorties.enCours = { ...s, depart: maintenant, retour: maintenant + s.retour - s.depart };
-    for (const pot of e.jardin.pots) if (pot) pot.le = Math.min(pot.le, maintenant);
     return e;
   }
 
@@ -50,22 +51,17 @@ function unPas(e) {
   const j = e.jauges;
   const dort = e.sommeil.actif;
 
-  if (dort) {
-    j.energie = versCible(j.energie, 100, r.sommeil.energie);
-    j.stabilite = versCible(j.stabilite, 100, r.sommeil.stabilite);
-    j.curiosite = versCible(j.curiosite, r.plancher.curiosite, r.chute.curiosite * r.sommeil.ralentiCuriosite);
-  } else {
-    j.energie = versCible(j.energie, r.plancher.energie, r.chute.energie);
-    j.curiosite = versCible(j.curiosite, r.plancher.curiosite, r.chute.curiosite);
-    const s = r.stabilite;
-    const equilibre = borner(s.base + s.parEnergie * j.energie + s.parIntegrite * j.integrite, r.plancher.stabilite, 100);
-    j.stabilite = versCible(j.stabilite, equilibre, s.constante);
-  }
+  j.energie = dort ? versCible(j.energie, 100, r.sommeil.energie) : versCible(j.energie, r.plancher.energie, r.chute.energie);
 
-  // Un fragment corrompu peut apparaître, surtout si elle est instable.
+  // Ce qu'elle ressent revient doucement au repos ; le calme suit son corps, et le sommeil l'apaise.
+  const m = e.emotions;
+  for (const [cle, repos] of Object.entries(r.emotions.repos)) m[cle] = versCible(m[cle], repos, r.emotions.constante[cle]);
+  m.calme = dort ? versCible(m.calme, 100, r.sommeil.calme) : versCible(m.calme, calmeAuRepos(j), r.emotions.constante.calme);
+
+  // Un fragment corrompu peut apparaître, surtout si elle est agitée.
   const hasard = tirer(e);
   if (e.fragments.length < r.fragments.maximum) {
-    const nervosite = 1 + Math.max(0, 60 - j.stabilite) / 100;
+    const nervosite = 1 + Math.max(0, 60 - m.calme) / 100;
     const risque = r.fragments.parHeure * PAS_H * nervosite * (dort ? r.sommeil.ralentiFragments : 1);
     if (hasard < risque) ajouterFragment(e);
   }
@@ -164,6 +160,7 @@ function compterVisite(e) {
   e.jours.dernier = e.jour.numero;
   gagnerLien(e, REGLAGES.lien.visite);
   gagner(e, 'visite');
+  vivre(e, 'visite');
 }
 
 /** Une visite tardive compte une fois par jour. */
@@ -173,6 +170,7 @@ function noterSoiree(e, maintenant) {
   if (h < REGLAGES.heureTardive && h >= REGLAGES.heureNouveauJour) return;
   e.jour.tard = true;
   e.totaux.soirees += 1;
+  vivre(e, 'soiree');
 }
 
 /** Elle sort d'hibernation. Aucune punition : ses jauges repartent d'un minimum confortable. */
@@ -184,7 +182,8 @@ export function sortirHibernation(etat, maintenant) {
   e.dernierCalcul = maintenant;
   e.derniereVisite = maintenant;
   const mini = REGLAGES.hibernation.jaugesAuReveil;
-  for (const cle of ['energie', 'stabilite', 'curiosite']) e.jauges[cle] = Math.max(e.jauges[cle], mini);
+  e.jauges.energie = Math.max(e.jauges.energie, mini);
+  e.emotions.calme = Math.max(e.emotions.calme, mini);
   while (e.fragments.length > 4) e.fragments.shift();
   recalculerIntegrite(e);
   gagnerLien(e, REGLAGES.lien.visite);
@@ -195,19 +194,19 @@ export function sortirHibernation(etat, maintenant) {
 /* Lecture de l'état                                                   */
 /* ------------------------------------------------------------------ */
 
-/** Son humeur du moment, déduite des jauges. */
+const HUMEUR_DE = { joie: 'joyeuse', calme: 'sereine', curiosite: 'curieuse', tendresse: 'tendre', malice: 'malicieuse', melancolie: 'melancolique' };
+
+/** Son humeur : d'abord ce que dit son corps, sinon l'émotion qui domine. */
 export function humeur(e) {
   const j = e.jauges;
   if (e.hibernation.actif) return 'hibernation';
   if (e.sommeil.actif) return 'endormie';
   if (j.energie < 18) return 'epuisee';
   if (j.integrite < 45) return 'abimee';
-  if (j.stabilite < 32) return 'agitee';
+  if (e.emotions.calme < REGLAGES.emotions.agitee) return 'agitee';
   if (j.energie < 36) return 'fatiguee';
-  if (j.curiosite < 28) return 'ennuyee';
-  if (j.energie > 70 && j.integrite > 78 && j.stabilite > 66 && j.curiosite > 55) return 'rayonnante';
-  if (j.curiosite > 66) return 'curieuse';
-  return 'sereine';
+  const d = dominante(e);
+  return d.cle === 'joie' && d.degre === 3 ? 'rayonnante' : HUMEUR_DE[d.cle];
 }
 
 export const NOMS_HUMEUR = {
@@ -215,13 +214,24 @@ export const NOMS_HUMEUR = {
   endormie: 'en veille',
   epuisee: 'à bout de lumière',
   abimee: 'corrompue par endroits',
-  agitee: 'instable',
+  agitee: 'agitée',
   fatiguee: 'fatiguée',
-  ennuyee: 'en manque de nouveauté',
   rayonnante: 'rayonnante',
+  joyeuse: 'joyeuse',
   curieuse: 'curieuse',
   sereine: 'sereine',
+  tendre: 'tendre',
+  malicieuse: 'malicieuse',
+  melancolique: 'mélancolique',
 };
+
+const DU_CORPS = ['hibernation', 'endormie', 'epuisee', 'abimee', 'agitee', 'fatiguee'];
+
+/** Comment elle est, en un mot : son corps s'il réclame, sinon ce qu'elle ressent et à quel point. */
+export function motHumeur(e) {
+  const h = humeur(e);
+  return DU_CORPS.includes(h) ? NOMS_HUMEUR[h] : dominante(e).mot;
+}
 
 export function palierLien(lien) {
   let palier = PALIERS_LIEN[0];
@@ -245,8 +255,7 @@ export function besoin(e) {
   const j = e.jauges;
   if (j.energie < 40) return 'recharger';
   if (j.integrite < 72) return 'reparer';
-  if (j.stabilite < 40) return 'veille';
-  if (j.curiosite < 45) return 'discuter';
+  if (e.emotions.calme < REGLAGES.emotions.agitee) return 'veille';
   if (e.fragments.length) return 'reparer';
   return null;
 }
@@ -257,7 +266,7 @@ export function apercu(etat, maintenant) {
   return {
     nom: e.nom,
     humeur: humeur(e),
-    humeurTexte: NOMS_HUMEUR[humeur(e)],
+    humeurTexte: motHumeur(e),
     jauges: Object.fromEntries(Object.entries(e.jauges).map(([k, v]) => [k, Math.round(v)])),
     besoin: besoin(e),
     fragments: e.fragments.length,

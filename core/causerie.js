@@ -1,6 +1,7 @@
 // Causer : de la conversation pour le plaisir, sans limite par jour et sans effet sur l'histoire.
 // Chaque échange est une petite discussion fabriquée ici, jouée sans être enregistrée.
-import { copier, changerJauge } from './etat.js';
+import { copier } from './etat.js';
+import { vivre } from './moments.js';
 import { empreinte, melanger } from './hasard.js';
 
 export const CATEGORIES = [
@@ -74,7 +75,7 @@ export function composer(etat, categorie, textes) {
   }
   e.causerie.total += 1;
   e.jour.causeries += 1;
-  // Ça l'occupe un peu. Ni lien, ni caractère, ni éclats : rien qui pèse sur la suite.
-  changerJauge(e, 'curiosite', 2);
+  // Ça l'amuse. Ni lien, ni caractère, ni drapeau : rien qui pèse sur l'histoire.
+  vivre(e, 'causerie');
   return { etat: e, discussion: { id: `causerie:${categorie}`, debut } };
 }

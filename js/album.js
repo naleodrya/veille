@@ -109,7 +109,7 @@ ajouterPage({
     const photos = (await listerPhotos()).sort((a, b) => b.le - a.le);
     // On a pu changer de page pendant la lecture.
     if (!contenu.isConnected || app.feuille?.contenu !== contenu
-      || contenu.closest('.feuille')?.querySelector('.onglet[aria-selected=true]')?.dataset.cle !== 'album') return;
+      || contenu.closest('.feuille')?.querySelector('.sous-onglet[aria-pressed=true]')?.dataset.cle !== 'album') return;
     adresses.forEach((u) => URL.revokeObjectURL(u));
     adresses = photos.map((p) => URL.createObjectURL(p.blob));
     contenu.replaceChildren(...(photos.length
@@ -117,6 +117,6 @@ ajouterPage({
         'aria-label': `Photo du ${dateTexte(p.le)}`,
         onclick: () => { son.touche(); voir(p, adresses[i], revenir); },
       }, h('img', { src: adresses[i], alt: '', loading: 'lazy' }))))]
-      : [h('div.vide', {}, typo('Aucune photo. Le studio est en haut de l’écran, sous l’appareil photo.'))]));
+      : [h('div.vide', {}, typo('Aucune photo. Le studio est dans « Son monde ».'))]));
   },
 });

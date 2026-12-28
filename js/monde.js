@@ -48,10 +48,11 @@ function guirlande(force) {
   const { scene } = app;
   const { l, haut } = mesures;
   const teintes = [[1, 0.35, 0.35], [1, 0.8, 0.3], [0.35, 1, 0.6], [0.4, 0.7, 1]];
-  const y0 = haut + (app.mode === 'studio' ? 26 : 112);
+  const y0 = haut + (app.mode === 'studio' ? 26 : 62);
   for (let i = 0; i <= 16; i++) {
     const k = i / 16;
     const x = 8 + k * (l - 16);
+    if (app.mode !== 'studio' && Math.abs(x - l / 2) < 28) continue; // la place du mot « Lien »
     const y = y0 + Math.abs(Math.sin(k * Math.PI * 3)) * 16;
     const i2 = (0.45 + 0.35 * Math.sin(t * 2.2 + i * 1.9)) * force;
     scene.neon(NEON.halo, x, y, 11, 11, teintes[i % 4], i2 * 0.35);

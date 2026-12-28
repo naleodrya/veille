@@ -1,7 +1,9 @@
 // Ce que le joueur peut faire pour elle. Chaque fonction renvoie un nouvel état.
-import { REGLAGES } from './reglages.js';
 import { copier, changerJauge, gagnerLien, gagner, recalculerIntegrite, borner } from './etat.js';
 import { avancer, finirSommeil } from './simulation.js';
+import { emouvoir } from './emotions.js';
+import { vivre } from './moments.js';
+import { REGLAGES, EMOTIONS } from './reglages.js';
 
 function compter(e, soin) {
   e.soins[soin] = (e.soins[soin] || 0) + 1;
@@ -18,15 +20,16 @@ export function recharger(etat, maintenant, duree) {
   const part = borner(duree, 0, 1);
   changerJauge(e, 'energie', r.gainMin + (r.gainMax - r.gainMin) * part + (parfait ? r.bonusParfait : 0));
   if (parfait) {
-    changerJauge(e, 'stabilite', 2);
+    emouvoir(e, 'parfait');
     compter(e, 'parfait');
     gagner(e, 'parfait');
   }
-  if (deborde) changerJauge(e, 'stabilite', -2);
+  if (deborde) emouvoir(e, 'deborde');
   if (part > 0.25) {
     compter(e, 'recharge');
     gagnerLien(e, REGLAGES.lien.recharge + (parfait ? REGLAGES.lien.rechargeParfaite : 0));
     gagner(e, 'recharge');
+    vivre(e, 'recharge');
   }
   return { etat: e, gain: e.jauges.energie - avant, parfait, deborde };
 }
@@ -39,8 +42,7 @@ export function reparer(etat, maintenant, idFragment) {
   if (i < 0) return { etat: e, fait: false, restants: e.fragments.length };
   e.fragments.splice(i, 1);
   recalculerIntegrite(e);
-  changerJauge(e, 'curiosite', 2);
-  changerJauge(e, 'stabilite', 1.5);
+  vivre(e, 'reparation');
   compter(e, 'reparation');
   gagnerLien(e, REGLAGES.lien.reparation);
   gagner(e, 'reparation');
@@ -50,8 +52,7 @@ export function reparer(etat, maintenant, idFragment) {
 /** Une caresse d'environ une demi-seconde. */
 export function caresser(etat, maintenant) {
   const e = avancer(etat, maintenant);
-  changerJauge(e, 'stabilite', REGLAGES.caresse.stabilite);
-  changerJauge(e, 'curiosite', REGLAGES.caresse.curiosite);
+  emouvoir(e, 'caresse');
   compter(e, 'caresse');
   gagnerLien(e, REGLAGES.lien.caresse);
   if (e.soins.caresse % 12 === 0) e.penchants.tendresse += 1;
@@ -61,7 +62,7 @@ export function caresser(etat, maintenant) {
 /** Trop de petits coups d'affilée. */
 export function agacer(etat, maintenant) {
   const e = avancer(etat, maintenant);
-  changerJauge(e, 'stabilite', REGLAGES.agacement.stabilite);
+  emouvoir(e, 'agacement');
   return e;
 }
 
@@ -73,7 +74,23 @@ export function endormir(etat, maintenant) {
   if (e.jour.soins.veille === 1) {
     gagnerLien(e, REGLAGES.lien.veille);
     gagner(e, 'veille');
+    vivre(e, 'veille');
     e.penchants.calme += 1;
+  }
+  return e;
+}
+
+/** Quelques souffles ensemble. « cycles » : combien de respirations entières. */
+export function respirer(etat, maintenant, cycles) {
+  const e = avancer(etat, maintenant);
+  if (cycles < REGLAGES.respirer.cycles) return e;
+  compter(e, 'respirer');
+  e.jour.moments.respirer = (e.jour.moments.respirer || 0) + 1;
+  // Les premières fois du jour comptent pour elle ; ensuite, c'est seulement pour toi.
+  if (e.jour.soins.respirer <= REGLAGES.respirer.parJour) {
+    vivre(e, 'respirer');
+    gagnerLien(e, REGLAGES.lien.respirer);
+    if (e.jour.soins.respirer === 1) e.penchants.calme += 1;
   }
   return e;
 }
@@ -84,15 +101,15 @@ export function reveiller(etat, maintenant) {
   if (!e.sommeil.actif) return { etat: e, heures: 0, tropTot: false };
   const heures = finirSommeil(e);
   const tropTot = heures < REGLAGES.sommeil.reveilTropTot;
-  if (tropTot) changerJauge(e, 'stabilite', -3);
+  if (tropTot) emouvoir(e, 'tropTot');
   return { etat: e, heures, tropTot };
 }
 
-/** Applique { energie: 5, lien: 1, ... } en respectant les règles de chaque jauge. */
+/** Applique { energie: 5, joie: 3, lien: 1, ... } en respectant les règles de chacune. */
 export function appliquerEffet(e, effet) {
   for (const [jauge, delta] of Object.entries(effet || {})) {
     if (jauge === 'lien') gagnerLien(e, delta);
-    else if (jauge in e.jauges) changerJauge(e, jauge, delta);
+    else if (jauge in e.jauges || EMOTIONS.includes(jauge)) changerJauge(e, jauge, delta);
   }
 }
 
@@ -109,7 +126,7 @@ export function prendreReve(etat, reves) {
   if (!liste.length) return { etat: e, reve: null };
   const reve = liste[Math.abs(e.graine) % liste.length];
   e.carnet.reves.push({ id: reve.id, le: e.dernierCalcul });
-  changerJauge(e, 'curiosite', 5);
+  emouvoir(e, 'reve');
   return { etat: e, reve };
 }
 

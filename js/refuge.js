@@ -1,15 +1,14 @@
 // L'écran principal : elle, son anneau, les soins, et le contact direct avec le doigt.
 import * as V from '../core/index.js';
-import { app, dire, piocher, distance } from './app.js';
+import { app, dire, piocher, distance, contexteDuJour } from './app.js';
 import { partie } from './partie.js';
 import { donnees } from './donnees.js';
 import { son } from './son.js';
 import { parole, ajusterParole } from './parole.js';
-import { el, montrer, disposer, consigne, JAUGES_ANNEAU, TEINTES_HUMEUR, mesures } from './ecran.js';
+import { el, montrer, disposer, consigne, JAUGES_ANNEAU, TEINTES_HUMEUR, EMOTIONS_VUES, mesures } from './ecran.js';
 import { h, typo, sortir, borner } from './outils.js';
 import { occupee } from './vie.js';
 import { toucherVisiteur } from './monde.js';
-import { remplirEtagere } from './etagere.js';
 
 let prochainePensee = Infinity;
 
@@ -59,7 +58,6 @@ export function rafraichir() {
   const hum = V.humeur(e);
   const { scene } = app;
   scene.humeur(hum);
-  remplirEtagere();
   for (const suivi of suivis) suivi();
   scene.jauges(
     JAUGES_ANNEAU.map((j) => e.jauges[j.cle] / 100),
@@ -67,9 +65,10 @@ export function rafraichir() {
   );
   const nom = e.nom || 'Sans nom';
   if (el.nom.textContent !== nom) el.nom.textContent = nom;
-  const texteHumeur = V.NOMS_HUMEUR[hum];
+  const texteHumeur = V.motHumeur(e);
   if (el.humeur.textContent !== texteHumeur) el.humeur.textContent = texteHumeur;
   el.humeur.style.setProperty('--teinte', TEINTES_HUMEUR[hum]);
+  montrerHausse(e);
   for (const j of JAUGES_ANNEAU) {
     const v = Math.round(e.jauges[j.cle]);
     const b = el.jauge[j.cle];
@@ -81,14 +80,36 @@ export function rafraichir() {
     return;
   }
 
-  const besoin = V.besoin(e);
-  for (const [cle, b] of Object.entries(el.soin)) b.classList.toggle('besoin', cle === besoin);
-  pastille(el.soin.reparer.firstChild, e.fragments.length || null, 'corrompue');
-  const { etat, propositions } = V.proposer(e, partie.maintenant, donnees.discussions, { absence: partie.retour?.heures });
+  el.menu.soin.classList.toggle('besoin', Boolean(V.besoin(e)));
+  pastille(el.menu.soin.firstChild, e.fragments.length || null, 'corrompue');
+  const { etat, propositions } = V.proposer(e, partie.maintenant, donnees.discussions, contexteDuJour());
   partie.etat = etat;
   const neuves = propositions.filter((d) => !d.repetable).length;
-  pastille(el.soin.discuter.firstChild, neuves || null);
+  pastille(el.menu.parler.firstChild, neuves || null);
   montrerAppel();
+}
+
+let emotionsVues = null;
+let effacerHausse = 0;
+
+/** Un geste vient de faire monter une émotion : on dit laquelle, un instant. */
+function montrerHausse(e) {
+  const avant = emotionsVues;
+  // Hors du refuge, le compte s'accumule : la partie ou la discussion se dit au retour.
+  if (app.mode !== 'libre' && avant) return;
+  emotionsVues = { ...e.emotions };
+  // Dire que ça ne va pas n'est pas un geste qui rapporte : là, on ne compte rien à l'écran.
+  if (!avant || ['fond', 'lourd'].includes(app.toi.arrive)) return;
+  const [cle, delta] = Object.entries(e.emotions).map(([k, v]) => [k, v - avant[k]]).sort((a, b) => b[1] - a[1])[0];
+  if (delta < 2.5) return;
+  const { nom, teinte } = EMOTIONS_VUES[cle];
+  el.hausse.textContent = `+ ${nom.toLowerCase()}`;
+  el.hausse.style.setProperty('--teinte', teinte);
+  el.hausse.classList.remove('vue');
+  void el.hausse.offsetWidth;
+  el.hausse.classList.add('vue');
+  clearTimeout(effacerHausse);
+  effacerHausse = setTimeout(() => el.hausse.classList.remove('vue'), 3600);
 }
 
 /** L'invitation lumineuse au pied de la lumière. Elle disparaît dès qu'on quitte le refuge. */
@@ -125,7 +146,7 @@ export function retirerAppel() {
   appel = null;
 }
 
-function pastille(parent, texte, classe = '') {
+export function pastille(parent, texte, classe = '') {
   let p = parent.querySelector('.pastille');
   if (texte == null) {
     p?.remove();

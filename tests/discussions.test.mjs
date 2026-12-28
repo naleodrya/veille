@@ -56,7 +56,7 @@ test('terminer enregistre carnet, drapeaux et curiosité, sans doublon', () => {
     debut: [{ note: 'Aime la pluie.' }, { mot: 'dimanche', sens: 'Jour de charge.' }, { drapeau: { x: 1 } }, { penchant: 'malice' }],
   };
   let e = partie();
-  e.jauges.curiosite = 40;
+  e.emotions.curiosite = 40;
   const { bilan } = lire(d, [], e);
   e = V.terminerDiscussion(e, T0, d, bilan);
   e = V.terminerDiscussion(e, T0, d, bilan);
@@ -64,7 +64,7 @@ test('terminer enregistre carnet, drapeaux et curiosité, sans doublon', () => {
   assert.equal(e.carnet.mots.length, 1);
   assert.equal(e.drapeaux.x, 1);
   assert.equal(e.penchants.malice, 2);
-  assert.ok(e.jauges.curiosite > 60);
+  assert.ok(e.emotions.curiosite > 50);
   assert.equal(e.discussions.d.fois, 2);
 });
 

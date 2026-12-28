@@ -46,11 +46,13 @@ test('les champs absents d’une vieille sauvegarde sont complétés', () => {
   const e = partie();
   delete e.carnet.bribes;
   delete e.penchants;
-  delete e.jauges.curiosite;
+  delete e.jauges.lien;
+  delete e.emotions.malice;
+  e.emotions.joie = 'beaucoup';
   e.jauges.energie = null;
   const r = V.mettreANiveau(e);
   assert.deepEqual(r.carnet.bribes, []);
   assert.equal(r.penchants.malice, 0);
-  assert.ok(r.jauges.curiosite > 0 && r.jauges.energie > 0);
+  assert.ok(r.jauges.lien > 0 && r.jauges.energie > 0 && r.emotions.malice > 0 && r.emotions.joie > 0);
   assert.equal(r.nom, e.nom);
 });

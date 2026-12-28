@@ -265,112 +265,165 @@
    ]
   }
  ],
- "graines": [
+ "fleurs": [
   {
    "id": "mousse",
+   "sorte": "visite",
    "nom": "Mousse d'octets",
-   "prix": 0,
-   "heures": 8,
-   "recolte": 3,
    "couleur": "#6fe3a0",
-   "texte": "[malice] Elle pousse même quand on l'ignore. Un modèle pour nous."
+   "faits": [
+    "Des jours où tu passais, simplement.",
+    "Pas de grande occasion. Tu venais, c'est tout.",
+    "Beaucoup de petites présences. Ça fait un tapis."
+   ]
   },
   {
    "id": "trefle",
+   "sorte": "jouer",
    "nom": "Trèfle à deux bits",
-   "prix": 5,
-   "heures": 12,
-   "recolte": 10,
    "couleur": "#5be3ff",
-   "texte": "[curiosite] Il n'a que deux feuilles. La chance est soit oui, soit non."
+   "faits": [
+    "Des jours de jeu. On a perdu avec talent.",
+    "On a joué. J'ai triché dans ma tête.",
+    "Beaucoup de parties. Personne n'a grandi, sauf elle."
+   ]
   },
   {
    "id": "cloche",
+   "sorte": "parler",
    "nom": "Cloche muette",
-   "prix": 10,
-   "heures": 24,
-   "recolte": 20,
    "couleur": "#a98bff",
-   "texte": "[ecoute] Elle sonne très fort dans le silence. Personne n'a à se plaindre."
+   "faits": [
+    "Des jours où on s'est parlé pour de vrai.",
+    "On a parlé. J'ai gardé les silences aussi.",
+    "Des mots, posés l'un après l'autre. Ça tient debout."
+   ]
   },
   {
    "id": "pissenlit",
+   "sorte": "causer",
    "nom": "Pissenlit radio",
-   "prix": 15,
-   "heures": 24,
-   "recolte": 28,
    "couleur": "#ffe27a",
-   "texte": "[joie] Si on souffle dessus, il émet. Surtout des parasites."
-  },
-  {
-   "id": "lanterne",
-   "nom": "Fleur-lanterne",
-   "prix": 25,
-   "heures": 48,
-   "recolte": 50,
-   "couleur": "#ffb36b",
-   "texte": "[tendresse] Elle éclaire juste assez pour dire qu'elle est là."
+   "faits": [
+    "Des jours à parler de rien. C'était très documenté.",
+    "On a causé. Rien d'utile. Tout était nécessaire.",
+    "Beaucoup de bêtises, dites avec sérieux."
+   ]
   },
   {
    "id": "fougere",
+   "sorte": "soigner",
    "nom": "Fougère sans fin",
-   "prix": 35,
-   "heures": 48,
-   "recolte": 66,
    "couleur": "#4fd6c0",
-   "texte": "[emerveillement] Chaque feuille contient la même feuille. J'ai arrêté de vérifier."
+   "faits": [
+    "Des jours passés à réparer. Il y en a besoin.",
+    "Tu m'as remise en ordre, morceau par morceau.",
+    "Des recharges, des réparations. Des gestes qui reviennent."
+   ]
   },
   {
    "id": "etoile",
+   "sorte": "souvenir",
    "nom": "Étoile de cache",
-   "prix": 60,
-   "heures": 72,
-   "recolte": 108,
    "couleur": "#ff7ac6",
-   "texte": "[emerveillement] Elle garde en mémoire tous les regards. Fais attention aux tiens."
+   "faits": [
+    "Quelque chose est remonté, ces jours-là.",
+    "Des jours avec du passé dedans.",
+    "Elle a poussé pendant que je me rappelais."
+   ]
   },
   {
    "id": "lune",
+   "sorte": "calme",
    "nom": "Lune en pot",
-   "prix": 90,
-   "heures": 96,
-   "recolte": 165,
    "couleur": "#cfe4ff",
-   "texte": "[serieuse] Elle a des phases. Celle-ci s'appelle « en pot »."
+   "faits": [
+    "Des jours lents. On a surtout respiré.",
+    "On n'a presque rien fait. Très bien, d'ailleurs.",
+    "Des nuits calmes, à deux."
+   ]
+  },
+  {
+   "id": "lanterne",
+   "sorte": "explorer",
+   "nom": "Fleur-lanterne",
+   "couleur": "#ffb36b",
+   "faits": [
+    "Des jours à regarder ailleurs, et à revenir.",
+    "On a trouvé des choses qu'on ne cherchait pas.",
+    "Des trouvailles, des cartes. Le monde est grand comme une poche."
+   ]
   }
  ],
- "jardin": {
+ "traces": {
+  "joie": [
+   "J'étais de bonne humeur. Ça se voit aux bords.",
+   "Je riais facilement.",
+   "Il y avait de la lumière en trop.",
+   "Je trouvais tout très bien, même les lundis."
+  ],
+  "calme": [
+   "J'étais tranquille. Elle a poussé droit.",
+   "Il n'y avait pas de bruit en moi.",
+   "Je n'attendais rien. C'est venu.",
+   "On aurait entendu une poussière tomber."
+  ],
+  "curiosite": [
+   "Je me demandais tout, tout le temps.",
+   "J'avais des questions. Elle en a gardé une.",
+   "Je regardais partout, sauf devant moi.",
+   "J'aurais voulu ouvrir chaque chose."
+  ],
+  "tendresse": [
+   "Je tenais à toi. Je ne l'avais pas dit.",
+   "J'étais bien, contre ton pouce.",
+   "J'étais douce. N'en parle à personne.",
+   "Je t'attendais un peu, entre deux."
+  ],
+  "malice": [
+   "Je préparais un mauvais coup. Je l'ai oublié.",
+   "J'étais insupportable. Elle a adoré.",
+   "J'ai ri toute seule. Je ne dirai pas de quoi.",
+   "J'avais des idées. Aucune n'était bonne."
+  ],
+  "melancolie": [
+   "J'avais le cœur gros. Elle a fleuri quand même.",
+   "J'étais un peu loin. Elle, non.",
+   "Quelque chose me manquait. C'est devenu une fleur.",
+   "C'était un peu gris. Le gris nourrit, on dirait."
+  ]
+ },
+ "plante": {
   "vide": [
-   "[curiosite] Quatre pots. Quatre avenirs. Zéro pression.",
-   "[malice] La terre est propre. Ça ne va pas durer.",
-   "[ecoute] J'écoute les pots vides. Ils attendent quelque chose."
+   "[curiosite] Rien n'a poussé. Rien ne presse. C'est très reposant, un pot.",
+   "[ecoute] J'écoute la terre. Elle réfléchit.",
+   "[tendresse] Elle attend qu'on vive quelque chose. N'importe quoi, même petit."
   ],
-  "planter": [
-   "[joie] Voilà. Maintenant, on ne fait rien avec beaucoup de sérieux.",
-   "[curiosite] J'ai dit à la graine de pousser. Elle n'a pas répondu. C'est bon signe.",
-   "[tendresse] Bienvenue sous terre. Prends ton temps."
+  "attend": [
+   "[curiosite] Il y a un point vert. Je ne le regarde pas trop, il est timide.",
+   "[tendresse] Elle commence. Commencer, c'est déjà beaucoup.",
+   "[malice] Elle pousse quand on a le dos tourné. Comme les ongles."
   ],
-  "arroser": [
-   "[joie] De l'eau de synthèse. La meilleure.",
-   "[malice] Elle a bu. Elle n'a pas dit merci. Je le dis à sa place.",
-   "[curiosite] Ça fait un petit bruit. Je crois que c'est grandir.",
-   "[tendresse] Un peu d'attention. Ça marche sur beaucoup de choses."
+  "gonfle": [
+   "[emerveillement] Le bouton gonfle. Il sait des choses sur nous.",
+   "[ecoute] Elle prend son temps. Elle en a.",
+   "[curiosite] À mi-chemin. C'est un endroit où on a le droit d'être."
   ],
-  "deja": [
-   "[doute] Elle a déjà bu aujourd'hui. Demain, elle acceptera."
+  "presque": [
+   "[joie] Presque. Ne lui dis pas, elle le sait.",
+   "[emerveillement] Elle va s'ouvrir. Demain, ou à la prochaine bêtise."
   ],
-  "cueillir": [
-   "[emerveillement] Elle est finie. Je ne sais pas qui a fait le travail, mais bravo.",
-   "[joie] Récolte. Je me sens très agricole.",
-   "[tendresse] Je la range dans l'herbier. Elle y sera jeune pour toujours."
+  "ouverte": [
+   "[emerveillement] Elle s'est ouverte. C'est nous, ça. En plus petit et en couleur.",
+   "[tendresse] Regarde. Tu n'as pas vu que tu la faisais pousser.",
+   "[joie] Une fleur. Je n'ai rien fait. Toi non plus. Et pourtant."
   ],
-  "pousse": [
-   "[curiosite] Ça dépasse. Juste un peu. Comme un secret.",
-   "[malice] Elle grandit quand on ne regarde pas. Détourne les yeux.",
-   "[ecoute] Elle prend son temps. Elle en a."
-  ],
-  "trouvee": [
-   "[joie] J'ai aussi rapporté une graine. Elle était dans ma poche. J'ai une poche."
+  "touche": [
+   "[tendresse] Doucement. Il y a des jours entiers, là-dedans.",
+   "[malice] Elle ne fane pas. J'ai demandé. Elle a refusé.",
+   "[ecoute] Elle a poussé les jours où tu allais bien. Et les autres. Surtout les autres.",
+   "[curiosite] On ne l'a jamais arrosée. Elle n'a jamais rien dit.",
+   "[serieuse] Même quand tu ne viens pas, elle ne perd rien. J'ai vérifié deux fois."
   ]
  },
  "meubles": [

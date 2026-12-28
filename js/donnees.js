@@ -51,6 +51,7 @@ const FICHIERS = {
   aide: 'data/aide.json',
   journal: 'data/journal.json',
   loisirs: 'data/loisirs.json',
+  presence: 'data/presence.json',
 };
 const CHAPITRES = ['chapitre-1', 'chapitre-2', 'chapitre-3', 'chapitre-4', 'chapitre-5', 'secrets'];
 

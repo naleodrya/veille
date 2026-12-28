@@ -110,7 +110,7 @@ async function montrerCarte(forme) {
     h('span.surtitre', {}, 'Nouvelle forme'),
     h('span.nom-forme', {}, forme.nom),
     h('span.origine', {}, typo(forme.origine)),
-    h('span.plus', {}, h('span', { html: ICONES.eclat }), `+${V.REGLAGES.gains.evolution.eclats}`));
+    h('span.plus', {}, h('span', { html: ICONES.eclat }), `+${V.REGLAGES.gains.evolution}`));
   el.app.append(carte);
   son.niveau();
   await Promise.race([touche, attendre(4600)]);

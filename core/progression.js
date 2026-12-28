@@ -1,7 +1,6 @@
-// Objectifs du jour, succès et niveaux : ce qui récompense, sans jamais retirer.
+// Objectifs du jour et succès : ce qui récompense, sans jamais retirer.
 import { REGLAGES } from './reglages.js';
 import { copier } from './etat.js';
-import { niveau } from './niveaux.js';
 import { contexte, verifie } from './discussions.js';
 import { empreinte, melanger } from './hasard.js';
 
@@ -55,17 +54,13 @@ export function objectifsDuJour(e, tous) {
 
 /**
  * Regarde ce qui vient d'être accompli. Renvoie { etat, evenements } :
- *   { type: "objectif" | "journee" | "succes" | "niveau", … }
+ *   { type: "objectif" | "journee" | "succes", … }
  */
 export function verifierProgres(etat, maintenant, { objectifs = [], succes = [] }) {
   if (!etat.arriveeFinie) return { etat, evenements: [] };
   const e = copier(etat);
   const evenements = [];
   const r = REGLAGES.objectifs;
-  const recevoir = (eclats, xp) => {
-    e.eclats += eclats;
-    e.xp += xp;
-  };
 
   if (!e.hibernation.actif) {
     tirerObjectifs(e, contexte(e, maintenant), objectifs);
@@ -75,14 +70,14 @@ export function verifierProgres(etat, maintenant, { objectifs = [], succes = [] 
       o.fait = true;
       e.totaux.objectifs += 1;
       const eclats = def.eclats ?? r.eclats;
-      recevoir(eclats, def.xp ?? r.xp);
+      e.eclats += eclats;
       evenements.push({ type: 'objectif', objectif: def, eclats });
     }
     if (!e.jour.objectifsFinis && e.jour.objectifs.length && e.jour.objectifs.every((o) => o.fait)) {
       e.jour.objectifsFinis = true;
       e.totaux.joursPleins += 1;
-      recevoir(r.bonus.eclats, r.bonus.xp);
-      evenements.push({ type: 'journee', eclats: r.bonus.eclats });
+      e.eclats += r.bonus;
+      evenements.push({ type: 'journee', eclats: r.bonus });
     }
   }
 
@@ -93,18 +88,11 @@ export function verifierProgres(etat, maintenant, { objectifs = [], succes = [] 
     if (!neufs.length) break;
     for (const s of neufs) {
       e.succes[s.id] = maintenant;
-      recevoir(s.eclats ?? 0, s.xp ?? 5);
+      e.eclats += s.eclats ?? 0;
       evenements.push({ type: 'succes', succes: s, eclats: s.eclats ?? 0 });
     }
   }
 
-  const n = niveau(e).niveau;
-  if (n > e.niveauVu) {
-    const eclats = (n - e.niveauVu) * REGLAGES.niveaux.eclats;
-    evenements.push({ type: 'niveau', avant: e.niveauVu, niveau: n, eclats });
-    e.eclats += eclats;
-    e.niveauVu = n;
-  }
   return evenements.length || !memeListe(etat.jour.objectifs, e.jour.objectifs) ? { etat: e, evenements } : { etat, evenements };
 }
 

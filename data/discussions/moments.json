@@ -69,14 +69,14 @@
       { "choix": {
         "Je suis là.": [
           { "penchant": "tendresse" },
-          { "effet": { "lien": 1, "stabilite": 10 } },
+          { "effet": { "lien": 1, "calme": 10 } },
           { "silence": 1800 },
           "[emerveillement] Oui.",
           "[tendresse] C'est exactement ce qu'il fallait dire. Je ne sais pas comment tu le savais."
         ],
         "Tu veux qu'on se taise ?": [
           { "penchant": "calme" },
-          { "effet": { "lien": 1, "stabilite": 10 } },
+          { "effet": { "lien": 1, "calme": 10 } },
           { "geste": "pluie" },
           { "silence": 5000 },
           "[tendresse] Merci. C'était un très bon silence. Il pesait ce qu'il fallait."

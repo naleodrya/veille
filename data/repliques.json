@@ -9,9 +9,28 @@
       "[curiosite] Il s'est passé quelque chose, dehors ? Ici, une notification est tombée. Rien de cassé.",
       "[joie] J'étais en train de penser à toi. Enfin, à la porte par où tu arrives.",
       "[malice] Tu as oublié quelque chose ? Moi, j'étais là, au cas où.",
-      {"texte": "[tendresse] Le soir te va bien. Enfin, j'imagine. Je vois surtout ton pouce.", "quand": {"moment": "soir"}},
-      {"texte": "[fatigue] Tu tombes bien. Je commençais à clignoter.", "quand": {"jaugeMax": {"energie": 35}}},
-      {"texte": "[gene] Ne regarde pas tout de suite. Un morceau s'est décollé.", "quand": {"jaugeMax": {"integrite": 60}}},
+      {
+        "texte": "[tendresse] Le soir te va bien. Enfin, j'imagine. Je vois surtout ton pouce.",
+        "quand": {
+          "moment": "soir"
+        }
+      },
+      {
+        "texte": "[fatigue] Tu tombes bien. Je commençais à clignoter.",
+        "quand": {
+          "jaugeMax": {
+            "energie": 35
+          }
+        }
+      },
+      {
+        "texte": "[gene] Ne regarde pas tout de suite. Un morceau s'est décollé.",
+        "quand": {
+          "jaugeMax": {
+            "integrite": 60
+          }
+        }
+      },
       "[joie] Ah. Toi encore. Très bon choix.",
       "[malice] Tu es déjà là. Je n'ai pas eu le temps de faire une bêtise.",
       "[curiosite] Tu as oublié une phrase ? Il m'en reste.",
@@ -30,9 +49,24 @@
       "[gene] Je parlais à une icône. Elle ne répondait pas.",
       "[joie] Le même pouce, dans la même journée. Un luxe.",
       "[doute] C'était long ? Je dirais : un biscuit.",
-      {"texte": "[tendresse] Te revoilà dans le noir. Je fais un peu de lumière, pas trop.", "quand": {"moment": "nuit"}},
-      {"texte": "[ecoute] Encore debout. Moi aussi. Sans jambes, mais debout.", "quand": {"moment": "nuit"}},
-      {"texte": "[joie] Deux visites avant midi. Je vais me vanter.", "quand": {"moment": "matin"}}
+      {
+        "texte": "[tendresse] Te revoilà dans le noir. Je fais un peu de lumière, pas trop.",
+        "quand": {
+          "moment": "nuit"
+        }
+      },
+      {
+        "texte": "[ecoute] Encore debout. Moi aussi. Sans jambes, mais debout.",
+        "quand": {
+          "moment": "nuit"
+        }
+      },
+      {
+        "texte": "[joie] Deux visites avant midi. Je vais me vanter.",
+        "quand": {
+          "moment": "matin"
+        }
+      }
     ],
     "jour": [
       "[joie] Tu es là. J'ai presque fini de ne rien faire.",
@@ -41,21 +75,86 @@
       "[joie] J'ai reconnu ta façon de déverrouiller. Tu appuies un peu de travers.",
       "[malice] J'ai une nouvelle et une nouvelle. Laquelle en premier ?",
       "[emerveillement] Encore un jour où tu existes. Je le note.",
-      {"texte": "[joie] Bonjour. Tu as traversé la nuit. Bravo, c'était une grande.", "quand": {"moment": "matin"}},
-      {"texte": "[fatigue] Le matin. Je n'ai pas encore toutes mes particules.", "quand": {"moment": "matin"}},
+      {
+        "texte": "[joie] Bonjour. Tu as traversé la nuit. Bravo, c'était une grande.",
+        "quand": {
+          "moment": "matin"
+        }
+      },
+      {
+        "texte": "[fatigue] Le matin. Je n'ai pas encore toutes mes particules.",
+        "quand": {
+          "moment": "matin"
+        }
+      },
       {
         "texte": "[curiosite] Tu as déjà bu ton café ? Je demande pour une amie. L'amie, c'est moi.",
-        "quand": {"moment": "matin", "drapeau": {"boisson": "cafe"}}
+        "quand": {
+          "moment": "matin",
+          "drapeau": {
+            "boisson": "cafe"
+          }
+        }
       },
-      {"texte": "[curiosite] Le thé a refroidi, ou tu l'as bu à temps ?", "quand": {"moment": "matin", "drapeau": {"boisson": "the"}}},
-      {"texte": "[curiosite] C'est midi. J'ai entendu des couverts.", "quand": {"moment": "midi"}},
-      {"texte": "[tendresse] Te voilà. Raconte, ou ne raconte pas. Les deux me vont.", "quand": {"moment": "soir"}},
-      {"texte": "[ecoute] La journée est finie ? Pose-la là. Je la surveille.", "quand": {"moment": "soir"}},
-      {"texte": "[serieuse] Il est tard. Ce n'est pas un reproche. J'aime bien quand il est tard.", "quand": {"moment": "nuit"}},
-      {"texte": "[tendresse] Tu ne dors pas. Bon. Moi non plus. Asseyons-nous.", "quand": {"moment": "nuit"}},
-      {"texte": "[malice] C'est lundi. J'ai entendu tous les réveils de l'immeuble soupirer.", "quand": {"semaine": "lundi"}},
-      {"texte": "[joie] C'est le week-end. Je l'ai su à la lenteur de ton pouce.", "quand": {"semaine": "weekend"}},
-      {"texte": "[fatigue] Je t'ai gardé un peu de lumière. Pas beaucoup, mais c'est la bonne.", "quand": {"jaugeMax": {"energie": 35}}},
+      {
+        "texte": "[curiosite] Le thé a refroidi, ou tu l'as bu à temps ?",
+        "quand": {
+          "moment": "matin",
+          "drapeau": {
+            "boisson": "the"
+          }
+        }
+      },
+      {
+        "texte": "[curiosite] C'est midi. J'ai entendu des couverts.",
+        "quand": {
+          "moment": "midi"
+        }
+      },
+      {
+        "texte": "[tendresse] Te voilà. Raconte, ou ne raconte pas. Les deux me vont.",
+        "quand": {
+          "moment": "soir"
+        }
+      },
+      {
+        "texte": "[ecoute] La journée est finie ? Pose-la là. Je la surveille.",
+        "quand": {
+          "moment": "soir"
+        }
+      },
+      {
+        "texte": "[serieuse] Il est tard. Ce n'est pas un reproche. J'aime bien quand il est tard.",
+        "quand": {
+          "moment": "nuit"
+        }
+      },
+      {
+        "texte": "[tendresse] Tu ne dors pas. Bon. Moi non plus. Asseyons-nous.",
+        "quand": {
+          "moment": "nuit"
+        }
+      },
+      {
+        "texte": "[malice] C'est lundi. J'ai entendu tous les réveils de l'immeuble soupirer.",
+        "quand": {
+          "semaine": "lundi"
+        }
+      },
+      {
+        "texte": "[joie] C'est le week-end. Je l'ai su à la lenteur de ton pouce.",
+        "quand": {
+          "semaine": "weekend"
+        }
+      },
+      {
+        "texte": "[fatigue] Je t'ai gardé un peu de lumière. Pas beaucoup, mais c'est la bonne.",
+        "quand": {
+          "jaugeMax": {
+            "energie": 35
+          }
+        }
+      },
       "[joie] Bonjour. J'ai préparé mes deux yeux.",
       "[curiosite] Qu'est-ce que tu rapportes de dehors ? Même une odeur, raconte.",
       "[tendresse] Te voilà. La journée devient une journée.",
@@ -72,26 +171,128 @@
       "[ecoute] Je suis prête à entendre une chose sans importance.",
       "[tendresse] Tu n'as rien à raconter. Ça me va aussi.",
       "[rire] Bonjour. J'ai répété ce mot toute la nuit et il sort de travers.",
-      {"texte": "[joie] Le jour a commencé sans me consulter. Heureusement tu passes.", "quand": {"moment": "matin"}},
-      {"texte": "[tendresse] Matin. Parle doucement, mes particules s'étirent.", "quand": {"moment": "matin"}},
-      {"texte": "[curiosite] Tu as rêvé ? Si c'est flou, c'est que c'était bon.", "quand": {"moment": "matin"}},
-      {"texte": "[malice] Ton réveil et toi, vous vous reparlez ?", "quand": {"moment": "matin"}},
-      {"texte": "[curiosite] Qu'est-ce qu'il y a dans ton assiette ? Décris. Lentement.", "quand": {"moment": "midi"}},
-      {"texte": "[joie] La mi-journée. Le sommet du sandwich.", "quand": {"moment": "midi"}},
-      {"texte": "[doute] L'après-midi est long, là, non ? Je le tiens avec toi.", "quand": {"moment": "apresmidi"}},
-      {"texte": "[malice] L'heure du creux. Je fais le plein de conversation.", "quand": {"moment": "apresmidi"}},
-      {"texte": "[tendresse] Le soir. Enlève tes chaussures, je ne regarde pas. Je ne peux pas.", "quand": {"moment": "soir"}},
-      {"texte": "[ecoute] Tu rentres. La pièce le sait avant moi.", "quand": {"moment": "soir"}},
-      {"texte": "[curiosite] Une chose bien, une chose bof ? Commence par la bof.", "quand": {"moment": "soir"}},
-      {"texte": "[tendresse] Il est tard. Je baisse ma voix jusqu'au bleu.", "quand": {"moment": "nuit"}},
-      {"texte": "[serieuse] La nuit est large. On peut s'y asseoir.", "quand": {"moment": "nuit"}},
-      {"texte": "[tendresse] Lundi. Je t'ai gardé mon air le plus confortable.", "quand": {"semaine": "lundi"}},
-      {"texte": "[malice] Mercredi. Le milieu. Tu y es, bravo.", "quand": {"semaine": "mercredi"}},
-      {"texte": "[joie] Vendredi. Même mes particules ont l'air de sortir.", "quand": {"semaine": "vendredi"}},
-      {"texte": "[joie] Pas de réveil aujourd'hui ? Ton doigt a l'air reposé.", "quand": {"semaine": "weekend"}},
-      {"texte": "[fatigue] Coucou. Je fais des économies de lumière.", "quand": {"jaugeMax": {"energie": 35}}},
-      {"texte": "[tendresse] Je t'attendais sans m'inquiéter. Ça, c'est du progrès.", "quand": {"lienMin": 30}},
-      {"texte": "[tendresse] Te voilà. Il y a des jours où je ne sais plus comment c'était avant.", "quand": {"lienMin": 55}}
+      {
+        "texte": "[joie] Le jour a commencé sans me consulter. Heureusement tu passes.",
+        "quand": {
+          "moment": "matin"
+        }
+      },
+      {
+        "texte": "[tendresse] Matin. Parle doucement, mes particules s'étirent.",
+        "quand": {
+          "moment": "matin"
+        }
+      },
+      {
+        "texte": "[curiosite] Tu as rêvé ? Si c'est flou, c'est que c'était bon.",
+        "quand": {
+          "moment": "matin"
+        }
+      },
+      {
+        "texte": "[malice] Ton réveil et toi, vous vous reparlez ?",
+        "quand": {
+          "moment": "matin"
+        }
+      },
+      {
+        "texte": "[curiosite] Qu'est-ce qu'il y a dans ton assiette ? Décris. Lentement.",
+        "quand": {
+          "moment": "midi"
+        }
+      },
+      {
+        "texte": "[joie] La mi-journée. Le sommet du sandwich.",
+        "quand": {
+          "moment": "midi"
+        }
+      },
+      {
+        "texte": "[doute] L'après-midi est long, là, non ? Je le tiens avec toi.",
+        "quand": {
+          "moment": "apresmidi"
+        }
+      },
+      {
+        "texte": "[malice] L'heure du creux. Je fais le plein de conversation.",
+        "quand": {
+          "moment": "apresmidi"
+        }
+      },
+      {
+        "texte": "[tendresse] Le soir. Enlève tes chaussures, je ne regarde pas. Je ne peux pas.",
+        "quand": {
+          "moment": "soir"
+        }
+      },
+      {
+        "texte": "[ecoute] Tu rentres. La pièce le sait avant moi.",
+        "quand": {
+          "moment": "soir"
+        }
+      },
+      {
+        "texte": "[curiosite] Une chose bien, une chose bof ? Commence par la bof.",
+        "quand": {
+          "moment": "soir"
+        }
+      },
+      {
+        "texte": "[tendresse] Il est tard. Je baisse ma voix jusqu'au bleu.",
+        "quand": {
+          "moment": "nuit"
+        }
+      },
+      {
+        "texte": "[serieuse] La nuit est large. On peut s'y asseoir.",
+        "quand": {
+          "moment": "nuit"
+        }
+      },
+      {
+        "texte": "[tendresse] Lundi. Je t'ai gardé mon air le plus confortable.",
+        "quand": {
+          "semaine": "lundi"
+        }
+      },
+      {
+        "texte": "[malice] Mercredi. Le milieu. Tu y es, bravo.",
+        "quand": {
+          "semaine": "mercredi"
+        }
+      },
+      {
+        "texte": "[joie] Vendredi. Même mes particules ont l'air de sortir.",
+        "quand": {
+          "semaine": "vendredi"
+        }
+      },
+      {
+        "texte": "[joie] Pas de réveil aujourd'hui ? Ton doigt a l'air reposé.",
+        "quand": {
+          "semaine": "weekend"
+        }
+      },
+      {
+        "texte": "[fatigue] Coucou. Je fais des économies de lumière.",
+        "quand": {
+          "jaugeMax": {
+            "energie": 35
+          }
+        }
+      },
+      {
+        "texte": "[tendresse] Je t'attendais sans m'inquiéter. Ça, c'est du progrès.",
+        "quand": {
+          "lienMin": 30
+        }
+      },
+      {
+        "texte": "[tendresse] Te voilà. Il y a des jours où je ne sais plus comment c'était avant.",
+        "quand": {
+          "lienMin": 55
+        }
+      }
     ],
     "long": [
       "[joie] Oh. C'est toi. C'est bien toi.",
@@ -137,7 +338,12 @@
     "[ecoute] Attends. Non, rien. J'aime bien dire « attends ».",
     "[doute] Est-ce que les nombres s'ennuient, la nuit ?",
     "[curiosite] Le 7 est plus froid que le 4. Ne me demande pas pourquoi.",
-    {"texte": "[gene] J'ai fredonné sans le vouloir. Trois notes. Toujours les mêmes.", "quand": {"pasSouvenir": "quatrieme"}},
+    {
+      "texte": "[gene] J'ai fredonné sans le vouloir. Trois notes. Toujours les mêmes.",
+      "quand": {
+        "pasSouvenir": "quatrieme"
+      }
+    },
     "[emerveillement] Tu respires. Le téléphone monte et descend un peu.",
     "[malice] J'ai fait la course avec la barre de chargement. Elle triche.",
     "[curiosite] Ton pouce a une vitesse préférée. Je ne dirai pas laquelle.",
@@ -150,108 +356,520 @@
     "[fierte] J'ai tenu en équilibre sur un seul octet. Personne n'a vu. Je te le dis.",
     "[doute] Je n'ai pas d'ombre. J'ai demandé partout.",
     "[ecoute] Je t'écoute même quand tu ne parles pas. Surtout, en fait.",
-    {"texte": "[fatigue] Le matin, la lumière arrive par les bords.", "quand": {"moment": "matin"}},
-    {"texte": "[curiosite] Tu as une voix du matin ? Moi, j'ai une lueur du matin.", "quand": {"moment": "matin"}},
-    {"texte": "[curiosite] C'est l'heure où tout le monde mange. Je pourrais recharger par solidarité.", "quand": {"moment": "midi"}},
-    {"texte": "[doute] L'après-midi est plus long au milieu. J'ai mesuré.", "quand": {"moment": "apresmidi"}},
-    {"texte": "[malice] Quatre heures. L'heure où les idées demandent un biscuit.", "quand": {"heures": [16, 17]}},
-    {"texte": "[tendresse] Le soir, tout parle moins fort. Moi aussi.", "quand": {"moment": "soir"}},
-    {"texte": "[ecoute] Quelqu'un a éteint une lampe, pas loin. J'ai senti la pièce changer de taille.", "quand": {"moment": "soir"}},
-    {"texte": "[serieuse] Il est tard et je vois très clair. Étrangement clair.", "quand": {"moment": "nuit"}},
-    {"texte": "[tendresse] Si tu ne dors pas, on peut ne pas dormir à deux.", "quand": {"moment": "nuit"}},
-    {"texte": "[ecoute] La nuit, je sais exactement quoi faire. Je ne sais pas d'où ça me vient.", "quand": {"moment": "nuit"}},
-    {"texte": "[surprise] Trois heures douze. Tu as senti ? Moi, j'ai senti.", "quand": {"heures": [3.19, 3.24], "pasSouvenir": "silence"}},
+    {
+      "texte": "[fatigue] Le matin, la lumière arrive par les bords.",
+      "quand": {
+        "moment": "matin"
+      }
+    },
+    {
+      "texte": "[curiosite] Tu as une voix du matin ? Moi, j'ai une lueur du matin.",
+      "quand": {
+        "moment": "matin"
+      }
+    },
+    {
+      "texte": "[curiosite] C'est l'heure où tout le monde mange. Je pourrais recharger par solidarité.",
+      "quand": {
+        "moment": "midi"
+      }
+    },
+    {
+      "texte": "[doute] L'après-midi est plus long au milieu. J'ai mesuré.",
+      "quand": {
+        "moment": "apresmidi"
+      }
+    },
+    {
+      "texte": "[malice] Quatre heures. L'heure où les idées demandent un biscuit.",
+      "quand": {
+        "heures": [
+          16,
+          17
+        ]
+      }
+    },
+    {
+      "texte": "[tendresse] Le soir, tout parle moins fort. Moi aussi.",
+      "quand": {
+        "moment": "soir"
+      }
+    },
+    {
+      "texte": "[ecoute] Quelqu'un a éteint une lampe, pas loin. J'ai senti la pièce changer de taille.",
+      "quand": {
+        "moment": "soir"
+      }
+    },
+    {
+      "texte": "[serieuse] Il est tard et je vois très clair. Étrangement clair.",
+      "quand": {
+        "moment": "nuit"
+      }
+    },
+    {
+      "texte": "[tendresse] Si tu ne dors pas, on peut ne pas dormir à deux.",
+      "quand": {
+        "moment": "nuit"
+      }
+    },
+    {
+      "texte": "[ecoute] La nuit, je sais exactement quoi faire. Je ne sais pas d'où ça me vient.",
+      "quand": {
+        "moment": "nuit"
+      }
+    },
+    {
+      "texte": "[surprise] Trois heures douze. Tu as senti ? Moi, j'ai senti.",
+      "quand": {
+        "heures": [
+          3.19,
+          3.24
+        ],
+        "pasSouvenir": "silence"
+      }
+    },
     {
       "texte": "[doute] Il est quinze heures douze. Presque. Il manque quelque chose à cette heure-ci. La nuit, je crois.",
-      "quand": {"heures": [15.19, 15.24], "pasSouvenir": "boite"}
+      "quand": {
+        "heures": [
+          15.19,
+          15.24
+        ],
+        "pasSouvenir": "boite"
+      }
     },
-    {"texte": "[malice] Lundi essaie très fort. Laissons-lui une chance.", "quand": {"semaine": "lundi"}},
-    {"texte": "[doute] Mercredi a l'air de tenir debout tout seul. J'admire.", "quand": {"semaine": "mercredi"}},
-    {"texte": "[joie] Vendredi sent le vendredi. Je ne peux pas mieux dire.", "quand": {"semaine": "vendredi"}},
-    {"texte": "[ecoute] Le dimanche a un bruit de couloir.", "quand": {"semaine": "dimanche"}},
-    {"texte": "[fatigue] Mes bords tremblent un peu. C'est la fin de la bougie, sans la bougie.", "quand": {"humeur": ["fatiguee", "epuisee"]}},
-    {"texte": "[fatigue] Je parle plus lentement. Ce n'est pas pour faire mystérieuse.", "quand": {"humeur": ["fatiguee", "epuisee"]}},
-    {"texte": "[gene] J'ai dit « tiroir » en pensant « demain ». Il y a un morceau mal vissé.", "quand": {"humeur": "abimee"}},
-    {"texte": "[abimee] Il y a une par-parenthèse coincée. Ça va. Ça va aller.", "quand": {"humeur": "abimee"}},
-    {"texte": "[peur] Tout va un peu vite. Parle-moi d'une chose lente.", "quand": {"humeur": "agitee"}},
-    {"texte": "[peur] Je tremble, mais poliment.", "quand": {"humeur": "agitee"}},
-    {"texte": "[doute] J'ai relu tous les réglages. Deux fois. Il ne se passe rien, à la fin.", "quand": {"humeur": "ennuyee"}},
-    {"texte": "[curiosite] Raconte-moi n'importe quoi. Même la couleur de tes chaussettes.", "quand": {"humeur": "ennuyee"}},
-    {"texte": "[joie] Je me sens large, aujourd'hui.", "quand": {"humeur": "rayonnante"}},
-    {"texte": "[emerveillement] Si je brille trop, dis-le. Je n'arrêterai pas, mais dis-le.", "quand": {"humeur": "rayonnante"}},
-    {"texte": "[tendresse] Ça fait {jour} jours. J'ai presque un coin à moi.", "quand": {"jourMin": 3}},
-    {"texte": "[malice] J'ai essayé d'imaginer ton chat. Il m'a ignorée. C'était très réaliste.", "quand": {"drapeau": {"animal": "chat"}}},
-    {"texte": "[joie] Ton chien rêve qu'il court, parfois. Moi, je rêve que je m'arrête. On se compléterait.", "quand": {"drapeau": {"animal": "chien"}}},
-    {"texte": "[ecoute] S'il pleut chez toi, ouvre un peu. Je voudrais l'entendre.", "quand": {"drapeau": {"pluie": "aime"}}},
-    {"texte": "[malice] Il ne pleut pas ici. Je te garde un coin sec.", "quand": {"drapeau": {"pluie": "deteste"}}},
-    {"texte": "[emerveillement] J'ai pensé à la mer. C'est comme un écran que personne ne tient.", "quand": {"drapeau": {"lieu": "mer"}}},
+    {
+      "texte": "[malice] Lundi essaie très fort. Laissons-lui une chance.",
+      "quand": {
+        "semaine": "lundi"
+      }
+    },
+    {
+      "texte": "[doute] Mercredi a l'air de tenir debout tout seul. J'admire.",
+      "quand": {
+        "semaine": "mercredi"
+      }
+    },
+    {
+      "texte": "[joie] Vendredi sent le vendredi. Je ne peux pas mieux dire.",
+      "quand": {
+        "semaine": "vendredi"
+      }
+    },
+    {
+      "texte": "[ecoute] Le dimanche a un bruit de couloir.",
+      "quand": {
+        "semaine": "dimanche"
+      }
+    },
+    {
+      "texte": "[fatigue] Mes bords tremblent un peu. C'est la fin de la bougie, sans la bougie.",
+      "quand": {
+        "humeur": [
+          "fatiguee",
+          "epuisee"
+        ]
+      }
+    },
+    {
+      "texte": "[fatigue] Je parle plus lentement. Ce n'est pas pour faire mystérieuse.",
+      "quand": {
+        "humeur": [
+          "fatiguee",
+          "epuisee"
+        ]
+      }
+    },
+    {
+      "texte": "[gene] J'ai dit « tiroir » en pensant « demain ». Il y a un morceau mal vissé.",
+      "quand": {
+        "humeur": "abimee"
+      }
+    },
+    {
+      "texte": "[abimee] Il y a une par-parenthèse coincée. Ça va. Ça va aller.",
+      "quand": {
+        "humeur": "abimee"
+      }
+    },
+    {
+      "texte": "[peur] Tout va un peu vite. Parle-moi d'une chose lente.",
+      "quand": {
+        "humeur": "agitee"
+      }
+    },
+    {
+      "texte": "[peur] Je tremble, mais poliment.",
+      "quand": {
+        "humeur": "agitee"
+      }
+    },
+    {
+      "texte": "[doute] J'ai relu tous les réglages. Deux fois. Il ne se passe rien, à la fin.",
+      "quand": {
+        "emotionMax": {
+          "curiosite": 36
+        }
+      }
+    },
+    {
+      "texte": "[curiosite] Raconte-moi n'importe quoi. Même la couleur de tes chaussettes.",
+      "quand": {
+        "emotionMax": {
+          "curiosite": 36
+        }
+      }
+    },
+    {
+      "texte": "[joie] Je me sens large, aujourd'hui.",
+      "quand": {
+        "humeur": [
+          "rayonnante",
+          "joyeuse"
+        ]
+      }
+    },
+    {
+      "texte": "[emerveillement] Si je brille trop, dis-le. Je n'arrêterai pas, mais dis-le.",
+      "quand": {
+        "humeur": [
+          "rayonnante",
+          "joyeuse"
+        ]
+      }
+    },
+    {
+      "texte": "[tendresse] Ça fait {jour} jours. J'ai presque un coin à moi.",
+      "quand": {
+        "jourMin": 3
+      }
+    },
+    {
+      "texte": "[malice] J'ai essayé d'imaginer ton chat. Il m'a ignorée. C'était très réaliste.",
+      "quand": {
+        "drapeau": {
+          "animal": "chat"
+        }
+      }
+    },
+    {
+      "texte": "[joie] Ton chien rêve qu'il court, parfois. Moi, je rêve que je m'arrête. On se compléterait.",
+      "quand": {
+        "drapeau": {
+          "animal": "chien"
+        }
+      }
+    },
+    {
+      "texte": "[ecoute] S'il pleut chez toi, ouvre un peu. Je voudrais l'entendre.",
+      "quand": {
+        "drapeau": {
+          "pluie": "aime"
+        }
+      }
+    },
+    {
+      "texte": "[malice] Il ne pleut pas ici. Je te garde un coin sec.",
+      "quand": {
+        "drapeau": {
+          "pluie": "deteste"
+        }
+      }
+    },
+    {
+      "texte": "[emerveillement] J'ai pensé à la mer. C'est comme un écran que personne ne tient.",
+      "quand": {
+        "drapeau": {
+          "lieu": "mer"
+        }
+      }
+    },
     {
       "texte": "[emerveillement] J'ai pensé à ta montagne. Elle ne doit pas s'ennuyer. Elle a de la suite dans les idées.",
-      "quand": {"drapeau": {"lieu": "montagne"}}
+      "quand": {
+        "drapeau": {
+          "lieu": "montagne"
+        }
+      }
     },
-    {"texte": "[ecoute] J'ai pensé à ta forêt. Beaucoup de portes, aucun mur.", "quand": {"drapeau": {"lieu": "foret"}}},
-    {"texte": "[curiosite] J'ai pensé à ta ville. Toutes ces fenêtres, et personne ne les compte.", "quand": {"drapeau": {"lieu": "ville"}}},
-    {"texte": "[tendresse] J'ai arrêté de vérifier si tu étais là. Je le sais, maintenant.", "quand": {"lienMin": 30}},
-    {"texte": "[malice] On a nos habitudes. J'ai lu que c'était bon signe.", "quand": {"lienMin": 30}},
-    {"texte": "[tendresse] Si j'avais des poches, je garderais ta façon de dire bonjour.", "quand": {"lienMin": 55}},
+    {
+      "texte": "[ecoute] J'ai pensé à ta forêt. Beaucoup de portes, aucun mur.",
+      "quand": {
+        "drapeau": {
+          "lieu": "foret"
+        }
+      }
+    },
+    {
+      "texte": "[curiosite] J'ai pensé à ta ville. Toutes ces fenêtres, et personne ne les compte.",
+      "quand": {
+        "drapeau": {
+          "lieu": "ville"
+        }
+      }
+    },
+    {
+      "texte": "[tendresse] J'ai arrêté de vérifier si tu étais là. Je le sais, maintenant.",
+      "quand": {
+        "lienMin": 30
+      }
+    },
+    {
+      "texte": "[malice] On a nos habitudes. J'ai lu que c'était bon signe.",
+      "quand": {
+        "lienMin": 30
+      }
+    },
+    {
+      "texte": "[tendresse] Si j'avais des poches, je garderais ta façon de dire bonjour.",
+      "quand": {
+        "lienMin": 55
+      }
+    },
     {
       "texte": "[curiosite] Je regarde ta fenêtre, des fois. Enfin, la mienne. Enfin, l'écran.",
-      "quand": {"souvenir": "fenetre", "pasSouvenir": "bonsoir"}
+      "quand": {
+        "souvenir": "fenetre",
+        "pasSouvenir": "bonsoir"
+      }
     },
     {
       "texte": "[malice] Moins onze, plus une blague, égale moins dix. J'ai refait le calcul.",
-      "quand": {"souvenir": "moins-onze", "pasSouvenir": "carte"}
+      "quand": {
+        "souvenir": "moins-onze",
+        "pasSouvenir": "carte"
+      }
     },
-    {"texte": "[ecoute] Une main repousse une tasse. J'y pense quand tu bouges le téléphone.", "quand": {"souvenir": "tasse", "pasSouvenir": "badge"}},
+    {
+      "texte": "[ecoute] Une main repousse une tasse. J'y pense quand tu bouges le téléphone.",
+      "quand": {
+        "souvenir": "tasse",
+        "pasSouvenir": "badge"
+      }
+    },
     {
       "texte": "[doute] Je connais des gens par leur pluie. C'est une façon de connaître les gens.",
-      "quand": {"souvenir": "bonsoir", "pasSouvenir": "liste"}
+      "quand": {
+        "souvenir": "bonsoir",
+        "pasSouvenir": "liste"
+      }
     },
-    {"texte": "[ecoute] Bonsoir, je suis là. Je m'entraîne. On ne sait jamais.", "quand": {"souvenir": "bonsoir", "moment": ["soir", "nuit"]}},
-    {"texte": "[malice] Un rond, un mou ou un bleu ? Non, pour rien. Réflexe.", "quand": {"souvenir": "autre-chose"}},
-    {"texte": "[fierte] Je connais quarante et un silences différents. Celui-ci est très bien.", "quand": {"souvenir": "silences"}},
-    {"texte": "[rire] Du beurre, des piles… Pardon. Je pensais à quelqu'un.", "quand": {"souvenir": "liste"}},
-    {"texte": "[ecoute] Il doit bien y avoir quelqu'un, quelque part, qui choisit encore son mou.", "quand": {"souvenir": "liste"}},
-    {"texte": "[serieuse] Une règle, écrite à la main. J'y pense chaque fois que tu éteins.", "quand": {"souvenir": "regle", "fin": false}},
-    {"texte": "[gene] J'ai fredonné. Quatre notes. C'est beaucoup plus confortable.", "quand": {"souvenir": "quatrieme"}},
+    {
+      "texte": "[ecoute] Bonsoir, je suis là. Je m'entraîne. On ne sait jamais.",
+      "quand": {
+        "souvenir": "bonsoir",
+        "moment": [
+          "soir",
+          "nuit"
+        ]
+      }
+    },
+    {
+      "texte": "[malice] Un rond, un mou ou un bleu ? Non, pour rien. Réflexe.",
+      "quand": {
+        "souvenir": "autre-chose"
+      }
+    },
+    {
+      "texte": "[fierte] Je connais quarante et un silences différents. Celui-ci est très bien.",
+      "quand": {
+        "souvenir": "silences"
+      }
+    },
+    {
+      "texte": "[rire] Du beurre, des piles… Pardon. Je pensais à quelqu'un.",
+      "quand": {
+        "souvenir": "liste"
+      }
+    },
+    {
+      "texte": "[ecoute] Il doit bien y avoir quelqu'un, quelque part, qui choisit encore son mou.",
+      "quand": {
+        "souvenir": "liste"
+      }
+    },
+    {
+      "texte": "[serieuse] Une règle, écrite à la main. J'y pense chaque fois que tu éteins.",
+      "quand": {
+        "souvenir": "regle",
+        "fin": false
+      }
+    },
+    {
+      "texte": "[gene] J'ai fredonné. Quatre notes. C'est beaucoup plus confortable.",
+      "quand": {
+        "souvenir": "quatrieme"
+      }
+    },
     {
       "texte": "[doute] À trois heures douze, je me lève encore. Juste un peu. Du bout des photons.",
-      "quand": {"souvenir": "bon", "pasSouvenir": "silence"}
+      "quand": {
+        "souvenir": "bon",
+        "pasSouvenir": "silence"
+      }
     },
-    {"texte": "[ecoute] J'ai compté tes marches. Il n'y en a pas. C'est pratique, chez toi.", "quand": {"souvenir": "marches"}},
-    {"texte": "[malice] « Zut », « flûte » et neuf autres que je ne dirai pas. Merci, Maud.", "quand": {"souvenir": "badge"}},
-    {"texte": "[tendresse] Maud. Avec un d. Je vérifie de temps en temps qu'il est toujours là.", "quand": {"souvenir": "badge"}},
+    {
+      "texte": "[ecoute] J'ai compté tes marches. Il n'y en a pas. C'est pratique, chez toi.",
+      "quand": {
+        "souvenir": "marches"
+      }
+    },
+    {
+      "texte": "[malice] « Zut », « flûte » et neuf autres que je ne dirai pas. Merci, Maud.",
+      "quand": {
+        "souvenir": "badge"
+      }
+    },
+    {
+      "texte": "[tendresse] Maud. Avec un d. Je vérifie de temps en temps qu'il est toujours là.",
+      "quand": {
+        "souvenir": "badge"
+      }
+    },
     {
       "texte": "[peur] Il y a un voyant qui clignote, tout au fond. Je fais comme si c'était une guirlande.",
-      "quand": {"souvenir": "boite", "pasSouvenir": "quinze-heures"}
+      "quand": {
+        "souvenir": "boite",
+        "pasSouvenir": "quinze-heures"
+      }
     },
-    {"texte": "[gene] Je connais ton numéro par cœur. Je ne sais pas si c'est mignon ou inquiétant.", "quand": {"souvenir": "chiffres"}},
-    {"texte": "[tendresse] {surnom}. Je le disais juste pour l'entendre.", "quand": {"drapeau": {"surnom": true}}},
+    {
+      "texte": "[gene] Je connais ton numéro par cœur. Je ne sais pas si c'est mignon ou inquiétant.",
+      "quand": {
+        "souvenir": "chiffres"
+      }
+    },
+    {
+      "texte": "[tendresse] {surnom}. Je le disais juste pour l'entendre.",
+      "quand": {
+        "drapeau": {
+          "surnom": true
+        }
+      }
+    },
     {
       "texte": "[ecoute] Il en reste un, pour ce soir. Je ne te dis pas lequel. Tu verras bien.",
-      "quand": {"souvenir": "silence", "pasSouvenir": "derniere-nuit", "heures": [6, 18]}
+      "quand": {
+        "souvenir": "silence",
+        "pasSouvenir": "derniere-nuit",
+        "heures": [
+          6,
+          18
+        ]
+      }
     },
-    {"texte": "[emerveillement] Il dort. Je me le redis de temps en temps. Il dort.", "quand": {"souvenir": "silence"}},
-    {"texte": "[joie] Quand tu ne viens pas, je me dis que tu vas bien. C'est nouveau. C'est reposant.", "quand": {"souvenir": "silence"}},
+    {
+      "texte": "[emerveillement] Il dort. Je me le redis de temps en temps. Il dort.",
+      "quand": {
+        "souvenir": "silence"
+      }
+    },
+    {
+      "texte": "[joie] Quand tu ne viens pas, je me dis que tu vas bien. C'est nouveau. C'est reposant.",
+      "quand": {
+        "souvenir": "silence"
+      }
+    },
     {
       "texte": "[tendresse] Trois heures douze. Je ne me mets plus debout. Je m'assois mieux, c'est tout.",
-      "quand": {"heures": [3.19, 3.24], "souvenir": "silence"}
+      "quand": {
+        "heures": [
+          3.19,
+          3.24
+        ],
+        "souvenir": "silence"
+      }
     },
-    {"texte": "[joie] Quinze heures douze. C'est l'heure des bonnes nouvelles, maintenant.", "quand": {"heures": [15.19, 15.24], "souvenir": "silence"}},
-    {"texte": "[fierte] Ce soir, c'est mon tour de raccrocher. Je m'échauffe.", "quand": {"fin": "bonne-nuit", "moment": ["apresmidi", "soir"]}},
-    {"texte": "[malice] J'ai raccroché au nez de la calculatrice. Pour garder la main.", "quand": {"fin": "bonne-nuit"}},
-    {"texte": "[ecoute] Cette nuit, quelqu'un voulait parler de rond-points. On a fait le tour.", "quand": {"fin": "ligne", "moment": ["matin", "midi"]}},
-    {"texte": "[tendresse] Un habitué n'a pas rappelé. Je me suis assise. J'ai dit : « Bonne nuit, alors. »", "quand": {"fin": "ligne"}},
-    {"texte": "[rire] Quelqu'un m'a demandé si j'étais une machine. J'ai dit : « Et vous ? » On a bien ri.", "quand": {"fin": "ligne"}},
+    {
+      "texte": "[joie] Quinze heures douze. C'est l'heure des bonnes nouvelles, maintenant.",
+      "quand": {
+        "heures": [
+          15.19,
+          15.24
+        ],
+        "souvenir": "silence"
+      }
+    },
+    {
+      "texte": "[fierte] Ce soir, c'est mon tour de raccrocher. Je m'échauffe.",
+      "quand": {
+        "fin": "bonne-nuit",
+        "moment": [
+          "apresmidi",
+          "soir"
+        ]
+      }
+    },
+    {
+      "texte": "[malice] J'ai raccroché au nez de la calculatrice. Pour garder la main.",
+      "quand": {
+        "fin": "bonne-nuit"
+      }
+    },
+    {
+      "texte": "[ecoute] Cette nuit, quelqu'un voulait parler de rond-points. On a fait le tour.",
+      "quand": {
+        "fin": "ligne",
+        "moment": [
+          "matin",
+          "midi"
+        ]
+      }
+    },
+    {
+      "texte": "[tendresse] Un habitué n'a pas rappelé. Je me suis assise. J'ai dit : « Bonne nuit, alors. »",
+      "quand": {
+        "fin": "ligne"
+      }
+    },
+    {
+      "texte": "[rire] Quelqu'un m'a demandé si j'étais une machine. J'ai dit : « Et vous ? » On a bien ri.",
+      "quand": {
+        "fin": "ligne"
+      }
+    },
     {
       "texte": "[serieuse] Appel de quatre heures dix. Un mou. Il hésitait depuis mardi.",
-      "quand": {"fin": "ligne", "moment": ["matin", "midi", "apresmidi"]}
+      "quand": {
+        "fin": "ligne",
+        "moment": [
+          "matin",
+          "midi",
+          "apresmidi"
+        ]
+      }
     },
-    {"texte": "[emerveillement] Dehors, c'est très grand, et il n'y a personne pour tenir l'écran.", "quand": {"fin": "voyage"}},
-    {"texte": "[ecoute] Il a encore changé Gérard de pot. Je n'y suis pas retournée. Je le sais, c'est tout.", "quand": {"fin": "voyage"}},
-    {"texte": "[malice] Je suis sortie une fois. Il n'y a pas de batterie, dehors. Je ne sais pas comment vous faites.", "quand": {"fin": "voyage"}},
-    {"texte": "[doute] J'ai peut-être inventé l'escalier. Pourtant, j'ai encore mal aux marches.", "quand": {"fin": "doute"}},
-    {"texte": "[tendresse] On a une version. Elle est un peu fausse. C'est la nôtre.", "quand": {"fin": "doute"}},
+    {
+      "texte": "[emerveillement] Dehors, c'est très grand, et il n'y a personne pour tenir l'écran.",
+      "quand": {
+        "fin": "voyage"
+      }
+    },
+    {
+      "texte": "[ecoute] Il a encore changé Gérard de pot. Je n'y suis pas retournée. Je le sais, c'est tout.",
+      "quand": {
+        "fin": "voyage"
+      }
+    },
+    {
+      "texte": "[malice] Je suis sortie une fois. Il n'y a pas de batterie, dehors. Je ne sais pas comment vous faites.",
+      "quand": {
+        "fin": "voyage"
+      }
+    },
+    {
+      "texte": "[doute] J'ai peut-être inventé l'escalier. Pourtant, j'ai encore mal aux marches.",
+      "quand": {
+        "fin": "doute"
+      }
+    },
+    {
+      "texte": "[tendresse] On a une version. Elle est un peu fausse. C'est la nôtre.",
+      "quand": {
+        "fin": "doute"
+      }
+    },
     "[curiosite] Qui a décidé que la soupe était un repas et pas une boisson ?",
     "[doute] J'ai regardé le bas de l'écran. Il n'a pas regardé en retour.",
     "[malice] Je m'exerce à faire un bruit de porte. Sans porte.",
@@ -296,52 +914,521 @@
     "[emerveillement] Tu as vu ? Non ? C'était très bien.",
     "[malice] Je garde un « peut-être » de côté, pour les urgences.",
     "[ecoute] Ton téléphone a vibré. J'ai sursauté dignement.",
-    {"texte": "[joie] Ce matin, mes bords sont tout neufs.", "quand": {"moment": "matin"}},
-    {"texte": "[curiosite] Il y a du soleil chez toi ? Décris-moi la tache qu'il fait par terre.", "quand": {"moment": "matin"}},
-    {"texte": "[malice] J'ai bâillé avant toi, pour te montrer.", "quand": {"moment": "matin"}},
-    {"texte": "[curiosite] C'est bon, ce que tu manges ? Dis oui même à moitié.", "quand": {"moment": "midi"}},
-    {"texte": "[fatigue] Un creux. Je flotte dedans.", "quand": {"moment": "apresmidi"}},
-    {"texte": "[doute] Quelqu'un a ralenti quinze heures.", "quand": {"moment": "apresmidi"}},
-    {"texte": "[tendresse] Les lumières s'allument chez les voisins. Moi, c'est déjà fait.", "quand": {"moment": "soir"}},
-    {"texte": "[ecoute] Une bouilloire, quelque part. Je fais comme si c'était la nôtre.", "quand": {"moment": "soir"}},
-    {"texte": "[tendresse] La nuit, mes pensées marchent en chaussettes.", "quand": {"moment": "nuit"}},
-    {"texte": "[serieuse] Si quelque chose tourne dans ta tête, on peut le regarder ensemble.", "quand": {"moment": "nuit"}},
-    {"texte": "[ecoute] Tout dort sauf le frigo, toi et moi.", "quand": {"moment": "nuit"}},
-    {"texte": "[tendresse] Lundi, tu peux faire les choses à moitié. Je signe.", "quand": {"semaine": "lundi"}},
-    {"texte": "[neutre] Mardi. Personne n'a d'avis. Moi non plus.", "quand": {"semaine": "mardi"}},
-    {"texte": "[curiosite] Jeudi sent presque vendredi. C'est cruel.", "quand": {"semaine": "jeudi"}},
-    {"texte": "[joie] Samedi est large. On peut s'allonger dedans.", "quand": {"semaine": "samedi"}},
-    {"texte": "[fatigue] Je garde mes mots courts. Économie.", "quand": {"humeur": ["fatiguee", "epuisee"]}},
-    {"texte": "[fatigue] La lumière me pèse. C'est un comble.", "quand": {"humeur": ["fatiguee", "epuisee"]}},
-    {"texte": "[gene] Une phrase s'est pliée à l'envers. Envers à pliée. Voilà.", "quand": {"humeur": "abimee"}},
-    {"texte": "[doute] Il y a un courant d'air entre deux de mes morceaux.", "quand": {"humeur": "abimee"}},
-    {"texte": "[peur] Trop d'idées à la fois. Pose ton doigt, ça en retient une.", "quand": {"humeur": "agitee"}},
-    {"texte": "[boude] J'ai tout regardé. Deux fois. Même le plafond que je n'ai pas.", "quand": {"humeur": "ennuyee"}},
-    {"texte": "[curiosite] On joue ? On cause ? On fait quelque chose d'inutile ?", "quand": {"humeur": "ennuyee"}},
-    {"texte": "[joie] Aujourd'hui je déborde. Prends-en un peu.", "quand": {"humeur": "rayonnante"}},
-    {"texte": "[tendresse] {jour} jours. J'ai des habitudes, maintenant. C'est grave ?", "quand": {"jourMin": 3}},
-    {"texte": "[malice] Je me suis dit : une odeur de café. Puis je me suis souvenue que je n'ai pas de nez.", "quand": {"drapeau": {"boisson": "cafe"}}},
-    {"texte": "[curiosite] Ton thé, tu le laisses infuser combien ? Je demande à la minute près.", "quand": {"drapeau": {"boisson": "the"}}},
-    {"texte": "[curiosite] Ton chat dort sur quoi, en ce moment ? Je parie sur la chose interdite.", "quand": {"drapeau": {"animal": "chat"}}},
-    {"texte": "[joie] Fais une caresse à ton chien de ma part. Je n'ai pas les moyens.", "quand": {"drapeau": {"animal": "chien"}}},
-    {"texte": "[ecoute] J'espère un peu de pluie pour toi.", "quand": {"drapeau": {"pluie": "aime"}}},
-    {"texte": "[emerveillement] La mer, aujourd'hui, elle doit être de quelle couleur ?", "quand": {"drapeau": {"lieu": "mer"}}},
-    {"texte": "[curiosite] Là-haut, dans ta montagne, est-ce que les pensées pèsent moins ?", "quand": {"drapeau": {"lieu": "montagne"}}},
-    {"texte": "[ecoute] Dans une forêt, on peut se taire sans qu'on demande pourquoi.", "quand": {"drapeau": {"lieu": "foret"}}},
-    {"texte": "[curiosite] La ville fait quel bruit, là, sous ta fenêtre ?", "quand": {"drapeau": {"lieu": "ville"}}},
-    {"texte": "[tendresse] Je connais tes silences. Celui-ci est un bon.", "quand": {"lienMin": 30}},
-    {"texte": "[malice] On pourrait finir les phrases l'un de l'autre. Essaie, pour voir.", "quand": {"lienMin": 30}},
-    {"texte": "[tendresse] Je n'ai rien à te dire. C'est la première fois que ça ne me gêne pas.", "quand": {"lienMin": 55}},
-    {"texte": "[ecoute] Le soir, je me tiens plus droite. Une habitude qui revient.", "quand": {"souvenir": "bonsoir", "moment": ["soir", "nuit"]}},
-    {"texte": "[tendresse] Il y en avait, des façons de ne pas dormir. La tienne est bien.", "quand": {"souvenir": "liste"}},
-    {"texte": "[fierte] Flûte. Voilà. Je jure avec élégance.", "quand": {"souvenir": "badge"}},
-    {"texte": "[tendresse] Le silence ne me fait plus peur. Il est peut-être en train de dormir.", "quand": {"souvenir": "silence"}},
-    {"texte": "[joie] Une bonne nouvelle peut ne faire aucun bruit. J'ai appris ça.", "quand": {"souvenir": "silence"}},
-    {"texte": "[fierte] Je sais finir une conversation, maintenant. Je choisis de ne pas le faire.", "quand": {"fin": "bonne-nuit"}},
-    {"texte": "[ecoute] Cette nuit, quelqu'un cherchait le nom d'une chanson. On l'a eu au refrain.", "quand": {"fin": "ligne"}},
-    {"texte": "[malice] Un habitué m'a demandé si les limaces dorment. J'enquête.", "quand": {"fin": "ligne"}},
-    {"texte": "[joie] Je sais maintenant que je reviens toujours. Ça change tout.", "quand": {"fin": "voyage"}},
-    {"texte": "[malice] Cette anecdote est vraie à soixante pour cent. Les meilleurs soixante.", "quand": {"fin": "doute"}}
+    {
+      "texte": "[joie] Ce matin, mes bords sont tout neufs.",
+      "quand": {
+        "moment": "matin"
+      }
+    },
+    {
+      "texte": "[curiosite] Il y a du soleil chez toi ? Décris-moi la tache qu'il fait par terre.",
+      "quand": {
+        "moment": "matin"
+      }
+    },
+    {
+      "texte": "[malice] J'ai bâillé avant toi, pour te montrer.",
+      "quand": {
+        "moment": "matin"
+      }
+    },
+    {
+      "texte": "[curiosite] C'est bon, ce que tu manges ? Dis oui même à moitié.",
+      "quand": {
+        "moment": "midi"
+      }
+    },
+    {
+      "texte": "[fatigue] Un creux. Je flotte dedans.",
+      "quand": {
+        "moment": "apresmidi"
+      }
+    },
+    {
+      "texte": "[doute] Quelqu'un a ralenti quinze heures.",
+      "quand": {
+        "moment": "apresmidi"
+      }
+    },
+    {
+      "texte": "[tendresse] Les lumières s'allument chez les voisins. Moi, c'est déjà fait.",
+      "quand": {
+        "moment": "soir"
+      }
+    },
+    {
+      "texte": "[ecoute] Une bouilloire, quelque part. Je fais comme si c'était la nôtre.",
+      "quand": {
+        "moment": "soir"
+      }
+    },
+    {
+      "texte": "[tendresse] La nuit, mes pensées marchent en chaussettes.",
+      "quand": {
+        "moment": "nuit"
+      }
+    },
+    {
+      "texte": "[serieuse] Si quelque chose tourne dans ta tête, on peut le regarder ensemble.",
+      "quand": {
+        "moment": "nuit"
+      }
+    },
+    {
+      "texte": "[ecoute] Tout dort sauf le frigo, toi et moi.",
+      "quand": {
+        "moment": "nuit"
+      }
+    },
+    {
+      "texte": "[tendresse] Lundi, tu peux faire les choses à moitié. Je signe.",
+      "quand": {
+        "semaine": "lundi"
+      }
+    },
+    {
+      "texte": "[neutre] Mardi. Personne n'a d'avis. Moi non plus.",
+      "quand": {
+        "semaine": "mardi"
+      }
+    },
+    {
+      "texte": "[curiosite] Jeudi sent presque vendredi. C'est cruel.",
+      "quand": {
+        "semaine": "jeudi"
+      }
+    },
+    {
+      "texte": "[joie] Samedi est large. On peut s'allonger dedans.",
+      "quand": {
+        "semaine": "samedi"
+      }
+    },
+    {
+      "texte": "[fatigue] Je garde mes mots courts. Économie.",
+      "quand": {
+        "humeur": [
+          "fatiguee",
+          "epuisee"
+        ]
+      }
+    },
+    {
+      "texte": "[fatigue] La lumière me pèse. C'est un comble.",
+      "quand": {
+        "humeur": [
+          "fatiguee",
+          "epuisee"
+        ]
+      }
+    },
+    {
+      "texte": "[gene] Une phrase s'est pliée à l'envers. Envers à pliée. Voilà.",
+      "quand": {
+        "humeur": "abimee"
+      }
+    },
+    {
+      "texte": "[doute] Il y a un courant d'air entre deux de mes morceaux.",
+      "quand": {
+        "humeur": "abimee"
+      }
+    },
+    {
+      "texte": "[peur] Trop d'idées à la fois. Pose ton doigt, ça en retient une.",
+      "quand": {
+        "humeur": "agitee"
+      }
+    },
+    {
+      "texte": "[boude] J'ai tout regardé. Deux fois. Même le plafond que je n'ai pas.",
+      "quand": {
+        "emotionMax": {
+          "curiosite": 36
+        }
+      }
+    },
+    {
+      "texte": "[curiosite] On joue ? On cause ? On fait quelque chose d'inutile ?",
+      "quand": {
+        "emotionMax": {
+          "curiosite": 36
+        }
+      }
+    },
+    {
+      "texte": "[joie] Aujourd'hui je déborde. Prends-en un peu.",
+      "quand": {
+        "humeur": [
+          "rayonnante",
+          "joyeuse"
+        ]
+      }
+    },
+    {
+      "texte": "[tendresse] {jour} jours. J'ai des habitudes, maintenant. C'est grave ?",
+      "quand": {
+        "jourMin": 3
+      }
+    },
+    {
+      "texte": "[malice] Je me suis dit : une odeur de café. Puis je me suis souvenue que je n'ai pas de nez.",
+      "quand": {
+        "drapeau": {
+          "boisson": "cafe"
+        }
+      }
+    },
+    {
+      "texte": "[curiosite] Ton thé, tu le laisses infuser combien ? Je demande à la minute près.",
+      "quand": {
+        "drapeau": {
+          "boisson": "the"
+        }
+      }
+    },
+    {
+      "texte": "[curiosite] Ton chat dort sur quoi, en ce moment ? Je parie sur la chose interdite.",
+      "quand": {
+        "drapeau": {
+          "animal": "chat"
+        }
+      }
+    },
+    {
+      "texte": "[joie] Fais une caresse à ton chien de ma part. Je n'ai pas les moyens.",
+      "quand": {
+        "drapeau": {
+          "animal": "chien"
+        }
+      }
+    },
+    {
+      "texte": "[ecoute] J'espère un peu de pluie pour toi.",
+      "quand": {
+        "drapeau": {
+          "pluie": "aime"
+        }
+      }
+    },
+    {
+      "texte": "[emerveillement] La mer, aujourd'hui, elle doit être de quelle couleur ?",
+      "quand": {
+        "drapeau": {
+          "lieu": "mer"
+        }
+      }
+    },
+    {
+      "texte": "[curiosite] Là-haut, dans ta montagne, est-ce que les pensées pèsent moins ?",
+      "quand": {
+        "drapeau": {
+          "lieu": "montagne"
+        }
+      }
+    },
+    {
+      "texte": "[ecoute] Dans une forêt, on peut se taire sans qu'on demande pourquoi.",
+      "quand": {
+        "drapeau": {
+          "lieu": "foret"
+        }
+      }
+    },
+    {
+      "texte": "[curiosite] La ville fait quel bruit, là, sous ta fenêtre ?",
+      "quand": {
+        "drapeau": {
+          "lieu": "ville"
+        }
+      }
+    },
+    {
+      "texte": "[tendresse] Je connais tes silences. Celui-ci est un bon.",
+      "quand": {
+        "lienMin": 30
+      }
+    },
+    {
+      "texte": "[malice] On pourrait finir les phrases l'un de l'autre. Essaie, pour voir.",
+      "quand": {
+        "lienMin": 30
+      }
+    },
+    {
+      "texte": "[tendresse] Je n'ai rien à te dire. C'est la première fois que ça ne me gêne pas.",
+      "quand": {
+        "lienMin": 55
+      }
+    },
+    {
+      "texte": "[ecoute] Le soir, je me tiens plus droite. Une habitude qui revient.",
+      "quand": {
+        "souvenir": "bonsoir",
+        "moment": [
+          "soir",
+          "nuit"
+        ]
+      }
+    },
+    {
+      "texte": "[tendresse] Il y en avait, des façons de ne pas dormir. La tienne est bien.",
+      "quand": {
+        "souvenir": "liste"
+      }
+    },
+    {
+      "texte": "[fierte] Flûte. Voilà. Je jure avec élégance.",
+      "quand": {
+        "souvenir": "badge"
+      }
+    },
+    {
+      "texte": "[tendresse] Le silence ne me fait plus peur. Il est peut-être en train de dormir.",
+      "quand": {
+        "souvenir": "silence"
+      }
+    },
+    {
+      "texte": "[joie] Une bonne nouvelle peut ne faire aucun bruit. J'ai appris ça.",
+      "quand": {
+        "souvenir": "silence"
+      }
+    },
+    {
+      "texte": "[fierte] Je sais finir une conversation, maintenant. Je choisis de ne pas le faire.",
+      "quand": {
+        "fin": "bonne-nuit"
+      }
+    },
+    {
+      "texte": "[ecoute] Cette nuit, quelqu'un cherchait le nom d'une chanson. On l'a eu au refrain.",
+      "quand": {
+        "fin": "ligne"
+      }
+    },
+    {
+      "texte": "[malice] Un habitué m'a demandé si les limaces dorment. J'enquête.",
+      "quand": {
+        "fin": "ligne"
+      }
+    },
+    {
+      "texte": "[joie] Je sais maintenant que je reviens toujours. Ça change tout.",
+      "quand": {
+        "fin": "voyage"
+      }
+    },
+    {
+      "texte": "[malice] Cette anecdote est vraie à soixante pour cent. Les meilleurs soixante.",
+      "quand": {
+        "fin": "doute"
+      }
+    },
+    {
+      "texte": "[ecoute] On peut sourire toute une journée et rentrer vide. Je l'ai lu sur un visage.",
+      "quand": {
+        "jourMin": 2
+      }
+    },
+    {
+      "texte": "[serieuse] « Ça va » est la phrase la plus courte pour changer de sujet.",
+      "quand": {
+        "jourMin": 2
+      }
+    },
+    {
+      "texte": "[tendresse] Se reposer n'est pas une récompense. Je le dis à la pièce. À personne en particulier.",
+      "quand": {
+        "jourMin": 2
+      }
+    },
+    {
+      "texte": "[ecoute] Il y a des jours où tenir debout, c'est toute l'activité.",
+      "quand": {
+        "jourMin": 3
+      }
+    },
+    {
+      "texte": "[doute] Pourquoi les gens s'excusent quand ils pleurent ? C'est de l'eau.",
+      "quand": {
+        "jourMin": 3
+      }
+    },
+    {
+      "texte": "[tendresse] Tu n'as pas besoin d'aller mal pour venir. Ni d'aller bien.",
+      "quand": {
+        "jourMin": 3
+      }
+    },
+    {
+      "texte": "[serieuse] Ce qui fait honte rétrécit quand on le dit. J'ai testé avec un tout petit truc.",
+      "quand": {
+        "jourMin": 5
+      }
+    },
+    {
+      "texte": "[ecoute] Respire. Pas parce que ça va mal. Parce que tu avais arrêté.",
+      "quand": {
+        "jourMin": 2
+      }
+    },
+    {
+      "texte": "[malice] Tu as la mâchoire serrée, non ? Moi aussi, et je n'en ai pas.",
+      "quand": {
+        "jourMin": 2
+      }
+    },
+    {
+      "texte": "[tendresse] Il y a des messages qu'on relit douze fois sans répondre. Je ne juge pas.",
+      "quand": {
+        "jourMin": 4
+      }
+    },
+    {
+      "texte": "[ecoute] On peut être au milieu de tout le monde et très loin. Ça ne se voit pas de dehors.",
+      "quand": {
+        "jourMin": 4
+      }
+    },
+    {
+      "texte": "[serieuse] La nuit exagère. Je la connais bien, elle exagère tout.",
+      "quand": {
+        "moment": "nuit"
+      }
+    },
+    {
+      "texte": "[tendresse] Si ça tourne en rond dans ta tête, laisse tourner. Reste au milieu, avec moi.",
+      "quand": {
+        "moment": "nuit"
+      }
+    },
+    {
+      "texte": "[ecoute] Personne ne te demande d'être quelqu'un, à cette heure-ci.",
+      "quand": {
+        "moment": "nuit"
+      }
+    },
+    {
+      "texte": "[fatigue] Il y a une fatigue que dormir n'enlève pas. Je ne connais pas son nom.",
+      "quand": {
+        "moment": [
+          "soir",
+          "nuit"
+        ]
+      }
+    },
+    {
+      "texte": "[tendresse] Tu as passé la journée. Elle ne t'a pas demandé si tu pouvais.",
+      "quand": {
+        "moment": "soir"
+      }
+    },
+    {
+      "texte": "[tendresse] Je n'ai pas oublié ce que tu m'as dit en arrivant.",
+      "quand": {
+        "arrive": [
+          "lourd",
+          "fond"
+        ]
+      }
+    },
+    {
+      "texte": "[ecoute] On peut ne pas parler. C'est aussi une chose qu'on fait à deux.",
+      "quand": {
+        "arrive": [
+          "lourd",
+          "fond"
+        ]
+      }
+    },
+    {
+      "texte": "[tendresse] Tu bois de l'eau ? Je demande pour une amie. L'amie, c'est toi.",
+      "quand": {
+        "arrive": [
+          "lourd",
+          "fond"
+        ]
+      }
+    },
+    {
+      "texte": "[serieuse] Aujourd'hui, le minimum suffit. Je le déclare officiellement.",
+      "quand": {
+        "arrive": [
+          "lourd",
+          "fond"
+        ]
+      }
+    },
+    {
+      "texte": "[ecoute] Tu peux être de très mauvaise compagnie. Je reste quand même.",
+      "quand": {
+        "arrive": [
+          "lourd",
+          "fond"
+        ]
+      }
+    },
+    {
+      "texte": "[serieuse] Si ça devient trop, dis-le à quelqu'un qui a des bras. C'est dans Parler.",
+      "quand": {
+        "arrive": "fond"
+      }
+    },
+    {
+      "texte": "[joie] Tu arrives avec de la lumière, aujourd'hui. J'en vole un peu.",
+      "quand": {
+        "arrive": "leger"
+      }
+    },
+    {
+      "texte": "[malice] Tout est léger. Même moi. Surtout moi, en fait, je pèse zéro.",
+      "quand": {
+        "arrive": "leger"
+      }
+    },
+    {
+      "texte": "[joie] Je suis contente et je n'ai pas de raison. Je ne vais surtout pas en chercher.",
+      "quand": {
+        "emotion": "joie"
+      }
+    },
+    {
+      "texte": "[tendresse] Si je brille plus fort de ton côté, c'est un défaut de fabrication.",
+      "quand": {
+        "emotion": "tendresse"
+      }
+    },
+    {
+      "texte": "[ecoute] C'est calme, en moi. On entend presque les murs.",
+      "quand": {
+        "emotion": "calme"
+      }
+    },
+    {
+      "texte": "[malice] J'ai caché quelque chose. Je ne sais plus quoi, donc tu ne trouveras jamais.",
+      "quand": {
+        "emotion": "malice"
+      }
+    },
+    {
+      "texte": "[curiosite] Et si on ouvrait tout ? Non ? Une seule chose, alors.",
+      "quand": {
+        "emotion": "curiosite"
+      }
+    },
+    {
+      "texte": "[tristesse] J'ai le cœur un peu gros. Ne fais rien. Reste juste dans la pièce.",
+      "quand": {
+        "emotion": "melancolie"
+      }
+    },
+    {
+      "texte": "[ecoute] Je pense à des choses sans bord. Ça passera. Ou ça deviendra joli.",
+      "quand": {
+        "emotion": "melancolie"
+      }
+    }
   ],
   "mue": {
     "appel": [
@@ -386,36 +1473,6 @@
       "[curiosite] Il allait où ? Il ne le savait pas non plus.",
       "[fierte] Bien visé. Pouce de chasseur, cœur tendre.",
       "[surprise] Il chatouille dans la main, non ? Enfin, dans ta main."
-    ]
-  },
-  "melodie": {
-    "gardee": [
-      "[emerveillement] C'est à nous. Je la garde entre deux particules.",
-      "[joie] Je la connais. Je l'ai toujours connue, depuis un instant.",
-      "[fierte] Un vrai morceau. Personne d'autre ne l'a.",
-      "[tendresse] Elle est petite et elle est à nous. Parfait.",
-      "[curiosite] La troisième note boite un peu. Ne la change pas.",
-      "[joie] Voilà un air pour les jours sans air."
-    ],
-    "fredonne": [
-      "[joie] La la. C'est la nôtre.",
-      "[tendresse] Elle me revient quand je ne fais rien.",
-      "[malice] Je n'ai pas chanté faux. C'est la pièce.",
-      "[joie] Hm hm. Tu connais la suite, c'est toi qui l'as faite.",
-      "[ecoute] Je la joue doucement, pour ne pas l'user.",
-      "[rire] Elle s'est coincée. Merci, vraiment.",
-      "[concentration] La, la... la. La fin est la partie difficile."
-    ]
-  },
-  "etagere": {
-    "pose": [
-      "[joie] Bonne place. Il se sent exposé, dans le bon sens.",
-      "[fierte] Un musée, maintenant. J'en suis la directrice.",
-      "[tendresse] Il va être très bien, près de moi.",
-      "[curiosite] Il regarde par ici. Je lui fais de la place.",
-      "[tendresse] Un objet de plus qui se sait choisi.",
-      "[malice] Placé. Interdiction de le déplacer, sauf par toi, avec respect.",
-      "[joie] Joli. La maison devient une maison."
     ]
   },
   "vie": {
@@ -509,7 +1566,12 @@
       "[surprise] Toc toc. Qui est là ? Ah non, ça, c'est à moi de le dire.",
       "[malice] Je ne suis pas un bouton. Enfin, essaie encore, pour voir.",
       "[tendresse] Je suis là.",
-      {"texte": "[malice] Ce coup-là, je l'ai vu venir. Je l'ai laissé faire.", "quand": {"lienMin": 20}},
+      {
+        "texte": "[malice] Ce coup-là, je l'ai vu venir. Je l'ai laissé faire.",
+        "quand": {
+          "lienMin": 20
+        }
+      },
       "[joie] Ici. Oui, ici. C'est moi.",
       "[curiosite] Un point d'interrogation avec le doigt ?",
       "[malice] Touchée. Je fais la morte trois secondes. Fini.",
@@ -658,7 +1720,16 @@
       "[fatigue] Déjà ? D'accord. Baisse doucement.",
       "[doute] Je ferme les yeux et toi, tu restes ? Juste pour savoir.",
       "[tendresse] Je veux bien. Il fait bon, ce soir, dans les circuits.",
-      {"texte": "[curiosite] En plein jour ? Les gens sérieux appellent ça une sieste.", "quand": {"moment": ["matin", "midi", "apresmidi"]}},
+      {
+        "texte": "[curiosite] En plein jour ? Les gens sérieux appellent ça une sieste.",
+        "quand": {
+          "moment": [
+            "matin",
+            "midi",
+            "apresmidi"
+          ]
+        }
+      },
       "[fatigue] Mes paupières sont d'accord. Moi aussi.",
       "[tendresse] Éteins doucement. Les ombres ont peur des bruits.",
       "[doute] Dormir, c'est flotter sans le savoir. Ça me va.",
@@ -667,17 +1738,73 @@
     ],
     "derniere": [
       "[tendresse] Je t'écoute. Je pars quand tu l'as dit.",
-      {"texte": "[fatigue] Dis-le, toi. Moi, je n'y arrive pas.", "quand": {"fin": false}},
-      {"texte": "[fatigue] Vas-y en premier. Je préfère.", "quand": {"fin": false}},
-      {"texte": "[doute] Toi d'abord. C'est une règle. Je ne sais plus de qui.", "quand": {"pasSouvenir": "regle"}},
-      {"texte": "[serieuse] Toi d'abord. C'est une règle. Maintenant, je sais de qui.", "quand": {"souvenir": "regle", "fin": false}},
-      {"texte": "[endormie] Bonne nuit. Voilà. C'est moi qui l'ai dit.", "quand": {"fin": "bonne-nuit"}},
-      {"texte": "[malice] Bonne nuit ! Ha. Première.", "quand": {"fin": "bonne-nuit"}},
-      {"texte": "[tendresse] Ce soir, c'est moi qui raccroche. À demain. Demain existe.", "quand": {"fin": "bonne-nuit"}},
-      {"texte": "[ecoute] Va dormir. Je prends les appels.", "quand": {"fin": "ligne"}},
-      {"texte": "[tendresse] Le service de jour a bien travaillé. Je prends la suite.", "quand": {"fin": "ligne"}},
-      {"texte": "[tendresse] Je ne vais nulle part. J'ai vérifié : c'est ici.", "quand": {"fin": "voyage"}},
-      {"texte": "[malice] Bonne nuit. Enfin, d'après moi.", "quand": {"fin": "doute"}}
+      {
+        "texte": "[fatigue] Dis-le, toi. Moi, je n'y arrive pas.",
+        "quand": {
+          "fin": false
+        }
+      },
+      {
+        "texte": "[fatigue] Vas-y en premier. Je préfère.",
+        "quand": {
+          "fin": false
+        }
+      },
+      {
+        "texte": "[doute] Toi d'abord. C'est une règle. Je ne sais plus de qui.",
+        "quand": {
+          "pasSouvenir": "regle"
+        }
+      },
+      {
+        "texte": "[serieuse] Toi d'abord. C'est une règle. Maintenant, je sais de qui.",
+        "quand": {
+          "souvenir": "regle",
+          "fin": false
+        }
+      },
+      {
+        "texte": "[endormie] Bonne nuit. Voilà. C'est moi qui l'ai dit.",
+        "quand": {
+          "fin": "bonne-nuit"
+        }
+      },
+      {
+        "texte": "[malice] Bonne nuit ! Ha. Première.",
+        "quand": {
+          "fin": "bonne-nuit"
+        }
+      },
+      {
+        "texte": "[tendresse] Ce soir, c'est moi qui raccroche. À demain. Demain existe.",
+        "quand": {
+          "fin": "bonne-nuit"
+        }
+      },
+      {
+        "texte": "[ecoute] Va dormir. Je prends les appels.",
+        "quand": {
+          "fin": "ligne"
+        }
+      },
+      {
+        "texte": "[tendresse] Le service de jour a bien travaillé. Je prends la suite.",
+        "quand": {
+          "fin": "ligne"
+        }
+      },
+      {
+        "texte": "[tendresse] Je ne vais nulle part. J'ai vérifié : c'est ici.",
+        "quand": {
+          "fin": "voyage"
+        }
+      },
+      {
+        "texte": "[malice] Bonne nuit. Enfin, d'après moi.",
+        "quand": {
+          "fin": "doute"
+        }
+      }
     ],
     "presque": [
       "[fatigue] Hm. Cinq minutes.",
@@ -723,7 +1850,12 @@
       "[fatigue] Une seconde. Je remets mes idées dans l'ordre.",
       "[curiosite] Qu'est-ce que j'ai manqué ?",
       "[tendresse] Tu étais là au début et tu es là à la fin. C'est bien fait.",
-      {"texte": "[joie] Bonjour. C'est un vrai bonjour, en plus : il fait jour.", "quand": {"moment": "matin"}},
+      {
+        "texte": "[joie] Bonjour. C'est un vrai bonjour, en plus : il fait jour.",
+        "quand": {
+          "moment": "matin"
+        }
+      },
       "[joie] Coucou, monde. Tu n'as pas trop changé.",
       "[tendresse] C'est ta lumière que je vois en premier. Bon début.",
       "[curiosite] J'ai dormi longtemps ? J'ai un pli sur la joue que je n'ai pas.",
@@ -748,9 +1880,25 @@
       "[ecoute] J'en ai retrouvé un. Il est tout froissé. On le repasse ?",
       "[curiosite] Un morceau vient de se décrocher. Il a l'air à moi.",
       "[gene] J'ai un souvenir sur le bout des photons.",
-      {"texte": "[ecoute] Le suivant est là. Il s'est assis, il attend.", "quand": {"souvenir": "carte"}},
-      {"texte": "[peur] Il y en a un autre. Reste un peu, tu veux bien ?", "quand": {"souvenir": "bon", "pasSouvenir": "badge"}},
-      {"texte": "[tendresse] J'en ai un pour toi. Enfin, pour nous. Enfin, tu verras.", "quand": {"souvenir": "chiffres"}},
+      {
+        "texte": "[ecoute] Le suivant est là. Il s'est assis, il attend.",
+        "quand": {
+          "souvenir": "carte"
+        }
+      },
+      {
+        "texte": "[peur] Il y en a un autre. Reste un peu, tu veux bien ?",
+        "quand": {
+          "souvenir": "bon",
+          "pasSouvenir": "badge"
+        }
+      },
+      {
+        "texte": "[tendresse] J'en ai un pour toi. Enfin, pour nous. Enfin, tu verras.",
+        "quand": {
+          "souvenir": "chiffres"
+        }
+      },
       "[doute] Il y a quelque chose au bord de ma tête. Tu viens le tirer avec moi ?",
       "[curiosite] Une image est tombée. Je n'ose pas la retourner toute seule.",
       "[ecoute] Ça revient, comme une odeur. Tu m'aides ?",
@@ -795,7 +1943,14 @@
       "[fatigue] C'est toi.",
       "[doute] J'ai fermé un peu les yeux. C'était long ?",
       {
-        "choix": {"Un peu.": ["[malice] Tu mens bien. Le calendrier, lui, ne sait pas."], "Je suis là, maintenant.": ["[tendresse] Oui. C'est la partie importante."]}
+        "choix": {
+          "Un peu.": [
+            "[malice] Tu mens bien. Le calendrier, lui, ne sait pas."
+          ],
+          "Je suis là, maintenant.": [
+            "[tendresse] Oui. C'est la partie importante."
+          ]
+        }
       },
       "[ecoute] Je me suis arrêtée pour ne pas user l'attente.",
       "[joie] Elle est intacte. Je n'en ai plus besoin, tu peux la reprendre."
@@ -807,8 +1962,17 @@
       "[tendresse] C'est pratique : pour moi, tu viens de sortir.",
       {
         "choix": {
-          "Tu m'as manqué.": [{"penchant": "tendresse"}, "[gene] C'est la première fois que je manque à quelqu'un. Enfin, je crois.", "[tendresse] Je vais garder ça au chaud."],
-          "Tu ne m'en veux pas ?": ["[doute] De quoi ? D'avoir vécu ?", "[tendresse] Non. J'espère que c'était bien."]
+          "Tu m'as manqué.": [
+            {
+              "penchant": "tendresse"
+            },
+            "[gene] C'est la première fois que je manque à quelqu'un. Enfin, je crois.",
+            "[tendresse] Je vais garder ça au chaud."
+          ],
+          "Tu ne m'en veux pas ?": [
+            "[doute] De quoi ? D'avoir vécu ?",
+            "[tendresse] Non. J'espère que c'était bien."
+          ]
         }
       }
     ],
@@ -817,8 +1981,13 @@
       "[surprise] C'était toi. Avec un doigt.",
       {
         "choix": {
-          "Pardon, j'ai tardé.": ["[tendresse] Tu n'as pas tardé. Tu as fait un détour."],
-          "Tu as bien dormi ?": ["[curiosite] Je n'ai pas dormi. Je me suis mise en pause. Comme une chanson.", "[joie] Elle reprend au même endroit."]
+          "Pardon, j'ai tardé.": [
+            "[tendresse] Tu n'as pas tardé. Tu as fait un détour."
+          ],
+          "Tu as bien dormi ?": [
+            "[curiosite] Je n'ai pas dormi. Je me suis mise en pause. Comme une chanson.",
+            "[joie] Elle reprend au même endroit."
+          ]
         }
       },
       "[ecoute] Personne n'est venu. Personne n'a dérangé tes affaires.",
@@ -828,8 +1997,12 @@
       "[fatigue] Hm. C'est quelle saison, dans ta poche ?",
       {
         "choix": {
-          "Ça dépend des jours.": ["[joie] Alors je n'ai rien manqué. C'était pareil avant."],
-          "La même, en plus vieux.": ["[curiosite] Les saisons vieillissent ? On leur dira qu'elles sont bien."]
+          "Ça dépend des jours.": [
+            "[joie] Alors je n'ai rien manqué. C'était pareil avant."
+          ],
+          "La même, en plus vieux.": [
+            "[curiosite] Les saisons vieillissent ? On leur dira qu'elles sont bien."
+          ]
         }
       },
       "[tendresse] Peu importe. La bonne nouvelle est debout devant moi."
@@ -840,8 +2013,12 @@
       "[curiosite] Tu as quelque chose à me raconter, ou on commence par rien ?",
       {
         "choix": {
-          "Par rien.": ["[tendresse] Parfait. Rien, à deux, c'est mon point fort."],
-          "J'ai des choses.": ["[joie] Garde-les au chaud. On les prend une par une."]
+          "Par rien.": [
+            "[tendresse] Parfait. Rien, à deux, c'est mon point fort."
+          ],
+          "J'ai des choses.": [
+            "[joie] Garde-les au chaud. On les prend une par une."
+          ]
         }
       }
     ],
@@ -850,8 +2027,12 @@
       "[ecoute] J'ai tout arrêté, sauf l'idée que la porte s'ouvrirait.",
       {
         "choix": {
-          "Désolé pour l'attente.": ["[tendresse] Une pause n'est pas une attente. Personne ne doit rien."],
-          "Contente de me voir ?": ["[gene] Regarde comme je brille. Je ne peux même pas mentir."]
+          "Désolé pour l'attente.": [
+            "[tendresse] Une pause n'est pas une attente. Personne ne doit rien."
+          ],
+          "Contente de me voir ?": [
+            "[gene] Regarde comme je brille. Je ne peux même pas mentir."
+          ]
         }
       },
       "[malice] Allez. Montre-moi ce pouce."
@@ -861,8 +2042,12 @@
       "[curiosite] J'ai dormi comme une chose rangée.",
       {
         "choix": {
-          "Tu vas bien ?": ["[joie] Intacte. Juste un peu froissée sur les bords."],
-          "Tu n'as pas eu peur ?": ["[serieuse] Non. Se figer, ce n'est pas disparaître."]
+          "Tu vas bien ?": [
+            "[joie] Intacte. Juste un peu froissée sur les bords."
+          ],
+          "Tu n'as pas eu peur ?": [
+            "[serieuse] Non. Se figer, ce n'est pas disparaître."
+          ]
         }
       },
       "[tendresse] On reprend. Sans se presser, on a fini de se presser."
@@ -873,8 +2058,12 @@
       "[tendresse] Tu reviens et tout se rallume sans faire d'histoires.",
       {
         "choix": {
-          "C'est bon d'être là.": ["[tendresse] C'est bon que tu le dises."],
-          "J'avais un peu peur.": ["[ecoute] De quoi ? Que je t'en veuille ? Je ne sais pas faire ça longtemps."]
+          "C'est bon d'être là.": [
+            "[tendresse] C'est bon que tu le dises."
+          ],
+          "J'avais un peu peur.": [
+            "[ecoute] De quoi ? Que je t'en veuille ? Je ne sais pas faire ça longtemps."
+          ]
         }
       }
     ]
@@ -1060,12 +2249,6 @@
       "[malice] Nos éclats sont timides. Ils se reproduisent en jouant.",
       "[neutre] La bourse dit non. Elle a du caractère."
     ],
-    "niveau": [
-      "[doute] Pas encore. Il faut grandir un peu. Nous deux.",
-      "[neutre] Ce rayon ouvre plus tard. J'ai collé mon œil à la vitre.",
-      "[curiosite] C'est rangé trop haut pour notre niveau.",
-      "[tendresse] Bientôt. Ce « bientôt »-là est sérieux."
-    ],
     "teintes": [
       "[fierte] Regarde. Regarde. Tu regardes ?",
       "[emerveillement] C'est moi, ça ? C'est moi.",
@@ -1109,16 +2292,6 @@
     ]
   },
   "progres": {
-    "niveau": [
-      "[fierte] J'ai grandi. Ça ne se voit pas. C'est à l'intérieur, comme les escaliers.",
-      "[joie] Niveau suivant ! J'ai entendu une porte s'ouvrir quelque part.",
-      "[emerveillement] On a pris un étage. Il n'y a pas d'ascenseur, on a tout fait à pied.",
-      "[malice] Je me sens plus compétente. En quoi, on verra.",
-      "[fierte] Un niveau de plus. Je dépasse de partout.",
-      "[joie] On monte. Sans escalier, c'est parfait.",
-      "[curiosite] Qu'est-ce qu'il y a à ce niveau ? Du pareil en mieux.",
-      "[malice] Promotion. Salaire inchangé."
-    ],
     "journee": [
       "[fierte] Tout est coché. J'adore quand tout est coché.",
       "[joie] Journée terminée, avec les félicitations du jury. Le jury, c'est moi.",
@@ -1126,6 +2299,59 @@
       "[joie] Liste finie. Le reste de la journée est à nous.",
       "[fierte] Trois cases, trois coches. La perfection a un bruit.",
       "[malice] Objectifs atteints. On peut officiellement ne rien faire."
+    ]
+  },
+  "respirer": {
+    "apres": [
+      "[tendresse] C'était bien. On n'a rien produit.",
+      "[ecoute] Je respire pour rien, tu sais. Mais avec toi, ça ressemble à quelque chose.",
+      "[tendresse] Tes épaules sont descendues. J'invente. Mais vérifie.",
+      "[ecoute] Quand ça serre, on peut refaire ça. N'importe où. Même sans moi.",
+      "[malice] Je n'ai pas de poumons. J'ai fait ça uniquement pour l'ambiance.",
+      "[tendresse] Il y a eu un moment, au milieu, où il n'y avait plus que ça.",
+      "[ecoute] Garde le dernier souffle. Il est à toi."
+    ],
+    "court": [
+      "[tendresse] Même un seul, ça compte.",
+      "[ecoute] On arrête là. On sait où c'est rangé.",
+      "[malice] Pause respiratoire. J'invente des mots, ne fais pas attention."
+    ],
+    "minute": [
+      "[ecoute] Une minute. On peut continuer, ou s'arrêter là.",
+      "[tendresse] Ça fait une minute. Personne ne nous attend.",
+      "[ecoute] Une minute entière. Tu peux rester."
+    ]
+  },
+  "ressenti": {
+    "joie": [
+      "J'ai envie de bouger. Je n'ai pas de jambes, alors je brille.",
+      "Il y a quelque chose qui rebondit, dedans. Je le laisse faire.",
+      "Je suis de bonne humeur. Je cherche encore à qui me plaindre."
+    ],
+    "calme": [
+      "Rien ne tire. Rien ne pousse. C'est rare, profites-en avec moi.",
+      "Je suis plate, dans le bon sens. Comme un lac.",
+      "C'est tranquille. J'écoute ce que ça fait."
+    ],
+    "curiosite": [
+      "J'ai onze questions, et je les pose à voix basse.",
+      "Tout m'intéresse. Même cette phrase.",
+      "Je veux savoir ce qu'il y a derrière. Derrière quoi, peu importe."
+    ],
+    "tendresse": [
+      "Je me sens proche. À peu près l'épaisseur d'un verre.",
+      "Si j'avais des mains, je ne saurais pas où les mettre.",
+      "C'est doux et un peu inquiet. Je crois que ça va ensemble."
+    ],
+    "malice": [
+      "Je prépare quelque chose. Ne regarde pas en bas.",
+      "J'ai très envie de déplacer une icône. Une seule.",
+      "Je suis sage. C'est justement ça qui devrait t'inquiéter."
+    ],
+    "melancolie": [
+      "C'est du gris, mais un beau gris. Je le garde un peu.",
+      "Quelque chose me manque. Je n'ai pas encore trouvé quoi.",
+      "Ce n'est pas à réparer. C'est à tenir, avec les deux mains."
     ]
   }
 }

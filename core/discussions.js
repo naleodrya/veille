@@ -2,11 +2,12 @@
 // Le format des fichiers est expliqué dans data/LISEZMOI.md.
 import { REGLAGES, PENCHANTS } from './reglages.js';
 import { numeroJour, heureLocale, momentDe, dateLocale } from './temps.js';
-import { copier, gagnerLien, gagner, changerJauge } from './etat.js';
+import { copier, gagnerLien, gagner } from './etat.js';
 import { humeur, jourDepuisArrivee } from './simulation.js';
 import { appliquerEffet } from './soins.js';
 import { empreinte, melanger, choisir } from './hasard.js';
-import { niveau } from './niveaux.js';
+import { dominante } from './emotions.js';
+import { vivre } from './moments.js';
 
 const enListe = (v) => (v == null ? [] : Array.isArray(v) ? v : [v]);
 
@@ -15,12 +16,15 @@ const enListe = (v) => (v == null ? [] : Array.isArray(v) ? v : [v]);
 /* ------------------------------------------------------------------ */
 
 /** Tout ce qu'une condition peut regarder. */
-export function contexte(etat, maintenant, { absence = 0 } = {}) {
+export function contexte(etat, maintenant, { absence = 0, arrive = null, lourds = 0 } = {}) {
   return {
     etat,
     maintenant,
     absence,
+    lourds, // combien de jours lourds, ces temps-ci
+    arrive, // comment le joueur a dit qu'il arrivait aujourd'hui
     humeur: humeur(etat),
+    emotion: dominante(etat).cle,
     moment: momentDe(maintenant, etat.decalage),
     heure: heureLocale(maintenant, etat.decalage),
     date: dateLocale(maintenant, etat.decalage),
@@ -73,11 +77,9 @@ export const NOMBRES = {
   fins: (e) => Object.keys(e.histoire.fins).length,
   causeries: (e) => e.causerie.total,
   trouvailles: (e) => Object.keys(e.trouvailles.objets).length,
-  defis: (e) => e.defi.total,
   photos: (e) => e.photos,
   visiteurs: (e) => e.visiteurs.total,
-  exposes: (e) => e.etagere.length,
-  melodie: (e) => e.melodie.length,
+  fleurs: (e) => e.plante.fleurs.length,
 };
 
 /** Combien de mots, dans ses souvenirs, ne sont pas les bons. */
@@ -96,13 +98,18 @@ export const CONDITIONS = {
   humeur: (v, c) => enListe(v).includes(c.humeur),
   jaugeMin: (v, c) => Object.entries(v).every(([j, n]) => c.etat.jauges[j] >= n),
   jaugeMax: (v, c) => Object.entries(v).every(([j, n]) => c.etat.jauges[j] <= n),
+  // Ce qu'elle ressent : l'émotion qui domine, ou la force de l'une d'elles.
+  emotion: (v, c) => enListe(v).includes(c.emotion),
+  emotionMin: (v, c) => Object.entries(v).every(([m, n]) => c.etat.emotions[m] >= n),
+  emotionMax: (v, c) => Object.entries(v).every(([m, n]) => c.etat.emotions[m] <= n),
+  arrive: (v, c) => enListe(v).includes(c.arrive),
+  lourdsMin: (v, c) => c.lourds >= v,
   soinMin: (v, c) => Object.entries(v).every(([s, n]) => (c.etat.soins[s] || 0) >= n),
   absenceMin: (v, c) => c.absence >= v,
   vu: (v, c) => enListe(v).every((id) => c.etat.discussions[id]),
   pasVu: (v, c) => enListe(v).every((id) => !c.etat.discussions[id]),
   // Jours à attendre après la dernière des discussions citées dans « vu ».
   attente: (v, c, quand) => enListe(quand.vu).every((id) => depuisJours(c, id) >= v),
-  niveauMin: (v, c) => niveau(c.etat).niveau >= v,
   visitesMin: (v, c) => c.etat.jours.visites >= v,
   fragmentsMin: (v, c) => c.etat.fragments.length >= v,
   penchantMin: (v, c) => Object.entries(v).every(([p, n]) => (c.etat.penchants[p] || 0) >= n),
@@ -310,15 +317,14 @@ export function terminerDiscussion(etat, maintenant, discussion, bilan) {
   e.jour.soins.discussion = (e.jour.soins.discussion || 0) + 1;
 
   // Une vraie discussion nourrit sa curiosité ; une petite, un peu moins.
-  changerJauge(e, 'curiosite', discussion.repetable ? 6 : 13);
-  changerJauge(e, 'stabilite', 2);
+  vivre(e, discussion.repetable ? 'petite' : 'discussion');
   gagnerLien(e, REGLAGES.lien.discussion * (discussion.repetable ? 0.4 : 1));
   if (!discussion.repetable) gagner(e, 'discussion');
   appliquerBilan(e, bilan, maintenant);
   return e;
 }
 
-/** Les conséquences de ce qui s'est dit : jauges, caractère, carnet, ce qu'elle retient. Modifie e. */
+/** Les conséquences de ce qui s'est dit : jauges, émotions, caractère, carnet, ce qu'elle retient. Modifie e. */
 export function appliquerBilan(e, bilan, maintenant) {
   for (const effet of bilan.effets) appliquerEffet(e, effet);
   for (const [p, n] of Object.entries(bilan.penchants)) if (PENCHANTS.includes(p)) e.penchants[p] += n;

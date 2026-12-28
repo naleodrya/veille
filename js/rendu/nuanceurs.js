@@ -442,8 +442,8 @@ void main(){
 export const ANNEAU_F = `${ENTETE}
 in vec2 vQ; out vec4 o;
 uniform float uR, uT, uVisible, uCharge, uModeCharge;
-uniform float uValeurs[5], uAppels[5];
-uniform vec3 uCouleurs[5];
+uniform float uValeurs[3], uAppels[3];
+uniform vec3 uCouleurs[3];
 uniform vec3 uC1, uOeil;
 const float PI = 3.14159265;
 const float RAYON = 1.90;
@@ -452,15 +452,15 @@ void main(){
   float r = length(vQ), aa = 1.1/uR;
   float a = atan(vQ.x, vQ.y);
   vec3 c = vec3(0.);
-  // Cinq arcs de 54°, ouverts en bas pour laisser passer le faisceau.
-  for (int i=0;i<5;i++) {
-    float centre = float(i-2)*62.*PI/180.;
-    float demi = 27.*PI/180.;
+  // Trois arcs, ouverts en bas pour laisser passer le faisceau.
+  for (int i=0;i<3;i++) {
+    float centre = float(i-1)*84.*PI/180.;
+    float demi = 38.*PI/180.;
     float d = a-centre;
     float dedans = smoothstep(demi+aa*.6, demi-aa*.6, abs(d));
     if (dedans <= 0.) continue;
     float v = clamp(uValeurs[i], 0., 1.);
-    float s = i<2 ? (d+demi)/(2.*demi) : i>2 ? (demi-d)/(2.*demi) : 1.-abs(d)/demi;
+    float s = i<1 ? (d+demi)/(2.*demi) : i>1 ? (demi-d)/(2.*demi) : 1.-abs(d)/demi;
     float rempli = smoothstep(v+aa*1.2, v-aa*1.2, s);
     float battement = .5+.5*sin(uT*4.2);
     float force = mix(1., .55+1.1*battement, uAppels[i]);
@@ -469,8 +469,8 @@ void main(){
     c += k*bande(r-RAYON, .017, aa)*rempli*dedans*.78*force;
     c += k*exp(-abs(r-RAYON)*22.)*rempli*dedans*.17*force;
     float tete = exp(-pow((s-v)*2.*demi*RAYON*22., 2.))*bande(r-RAYON, .040, aa)*dedans;
-    c += mix(k, vec3(1.), .45)*tete*(i==2 ? .7 : .9)*force;
-    float cr = abs(fract(s*10.+.5)-.5)/10.*2.*demi*RAYON;
+    c += mix(k, vec3(1.), .45)*tete*(i==1 ? .7 : .9)*force;
+    float cr = abs(fract(s*12.+.5)-.5)/12.*2.*demi*RAYON;
     c += k*bande(cr, .004, aa)*bande(r-RAYON-.075, .012, aa)*.42*dedans;
   }
   c *= uVisible;

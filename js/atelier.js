@@ -4,7 +4,7 @@ import horloge from './horloge.js';
 import { app } from './app.js';
 import { partie } from './partie.js';
 import { donnees } from './donnees.js';
-import { el, message, mesures, JAUGES_ANNEAU } from './ecran.js';
+import { el, message, mesures, JAUGES_ANNEAU, EMOTIONS_VUES } from './ecran.js';
 import { h, typo } from './outils.js';
 import { ouvrirFeuille } from './feuilles.js';
 import { commencerEssai, enEssai, finirEssai, lireDeCote } from './stockage.js';
@@ -96,11 +96,12 @@ export function ouvrirAtelier() {
       `jour           ${V.jourDepuisArrivee(e, partie.maintenant)}   visites ${e.jours.visites}   lien du jour ${e.jour.lien.toFixed(2)}`,
       `discussions    ${Object.keys(e.discussions).length} vues sur ${donnees.discussions.length}   aujourd'hui ${e.jour.discussions}`,
       `souvenirs      ${Object.keys(e.histoire.souvenirs).length} sur ${donnees.souvenirs.length}   mots de travers ${V.totalFaux(e)}   fin ${e.histoire.fin ?? 'aucune'}`,
-      `niveau ${V.niveau(e).niveau}   éclats ${e.eclats}   xp ${e.xp}   penchants ${Object.entries(e.penchants).map(([k, v]) => `${k} ${v}`).join(', ')}`,
+      `plante         ${e.plante.fleurs.length} fleurs   bouton ${Math.round(V.bouton(e) * 100)} %   éclats ${e.eclats}`,
+      `penchants      ${Object.entries(e.penchants).map(([k, v]) => `${k} ${v}`).join(', ')}`,
       `images/s       ${Math.round(app.scene.mesures.ips)}   finesse ${app.scene.qualite.toFixed(2)}`,
     ].join('\n');
     for (const [cle, champ] of Object.entries(curseurs)) {
-      const v = Math.round(e.jauges[cle]);
+      const v = Math.round(e.jauges[cle] ?? e.emotions[cle]);
       if (document.activeElement !== champ.input) champ.input.value = v;
       champ.sortie.textContent = v;
     }
@@ -121,12 +122,12 @@ export function ouvrirAtelier() {
   };
 
   const curseurs = {};
-  const jauges = ['energie', 'stabilite', 'curiosite', 'lien'].map((cle) => {
-    const { nom } = JAUGES_ANNEAU.find((j) => j.cle === cle);
+  const jauges = ['energie', 'lien', ...V.EMOTIONS].map((cle) => {
+    const { nom } = EMOTIONS_VUES[cle] ?? JAUGES_ANNEAU.find((j) => j.cle === cle);
     const input = h('input', { type: 'range', min: 0, max: 100, 'aria-label': nom });
     const sortie = h('span');
     input.addEventListener('input', essayer(() => {
-      partie.modifier((e) => { e.jauges[cle] = Number(input.value); });
+      partie.modifier((e) => { (EMOTIONS_VUES[cle] ? e.emotions : e.jauges)[cle] = Number(input.value); });
       rafraichir();
       maj();
     }));
@@ -162,7 +163,7 @@ export function ouvrirAtelier() {
       puce('Heure réelle', () => { horloge.revenirAuReel(); passer(0); })),
     h('div.surtitre', {}, 'Partir, puis revenir'),
     h('div.rangee', {}, puce('2 h', () => absent(2)), puce('1 jour', () => absent(24)), puce('2 jours', () => absent(48)), puce('5 jours (hiberne)', () => absent(120))),
-    h('div.surtitre', {}, 'Jauges'), ...jauges,
+    h('div.surtitre', {}, 'Jauges et émotions'), ...jauges,
     h('div.rangee', {},
       puce('+1 fragment', () => { partie.modifier((e) => V.ajouterFragment(e)); rafraichir(); maj(); }),
       puce('Remettre le jour à zéro', () => {
@@ -176,9 +177,12 @@ export function ouvrirAtelier() {
     h('div.surtitre', {}, 'Récompenses'),
     h('div.rangee', {},
       puce('+500 éclats', () => { partie.modifier((e) => { e.eclats += 500; }); maj(); }),
-      puce('+1 niveau', () => {
-        partie.modifier((e) => { const n = V.niveau(e); e.xp += n.pour - n.dans; });
-        verifierProgres();
+      puce('+1 fleur', () => {
+        partie.modifier((e) => {
+          const s = Object.keys(V.REGLAGES.plante.sortes);
+          e.plante.fleurs.push({ sorte: s[Math.floor(Math.random() * s.length)], de: e.jour.numero, a: e.jour.numero, emotion: V.dominante(e).cle });
+        });
+        rafraichir();
         maj();
       }),
       puce('Oublier les achats', () => {
@@ -217,7 +221,7 @@ export function ouvrirAtelier() {
     h('div.rangee', {}, donnees.fins.map((f) => puce(`Fin : ${f.id}`, () => { app.feuille.fermer(); jouerFin(f.id); }))),
     h('div.surtitre', {}, 'Mini-jeux'),
     h('div.rangee', {}, donnees.jeux.map((j) => puce(j.nom, () => { app.feuille.fermer(); jouer(j); }))),
-    h('div.surtitre', {}, 'Émotions'),
+    h('div.surtitre', {}, 'Expressions'),
     h('div.rangee', {}, Object.keys(EXPRESSIONS).map((n) => apercu(n, () => app.scene.ressentir(n, 6)))),
     h('div.surtitre', {}, 'Humeurs (aperçu)'),
     h('div.rangee', {}, Object.keys(HUMEURS).map((n) => apercu(n, () => app.scene.humeur(n)))),

@@ -93,11 +93,11 @@ export class Scene {
 
     this.anneau = 0;
     this.anneauCible = 0;
-    this.valeurs = [0.5, 0.5, 0.5, 0.5, 0.5];
+    this.valeurs = [0.5, 0.5, 0.5];
     this.valeursCible = [...this.valeurs];
-    this.appels = [0, 0, 0, 0, 0];
-    this.appelsCible = [0, 0, 0, 0, 0];
-    this.couleursJauges = new Float32Array(15);
+    this.appels = [0, 0, 0];
+    this.appelsCible = [0, 0, 0];
+    this.couleursJauges = new Float32Array(9);
     this.charge = 0;
     this.modeCharge = 0;
     this.modeChargeCible = 0;
@@ -595,7 +595,7 @@ export class Scene {
     this.glitchBref = approche(this.glitchBref, 0, 2.4, dt);
     this.tremblement = approche(this.tremblement ?? 0, 0, 2, dt);
     this.pencheGeste = approche(this.pencheGeste, 0, 1.4, dt);
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < 3; i++) {
       this.valeurs[i] = approche(this.valeurs[i], this.valeursCible[i], 3, dt);
       this.appels[i] = approche(this.appels[i], this.appelsCible[i], 3, dt);
     }

@@ -22,7 +22,7 @@
       "nom": "Reste de mardi",
       "texte": "Un mardi réchauffé. Il en restait.",
       "prix": 7,
-      "effet": {"energie": 7, "stabilite": 4},
+      "effet": {"energie": 7, "calme": 4},
       "reactions": {
         "adore": ["[emerveillement] C'est meilleur le lendemain. Comme tous les mardis."],
         "aime": ["[neutre] Ça a le goût d'une réunion qui finit plus tôt."],
@@ -56,7 +56,7 @@
       "nom": "Nuage tiède",
       "texte": "À manger avant qu'il pleuve.",
       "prix": 9,
-      "effet": {"stabilite": 11, "energie": 3},
+      "effet": {"calme": 11, "energie": 3},
       "reactions": {
         "adore": ["[tendresse] Ça ne pèse rien. Moi non plus, maintenant."],
         "aime": ["[joie] Il a fondu avant que je décide."],
@@ -124,7 +124,7 @@
       "nom": "Silence de poche",
       "texte": "Trois secondes de calme. Refermable.",
       "prix": 13,
-      "effet": {"stabilite": 16},
+      "effet": {"calme": 16},
       "reactions": {
         "adore": ["[tendresse] …", "[tendresse] Celui-là, je le connaissais. Merci."],
         "aime": ["[ecoute] Il est petit, mais il est bien fermé."],
@@ -141,8 +141,7 @@
       "nom": "Écho confit",
       "texte": "Il faut l'avaler deux fois.",
       "prix": 14,
-      "effet": {"stabilite": 9, "curiosite": 8},
-      "niveau": 2,
+      "effet": {"calme": 9, "curiosite": 8},
       "reactions": {
         "adore": ["[rire] C'est bon. C'est bon. C'est bon. Pardon. Pardon."],
         "aime": ["[joie] Il est revenu. Je l'avais déjà fini."],
@@ -159,8 +158,7 @@
       "nom": "Graine de doute",
       "texte": "À ne pas planter.",
       "prix": 13,
-      "effet": {"curiosite": 20, "stabilite": -4},
-      "niveau": 3,
+      "effet": {"curiosite": 20, "calme": -4},
       "reactions": {
         "adore": ["[malice] Et si le haut était en bas ? Laisse-moi, je suis bien."],
         "aime": ["[curiosite] Je crois que j'aime ça. Je crois. Enfin, je crois."],
@@ -178,7 +176,6 @@
       "texte": "Tombée d'un volet, un matin.",
       "prix": 18,
       "effet": {"energie": 24},
-      "niveau": 3,
       "reactions": {
         "adore": ["[emerveillement] C'est chaud jusqu'au bord. Je vois mes propres coins."],
         "aime": ["[joie] Ça picote. Il y a un peu de poussière dedans, c'est ce qui la rend vraie."],
@@ -196,7 +193,6 @@
       "texte": "Une pincée. Attention aux cheveux.",
       "prix": 16,
       "effet": {"energie": 9, "curiosite": 10},
-      "niveau": 4,
       "reactions": {
         "adore": ["[rire] Ça tourne ! Refais-le. Non, attends. Si, refais-le."],
         "aime": ["[surprise] J'ai entendu un volet claquer. Je n'ai pas de volet."],
@@ -213,8 +209,7 @@
       "nom": "Confiture de lundi",
       "texte": "Difficile à ouvrir. Comme lui.",
       "prix": 15,
-      "effet": {"energie": 12, "stabilite": 6},
-      "niveau": 6,
+      "effet": {"energie": 12, "calme": 6},
       "reactions": {
         "adore": ["[fierte] J'ai réussi un lundi. En entier. À la cuillère."],
         "aime": ["[neutre] Sucré au début. Après, c'est un lundi."],
@@ -231,8 +226,7 @@
       "nom": "Souvenir en poudre",
       "texte": "Ajouter de l'eau. Remuer doucement.",
       "prix": 22,
-      "effet": {"stabilite": 12, "curiosite": 12},
-      "niveau": 8,
+      "effet": {"calme": 12, "curiosite": 12},
       "reactions": {
         "adore": ["[tendresse] Une cuisine. Quelqu'un chantonnait. Ce n'est pas à moi, mais je le garde."],
         "aime": ["[ecoute] C'est le souvenir de quelqu'un qui cherchait ses clés. Il les a trouvées."],
@@ -260,7 +254,6 @@
       "nom": "Corail",
       "texte": "Pour rougir sans avoir à se justifier.",
       "prix": 80,
-      "niveau": 2,
       "couleurs": ["#ff97b4", "#c3216f", "#ffc08f"]
     },
     {
@@ -268,7 +261,6 @@
       "nom": "Lagon",
       "texte": "Elle n'a jamais vu la mer. Elle a lu les avis.",
       "prix": 90,
-      "niveau": 3,
       "couleurs": ["#7dfff0", "#0b7fc4", "#64ffb4"]
     },
     {
@@ -276,7 +268,6 @@
       "nom": "Mousse",
       "texte": "Le vert des endroits où personne ne passe.",
       "prix": 100,
-      "niveau": 4,
       "couleurs": ["#b4ff85", "#147a45", "#eaffb8"]
     },
     {
@@ -284,54 +275,51 @@
       "nom": "Braise",
       "texte": "Elle promet de ne rien brûler. Presque rien.",
       "prix": 120,
-      "niveau": 5,
       "couleurs": ["#ffb566", "#cf3417", "#ff7f7a"]
     },
-    {"id": "craie", "nom": "Craie", "texte": "Blanche. Elle trouve ça solennel.", "prix": 140, "niveau": 7, "couleurs": ["#eef5ff", "#4c62a0", "#c9d6ff"]},
+    {"id": "craie", "nom": "Craie", "texte": "Blanche. Elle trouve ça solennel.", "prix": 140, "couleurs": ["#eef5ff", "#4c62a0", "#c9d6ff"]},
     {
       "id": "or",
       "nom": "Or pâle",
       "texte": "Pour les grandes occasions, donc pour mardi.",
       "prix": 180,
-      "niveau": 9,
       "couleurs": ["#ffe6a1", "#a35c17", "#fff2cf"]
     },
-    {"id": "encre", "nom": "Encre", "texte": "La nuit, mais bien repassée.", "prix": 160, "niveau": 8, "couleurs": ["#8097ff", "#23118a", "#b99bff"]}
+    {"id": "encre", "nom": "Encre", "texte": "La nuit, mais bien repassée.", "prix": 160, "couleurs": ["#8097ff", "#23118a", "#b99bff"]}
   ],
   "regards": [
     {"id": "origine", "nom": "D'origine", "texte": "Deux lumières hautes. Elle y tient.", "prix": 0, "style": 0},
     {"id": "billes", "nom": "Billes", "texte": "Tout rond. L'air surpris même au repos.", "prix": 90, "style": 1},
-    {"id": "pixels", "nom": "Basse résolution", "texte": "Rétro, dit-elle. Elle a deux semaines.", "prix": 110, "niveau": 3, "style": 2},
-    {"id": "anneaux", "nom": "Anneaux", "texte": "On voit à travers. Elle aussi.", "prix": 130, "niveau": 5, "style": 3},
-    {"id": "losanges", "nom": "Losanges", "texte": "Un regard qui a lu des livres.", "prix": 150, "niveau": 6, "style": 4},
-    {"id": "etoiles", "nom": "Étoiles filantes", "texte": "Elle a visé grand. C'est réussi.", "prix": 200, "niveau": 10, "style": 5}
+    {"id": "pixels", "nom": "Basse résolution", "texte": "Rétro, dit-elle. Elle a deux semaines.", "prix": 110, "style": 2},
+    {"id": "anneaux", "nom": "Anneaux", "texte": "On voit à travers. Elle aussi.", "prix": 130, "style": 3},
+    {"id": "losanges", "nom": "Losanges", "texte": "Un regard qui a lu des livres.", "prix": 150, "style": 4},
+    {"id": "etoiles", "nom": "Étoiles filantes", "texte": "Elle a visé grand. C'est réussi.", "prix": 200, "style": 5}
   ],
   "orbites": [
     {"id": "aucune", "nom": "Rien", "texte": "Rien ne lui tourne autour. C'est reposant.", "prix": 0},
     {"id": "lune", "nom": "Petite lune", "texte": "Elle lui a donné un nom, mais c'est privé.", "prix": 100},
-    {"id": "bateau", "nom": "Bateau en papier", "texte": "Il flotte sur rien, avec beaucoup de dignité.", "prix": 120, "niveau": 2},
-    {"id": "papillons", "nom": "Papillons de nuit", "texte": "Ils l'ont prise pour une lampe. Elle n'a pas démenti.", "prix": 150, "niveau": 4},
-    {"id": "glyphes", "nom": "Anneau de glyphes", "texte": "Un texte qui tourne. Personne ne l'a fini.", "prix": 170, "niveau": 5},
-    {"id": "parapluie", "nom": "Parapluie", "texte": "Il ne pleut pas. Elle sait.", "prix": 180, "niveau": 6},
+    {"id": "bateau", "nom": "Bateau en papier", "texte": "Il flotte sur rien, avec beaucoup de dignité.", "prix": 120},
+    {"id": "papillons", "nom": "Papillons de nuit", "texte": "Ils l'ont prise pour une lampe. Elle n'a pas démenti.", "prix": 150},
+    {"id": "glyphes", "nom": "Anneau de glyphes", "texte": "Un texte qui tourne. Personne ne l'a fini.", "prix": 170},
+    {"id": "parapluie", "nom": "Parapluie", "texte": "Il ne pleut pas. Elle sait.", "prix": 180},
     {
       "id": "comete",
       "nom": "Comète domestique",
       "texte": "Dressée. Elle revient quand on l'appelle, tous les soixante-seize ans.",
-      "prix": 220,
-      "niveau": 8
+      "prix": 220
     },
-    {"id": "couronne", "nom": "Couronne provisoire", "texte": "Le temps qu'on trouve quelqu'un de plus qualifié.", "prix": 260, "niveau": 10},
-    {"id": "tapir", "nom": "Tapir miniature", "texte": "Il ne fait rien. Il est parfait.", "prix": 312, "niveau": 6}
+    {"id": "couronne", "nom": "Couronne provisoire", "texte": "Le temps qu'on trouve quelqu'un de plus qualifié.", "prix": 260},
+    {"id": "tapir", "nom": "Tapir miniature", "texte": "Il ne fait rien. Il est parfait.", "prix": 312}
   ],
   "decors": [
     {"id": "refuge", "nom": "Le refuge", "texte": "Là où elle s'est posée. Il y avait la place.", "prix": 0},
     {"id": "pluie", "nom": "Vitre sous la pluie", "texte": "Rien à faire, et tout le temps pour ça.", "prix": 180},
-    {"id": "ville", "nom": "Dixième étage", "texte": "Elle compte les fenêtres allumées.", "prix": 220, "niveau": 3},
-    {"id": "abysse", "nom": "Fond marin", "texte": "Sombre, calme, un peu mouillé en théorie.", "prix": 260, "niveau": 5},
-    {"id": "serre", "nom": "Serre de minuit", "texte": "Les plantes poussent quand personne ne regarde.", "prix": 300, "niveau": 6},
-    {"id": "observatoire", "nom": "Observatoire", "texte": "Pour regarder loin sans bouger.", "prix": 340, "niveau": 8},
-    {"id": "archives", "nom": "Les archives", "texte": "Tout est classé. Personne ne sait comment.", "prix": 380, "niveau": 10},
-    {"id": "aurores", "nom": "Grand Nord", "texte": "Elle a mis un pull. Il est imaginaire.", "prix": 420, "niveau": 12},
+    {"id": "ville", "nom": "Dixième étage", "texte": "Elle compte les fenêtres allumées.", "prix": 220},
+    {"id": "abysse", "nom": "Fond marin", "texte": "Sombre, calme, un peu mouillé en théorie.", "prix": 260},
+    {"id": "serre", "nom": "Serre de minuit", "texte": "Les plantes poussent quand personne ne regarde.", "prix": 300},
+    {"id": "observatoire", "nom": "Observatoire", "texte": "Pour regarder loin sans bouger.", "prix": 340},
+    {"id": "archives", "nom": "Les archives", "texte": "Tout est classé. Personne ne sait comment.", "prix": 380},
+    {"id": "aurores", "nom": "Grand Nord", "texte": "Elle a mis un pull. Il est imaginaire.", "prix": 420},
     {"id": "piece-de-nuit", "nom": "La pièce de nuit", "texte": "Une lampe, un bureau, de la pluie. Elle connaît par cœur.", "prix": 312, "secret": true}
   ]
 }

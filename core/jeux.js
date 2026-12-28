@@ -2,9 +2,8 @@
 import { REGLAGES } from './reglages.js';
 import { changerJauge, gagnerLien } from './etat.js';
 import { avancer } from './simulation.js';
-import { niveau } from './niveaux.js';
-
-export const jeuOuvert = (e, jeu) => niveau(e).niveau >= (jeu.niveau ?? 1);
+import { emouvoir } from './emotions.js';
+import { vivre } from './moments.js';
 
 /** Trop peu d'énergie : elle demande d'abord une recharge. */
 export const peutJouer = (e) => e.jauges.energie >= REGLAGES.jeux.energieMin;
@@ -27,9 +26,7 @@ export function terminerJeu(etat, maintenant, jeu, score) {
   if (plein) eclats = 1;
   e.jour.eclatsJeux += eclats;
   eclats += nouvelles * r.bonusEtoile;
-  const xp = r.xp[etoiles];
   e.eclats += eclats;
-  e.xp += xp;
 
   fiche.parties += 1;
   fiche.record = Math.max(ancien, score);
@@ -38,10 +35,11 @@ export function terminerJeu(etat, maintenant, jeu, score) {
   jour.meilleur = Math.max(jour.meilleur, score);
   jour.etoiles = Math.max(jour.etoiles, etoiles);
 
-  changerJauge(e, 'curiosite', r.curiosite + etoiles);
+  vivre(e, 'jeu');
+  emouvoir(e, 'etoile', etoiles);
   changerJauge(e, 'energie', r.energie);
   gagnerLien(e, r.lien);
   if (jeu.penchant && fiche.parties % r.penchantChaque === 0) e.penchants[jeu.penchant] += 1;
 
-  return { etat: e, etoiles, nouvelles, record: record && fiche.parties > 1, premiere: fiche.parties === 1, ancien, eclats, xp, plein };
+  return { etat: e, etoiles, nouvelles, record: record && fiche.parties > 1, premiere: fiche.parties === 1, ancien, eclats, plein };
 }

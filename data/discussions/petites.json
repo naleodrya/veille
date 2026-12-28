@@ -52,7 +52,7 @@
         [ "[malice] J'ai failli dire quelque chose à la sixième seconde. J'ai tenu." ],
         [ "[emerveillement] C'est fou, tout ce qu'on ne dit pas." ]
       ] },
-      { "effet": { "stabilite": 5 } }
+      { "effet": { "calme": 5 } }
     ]
   },
   {
@@ -76,7 +76,7 @@
       { "silence": 3600 },
       { "geste": "retrecir" },
       { "silence": 5000 },
-      { "effet": { "stabilite": 6 } },
+      { "effet": { "calme": 6 } },
       { "hasard": [
         [ "[tendresse] Voilà. L'air est toujours là. J'ai vérifié pour toi." ],
         [ "[malice] Tu respires très bien. On voit que tu fais ça depuis longtemps." ],

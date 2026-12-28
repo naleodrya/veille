@@ -12,27 +12,27 @@ import { el, construireEcran, mesurer, mesurerClavier, disposer, message, mesure
 import { h, typo, attendre } from './outils.js';
 import { entrerRefuge, rafraichir, battementRefuge, expliquerJauge } from './refuge.js';
 import { habiller } from './tenue.js';
-import { verifierProgres, montrerCompteurs } from './progres.js';
-import { ouvrirJournal } from './journal.js';
+import { verifierProgres } from './progres.js';
 import { ouvrirJeux } from './jeux/moteur.js';
-import { ouvrirBoutique } from './boutique.js';
-import { ouvrirPensees } from './discussion.js';
-import { ouvrirCauserie } from './causerie.js';
-import { ouvrirStudio } from './studio.js';
+import { ouvrirParler } from './parler.js';
+import { ouvrirRessenti } from './ressenti.js';
+import { peutDemander, demanderArrivee } from './presence.js';
 import { dessinerMonde } from './monde.js';
 import { vivre } from './vie.js';
 import { conseiller } from './aides.js';
-import { modeRecharge, modeReparation, modeVeille, modeSommeil, modeHibernation, raconterReve } from './soins.js';
-import { ouvrirCarnet, ouvrirReglages, ouvrirEtat, carnetNonLu, appliquerReglages } from './feuilles.js';
+import { modeSommeil, modeHibernation, raconterReve } from './soins.js';
+import { ouvrirCarnet, ouvrirReglages, carnetNonLu, appliquerReglages } from './feuilles.js';
 import { ecranTitre, jouerArrivee } from './arrivee.js';
 import { montrerTemoin } from './atelier.js';
-import './mue.js';
+import './mue.js'; // l'ordre de ces lignes est celui des invitations au pied de sa lumière
 import './souvenirs.js';
 import { attendreRetour } from './fins.js';
-import './trouvailles.js'; // en dernier : la métamorphose et les souvenirs passent devant
-import './chez-elle.js';
-import './journal-elle.js'; // l'ordre de ces lignes est celui des pages du carnet
+import './trouvailles.js';
+import { ouvrirSoins, ouvrirMonde } from './menus.js';
+import './journal-elle.js'; // les autres pages du carnet
 import './album.js';
+import './chemin.js';
+import { annoncerNouveautes } from './nouveautes.js';
 import { surveillerMisesAJour } from './miseajour.js';
 
 const parametres = new URLSearchParams(location.search);
@@ -53,7 +53,7 @@ async function demarrer() {
     mouvementReduit: app.reglages.calme,
   });
   parole.scene = app.scene;
-  app.scene.jauges([0, 0, 0, 0, 0], [0, 0, 0, 0, 0], JAUGES_ANNEAU.map((j) => j.couleur));
+  app.scene.jauges([0, 0, 0], [0, 0, 0], JAUGES_ANNEAU.map((j) => j.couleur));
   redimensionner(true);
   brancher();
   appliquerReglages();
@@ -68,7 +68,6 @@ async function demarrer() {
     // Pendant le titre, elle est déjà là, telle qu'elle est vraiment.
     partie.visiter();
     habiller(partie.etat.tenue, true);
-    montrerCompteurs();
     rafraichir();
     disposer(app.scene, 'refuge', true);
     app.scene.figer();
@@ -103,6 +102,11 @@ async function accueillir(retour) {
     return;
   }
   entrerRefuge();
+  if (partie.etat.nouveautes) {
+    await attendre(700);
+    annoncerNouveautes();
+    return;
+  }
   if (retour.type === 'clin') {
     app.scene.ressentir('joie', 1.5);
     return;
@@ -113,6 +117,9 @@ async function accueillir(retour) {
   await dire(retour.reveillee ? 'veille.seule' : `accueil.${retour.type}`);
   app.scene.regarder(null);
   if (app.mode === 'libre') await raconterReve();
+  // Puis, une fois par jour, une question qu'on peut laisser passer.
+  await attendre(1600);
+  if (peutDemander() && !app.doigtPose) demanderArrivee();
 }
 
 /* ------------------------------- Boucle ------------------------------- */
@@ -206,18 +213,13 @@ function brancher() {
   }, { passive: false });
 
   const seulementLibre = (f) => () => { if (app.mode === 'libre' && !app.feuille) f(); };
-  el.soin.recharger.addEventListener('click', seulementLibre(modeRecharge));
-  el.soin.reparer.addEventListener('click', seulementLibre(modeReparation));
-  el.soin.discuter.addEventListener('click', seulementLibre(ouvrirPensees));
-  el.soin.causer.addEventListener('click', seulementLibre(ouvrirCauserie));
-  el.soin.jouer.addEventListener('click', seulementLibre(() => (V.peutJouer(partie.etat) ? ouvrirJeux() : dire('jeux.fatigue'))));
-  el.soin.veille.addEventListener('click', seulementLibre(modeVeille));
-  el.jour.addEventListener('click', seulementLibre(() => ouvrirJournal()));
-  el.eclats.addEventListener('click', seulementLibre(() => ouvrirBoutique()));
-  el.studio.addEventListener('click', seulementLibre(ouvrirStudio));
+  el.menu.soin.addEventListener('click', seulementLibre(ouvrirSoins));
+  el.menu.parler.addEventListener('click', seulementLibre(ouvrirParler));
+  el.menu.jouer.addEventListener('click', seulementLibre(() => (V.peutJouer(partie.etat) ? ouvrirJeux() : dire('jeux.fatigue'))));
+  el.menu.monde.addEventListener('click', seulementLibre(ouvrirMonde));
   el.carnet.addEventListener('click', () => ouvrirCarnet());
   el.reglages.addEventListener('click', () => ouvrirReglages());
-  el.identite.addEventListener('click', () => ouvrirEtat());
+  el.identite.addEventListener('click', () => ouvrirRessenti());
   for (const j of JAUGES_ANNEAU) el.jauge[j.cle].addEventListener('click', () => expliquerJauge(j.cle));
 
   addEventListener('resize', () => redimensionner());
@@ -265,7 +267,7 @@ function redimensionner(force) {
     return;
   }
   // Une scène de l'histoire change de vue en route : on garde celle du moment.
-  const vue = app.mode === 'souvenir' ? mesures.vue : { libre: 'refuge', choix: 'choix', discussion: 'discussion', arrivee: 'arrivee', mue: 'arrivee', recharge: 'recharge', sommeil: 'veille', hibernation: 'veille', bascule: 'veille', reparation: 'reparation', boutique: 'boutique', resultat: 'resultat' }[app.mode] ?? 'refuge';
+  const vue = app.mode === 'souvenir' ? mesures.vue : { libre: 'refuge', choix: 'choix', discussion: 'discussion', arrivee: 'arrivee', mue: 'arrivee', recharge: 'recharge', sommeil: 'veille', hibernation: 'veille', bascule: 'veille', respirer: 'veille', reparation: 'reparation', boutique: 'boutique', resultat: 'resultat' }[app.mode] ?? 'refuge';
   disposer(app.scene, vue, true);
   app.surTaille?.();
 }

@@ -1,7 +1,8 @@
 // Ses souvenirs : lequel remonte, ce qu'on en a reconstitué, ce qu'on a corrigé, et comment ça finit.
 // Les textes sont dans data/histoire/ (spoilers).
 import { REGLAGES } from './reglages.js';
-import { copier, gagner, gagnerLien, changerJauge } from './etat.js';
+import { copier, gagner, gagnerLien } from './etat.js';
+import { vivre } from './moments.js';
 import { numeroJour, MINUTE } from './temps.js';
 import { contexte, verifie, appliquerBilan, totalFaux } from './discussions.js';
 
@@ -76,7 +77,7 @@ export function restaurer(etat, maintenant, souvenir, mots, ...bilans) {
     }
     gagner(e, 'souvenir');
     gagnerLien(e, REGLAGES.lien.souvenir);
-    changerJauge(e, 'curiosite', 12);
+    vivre(e, 'souvenir');
   }
   for (const bilan of bilans) appliquerBilan(e, bilan, maintenant);
   return e;
@@ -95,7 +96,8 @@ export function revenir(etat) {
   // Dehors, elle ne s'est ni endormie ni épuisée : elle avait quelque chose à faire.
   Object.assign(e.hibernation, { actif: false });
   Object.assign(e.sommeil, { actif: false });
-  for (const j of ['energie', 'stabilite', 'curiosite']) e.jauges[j] = Math.max(e.jauges[j], 60);
+  e.jauges.energie = Math.max(e.jauges.energie, 60);
+  for (const m of ['calme', 'curiosite']) e.emotions[m] = Math.max(e.emotions[m], 60);
   return e;
 }
 

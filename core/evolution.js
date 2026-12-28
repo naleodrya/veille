@@ -81,7 +81,7 @@ export function evoluer(etat, maintenant, id) {
   e.formes.le = jourDepuisArrivee(e, maintenant);
   e.formes.repere = releve(e);
   e.jauges.energie = Math.max(e.jauges.energie, 70);
-  e.jauges.stabilite = Math.max(e.jauges.stabilite, 70);
+  e.emotions.calme = Math.max(e.emotions.calme, 70);
   gagner(e, 'evolution');
   return e;
 }

@@ -6,25 +6,32 @@ export const el = {};
 
 // Dans l'ordre de l'anneau, de gauche à droite.
 export const JAUGES_ANNEAU = [
-  { cle: 'energie', nom: 'Énergie', teinte: '#5be3ff', couleur: [0.30, 0.86, 1.0], seuil: 40, aide: "Elle baisse quand elle est éveillée. Recharge-la du doigt, ou mets-la en veille." },
-  { cle: 'integrite', nom: 'Intégrité', teinte: '#5cffc9', couleur: [0.24, 1.0, 0.70], seuil: 58, aide: 'Des fragments corrompus apparaissent avec le temps. Répare-les.' },
+  { cle: 'energie', nom: 'Énergie', teinte: '#5be3ff', couleur: [0.30, 0.86, 1.0], seuil: 40, aide: 'Elle baisse quand elle est éveillée. Recharge-la du doigt, ou mets-la en veille.' },
   { cle: 'lien', nom: 'Lien', teinte: '#ff7ac6', couleur: [1.0, 0.36, 0.70], seuil: -1, aide: "Ce qui grandit entre vous. Il ne baisse jamais, même si tu t'absentes." },
-  { cle: 'curiosite', nom: 'Curiosité', teinte: '#a98bff', couleur: [0.58, 0.44, 1.0], seuil: 38, aide: "Son appétit de nouveauté. Discute avec elle, elle s'ennuie vite." },
-  { cle: 'stabilite', nom: 'Stabilité', teinte: '#6fa0ff', couleur: [0.28, 0.50, 1.0], seuil: 38, aide: 'Son calme intérieur. Une caresse aide un peu, une vraie veille aide beaucoup.' },
+  { cle: 'integrite', nom: 'Intégrité', teinte: '#5cffc9', couleur: [0.24, 1.0, 0.70], seuil: 58, aide: 'Des fragments corrompus apparaissent avec le temps. Répare-les.' },
 ];
 
-export const TEINTES_HUMEUR = {
-  sereine: '#5be3ff', curieuse: '#a98bff', rayonnante: '#b8f6ff', fatiguee: '#5f86c9', epuisee: '#4a68a8',
-  abimee: '#ff3d96', agitee: '#c06bff', ennuyee: '#7f93c4', endormie: '#5f6fd8', hibernation: '#a9dcff',
+/** Ses émotions, telles qu'on les montre : une couleur, et ce qui les fait bouger. */
+export const EMOTIONS_VUES = {
+  joie: { nom: 'Joie', teinte: '#ffe08a', aide: 'Jouer, lui offrir une douceur, réussir une recharge.' },
+  calme: { nom: 'Calme', teinte: '#5be3ff', aide: 'Respirer ensemble, la veille, un corps bien chargé.' },
+  curiosite: { nom: 'Curiosité', teinte: '#a98bff', aide: 'Discuter, sortir, trouver des choses.' },
+  tendresse: { nom: 'Tendresse', teinte: '#ff7ac6', aide: 'Les caresses, les câlins, les confidences.' },
+  malice: { nom: 'Malice', teinte: '#5cffc9', aide: 'Causer pour rire, la chatouiller, la faire tourner.' },
+  melancolie: { nom: 'Mélancolie', teinte: '#7f8cff', aide: 'Les souvenirs, les rêves, les soirées tardives. Rien à réparer.' },
 };
 
-export const SOINS = [
-  { cle: 'recharger', nom: 'Recharger' },
-  { cle: 'reparer', nom: 'Réparer' },
-  { cle: 'discuter', nom: 'Discuter' },
-  { cle: 'causer', nom: 'Causer' },
+export const TEINTES_HUMEUR = {
+  sereine: '#5be3ff', curieuse: '#a98bff', rayonnante: '#fff2c0', joyeuse: '#ffe08a', tendre: '#ff7ac6', malicieuse: '#5cffc9', melancolique: '#7f8cff',
+  fatiguee: '#5f86c9', epuisee: '#4a68a8', abimee: '#ff3d96', agitee: '#c06bff', endormie: '#5f6fd8', hibernation: '#a9dcff',
+};
+
+/** Les quatre boutons du bas : tout part de là. */
+export const MENUS = [
+  { cle: 'soin', nom: 'Prendre soin' },
+  { cle: 'parler', nom: 'Parler' },
   { cle: 'jouer', nom: 'Jouer' },
-  { cle: 'veille', nom: 'Veille' },
+  { cle: 'monde', nom: 'Son monde' },
 ];
 
 export const mesures = { l: 0, h: 0, haut: 0, bas: 0, installee: false, visible: 0, clavier: 0, decal: 0 };
@@ -81,52 +88,40 @@ export function construireEcran() {
   el.app = app;
   el.nom = h('div.nom');
   el.humeur = h('div.humeur');
-  el.identite = h('button.identite', { 'aria-label': 'Voir comment elle va', style: 'text-align:left' }, el.nom, el.humeur);
+  el.hausse = h('span.hausse', { 'aria-hidden': 'true' });
+  el.identite = h('button.identite', { 'aria-label': 'Ce qu’elle ressent', style: 'text-align:left' }, el.nom, h('div.ligne-humeur', {}, el.humeur, el.hausse));
   el.carnet = h('button.outil', { 'aria-label': 'Carnet', html: ICONES.carnet });
-  el.studio = h('button.outil', { 'aria-label': 'Studio photo', html: ICONES.photo });
   el.reglages = h('button.outil', { 'aria-label': 'Réglages', html: ICONES.reglages });
-  el.entete = h('div.entete.retrait', {}, el.identite, h('div.outils', {}, el.studio, el.carnet, el.reglages));
-
-  // Sous l'en-tête : les objectifs du jour à gauche, les éclats à droite.
-  el.points = h('span.points');
-  el.jour = h('button.puce-tete', { 'aria-label': 'Aujourd’hui' }, el.points, h('span', {}, 'Aujourd’hui'));
-  el.nbEclats = h('b', {}, '0');
-  el.eclats = h('button.puce-tete.eclats', { 'aria-label': 'Boutique' }, h('span.icone', { html: ICONES.eclat }), el.nbEclats);
-  el.sousTete = h('div.sous-tete.retrait', {}, el.jour, el.eclats);
+  el.entete = h('div.entete.retrait', {}, el.identite, h('div.outils', {}, el.carnet, el.reglages));
 
   el.jauges = h('div.jauges.retrait');
   el.jauge = {};
   for (const j of JAUGES_ANNEAU) {
-    el.jauge[j.cle] = h('button.jauge', { 'aria-label': j.nom, html: ICONES[j.cle], style: `--teinte:${j.teinte}` });
+    el.jauge[j.cle] = h(`button.jauge.${j.cle}`, { 'aria-label': j.nom, style: `--teinte:${j.teinte}` }, h('i', { html: ICONES[j.cle] }), h('span', {}, j.nom));
     el.jauges.append(el.jauge[j.cle]);
   }
 
   el.texte = h('div');
   el.parole = h('div.parole', {}, el.texte);
-  el.etagere = h('div.etagere.retrait');
   el.annonce = h('div.lecteur', { 'aria-live': 'polite' });
 
   el.soins = h('div.soins.retrait');
-  el.soin = {};
-  for (const s of SOINS) {
-    el.soin[s.cle] = h('button.soin', {}, h('span.rond', { html: ICONES[s.cle] }), h('span', {}, s.nom));
-    el.soins.append(el.soin[s.cle]);
+  el.menu = {};
+  for (const m of MENUS) {
+    el.menu[m.cle] = h('button.soin', { 'data-cle': m.cle }, h('span.rond', { html: ICONES[m.cle] }), h('span', {}, m.nom));
+    el.soins.append(el.menu[m.cle]);
   }
   el.messages = h('div.messages', { 'aria-live': 'polite' });
-  app.append(el.entete, el.sousTete, el.jauges, el.etagere, el.parole, el.annonce, el.soins, el.messages,
+  app.append(el.entete, el.jauges, el.parole, el.annonce, el.soins, el.messages,
     h('div.tourner', {}, h('p', {}, 'Remets ton téléphone à la verticale.'), h('small', {}, 'Elle glisse.')));
 }
 
 /** Montre ou cache les groupes permanents. */
 export function montrer({ entete = false, jauges = false, soins = false }) {
   el.entete.classList.toggle('retrait', !entete);
-  el.sousTete.classList.toggle('retrait', !(entete && soins));
   el.jauges.classList.toggle('retrait', !jauges);
   el.soins.classList.toggle('retrait', !soins);
-  el.etagere.classList.toggle('retrait', !soins);
   el.messages.classList.toggle('haut', !entete);
-  // Le studio ne s'ouvre que depuis le refuge : ailleurs, pas de bouton qui ne fait rien.
-  el.studio.hidden = !soins;
 }
 
 /** Pendant qu'on écrit son nom : elle tient entre le haut de l'écran et le champ, au-dessus du clavier. */
@@ -177,9 +172,10 @@ export function disposer(scene, vue, net = false) {
 
   if (vue === 'refuge' || vue === 'choix') {
     document.documentElement.style.setProperty('--sol-refuge', `${Math.round(v.sol)}px`);
-    const r = anneau + 23;
+    // Le lien en haut ; les deux autres au bout de leur arc, en bas, où leur nom a la place.
+    const r = anneau + 20;
     JAUGES_ANNEAU.forEach((j, i) => {
-      const a = ((i - 2) * 62 * Math.PI) / 180;
+      const a = ((i - 1) * 119 * Math.PI) / 180;
       const b = el.jauge[j.cle];
       b.style.left = `${cx + Math.sin(a) * r}px`;
       b.style.top = `${v.cy - Math.cos(a) * r}px`;

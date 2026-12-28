@@ -25,7 +25,7 @@
         ],
         "Repose-toi.": [
           { "penchant": "calme" },
-          { "effet": { "stabilite": 6 } },
+          { "effet": { "calme": 6 } },
           "[tendresse] C'est toi qui le dis, ou c'est à toi que tu parles ?"
         ]
       } },
@@ -77,7 +77,7 @@
       "[peur] Tout va un peu vite. Je n'arrive pas à tenir mes bords.",
       { "choix": {
         "Je suis là.": [
-          { "effet": { "stabilite": 6 } },
+          { "effet": { "calme": 6 } },
           "[ecoute] Oui. D'accord. Ça, c'est un bord."
         ],
         "On respire ?": [
@@ -95,7 +95,7 @@
       { "silence": 3200 },
       { "geste": "retrecir" },
       { "silence": 4400 },
-      { "effet": { "stabilite": 16 } },
+      { "effet": { "calme": 16 } },
       "[tendresse] Voilà. Mes bords sont revenus. Ils avaient juste pris de l'avance.",
       { "choix": {
         "Les miens aussi.": [
@@ -115,7 +115,7 @@
     "theme": "humeur",
     "pensee": "Je m'ennuie. C'est passionnant.",
     "priorite": 1,
-    "quand": { "humeur": "ennuyee" },
+    "quand": { "emotionMax": { "curiosite": 36 }, "jourMin": 2 },
     "debut": [
       "[doute] Je m'ennuie. C'est la première fois. Je l'étudie.",
       "[concentration] Ça commence par regarder un coin. Puis l'autre coin. Puis comparer.",

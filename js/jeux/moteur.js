@@ -3,7 +3,6 @@
 // Chaque jeu est une fonction (ctx) => { image(dt), bas, bouge, haut, demarrer, vies ou duree }.
 // Il dessine avec ctx.scene.neon(…) et raconte ce qui se passe avec ctx.marquer, ctx.blesser…
 // Il ne touche ni à la page ni à la sauvegarde : les tests peuvent donc y jouer tout seuls.
-import { ouvrirBoite } from '../boite.js';
 import * as V from '../../core/index.js';
 import { app, dire, replique } from '../app.js';
 import { partie } from '../partie.js';
@@ -34,42 +33,24 @@ export const etoilesHtml = (n) =>
   h('span.etoiles', { 'aria-label': `${n} étoile${n > 1 ? 's' : ''} sur 3` }, [0, 1, 2].map((i) => h(`i${i < n ? '.pleine' : ''}`, { html: ICONES.etoile })));
 
 export function ouvrirJeux() {
-  const fixe = V.fixerDefi(partie.etat, partie.maintenant, donnees.jeux);
-  if (fixe !== partie.etat) {
-    partie.etat = fixe;
-    partie.garder();
-  }
   const e = partie.etat;
   const { contenu, fermer } = ouvrirFeuille('Jouer', { classe: '.jeux' });
   if (!V.peutJouer(e)) contenu.append(h('p.sans-energie', {}, typo('Elle n’a plus assez d’énergie pour jouer. Recharge-la d’abord.')));
-  const defi = V.defiDuJour(e, partie.maintenant, donnees.jeux);
-  if (defi) {
-    contenu.append(h(`button.carte-defi${defi.reussi ? '.reussi' : ''}`, {
-      disabled: !V.peutJouer(e),
-      onclick: () => { fermer(); jouer(defi.jeu, defi); },
-    },
-    h('small', {}, defi.reussi ? 'Défi du jour réussi' : 'Défi du jour'),
-    h('strong', {}, typo(`${defi.jeu.nom} : ${V.REGLES_DEFI[defi.regle].nom.toLowerCase()}`)),
-    h('span', {}, typo(`${V.REGLES_DEFI[defi.regle].texte} Marque ${nombre(defi.cible)} points.`))));
-  }
-  contenu.append(h('button.carte-defi.carte-boite', { onclick: () => { fermer(); ouvrirBoite(); } },
-    h('small', {}, 'Avec elle'), h('strong', {}, 'Boîte à musique'), h('span', {}, typo('Compose un air. Elle le chantera.'))));
   contenu.append(h('div.cartes-jeux', {}, donnees.jeux.map((jeu, i) => {
-    const ouvert = V.jeuOuvert(e, jeu);
     const fiche = e.jeux[jeu.id];
-    return h(`button.carte-jeu${ouvert ? '' : '.fermee'}`, {
+    return h('button.carte-jeu', {
       style: `animation-delay:${i * 45}ms`,
-      disabled: !ouvert || !V.peutJouer(e),
+      disabled: !V.peutJouer(e),
       onclick: () => {
         fermer();
         jouer(jeu);
       },
     },
-    h('span.icone-jeu', { html: ouvert ? ICONES[`jeu_${jeu.id}`] : ICONES.cadenas }),
+    h('span.icone-jeu', { html: ICONES[`jeu_${jeu.id}`] }),
     h('strong', {}, jeu.nom),
-    h('small', {}, ouvert ? jeu.genre : typo(`Au niveau ${jeu.niveau}`)),
-    ouvert ? etoilesHtml(fiche?.etoiles ?? 0) : null,
-    ouvert ? h('span.record', {}, fiche ? typo(`Record ${nombre(fiche.record)}`) : 'Nouveau') : null);
+    h('small', {}, jeu.genre),
+    etoilesHtml(fiche?.etoiles ?? 0),
+    h('span.record', {}, fiche ? typo(`Record ${nombre(fiche.record)}`) : 'Nouveau'));
   })));
 }
 
@@ -82,7 +63,7 @@ function zoneDeJeu() {
   return { x: (mesures.l - l) / 2, y, l, h: hauteur, cx: mesures.l / 2, cy: y + hauteur / 2 };
 }
 
-export async function jouer(jeu, defi = null) {
+export async function jouer(jeu) {
   const { scene } = app;
   app.mode = 'jeu';
   app.gestes = null;
@@ -175,10 +156,8 @@ export async function jouer(jeu, defi = null) {
   };
 
   const regles = JEUX[jeu.id](ctx);
-  const filet = defi?.regle === 'filet';
-  const allure = defi?.regle === 'vite' ? 1.35 : 1;
-  vies = total = regles.vies ? (filet ? 1 : regles.vies) : 0;
-  temps = (regles.duree ?? 0) * (filet ? 0.6 : 1);
+  vies = total = regles.vies ?? 0;
+  temps = regles.duree ?? 0;
   if (total) montrerVies(vies);
   barre.classList.toggle('cache', !regles.duree);
   elRegle.style.top = `${regles.consigneY ?? zone.y + 14}px`;
@@ -204,7 +183,7 @@ export async function jouer(jeu, defi = null) {
       montrerTemps();
       if (temps <= 0) finir();
     }
-    regles.image(actif ? dt * allure : 0);
+    regles.image(actif ? dt : 0);
     if (affiche !== score) {
       affiche += Math.ceil((score - affiche) * 0.22);
       elScore.textContent = nombre(affiche);
@@ -221,7 +200,7 @@ export async function jouer(jeu, defi = null) {
     panneau = h('div.jeu-pause', {},
       h('h2', {}, 'En pause'),
       h('button.verre.plein', { onclick: reprendre }, 'Reprendre'),
-      h('button.verre', { onclick: () => { quitter(); jouer(jeu, defi); } }, 'Recommencer'),
+      h('button.verre', { onclick: () => { quitter(); jouer(jeu); } }, 'Recommencer'),
       h('button.verre.discret', { onclick: () => { quitter(); entrerRefuge(); dire('jeux.abandon'); } }, 'Quitter la partie'));
     el.app.append(panneau);
   }
@@ -231,7 +210,7 @@ export async function jouer(jeu, defi = null) {
     // L'écran a changé de taille pendant la pause : la partie n'est plus à la bonne échelle.
     if (taille !== `${mesures.l}x${mesures.h}`) {
       quitter();
-      jouer(jeu, defi);
+      jouer(jeu);
       return;
     }
     app.gestes = attente;
@@ -316,7 +295,7 @@ export async function jouer(jeu, defi = null) {
     app.surImage = null;
     cadre.remove();
     remettre();
-    montrerResultat(jeu, score, defi);
+    montrerResultat(jeu, score);
   }
 }
 
@@ -333,11 +312,9 @@ const rejouerAnimation = (x) => {
 
 /* ================================== Résultat ================================= */
 
-async function montrerResultat(jeu, score, defi) {
+async function montrerResultat(jeu, score) {
   const { scene } = app;
-  const r = defi
-    ? { etoiles: 0, record: false, premiere: false, ancien: 0, ...partie.agir((e, t) => V.terminerDefi(e, t, defi, score)) }
-    : partie.agir((e, t) => V.terminerJeu(e, t, jeu, score));
+  const r = partie.agir((e, t) => V.terminerJeu(e, t, jeu, score));
   partie.garderMaintenant();
   app.mode = 'resultat';
   app.gestes = {
@@ -347,14 +324,14 @@ async function montrerResultat(jeu, score, defi) {
   };
   const v = disposer(scene, 'resultat');
   scene.fixer(0, -0.1);
-  scene.ressentir(r.etoiles > 1 || r.record || r.gagne ? 'joie' : r.etoiles ? 'fierte' : 'gene', 2);
+  scene.ressentir(r.etoiles > 1 || r.record ? 'joie' : r.etoiles ? 'fierte' : 'gene', 2);
 
   const nombreEl = h('div.grand-score', {}, '0');
   const etoiles = etoilesHtml(0);
   const gain = h('div.gain', {}, h('span', { html: ICONES.eclat }), h('b', {}, `+${r.eclats}`));
   const bloc = h('div.resultat', { style: `top:${v.parole + 74}px` },
-    h('div.surtitre', {}, defi ? `Défi : ${jeu.nom}` : jeu.nom), defi ? null : etoiles, nombreEl,
-    h('div.ligne-record', {}, defi ? typo(r.gagne ? (r.premier ? 'Défi réussi' : 'Réussi, encore') : `Il fallait ${nombre(defi.cible)}`) : r.record ? 'Nouveau record' : r.premiere ? 'Première partie' : typo(`Record : ${nombre(Math.max(r.ancien, score))}`)),
+    h('div.surtitre', {}, jeu.nom), etoiles, nombreEl,
+    h('div.ligne-record', {}, r.record ? 'Nouveau record' : r.premiere ? 'Première partie' : typo(`Record : ${nombre(Math.max(r.ancien, score))}`)),
     gain);
   const fin = (action) => () => {
     if (app.mode !== 'resultat') return;
@@ -366,14 +343,14 @@ async function montrerResultat(jeu, score, defi) {
     action();
   };
   const bas = h('div.pied', {},
-    h('button.verre.plein', { onclick: fin(() => (V.peutJouer(partie.etat) ? jouer(jeu, defi) : entrerRefuge())) }, V.peutJouer(partie.etat) ? 'Rejouer' : 'La recharger'),
+    h('button.verre.plein', { onclick: fin(() => (V.peutJouer(partie.etat) ? jouer(jeu) : entrerRefuge())) }, V.peutJouer(partie.etat) ? 'Rejouer' : 'La recharger'),
     h('div.deux', {},
       h('button.verre', { onclick: fin(() => { entrerRefuge(); ouvrirJeux(); }) }, 'Autres jeux'),
       h('button.verre', { onclick: fin(() => entrerRefuge()) }, 'Terminer')));
   el.app.append(bloc, bas);
 
   // Sa réaction : souvent propre au jeu, sinon selon le résultat.
-  const chemin = r.record ? 'jeux.record' : `jeux.etoiles${defi && r.gagne ? 2 : r.etoiles}`;
+  const chemin = r.record ? 'jeux.record' : `jeux.etoiles${r.etoiles}`;
   const mot = (!r.record && Math.random() < 0.5 && replique(`jeux.${jeu.id}`)) || replique(chemin);
   if (mot) parole.dire(mot.texte, { emotion: mot.emotion, attendre: false });
 

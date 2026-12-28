@@ -1,4 +1,4 @@
-// Journal, défi fixé, visiteur, étagère et mélodie.
+// Saisons, journal, visiteur.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -37,17 +37,6 @@ test('journal : les phrases sont stables et complètes', () => {
   for (let j = 0; j < 300; j++) assert.ok(V.pageDuJour({ ...page, j }, textes, j, { tour: 'Tour' }).every((l) => l && !l.includes('{')));
 });
 
-test('défi : fixé pour la journée, même quand un jeu se débloque', () => {
-  const jeux = lire('jeux.json');
-  for (let i = 0; i < 30; i++) {
-    const t = debut + i * V.JOUR;
-    const e = V.fixerDefi(neuve(), t, jeux);
-    const avant = V.defiDuJour(e, t, jeux);
-    const riche = { ...e, xp: 100000 };
-    assert.deepEqual(V.defiDuJour(riche, t, jeux), avant);
-  }
-});
-
 test('visiteur : des éclats trois fois par jour, pas plus', () => {
   let e = neuve();
   const gains = [];
@@ -60,29 +49,11 @@ test('visiteur : des éclats trois fois par jour, pas plus', () => {
   assert.equal(V.attraperVisiteur(e, debut + V.JOUR).eclats, 2);
 });
 
-test('étagère : seulement ce qu’on a trouvé, quatre places', () => {
-  const e = neuve();
-  for (const id of ['a', 'b', 'c', 'd', 'e']) e.trouvailles.objets[id] = { n: 1, le: debut };
-  assert.equal(V.exposer(e, 'inconnu').expose, null);
-  let s = e;
-  for (const id of ['a', 'b', 'c', 'd']) s = V.exposer(s, id).etat;
-  assert.equal(V.exposer(s, 'e').expose, null);
-  assert.equal(V.exposer(s, 'a').expose, false);
-});
-
-test('mélodie : notes valides, longueur et attentes bornées', () => {
-  const e = V.garderMelodie(neuve(), [[0, 10], [9, 300], [6, 5000], ...Array(30).fill([1, 300])]);
-  assert.equal(e.melodie.length, 16);
-  assert.deepEqual(e.melodie.slice(0, 2), [[0, 120], [6, 900]]);
-});
-
-test('une partie de la 0.7 reçoit journal, étagère et mélodie', () => {
+test('une partie de la 0.7 reçoit journal et visiteur', () => {
   const vieille = neuve();
-  for (const c of ['journal', 'etagere', 'melodie', 'visiteurs']) delete vieille[c];
+  for (const c of ['journal', 'visiteurs', 'emotions', 'plante']) delete vieille[c];
   delete vieille.jour.moments;
-  delete vieille.defi.choix;
-  vieille.defi.total = 3;
   const e = V.mettreANiveau(vieille);
-  assert.deepEqual([e.journal, e.etagere, e.melodie, e.jour.moments, e.defi.total], [[], [], [], {}, 3]);
-  assert.equal(e.defi.choix.jour, 0);
+  assert.deepEqual([e.journal, e.jour.moments, e.plante.fleurs], [[], {}, []]);
+  assert.ok(e.emotions.calme > 0);
 });

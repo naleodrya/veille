@@ -1,71 +1,17 @@
-// Les discussions : le choix d'un sujet, puis la conversation elle-même.
+// La conversation elle-même : ses phrases, les réponses, et ce qui se passe entre les deux.
 import * as V from '../core/index.js';
-import { app, dire } from './app.js';
+import { app, contexteDuJour } from './app.js';
 import { partie } from './partie.js';
-import { donnees } from './donnees.js';
 import { son } from './son.js';
 import { parole, ajusterParole } from './parole.js';
 import { el, montrer, disposer, message, mesures } from './ecran.js';
 import { h, typo, attendre } from './outils.js';
-import { entrerRefuge } from './refuge.js';
 import { devenir } from './tenue.js';
-
-export const TEINTES_THEME = {
-  voisins: '#6fa0ff', humains: '#5be3ff', toi: '#ff7ac6', elle: '#a98bff', jeux: '#5cffc9', nuit: '#7f8cff',
-  questions: '#c9a6ff', dates: '#eafaff', humeur: '#ff7ab0', petites: '#7f9cc4', souvenirs: '#ff9ed8',
-};
-
-/** Montre jusqu'à trois sujets qui lui trottent en tête. */
-export function ouvrirPensees() {
-  const { etat, propositions } = V.proposer(partie.etat, partie.maintenant, donnees.discussions, { absence: partie.retour?.heures });
-  partie.etat = etat;
-  partie.garder();
-  if (!propositions.length) {
-    dire('discuter.rien');
-    return;
-  }
-  app.mode = 'choix';
-  app.gestes = { bas: () => {}, bouge: () => {}, haut: () => fermer() };
-  son.ouvrir();
-  parole.effacer();
-  montrer({ entete: true, jauges: true });
-  disposer(app.scene, 'choix');
-  app.scene.fixer(0, -0.3);
-  app.scene.ressentir('curiosite', Infinity);
-
-  const zone = h('div.pensees', {},
-    h('div.surtitre', {}, 'Ce qui lui trotte en tête'),
-    propositions.map((d) => h(`button.verre.pensee${d.repetable ? '.petite' : ''}`, {
-      style: `--teinte:${TEINTES_THEME[d.theme] ?? '#5be3ff'}`,
-      onclick: () => choisir(d),
-    }, typo(V.remplir(d.pensee, partie.etat, partie.maintenant)))),
-    h('button.verre.discret', { onclick: () => fermer() }, 'Plus tard'));
-  el.app.append(zone);
-
-  let choisi = false;
-  function fermer() {
-    if (choisi) return;
-    choisi = true;
-    son.fermer();
-    zone.remove();
-    app.scene.ressentir(null);
-    entrerRefuge();
-  }
-  async function choisir(d) {
-    if (choisi) return;
-    choisi = true;
-    son.valider();
-    app.scene.onde();
-    zone.remove();
-    await jouerDiscussion(d);
-    entrerRefuge();
-  }
-}
 
 /**
  * Joue une discussion jusqu'au bout.
  *   enregistrer : compte dans la partie (faux pour un rêve ou un aperçu)
- *   demande     : fonction appelée quand le texte attend une saisie (le nom)
+ *   demande     : fonction appelée quand le texte attend autre chose qu'une réponse (le nom, respirer…)
  *   etat        : pour les conditions, quand la partie n'est pas encore à jour (un souvenir en cours)
  */
 export async function jouerDiscussion(discussion, { enregistrer = true, vue = 'discussion', demande = null, etat = partie.etat } = {}) {
@@ -82,7 +28,7 @@ export async function jouerDiscussion(discussion, { enregistrer = true, vue = 'd
   capteur.addEventListener('pointerdown', () => { son.reveiller(); parole.toucher(); });
   el.app.append(capteur);
 
-  const lecteur = V.creerLecteur(discussion, etat, partie.maintenant, { absence: partie.retour?.heures });
+  const lecteur = V.creerLecteur(discussion, etat, partie.maintenant, contexteDuJour());
   let emotion = 'neutre';
   let pas = lecteur.suivant();
   while (pas.type !== 'fin') {
@@ -112,7 +58,18 @@ export async function jouerDiscussion(discussion, { enregistrer = true, vue = 'd
       son.glitch();
       await attendre(900);
     } else if (pas.type === 'demande') {
+      // Le temps de cette demande, le doigt n'est plus pour le texte ; ensuite, la discussion reprend sa place.
+      // Un instant d'abord : le doigt qui a passé la phrase ne doit rien toucher de ce qui s'ouvre (un numéro, par exemple).
+      await attendre(380);
+      capteur.style.display = 'none';
       await demande?.(pas.quoi);
+      capteur.style.display = '';
+      if (app.mode !== 'discussion') {
+        app.mode = 'discussion';
+        app.gestes = null;
+        montrer({});
+        disposer(scene, vue);
+      }
     }
     pas = lecteur.suivant();
   }

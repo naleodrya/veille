@@ -1,11 +1,17 @@
 // Joue à l'app dans un vrai navigateur : les endroits que les tests sans écran ne voient pas.
 //   npm run parcours     (demande Playwright et Chromium, qui ne sont pas des dépendances du projet)
+//   npm run parcours -- causer | ecrans | partie     une seule des trois étapes, pour aller plus vite
 import { spawn } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
-const PORT = 5199;
+const ETAPES = ['causer', 'ecrans', 'partie'];
+const demandee = process.argv[2];
+if (demandee && !ETAPES.includes(demandee)) throw new Error(`Étape inconnue « ${demandee} ». Possibles : ${ETAPES.join(', ')}`);
+const etape = (nom) => !demandee || demandee === nom;
+const PORT = 5199 + ETAPES.indexOf(demandee) + 1;
 const serveur = spawn(process.execPath, [fileURLToPath(new URL('serveur.mjs', import.meta.url))], { env: { ...process.env, PORT: String(PORT), DOSSIER: '' }, stdio: 'ignore' });
 const nav = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 let rates = 0;
@@ -32,7 +38,7 @@ try {
   });
   await page.addInitScript(() => {
     const g = sessionStorage.getItem('graine');
-    if (g) { localStorage.setItem('veille:a', g); sessionStorage.removeItem('graine'); }
+    if (g) { localStorage.clear(); localStorage.setItem('veille:a', g); sessionStorage.removeItem('graine'); }
   });
   await page.reload();
   await page.waitForSelector('.titre');
@@ -41,128 +47,226 @@ try {
   await page.waitForFunction(() => veille.app.pret);
   await page.waitForTimeout(1500);
 
-  // Causer : chaque rubrique se joue jusqu'au bout, au doigt, et ramène au menu.
-  await page.evaluate(() => import('/js/causerie.js').then((m) => m.ouvrirCauserie()));
-  const rubriques = await page.evaluate(() => veille.V.CATEGORIES.map((c) => c.nom));
-  for (const nom of rubriques) {
-    await page.waitForTimeout(600);
-    await page.locator('.causer .pensee', { hasText: nom.split(',')[0] }).tap();
-    let revenu = false;
-    for (let i = 0; i < 80 && !revenu; i++) {
-      await page.waitForTimeout(500);
-      revenu = await page.locator('.causer').count() > 0;
-      if (revenu) break;
-      const reponse = page.locator('.reponses button').first();
-      if (await reponse.count()) await reponse.tap({ timeout: 2000 }).catch(() => {});
-      else await page.touchscreen.tap(187, 200);
-    }
-    verifier(`causer : ${nom}`, revenu);
-  }
-  await page.locator('.causer .discret').tap();
-  await page.waitForTimeout(800);
-
-  // Retrouver un objet, l'exposer sur l'étagère, le toucher : chaque fois elle en dit quelque chose.
-  await page.evaluate(() => {
-    const e = veille.V.copier(veille.partie.etat);
-    for (const o of veille.donnees.trouvailles) e.trouvailles.objets[o.id] = { n: 1, le: veille.partie.maintenant };
-    e.trouvailles.prochaine = 0;
-    veille.partie.etat = e;
-  });
-  await page.locator('button', { hasText: 'Elle a trouvé quelque chose' }).tap({ timeout: 15000 });
-  await page.waitForSelector('.montee.trouvaille p');
-  verifier('une trouvaille déjà connue a un commentaire', (await page.locator('.montee.trouvaille p').textContent()).length > 5);
-  await page.tap('.montee.trouvaille');
-  await page.waitForTimeout(1000);
-  await page.evaluate(() => import('/js/etagere.js').then((m) => m.basculerExposition(veille.donnees.trouvailles[0].id)));
-  await page.waitForTimeout(800);
-  await page.locator('button.expose').first().tap({ force: true });
-  await page.waitForTimeout(800);
-  verifier('un objet exposé la fait parler', await page.evaluate(() => document.querySelector('.parole')?.textContent.length > 5));
-
-  // Son monde : une sortie et sa carte, une plante, un meuble glissé au doigt.
-  await page.evaluate(() => { veille.partie.modifier((e) => { e.eclats = 500; }); document.querySelectorAll('.parole p').forEach((p) => p.remove()); });
-  await page.locator('.puce-monde').tap();
-  await page.locator('.lieu').first().tap();
-  await page.waitForTimeout(500);
-  await page.evaluate(() => veille.horloge.avancer(3600000));
-  await page.locator('button', { hasText: 'Lire la carte' }).tap();
-  verifier('sortie : la carte arrive', await page.locator('.feuille .postale').count() > 0);
-  await page.locator('button', { hasText: 'Ranger la carte' }).tap();
-  await page.locator('.onglet', { hasText: 'Jardin' }).tap();
-  await page.locator('.pot').first().tap();
-  await page.waitForTimeout(600);
-  await page.locator('.graine').first().tap();
-  await page.evaluate(() => veille.horloge.avancer(9 * 3600000));
-  await page.waitForTimeout(1500);
-  await page.locator('.pot').first().tap();
-  verifier('jardin : semer puis cueillir', await page.evaluate(() => veille.partie.etat.jardin.herbier.mousse === 1));
-  await page.locator('.onglet', { hasText: 'Chambre' }).tap();
-  await page.locator('.rangee-chambre .objet').first().tap();
-  await page.waitForTimeout(800);
-  // Le meuble est dessiné sur la scène : on cherche sa place à l'écran en le touchant là où il doit être.
-  const prise = await page.evaluate(() => {
-    const p = Object.values(veille.partie.etat.chambre.poses)[0];
-    const tiroir = document.querySelector('.comptoir').offsetTop;
-    const haut = veille.mesures.haut + 138;
-    const bas = tiroir - 10;
-    const mur = haut + (bas - haut) * 0.44;
-    return { x: p.x * veille.mesures.l, y: mur + 18 + ((p.y - 0.66) / 0.24) * (bas - mur - 26) - 10, avant: p.x };
-  });
   const cdp = await page.context().newCDPSession(page);
   const doigt = (type, x, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
-  await doigt('touchStart', prise.x, prise.y);
-  for (let i = 1; i <= 8; i++) await doigt('touchMove', prise.x - i * 10, prise.y);
-  await doigt('touchEnd');
-  await page.waitForTimeout(600);
-  verifier('chambre : un meuble se glisse', await page.evaluate((x) => Object.values(veille.partie.etat.chambre.poses)[0].x < x - 0.1, prise.avant));
-  await page.locator('.onglet', { hasText: 'Coins' }).tap();
-  verifier('chambre : les coins à découvrir', await page.locator('.coin').count() === 12);
-  await page.locator('.boutique-tete button').tap();
-  await page.waitForTimeout(800);
-  verifier('chambre : on revient au refuge', await page.evaluate(() => veille.app.mode === 'libre' && !document.querySelector('.tiroir')));
+  const mode = () => page.evaluate(() => veille.app.mode);
+  const attendreMode = (m) => page.waitForFunction((x) => veille.app.mode === x && !veille.app.feuille, m, { timeout: 15000 });
+  const menu = (cle) => page.tap(`.soin[data-cle=${cle}]`, { timeout: 10000 });
+  const choisir = (nom) => page.locator('.choix-menu', { hasText: nom }).tap({ timeout: 10000 });
+  const fermer = async () => { await page.evaluate(() => veille.app.feuille?.fermer()); await page.waitForTimeout(500); };
+  /** Répond, ou passe à la phrase suivante, jusqu'à ce que « fini » soit vrai. */
+  const jusqua = async (fini, reponse) => {
+    for (let i = 0; i < 80; i++) {
+      if (await fini()) return true;
+      const b = reponse ? page.locator('.reponses button', { hasText: reponse }) : page.locator('.reponses button').first();
+      if (await b.count()) await b.tap({ timeout: 2000 }).catch(() => {});
+      else if (!await page.locator('.reponses button').count()) await page.touchscreen.tap(187, 200);
+      await page.waitForTimeout(450);
+    }
+    return false;
+  };
 
-  // Le bouton de mise à jour reste là quand d'autres messages passent.
-  verifier('le bouton de mise à jour survit aux messages', await page.evaluate(async () => {
-    const { el, message } = await import('/js/ecran.js');
-    const b = document.createElement('button');
-    b.className = 'message';
-    el.messages.append(b);
-    message('un');
-    message('deux');
-    const la = b.isConnected;
-    b.remove();
-    return la;
-  }));
+  if (etape('causer')) {
+    // Causer, depuis « Parler » : chaque rubrique se joue jusqu'au bout, au doigt, et ramène au menu.
+    await menu('parler');
+    verifier('parler : des sujets et deux portes', await page.locator('.parler .pensee').count() > 0 && await page.locator('.parler .deux button').count() === 2);
+    await page.waitForTimeout(600);
+    await page.tap('.parler [data-cle=causer]');
+    const rubriques = await page.evaluate(() => veille.V.CATEGORIES.map((c) => c.nom));
+    for (const nom of rubriques) {
+      await page.waitForTimeout(600);
+      await page.locator('.causer .pensee', { hasText: nom.split(',')[0] }).tap();
+      await page.waitForTimeout(300);
+      verifier(`causer : ${nom}`, await jusqua(async () => await page.locator('.causer').count() > 0));
+    }
+    await page.waitForTimeout(600);
+    await page.locator('.causer .discret').tap();
+    await attendreMode('libre');
+  }
 
-  // Endormie, l'app reste cent heures en arrière-plan : elle doit revenir en hibernation.
-  const cacher = (v) => page.evaluate((v) => {
-    Object.defineProperty(document, 'hidden', { configurable: true, get: () => v });
-    document.dispatchEvent(new Event('visibilitychange'));
-  }, v);
-  await page.evaluate(() => { veille.partie.agir(veille.V.endormir); return import('/js/soins.js').then((m) => m.modeSommeil()); });
-  await cacher(true);
-  await page.evaluate(() => veille.horloge.avancer(100 * 3600000));
-  await cacher(false);
-  await page.waitForTimeout(2500);
-  verifier('retour après une longue absence : hibernation', await page.evaluate(() => veille.app.mode === 'hibernation'));
+  if (etape('ecrans')) {
+    // Prendre soin : le menu mène aux gestes, et respirer l'apaise.
+    await menu('soin');
+    verifier('prendre soin : quatre gestes', await page.locator('.choix-menu').count() === 4);
+    const calme = await page.evaluate(() => veille.partie.etat.emotions.calme);
+    await choisir('Respirer');
+    await page.waitForSelector('.souffle-mot.vu');
+    await page.waitForTimeout(32500);
+    await page.locator('.info button').tap();
+    await attendreMode('libre');
+    verifier('respirer : trois souffles comptent', await page.evaluate((c) => veille.partie.etat.soins.respirer === 1 && veille.partie.etat.emotions.calme > c, calme));
 
-  // Importer une partie pendant un essai à l'heure truquée : l'essai s'arrête.
-  await page.evaluate(async () => {
-    const s = await import('/js/stockage.js');
-    await s.commencerEssai(veille.partie.etat, veille.partie.maintenant);
-    const e = veille.V.copier(veille.partie.etat);
-    e.nom = 'Importee';
-    const { ouvrirImport } = await import('/js/feuilles.js');
-    ouvrirImport();
-    const zone = document.querySelector('.feuille:not(.sort) textarea');
-    zone.value = veille.V.versCode(e, { le: Date.now() });
-    zone.dispatchEvent(new Event('input'));
-  });
-  await page.tap('text=Reprendre cette partie');
-  await page.waitForTimeout(2500);
-  await page.waitForFunction(() => globalThis.veille?.partie.etat);
-  verifier('import pendant un essai', await page.evaluate(async () => veille.partie.etat.nom === 'Importee'
-    && !veille.horloge.truquee && !(await import('/js/stockage.js')).enEssai()));
+    // Toucher son nom : ses six émotions, et l'état de son corps.
+    await page.tap('.identite');
+    verifier('ressenti : six émotions, trois jauges', await page.locator('.emotion').count() === 6 && await page.locator('.feuille .barre').count() === 3);
+    await fermer();
+
+    // « Tu arrives comment ? » : au fond, elle ne laisse jamais sans personne.
+    await page.evaluate(() => import('/js/presence.js').then((m) => m.demanderArrivee()));
+    await page.waitForSelector('.arrivees');
+    await page.waitForTimeout(700);
+    verifier('arrivée : ses mots ne passent pas sur les lumières', await page.evaluate(() => {
+      const p = document.querySelector('.parole p')?.getBoundingClientRect();
+      return !p || p.bottom <= document.querySelector('.arrivees').getBoundingClientRect().top + 2;
+    }));
+    await page.touchscreen.tap(187, 300);
+    await attendreMode('libre');
+    verifier('arrivée : la question se laisse passer', !await page.evaluate(() => localStorage.getItem('veille:toi')));
+    for (const [n, reponse] of [[0, 'quelqu'], [1, 'pas en sécurité']]) {
+      await page.evaluate(() => import('/js/presence.js').then((m) => m.demanderArrivee()));
+      await page.waitForTimeout(500);
+      await page.tap('.arrivee[data-cle=fond]');
+      await page.waitForTimeout(500);
+      const ouverte = await jusqua(async () => await page.locator('.appeler').count() > 0, reponse);
+      verifier(`au fond, ${n ? 'en danger : le 3114 et le 112' : 'quelqu’un : le 3114 et une personne à choisir'}`, ouverte
+        && await page.locator('.appeler[href="tel:3114"]').count() === 1 && await page.locator('.appeler[href="tel:112"]').count() === 1
+        && await page.locator('.qui').count() === (n ? 0 : 1));
+      if (!n) {
+        await page.fill('.qui input >> nth=0', 'Camille');
+        await page.fill('.qui input >> nth=1', '06 00 00 00 00');
+        await page.locator('.qui button').tap();
+        verifier('une personne choisie s’appelle en un geste', await page.locator('.appeler.proche[href="tel:0600000000"]').count() === 1);
+      }
+      await fermer();
+      verifier('puis elle reste, et on revient au refuge', await jusqua(async () => await mode() === 'libre'));
+    }
+    verifier('rien de tout ça n’est dans la partie', await page.evaluate(() => !/Camille|0600000000|"fond"/.test(JSON.stringify(veille.partie.etat))));
+    await page.waitForTimeout(500);
+
+    // Le carnet : quatre onglets, et chaque page s'affiche.
+    await page.tap('[aria-label=Carnet]');
+    let vues = 0;
+    for (const o of await page.locator('.onglet').all()) {
+      await o.tap();
+      for (const s of await page.locator('.sous-onglet').all()) {
+        await s.tap();
+        if (await page.locator('.feuille .contenu > *').count()) vues += 1;
+      }
+    }
+    verifier('carnet : quatre onglets, onze pages', await page.locator('.onglet').count() === 4 && vues === 11);
+    await fermer();
+
+    // Son monde : une sortie et sa carte, sa plante, un meuble et la plante glissés au doigt.
+    await page.evaluate(() => { veille.partie.modifier((e) => { e.eclats = 500; }); });
+    await menu('monde');
+    verifier('son monde : cinq lieux', await page.locator('.choix-menu').count() === 5);
+    await choisir('Sorties');
+    await page.locator('.lieu').first().tap();
+    await page.waitForTimeout(500);
+    await page.evaluate(() => veille.horloge.avancer(3600000));
+    await page.locator('button', { hasText: 'Lire la carte' }).tap();
+    verifier('sortie : la carte arrive', await page.locator('.feuille .postale').count() > 0);
+    await page.locator('button', { hasText: 'Ranger la carte' }).tap();
+    await fermer();
+    await page.evaluate(() => { veille.partie.modifier((e) => { for (let i = 0; i < 20 && !e.plante.fleurs.length; i++) { e.jour.numero += 1; veille.V.vivre(e, 'souvenir'); } }); });
+    await menu('monde');
+    await choisir('Sa plante');
+    verifier('plante : une fleur, et ce qu’elle raconte', await page.locator('.note.fleur p').count() === 1 && await page.evaluate(() => veille.partie.etat.plante.vues === 1));
+    await fermer();
+    await menu('monde');
+    await choisir('Sa chambre');
+    await page.locator('.rangee-chambre .objet').first().tap();
+    await page.waitForTimeout(800);
+    // Ce qui est posé est dessiné sur la scène : on cherche sa place à l'écran en le touchant là où il doit être.
+    const glisser = async (lire) => {
+      const prise = await page.evaluate((code) => {
+        const p = new Function('e', `return ${code}`)(veille.partie.etat);
+        const tiroir = document.querySelector('.comptoir').offsetTop;
+        const haut = veille.mesures.haut + 138;
+        const bas = tiroir - 10;
+        const mur = haut + (bas - haut) * 0.44;
+        return { x: p.x * veille.mesures.l, y: mur + 18 + ((p.y - 0.66) / 0.24) * (bas - mur - 26) - 10, avant: p.x };
+      }, lire);
+      await doigt('touchStart', prise.x, prise.y);
+      const sens = prise.avant > 0.5 ? -1 : 1; // vers le milieu : là, aucun mur ne l'arrête
+      for (let i = 1; i <= 8; i++) await doigt('touchMove', prise.x + sens * i * 10, prise.y);
+      await doigt('touchEnd');
+      await page.waitForTimeout(600);
+      return page.evaluate(([code, x]) => Math.abs(new Function('e', `return ${code}`)(veille.partie.etat).x - x) > 0.1, [lire, prise.avant]);
+    };
+    // Elle s'éloigne d'abord : le doigt doit trouver l'objet, pas elle.
+    const eloigner = () => page.evaluate(() => { veille.app.scene.placer({ cy: veille.mesures.haut + 160, cx: 60 }, true); });
+    await eloigner();
+    verifier('chambre : un meuble se glisse', await glisser('Object.values(e.chambre.poses)[0]'));
+    await eloigner();
+    verifier('chambre : la plante aussi', await glisser('e.plante.place'));
+    await page.locator('.onglet', { hasText: 'Coins' }).tap();
+    verifier('chambre : les coins à découvrir', await page.locator('.coin').count() === 12);
+    await page.locator('.boutique-tete button').tap();
+    await page.waitForTimeout(800);
+    verifier('chambre : on revient au refuge', await page.evaluate(() => veille.app.mode === 'libre' && !document.querySelector('.tiroir')));
+  }
+
+  if (etape('partie')) {
+    // Retrouver un objet déjà connu : elle en dit quelque chose.
+    await page.evaluate(() => {
+      const e = veille.V.copier(veille.partie.etat);
+      for (const o of veille.donnees.trouvailles) e.trouvailles.objets[o.id] = { n: 1, le: veille.partie.maintenant };
+      e.trouvailles.prochaine = 0;
+      veille.partie.etat = e;
+    });
+    await page.locator('button', { hasText: 'Elle a trouvé quelque chose' }).tap({ timeout: 15000 });
+    await page.waitForSelector('.montee.trouvaille p');
+    verifier('une trouvaille déjà connue a un commentaire', (await page.locator('.montee.trouvaille p').textContent()).length > 5);
+    await page.waitForTimeout(600);
+    await page.tap('.montee.trouvaille');
+    await page.waitForTimeout(1000);
+
+    // Le bouton de mise à jour reste là quand d'autres messages passent.
+    verifier('le bouton de mise à jour survit aux messages', await page.evaluate(async () => {
+      const { el, message } = await import('/js/ecran.js');
+      const b = document.createElement('button');
+      b.className = 'message';
+      el.messages.append(b);
+      message('un');
+      message('deux');
+      const la = b.isConnected;
+      b.remove();
+      return la;
+    }));
+
+    // Endormie, l'app reste cent heures en arrière-plan : elle doit revenir en hibernation.
+    const cacher = (v) => page.evaluate((v) => {
+      Object.defineProperty(document, 'hidden', { configurable: true, get: () => v });
+      document.dispatchEvent(new Event('visibilitychange'));
+    }, v);
+    await page.evaluate(() => { veille.partie.agir(veille.V.endormir); return import('/js/soins.js').then((m) => m.modeSommeil()); });
+    await cacher(true);
+    await page.evaluate(() => veille.horloge.avancer(100 * 3600000));
+    await cacher(false);
+    await page.waitForTimeout(2500);
+    verifier('retour après une longue absence : hibernation', await page.evaluate(() => veille.app.mode === 'hibernation'));
+
+    // Importer une partie pendant un essai à l'heure truquée : l'essai s'arrête.
+    await page.evaluate(async () => {
+      const s = await import('/js/stockage.js');
+      await s.commencerEssai(veille.partie.etat, veille.partie.maintenant);
+      const e = veille.V.copier(veille.partie.etat);
+      e.nom = 'Importee';
+      const { ouvrirImport } = await import('/js/feuilles.js');
+      ouvrirImport();
+      const zone = document.querySelector('.feuille:not(.sort) textarea');
+      zone.value = veille.V.versCode(e, { le: Date.now() });
+      zone.dispatchEvent(new Event('input'));
+    });
+    await page.tap('text=Reprendre cette partie');
+    await page.waitForTimeout(2500);
+    await page.waitForFunction(() => globalThis.veille?.partie.etat);
+    verifier('import pendant un essai', await page.evaluate(async () => veille.partie.etat.nom === 'Importee'
+      && !veille.horloge.truquee && !(await import('/js/stockage.js')).enEssai()));
+
+    // Une partie de la 0.11 : elle passe à la nouvelle version, on lui dit une fois ce qui a changé.
+    // Un navigateur neuf : l'autre a déjà des copies plus récentes.
+    const autre = await nav.newPage({ viewport: { width: 402, height: 874 }, hasTouch: true, isMobile: true });
+    autre.on('pageerror', (e) => erreurs.push(e.message));
+    await autre.addInitScript((t) => { if (!localStorage.getItem('veille:a')) localStorage.setItem('veille:a', t); }, readFileSync(new URL('../tests/partie-v1.json', import.meta.url), 'utf8'));
+    await autre.goto(`http://localhost:${PORT}`);
+    await autre.waitForSelector('.titre');
+    await autre.waitForTimeout(500);
+    await autre.tap('.titre');
+    await autre.waitForSelector('.feuille[aria-label="J’ai rangé"]', { timeout: 15000 });
+    verifier('partie de la 0.11 : ce qui a changé est dit, une fois', await autre.evaluate(() => veille.partie.etat.nouveautes === null && !('jardin' in veille.partie.etat)));
+  }
 
   verifier(`aucune erreur dans la page ${erreurs.join(' | ')}`, erreurs.length === 0);
 } finally {

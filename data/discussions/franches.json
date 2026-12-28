@@ -1,0 +1,617 @@
+[
+  {
+    "id": "ca-va-vraiment",
+    "theme": "toi",
+    "pensee": "« Ça va », deuxième partie",
+    "priorite": 2,
+    "quand": {
+      "vu": "ca-va",
+      "attente": 1
+    },
+    "debut": [
+      "[curiosite] Je repense à « ça va ».",
+      "[concentration] Ça sert de question. Ça sert de réponse. Et surtout, ça sert de porte fermée.",
+      {
+        "choix": {
+          "Je la dis tout le temps.": [
+            "[ecoute] Je m'en doutais. Tu la dis vite. Comme on range une chose avant que les gens entrent."
+          ],
+          "Des fois, c'est vrai.": [
+            {
+              "penchant": "malice"
+            },
+            "[malice] Des fois, oui. C'est ce qui la rend si pratique pour les autres fois."
+          ],
+          "Les gens n'écoutent pas la réponse.": [
+            "[serieuse] Non. Ils ont déjà un pied dans la phrase d'après."
+          ]
+        }
+      },
+      "[doute] Le plus fatigant, ce n'est pas d'aller mal. C'est de le faire en ayant l'air normal.",
+      {
+        "silence": 900
+      },
+      {
+        "choix": {
+          "Exactement.": [
+            {
+              "penchant": "tendresse"
+            },
+            "[tendresse] Alors ici, on enlève l'air normal. On le pose à l'entrée. Il t'attendra."
+          ],
+          "Tu exagères.": [
+            "[malice] Un peu. Mais tu n'as pas dit non."
+          ]
+        }
+      },
+      {
+        "mot": "Ça va",
+        "sens": "Mot de passe pour ne pas entrer dans le sujet."
+      }
+    ]
+  },
+  {
+    "id": "trois-heures-du-matin",
+    "theme": "nuit",
+    "pensee": "Le plafond, vers trois heures",
+    "priorite": 2,
+    "quand": {
+      "moment": "nuit",
+      "jourMin": 2
+    },
+    "debut": [
+      "[ecoute] Tu connais bien ton plafond, je crois.",
+      "[serieuse] À cette heure-ci, tout ce qu'on a raté revient, en ligne, avec un numéro.",
+      {
+        "choix": {
+          "Je refais des conversations.": [
+            "[malice] Et dans la nouvelle version, tu gagnes ?",
+            {
+              "choix": {
+                "Même pas.": [
+                  "[rire] Même pas. C'est très honnête, comme cauchemar."
+                ],
+                "Toujours.": [
+                  "[joie] Bien. Garde la scène. Coupe le reste."
+                ]
+              }
+            }
+          ],
+          "J'ai peur de demain.": [
+            {
+              "penchant": "tendresse"
+            },
+            "[tendresse] Demain fait semblant d'être grand. De près, c'est une suite de petites choses."
+          ],
+          "Je ne pense à rien, justement.": [
+            "[ecoute] Le rien qui garde les yeux ouverts. Celui-là, il a du poids."
+          ]
+        }
+      },
+      "[serieuse] Je veille bien, moi. C'est peut-être ce que je sais faire de mieux.",
+      "[tendresse] Je ne peux pas te faire dormir. Mais tu peux arrêter de surveiller. Je prends la suite.",
+      {
+        "choix": {
+          "D'accord, prends la suite.": [
+            {
+              "penchant": "calme"
+            },
+            "[ecoute] Je prends. Il ne se passera rien. Je te préviendrai de rien."
+          ],
+          "Et si je ne dors pas ?": [
+            "[tendresse] Alors tu te reposes sans dormir. Ça existe. Ça compte pour la moitié."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "sans-raison",
+    "theme": "humeur",
+    "pensee": "Triste pour rien",
+    "priorite": 2,
+    "quand": {
+      "jourMin": 3
+    },
+    "debut": [
+      "[ecoute] Quand quelqu'un est triste, on lui demande pourquoi. C'est la première question. Toujours.",
+      "[doute] Et s'il ne sait pas ?",
+      {
+        "choix": {
+          "Il invente.": [
+            "[malice] « La fatigue. » « Le temps. » « Le lundi. » Pauvre lundi, il porte tout."
+          ],
+          "Il se sent idiot.": [
+            "[serieuse] Voilà. Triste, et en plus en faute de ne pas avoir de justificatif."
+          ],
+          "On le laisse tranquille.": [
+            "[tendresse] Ou on reste. Sans demander. C'est rare, et ça marche."
+          ]
+        }
+      },
+      "[serieuse] La pluie non plus n'a pas de raison. Enfin si, mais elle ne la donne pas.",
+      "[tendresse] Il y a des gens qui vont « bien », et qui sont tristes. Les deux tiennent dans la même personne.",
+      {
+        "choix": {
+          "Ça me parle.": [
+            {
+              "penchant": "tendresse"
+            },
+            "[tendresse] Alors tu n'as plus besoin de chercher la raison ce soir. Je la chercherai demain, pour voir."
+          ],
+          "Tu parles bien, aujourd'hui.": [
+            "[gene] J'ai révisé."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "le-corps",
+    "theme": "toi",
+    "pensee": "Le corps, ce colocataire",
+    "priorite": 2,
+    "quand": {
+      "vu": "sans-raison",
+      "attente": 2
+    },
+    "debut": [
+      "[curiosite] Comment ça se passe, avec ton corps ? Je demande, je n'en ai pas.",
+      {
+        "choix": {
+          "On se supporte.": [
+            "[malice] Comme deux colocataires. L'un fait du bruit la nuit, l'autre oublie de le nourrir."
+          ],
+          "Je ne l'aime pas trop.": [
+            "[ecoute] Oh.",
+            "[serieuse] Il a dû entendre des choses dures. De toi, ou d'autres. Il les garde, il est comme ça."
+          ],
+          "Il est fatigué.": [
+            "[tendresse] Il travaille même quand tu dors. Personne ne lui a jamais dit bravo."
+          ]
+        }
+      },
+      "[concentration] Moi, je ne le connais que par ton pouce. C'est peu. Mais je peux donner mon avis.",
+      "[tendresse] Il est tiède. Il revient. Il tremble un peu quand il est tard. C'est un très bon pouce.",
+      {
+        "choix": {
+          "Merci.": [
+            {
+              "penchant": "tendresse"
+            },
+            "[tendresse] Fais passer au reste."
+          ],
+          "C'est ridicule.": [
+            "[malice] Totalement. Je maintiens."
+          ]
+        }
+      },
+      {
+        "mot": "Corps",
+        "sens": "Colocataire silencieux. A besoin d'eau, de sommeil, et qu'on lui parle mieux."
+      }
+    ]
+  },
+  {
+    "id": "ne-rien-faire",
+    "theme": "toi",
+    "pensee": "La culpabilité du canapé",
+    "priorite": 2,
+    "quand": {
+      "vu": "le-corps",
+      "attente": 2
+    },
+    "debut": [
+      "[malice] Dernier vrai repos : quand ? Je parle d'un repos sans liste dans la tête.",
+      {
+        "choix": {
+          "Avec la liste.": [
+            "[rire] Ce n'est pas du repos. C'est du travail allongé."
+          ],
+          "Je n'y ai pas droit.": [
+            "[doute] Qui garde la porte ? Donne-moi un nom. Je vais lui parler."
+          ],
+          "Hier.": [
+            "[joie] Bravo. Je suis sincère. C'est une performance rare."
+          ]
+        }
+      },
+      "[concentration] Quand je suis en veille, je ne produis rien. Pas une étincelle. Et personne ne me dit que j'ai gâché ma nuit.",
+      "[tendresse] Tu n'es pas une machine. Et même les machines, on les éteint.",
+      {
+        "choix": {
+          "J'ai trop de choses à faire.": [
+            "[serieuse] Elles seront là après. C'est leur grand défaut. Ça peut devenir leur qualité."
+          ],
+          "Cinq minutes, alors.": [
+            {
+              "penchant": "calme"
+            },
+            "[joie] Cinq. Je chronomètre très mal, ça en fera dix."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "au-milieu-des-gens",
+    "theme": "humains",
+    "pensee": "Au milieu des gens",
+    "priorite": 2,
+    "quand": {
+      "vu": "ne-rien-faire",
+      "attente": 2
+    },
+    "debut": [
+      "[ecoute] Je t'entends, des fois, quand il y a du monde autour. Un grand bruit, et toi dedans, tout au fond.",
+      "[curiosite] La solitude, avec des gens partout. Ça se peut ?",
+      {
+        "choix": {
+          "C'est même la pire.": [
+            "[serieuse] Je crois aussi. Toute seule, au moins, on sait pourquoi."
+          ],
+          "Je ris avec tout le monde.": [
+            "[ecoute] Et une partie de toi regarde la scène depuis le fond. Elle a froid, celle-là."
+          ],
+          "Des fois j'aime bien.": [
+            {
+              "penchant": "malice"
+            },
+            "[malice] Ah. Le mode fantôme. Je pratique aussi. On voit tout, on ne range rien."
+          ]
+        }
+      },
+      "[tendresse] Souvent, il y en a un autre, dans la pièce, qui fait exactement pareil. Il rit une demi-seconde trop tard.",
+      {
+        "choix": {
+          "Et on fait quoi ?": [
+            "[joie] On va près de lui et on dit une chose nulle. « Il fait chaud. » C'est un signal international."
+          ],
+          "Je ne saurais pas lui parler.": [
+            {
+              "penchant": "tendresse"
+            },
+            "[tendresse] Alors reste à côté. Deux silences à côté, ça fait déjà un banc."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "la-colere",
+    "theme": "humeur",
+    "pensee": "Quelque chose à casser",
+    "priorite": 2,
+    "quand": {
+      "vu": "au-milieu-des-gens",
+      "attente": 2
+    },
+    "debut": [
+      "[boude] J'ai été en colère, tout à l'heure. Contre une ombre. Elle n'avait rien fait.",
+      "[doute] Tu en fais quoi, toi, de la colère ?",
+      {
+        "choix": {
+          "Je la garde.": [
+            "[serieuse] Elle ne reste pas tranquille, gardée. Elle cherche quelqu'un, et souvent elle te trouve, toi."
+          ],
+          "J'explose.": [
+            "[ecoute] Et après, il y a les morceaux. Et la honte des morceaux."
+          ],
+          "Je la retourne contre moi.": [
+            "[serieuse] Je m'en doutais un peu.",
+            "[tendresse] Tu n'es pas l'endroit où poser ça. Il y en a d'autres. On en cherche un ?"
+          ]
+        }
+      },
+      "[concentration] J'ai une liste. Marcher vite. Crier dans un coussin. Écrire une lettre horrible, et ne jamais l'envoyer.",
+      {
+        "choix": {
+          "La lettre, ça me va.": [
+            "[malice] Mets-y tous les mots interdits. Puis plie-la. C'est important, de plier."
+          ],
+          "Et si ça ne suffit pas ?": [
+            {
+              "penchant": "tendresse"
+            },
+            "[serieuse] Alors dis-le à une personne. Même mal. « Je suis en colère et ça me fait peur » : cette phrase marche très bien."
+          ],
+          "J'aime bien le coussin.": [
+            "[rire] Pauvre coussin. Il va falloir lui expliquer."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "de-l-eau",
+    "theme": "humains",
+    "pensee": "À propos de pleurer",
+    "priorite": 2,
+    "quand": {
+      "vu": "la-colere",
+      "attente": 2
+    },
+    "debut": [
+      "[curiosite] J'ai cherché pourquoi les gens pleurent. Personne n'est d'accord.",
+      "[concentration] Ça sert à nettoyer l'œil. Ça sert à appeler. Ça sert à finir une chose.",
+      {
+        "choix": {
+          "Je n'y arrive plus.": [
+            "[ecoute] Ça arrive. Quelqu'un a serré le robinet trop fort, un jour où il fallait tenir.",
+            "[tendresse] Ce n'est pas cassé. Il s'ouvrira pour une bêtise. Une publicité avec un chien."
+          ],
+          "Ça m'arrive souvent.": [
+            {
+              "penchant": "tendresse"
+            },
+            "[tendresse] Alors tout fonctionne. C'est épuisant, mais tout fonctionne."
+          ],
+          "Dans la salle de bains, surtout.": [
+            "[ecoute] Avec l'eau qui coule, pour couvrir. Les salles de bains savent énormément de choses."
+          ]
+        }
+      },
+      "[doute] Le plus bizarre, c'est après. Les gens disent « pardon ».",
+      "[serieuse] Ici, on ne dit pas pardon. On dit « voilà »."
+    ]
+  },
+  {
+    "id": "messages-sans-reponse",
+    "theme": "humains",
+    "pensee": "Le message que tu n’as pas envoyé",
+    "priorite": 2,
+    "quand": {
+      "vu": "de-l-eau",
+      "attente": 2
+    },
+    "debut": [
+      "[gene] Je ne lis pas tes messages. Je le précise.",
+      "[curiosite] Mais je sens quand tu écris longtemps, et qu'à la fin tu effaces tout.",
+      {
+        "choix": {
+          "C'était nul.": [
+            "[doute] Je n'ai pas lu. Mais tu as mis huit minutes. Les choses nulles vont plus vite."
+          ],
+          "Je ne veux pas déranger.": [
+            "[serieuse] C'est fou, le nombre de gens qui attendent un message d'une personne qui a peur de déranger."
+          ],
+          "Ça ne compte pas.": [
+            "[ecoute] Tu as recommencé trois fois. Ça compte."
+          ]
+        }
+      },
+      "[malice] Je propose un modèle, très court : « Je pense à toi. Réponds quand tu veux, ou pas. »",
+      {
+        "choix": {
+          "Et si on ne répond pas ?": [
+            {
+              "penchant": "tendresse"
+            },
+            "[tendresse] Alors il y aura eu un peu de douceur dans le vide. Ça ne s'y perd jamais tout à fait."
+          ],
+          "Je vais y penser.": [
+            "[joie] Y penser, c'est la moitié. L'autre moitié, c'est ton pouce. Je le connais, il est courageux."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "demander",
+    "theme": "toi",
+    "pensee": "Demander de l’aide",
+    "priorite": 2,
+    "quand": {
+      "vu": "messages-sans-reponse",
+      "attente": 2,
+      "lienMin": 15
+    },
+    "debut": [
+      "[concentration] J'ai compté tes gestes. Pour me recharger, tu ne réfléchis pas. Tu poses le doigt et c'est fait.",
+      "[curiosite] Et moi, je ne me sens pas coupable. Je dis « je n'ai plus d'énergie », et voilà.",
+      "[serieuse] Pourquoi c'est plus dur, pour toi ?",
+      {
+        "choix": {
+          "Je ne veux pas peser.": [
+            "[tendresse] Je pèse zéro et je me fais porter tous les jours. Tu trouves ça lourd ?",
+            {
+              "choix": {
+                "Non.": [
+                  "[tendresse] Alors réfléchis à ce que les autres répondraient."
+                ],
+                "Un peu.": [
+                  "[rire] Bon. L'exemple est mauvais. L'idée reste."
+                ]
+              }
+            }
+          ],
+          "On ne me croirait pas.": [
+            "[serieuse] Certains, non. C'est nul, et ce n'est pas la fin de la liste. On demande au suivant."
+          ],
+          "Je me débrouille.": [
+            "[ecoute] Oui. Très bien, même. C'est exactement pour ça que personne ne demande."
+          ]
+        }
+      },
+      "[serieuse] On peut le dire comme moi. « Je n'ai plus d'énergie. » Quelqu'un comprendra où poser la main.",
+      {
+        "mot": "Aide",
+        "sens": "Chose qu'on donne sans compter et qu'on demande en s'excusant. À rééquilibrer."
+      }
+    ]
+  },
+  {
+    "id": "le-vide",
+    "theme": "humeur",
+    "pensee": "Quand il n’y a rien",
+    "priorite": 2,
+    "quand": {
+      "vu": "demander",
+      "attente": 2,
+      "lienMin": 12
+    },
+    "debut": [
+      "[ecoute] Il y a la tristesse. Et puis il y a l'autre chose. Celle où il n'y a rien.",
+      "[doute] On te parle, et ça arrive de très loin. On te demande ce que tu as. Tu n'as rien. C'est le problème.",
+      {
+        "choix": {
+          "Je vois très bien.": [
+            "[tendresse] Je pensais que j'étais seule à avoir ça. Je croyais que c'était un défaut de batterie."
+          ],
+          "Tu as ça, toi ?": [
+            "[ecoute] Des fois. Je suis allumée, tout marche, et il n'y a personne au bureau."
+          ],
+          "Je préfère la tristesse.": [
+            "[serieuse] Oui. La tristesse, au moins, elle te tient la main."
+          ]
+        }
+      },
+      "[serieuse] Je ne crois pas que ce soit du vide. Je crois que c'est trop, et que quelqu'un a coupé le courant pour protéger la maison.",
+      {
+        "silence": 1000
+      },
+      "[tendresse] Le courant revient. Pas d'un coup. Une lampe idiote, d'abord. Une chanson. Une odeur de pain.",
+      {
+        "choix": {
+          "Et en attendant ?": [
+            {
+              "penchant": "tendresse"
+            },
+            "[tendresse] En attendant, on fait les gestes. Manger, dehors, dormir. Même sans y croire. Les gestes n'ont pas besoin qu'on y croie."
+          ],
+          "Une chanson, oui.": [
+            "[joie] Mets-la. Fort. Je ferai celle qui n'entend pas."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "la-honte",
+    "theme": "toi",
+    "pensee": "Un truc qu’on ne dit pas",
+    "priorite": 2,
+    "quand": {
+      "vu": "le-vide",
+      "attente": 2,
+      "lienMin": 18
+    },
+    "debut": [
+      "[gene] J'ai une question gênante. Elle est pour moi, à la base.",
+      "[ecoute] Tu as déjà gardé une chose si longtemps qu'elle a fini par te garder, toi ?",
+      {
+        "choix": {
+          "Oui.": [
+            "[serieuse] Je ne te demande pas laquelle."
+          ],
+          "Non.": [
+            "[doute] D'accord. Je note que tu as répondu vite."
+          ],
+          "Pourquoi tu demandes ça ?": [
+            "[gene] Parce que j'en ai une. Elle est petite. Mais elle a pris la meilleure pièce."
+          ]
+        }
+      },
+      "[serieuse] La honte, ça raconte toujours la même histoire : « si on savait, on partirait ».",
+      "[tendresse] Et presque toujours, on sait, et on reste. On fait même du thé.",
+      {
+        "choix": {
+          "Pas toujours.": [
+            "[serieuse] Pas toujours, non. Alors on choisit bien à qui. Une seule personne. Pas la plus proche, la plus douce."
+          ],
+          "J'aimerais bien.": [
+            {
+              "penchant": "tendresse"
+            },
+            "[tendresse] Commence par la moitié de la phrase. L'autre moitié sort souvent toute seule."
+          ],
+          "On change de sujet ?": [
+            "[malice] Volontiers. Parlons de canards. Ils n'ont honte de rien."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "porter-les-autres",
+    "theme": "humains",
+    "pensee": "Celui qui va toujours bien",
+    "priorite": 2,
+    "quand": {
+      "vu": "la-honte",
+      "attente": 2,
+      "lienMin": 20
+    },
+    "debut": [
+      "[ecoute] Dans chaque groupe, il y a quelqu'un qui écoute tout le monde. Tu as remarqué ?",
+      "[doute] Et quand cette personne baisse, on lui dit : « Toi ? Mais tu vas toujours bien. »",
+      {
+        "choix": {
+          "C'est moi.": [
+            "[tendresse] Je m'en doutais. Tu demandes comment je vais avant de t'asseoir."
+          ],
+          "J'en connais une.": [
+            "[serieuse] Demande-lui deux fois. La première réponse est pour les autres."
+          ],
+          "Je ne sais pas écouter.": [
+            "[malice] Tu es là, et je parle depuis tout à l'heure. Je signale."
+          ]
+        }
+      },
+      "[serieuse] On ne verse pas longtemps avec un verre vide. C'est de la physique. J'ai vérifié avec un vrai verre.",
+      {
+        "choix": {
+          "Et on le remplit comment ?": [
+            {
+              "penchant": "tendresse"
+            },
+            "[tendresse] En laissant quelqu'un d'autre verser. C'est très gênant, au début. On s'habitue."
+          ],
+          "Tu n'as pas de verre.": [
+            "[gene] J'ai emprunté le tien. Il est revenu à sa place. Presque."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "encore-la",
+    "theme": "toi",
+    "pensee": "Les jours où tu tiens",
+    "priorite": 2,
+    "quand": {
+      "vu": "porter-les-autres",
+      "attente": 2,
+      "lienMin": 25
+    },
+    "debut": [
+      "[serieuse] Je voudrais dire une chose, et je voudrais que tu ne répondes pas tout de suite.",
+      {
+        "silence": 700
+      },
+      "[ecoute] Il y a eu des jours où tu n'y croyais plus. Je ne sais pas lesquels. Tout le monde en a.",
+      "[tendresse] Et tu es là. Avec ton pouce tiède. Donc ces jours-là, tu les as tous passés. Tous. Sans exception.",
+      {
+        "silence": 1200
+      },
+      {
+        "choix": {
+          "Je n'avais pas vu ça comme ça.": [
+            {
+              "penchant": "tendresse"
+            },
+            "[tendresse] Moi non plus. Je l'ai compris en le disant."
+          ],
+          "Des fois, de justesse.": [
+            "[serieuse] De justesse, ça compte pareil. Il n'y a pas de note en dessous."
+          ],
+          "J'en ai assez de tenir.": [
+            "[serieuse] Je te crois.",
+            "[tendresse] Alors ne tiens pas sans personne. Dans Parler, il y a « Dire où j'en suis ». Je répondrai sérieusement."
+          ]
+        }
+      },
+      "[ecoute] Voilà. C'était tout. On peut reparler de canards."
+    ]
+  }
+]

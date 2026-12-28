@@ -4,15 +4,14 @@ import { partie } from './partie.js';
 import { message } from './ecran.js';
 
 const AIDES = [
-  ['causer', '**Causer** : pour discuter sans limite, juste pour le plaisir.'],
+  ['ressenti', 'Touche **son nom** pour voir ce qu’elle ressent.'],
   ['porter', 'Garde le doigt posé sur elle, puis **déplace-le**.'],
   ['chatouille', '**Touche-la deux fois** très vite.'],
-  ['defi', '**Jouer** : un défi différent chaque jour.'],
+  ['respirer', '**Prendre soin** : vous pouvez respirer ensemble.'],
+  ['plante', 'Sa **plante** pousse avec ce que vous vivez. Elle est dans son monde.'],
   ['tournis', 'Dessine des **cercles** autour d’elle.'],
-  ['photo', 'L’appareil photo, en haut, ouvre le **studio**.'],
+  ['causer', '**Parler**, puis **Causer** : sans limite, pour le plaisir.'],
   ['visiteur', 'Une petite lumière passe parfois. **Touche-la.**'],
-  ['etagere', 'Dans le carnet, **Trouvés** : expose tes trouvailles près d’elle.'],
-  ['boite', 'Dans **Jouer** : une boîte à musique. Elle chantera ton air.'],
 ];
 
 let prochaine = 0;
@@ -20,7 +19,8 @@ let prochaine = 0;
 /** À appeler à chaque battement : n'affiche quelque chose que de loin en loin, au refuge. */
 export function conseiller() {
   const t = performance.now();
-  if (app.mode !== 'libre' || app.feuille) {
+  // Pas de mode d'emploi à quelqu'un qui vient de dire que ça ne va pas.
+  if (app.mode !== 'libre' || app.feuille || app.toi.arrive === 'fond') {
     prochaine = Math.max(prochaine, t + 5000);
     return;
   }

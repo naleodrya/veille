@@ -6,7 +6,7 @@ import { partie } from './partie.js';
 import { donnees } from './donnees.js';
 import { son } from './son.js';
 import { parole } from './parole.js';
-import { el, message, JAUGES_ANNEAU, mesures, estIPhone } from './ecran.js';
+import { el, message, mesures, estIPhone } from './ecran.js';
 import { h, typo, sortir, dateTexte, dureeTexte } from './outils.js';
 import { ICONES } from './icones.js';
 import { proteger, toutEffacer, mettreDeCote, finirEssai } from './stockage.js';
@@ -14,7 +14,7 @@ import { VERSION_APP } from './version.js';
 import { rafraichir } from './refuge.js';
 
 /** Ouvre un panneau. Renvoie { contenu, fermer }. */
-export function ouvrirFeuille(titre, { grande = false, classe = '', avant = [] } = {}) {
+export function ouvrirFeuille(titre, { grande = false, classe = '', avant = [], fermeture = null } = {}) {
   app.feuille?.fermer();
   son.ouvrir();
   parole.effacer();
@@ -64,6 +64,7 @@ export function ouvrirFeuille(titre, { grande = false, classe = '', avant = [] }
     feuille.style.transition = '';
     feuille.style.animation = 'none';
     sortir(feuille, 'sort', 300);
+    fermeture?.();
   }
   app.feuille = { fermer, contenu };
   return app.feuille;
@@ -78,77 +79,57 @@ const VIDES = {
   bribes: 'Rien. Chaque fragment réparé peut laisser remonter une phrase dont elle ne sait rien.',
 };
 
-/** Les pages ajoutées par d'autres fichiers : { cle, nom, vide, rendre(contenu, revenir) }. */
-const pagesPlus = [];
-export const ajouterPage = (page) => { pagesPlus.push(page); };
+/** Quatre onglets, et ce que chacun range. Une page est ici, ou ajoutée par un autre fichier. */
+const ONGLETS = [
+  ['souvenirs', 'Souvenirs', ['souvenirs', 'reves', 'bribes']],
+  ['journal', 'Journal', ['journal', 'toi', 'album']],
+  ['tresors', 'Trésors', ['trouvailles', 'mots']],
+  ['chemin', 'Chemin', ['jour', 'formes', 'succes']],
+];
+const pages = {};
+/** { cle, nom, rendre(contenu, revenir) } */
+export const ajouterPage = (page) => { pages[page.cle] = page; };
 
-export function ouvrirCarnet(depart = Object.keys(partie.etat.histoire.souvenirs).length ? 'souvenirs' : 'toi') {
-  partie.modifier((e) => { e.carnet.vu = tailleCarnet(e); });
-  const onglets = [...pagesPlus.map((p) => [p.cle, p.nom]), ['toi', 'Toi'], ['mots', 'Mots'], ['reves', 'Rêves'], ['bribes', 'Bribes']];
-  const barre = h('div.onglets.quatre', { role: 'tablist' }, onglets.map(([cle, nom]) =>
-    h('button.onglet', { role: 'tab', 'data-cle': cle, onclick: () => { son.touche(); montrer(cle); } }, nom)));
-  const { contenu } = ouvrirFeuille('Carnet', { grande: true, avant: [barre] });
-
-  function montrer(cle) {
-    for (const o of barre.children) o.setAttribute('aria-selected', o.dataset.cle === cle);
-    const page = pagesPlus.find((p) => p.cle === cle);
-    if (page) {
-      page.rendre(contenu, () => montrer(cle));
-      return;
-    }
-    const c = partie.etat.carnet;
-    const parDate = (a, b) => b.le - a.le;
-    const trouver = (liste, id) => liste.find((x) => x.id === id);
-    let notes = [];
-    if (cle === 'toi') notes = [...c.notes].sort(parDate).map((n) => [h('p', {}, typo(n.texte)), n.le]);
-    if (cle === 'mots') {
-      notes = [...c.mots].sort((a, b) => a.mot.localeCompare(b.mot, 'fr'))
-        .map((m) => [h('dl', {}, h('dt', {}, typo(m.mot)), h('p', {}, typo(m.sens)))]);
-    }
-    if (cle === 'reves') {
-      notes = [...c.reves].sort(parDate).map((r) => [h('p', {}, typo(trouver(donnees.reves, r.id)?.resume ?? 'Un rêve effacé.')), r.le]);
-    }
-    if (cle === 'bribes') {
-      notes = [...c.bribes].sort(parDate).map((b) => [h('p', { style: 'font-family:Jura' }, typo(trouver(donnees.bribes, b.id)?.texte ?? '…')), b.le]);
-    }
-    contenu.scrollTop = 0;
+/** Une page faite de notes datées du carnet. */
+const pageDeNotes = (cle, nom, lire) => ajouterPage({
+  cle, nom,
+  rendre(contenu) {
+    const notes = lire(partie.etat.carnet);
     contenu.replaceChildren(...(notes.length
       ? notes.map(([corps, le], i) => h('div.note', { style: `animation-delay:${Math.min(i, 8) * 40}ms` }, corps, le ? h('time', {}, dateTexte(le)) : null))
       : [h('div.vide', {}, typo(VIDES[cle]))]));
+  },
+});
+const parDate = (liste) => [...liste].sort((a, b) => b.le - a.le);
+const trouver = (liste, id) => liste.find((x) => x.id === id);
+pageDeNotes('toi', 'Toi', (c) => parDate(c.notes).map((n) => [h('p', {}, typo(n.texte)), n.le]));
+pageDeNotes('mots', 'Ses mots', (c) => [...c.mots].sort((a, b) => a.mot.localeCompare(b.mot, 'fr'))
+  .map((m) => [h('dl', {}, h('dt', {}, typo(m.mot)), h('p', {}, typo(m.sens)))]));
+pageDeNotes('reves', 'Rêves', (c) => parDate(c.reves).map((r) => [h('p', {}, typo(trouver(donnees.reves, r.id)?.resume ?? 'Un rêve effacé.')), r.le]));
+pageDeNotes('bribes', 'Bribes', (c) => parDate(c.bribes).map((b) => [h('p', { style: 'font-family:Jura' }, typo(trouver(donnees.bribes, b.id)?.texte ?? '…')), b.le]));
+
+/** « depart » : la clé d'une page. Par défaut, ses souvenirs s'il y en a, sinon son journal. */
+export function ouvrirCarnet(depart = Object.keys(partie.etat.histoire.souvenirs).length ? 'souvenirs' : 'journal') {
+  partie.modifier((e) => { e.carnet.vu = tailleCarnet(e); });
+  const barre = h('div.onglets.quatre', { role: 'tablist' }, ONGLETS.map(([cle, nom, contenues]) =>
+    h('button.onglet', { role: 'tab', 'data-cle': cle, onclick: () => { son.touche(); montrer(contenues[0]); } }, nom)));
+  const sous = h('div.sous-onglets', { role: 'group' });
+  const { contenu } = ouvrirFeuille('Carnet', { grande: true, avant: [barre, sous] });
+
+  function montrer(cle) {
+    const [groupe, , contenues] = ONGLETS.find((o) => o[2].includes(cle));
+    for (const o of barre.children) o.setAttribute('aria-selected', o.dataset.cle === groupe);
+    sous.replaceChildren(...contenues.map((c) => h('button.sous-onglet', {
+      'data-cle': c, 'aria-pressed': String(c === cle), onclick: () => { son.touche(); montrer(c); },
+    }, pages[c].nom)));
+    contenu.scrollTop = 0;
+    pages[cle].rendre(contenu, () => montrer(cle));
   }
   montrer(depart);
 }
 
 const tailleCarnet = (e) => e.carnet.notes.length + e.carnet.mots.length + e.carnet.reves.length + e.carnet.bribes.length;
 export const carnetNonLu = (e) => tailleCarnet(e) > (e.carnet.vu ?? 0);
-
-/* ============================== Son état =================================== */
-
-export function ouvrirEtat() {
-  const e = partie.etat;
-  const { contenu } = ouvrirFeuille(e.nom);
-  const palier = V.palierLien(e.jauges.lien);
-  const jours = V.jourDepuisArrivee(e, partie.maintenant);
-  contenu.append(
-    h('p', { style: 'color:var(--doux);margin-bottom:8px' }, typo(`Jour ${jours} chez toi. ${majuscule(V.NOMS_HUMEUR[V.humeur(e)])}.`)),
-    ...JAUGES_ANNEAU.map((j) => h('div.ligne', { style: `--teinte:${j.teinte}` },
-      h('div', { style: 'flex:1' },
-        h('strong', { style: `color:${j.teinte}` }, j.cle === 'lien' ? typo(`Lien : ${palier.nom.toLowerCase()}`) : j.nom),
-        h('small', {}, typo(j.aide)),
-        h('div.barre', {}, h('i', { style: `width:${e.jauges[j.cle]}%` }))),
-      h('span.valeur', { style: `color:${j.teinte}` }, typo(`${Math.round(e.jauges[j.cle])} %`)))),
-    h('div.groupe.surtitre', {}, 'Depuis le début'),
-    ...[
-      ['Discussions', e.soins.discussion],
-      ['Fragments réparés', e.soins.reparation],
-      ['Recharges, dont parfaites', `${e.soins.recharge}, ${e.soins.parfait}`],
-      ['Mises en veille', e.soins.veille],
-      ['Jours de visite', e.jours.visites],
-    ].map(([nom, v]) => h('div.ligne', { style: 'min-height:44px' }, h('span', {}, nom), h('span.valeur', {}, String(v)))),
-  );
-}
-
-const majuscule = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 /* ================================ Réglages ================================= */
 
@@ -247,6 +228,11 @@ export function ouvrirReglages() {
     volume(),
     bascule('calme', 'Mouvements réduits', 'Moins de tremblements et de transitions.'),
     segments('texte', 'Taille du texte', [['normal', 'Normale'], ['grand', 'Grande'], ['tres', 'Très grande']]),
+    h('div.groupe.surtitre', {}, 'Toi'),
+    bascule('arrivee', 'Demander comment tu arrives', 'Une question par jour, un seul geste. Tes réponses restent sur ce téléphone, hors de la partie exportée.'),
+    h('div.pile', {},
+      h('button.verre', { onclick: () => import('./presence.js').then((m) => m.ouvrirQuelquun()) }, 'Quelqu’un à appeler'),
+      h('button.verre.discret', { onclick: () => import('./presence.js').then((m) => m.oublierArrivees()) }, 'Oublier mes réponses')),
     h('div.groupe.surtitre', {}, 'Son nom'),
     h('div.pile', {}, champNom),
     h('div.groupe.surtitre', {}, 'Ta partie'),
@@ -361,7 +347,7 @@ export function ouvrirImport() {
 function confirmerEffacement() {
   const { contenu } = ouvrirFeuille('Effacer la partie');
   contenu.append(
-    h('p', { style: 'font-size:17.5px' }, typo(`${partie.etat.nom}, ses souvenirs, son carnet et ses photos disparaîtront de cet appareil. Si tu veux pouvoir revenir en arrière, exporte d'abord.`)),
+    h('p', { style: 'font-size:17.5px' }, typo(`${partie.etat.nom}, ses souvenirs, son carnet et ses photos disparaîtront de cet appareil. Tes réponses et la personne que tu as choisie aussi. Si tu veux pouvoir revenir en arrière, exporte d'abord.`)),
     h('div.pile', { style: 'margin-top:18px' },
       h('button.verre', { onclick: exporterFichier }, 'Exporter d’abord'),
       h('button.verre.danger', {

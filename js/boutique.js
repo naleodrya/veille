@@ -56,7 +56,6 @@ export function ouvrirBoutique(depart = 'douceurs') {
   const objets = () => donnees.boutique[rayon].filter((o) => V.objetVisible(partie.etat, o));
   const estPorte = (o) => partie.etat.tenue[rayon] === o.id;
   const aElle = (o) => o.prix === 0 || partie.etat.possede[o.id] > 0;
-  const assezGrande = (o) => V.niveau(partie.etat).niveau >= (o.niveau ?? 1);
 
   function montrerRayon(cle) {
     rayon = cle;
@@ -75,15 +74,13 @@ export function ouvrirBoutique(depart = 'douceurs') {
     compte.textContent = nombre(e.eclats);
     grille.classList.toggle('entree', entree);
     grille.replaceChildren(...objets().map((o, i) => {
-      const ouvert = assezGrande(o);
       let etiquette;
       if (rayon === 'douceurs') etiquette = e.possede[o.id] ? h('span.prix.offert', {}, `×${e.possede[o.id]}`) : prix(o);
       else if (estPorte(o)) etiquette = h('span.prix.porte', {}, 'Porté');
       else if (aElle(o)) etiquette = h('span.prix.acquis', {}, 'À elle');
       else etiquette = prix(o);
-      if (!ouvert && !aElle(o)) etiquette = h('span.prix.ferme', {}, typo(`Niveau ${o.niveau}`));
       const avis = rayon === 'douceurs' && e.gouts[o.id];
-      return h(`button.objet${choisi?.id === o.id ? '.choisi' : ''}${ouvert || aElle(o) ? '' : '.ferme'}`, {
+      return h(`button.objet${choisi?.id === o.id ? '.choisi' : ''}`, {
         style: entree ? `animation-delay:${Math.min(i, 9) * 30}ms` : '', onclick: () => choisir(o), 'aria-label': o.nom,
       }, vignette(rayon, o), h('span.nom-objet', {}, typo(o.nom)), etiquette, avis ? h(`i.avis.${avis}`) : null);
     }));
@@ -100,8 +97,7 @@ export function ouvrirBoutique(depart = 'douceurs') {
     const e = partie.etat;
     const o = choisi;
     let bouton;
-    if (!assezGrande(o) && !aElle(o)) bouton = h('button.verre', { disabled: true }, typo(`Au niveau ${o.niveau}`));
-    else if (rayon === 'douceurs') bouton = h('button.verre.plein', { onclick: () => offrir(o) }, 'Offrir', e.possede[o.id] ? ` ×${e.possede[o.id]}` : prix(o));
+    if (rayon === 'douceurs') bouton = h('button.verre.plein', { onclick: () => offrir(o) }, 'Offrir', e.possede[o.id] ? ` ×${e.possede[o.id]}` : prix(o));
     else if (estPorte(o)) {
       const gratuit = donnees.boutique[rayon].find((x) => x.prix === 0);
       bouton = o.prix === 0 ? h('button.verre', { disabled: true }, 'Déjà porté') : h('button.verre', { onclick: () => porter(gratuit) }, 'Retirer');
@@ -125,7 +121,7 @@ export function ouvrirBoutique(depart = 'douceurs') {
   /** Un refus se dit, avec sa raison. */
   function refuser(raison) {
     son.refuser();
-    dire({ eclats: 'boutique.pauvre', niveau: 'boutique.niveau', assez: 'boutique.assez' }[raison] ?? 'boutique.pauvre');
+    dire({ eclats: 'boutique.pauvre', assez: 'boutique.assez' }[raison] ?? 'boutique.pauvre');
   }
 
   function acheter(o) {

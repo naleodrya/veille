@@ -1,7 +1,8 @@
-// Ce qui vit autour d'elle : les saisons, les jours de fête, le petit visiteur, l'étagère et sa mélodie.
+// Ce qui vit autour d'elle : les saisons, les jours de fête, le petit visiteur.
 import { REGLAGES } from './reglages.js';
 import { copier } from './etat.js';
 import { numeroJour } from './temps.js';
+import { noterMoment } from './moments.js';
 
 /** La saison d'une date locale { mois, jour }. */
 export function saisonDe({ mois, jour }) {
@@ -19,11 +20,6 @@ export function feteDe(date, jourChezToi) {
   return null;
 }
 
-/** Note dans la journée quelque chose qu'elle pourra raconter. Modifie e. */
-export function noterMoment(e, cle) {
-  e.jour.moments[cle] = (e.jour.moments[cle] || 0) + 1;
-}
-
 /** Le visiteur a été attrapé : quelques éclats, les premières fois de la journée. */
 export function attraperVisiteur(etat, maintenant) {
   const e = copier(etat);
@@ -36,25 +32,4 @@ export function attraperVisiteur(etat, maintenant) {
   e.eclats += eclats;
   noterMoment(e, 'visiteur');
   return { etat: e, eclats };
-}
-
-/** Met une trouvaille sur l'étagère, ou la range. expose vaut null s'il n'y a plus de place. */
-export function exposer(etat, id) {
-  if (!etat.trouvailles.objets[id]) return { etat, expose: null };
-  const deja = etat.etagere.includes(id);
-  if (!deja && etat.etagere.length >= REGLAGES.etagere.places) return { etat, expose: null };
-  const e = copier(etat);
-  e.etagere = deja ? e.etagere.filter((x) => x !== id) : [...e.etagere, id];
-  return { etat: e, expose: !deja };
-}
-
-/** Sa mélodie : des couples [note, attente avant la suivante en millisecondes]. */
-export function garderMelodie(etat, notes) {
-  const e = copier(etat);
-  e.melodie = notes
-    .filter(([n]) => Number.isInteger(n) && n >= 0 && n < REGLAGES.melodie.lames)
-    .slice(0, REGLAGES.melodie.longueur)
-    .map(([n, attente]) => [n, Math.round(Math.min(900, Math.max(120, attente || 320)))]);
-  if (e.melodie.length) noterMoment(e, 'melodie');
-  return e;
 }

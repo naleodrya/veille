@@ -16,17 +16,6 @@ const nouvelle = (plus = {}) => {
   return Object.assign(e, plus);
 };
 
-test('niveaux : la courbe monte et la barre reste entre 0 et 1', () => {
-  assert.equal(V.niveau({ xp: 0 }).niveau, 1);
-  for (let n = 1; n < 60; n++) {
-    assert.ok(V.xpPourNiveau(n + 1) > V.xpPourNiveau(n));
-    assert.equal(V.niveau({ xp: V.xpPourNiveau(n) }).niveau, n);
-    const juste = V.niveau({ xp: V.xpPourNiveau(n + 1) - 1 });
-    assert.equal(juste.niveau, n);
-    assert.ok(juste.part >= 0 && juste.part < 1);
-  }
-});
-
 test('objectifs : trois par jour, de familles différentes, stables dans la journée', () => {
   const a = V.verifierProgres(nouvelle(), T0, { objectifs, succes });
   assert.equal(a.etat.jour.objectifs.length, 3);
@@ -85,13 +74,14 @@ test('succès : une sortie d’hibernation est reconnue', () => {
 test('jeux : étoiles, record, plafond du jour et jauges', () => {
   const jeu = jeux[0];
   let e = nouvelle();
-  Object.assign(e.jauges, { energie: 80, curiosite: 40 });
+  e.jauges.energie = 80;
+  const { joie } = e.emotions;
   let r = V.terminerJeu(e, T0, jeu, jeu.paliers[1]);
   assert.equal(r.etoiles, 2);
   assert.equal(r.nouvelles, 2);
   assert.ok(r.premiere && !r.record);
   assert.equal(r.etat.jeux[jeu.id].record, jeu.paliers[1]);
-  assert.ok(r.etat.jauges.curiosite > 40 && r.etat.jauges.energie < 80);
+  assert.ok(r.etat.emotions.joie > joie && r.etat.jauges.energie < 80);
   r = V.terminerJeu(r.etat, T0, jeu, jeu.paliers[1] + 1);
   assert.ok(r.record);
   assert.equal(r.nouvelles, 0);
@@ -103,7 +93,7 @@ test('jeux : étoiles, record, plafond du jour et jauges', () => {
 
 test('boutique : on n’achète que ce qu’on peut, une seule fois', () => {
   const objet = boutique.teintes.find((o) => o.prix > 0);
-  let e = nouvelle({ eclats: 0, xp: 99999 });
+  let e = nouvelle({ eclats: 0 });
   assert.equal(V.acheter(e, 'teintes', objet).raison, 'eclats');
   e.eclats = objet.prix;
   const r = V.acheter(e, 'teintes', objet);
@@ -113,13 +103,11 @@ test('boutique : on n’achète que ce qu’on peut, une seule fois', () => {
   assert.equal(V.acheter({ ...r.etat, eclats: 999 }, 'teintes', objet).raison, 'deja');
   assert.ok(V.porter(r.etat, 'teintes', boutique.teintes.find((o) => o.prix === 0)).ok);
   assert.equal(V.porter(nouvelle(), 'teintes', objet).ok, false);
-  const cher = boutique.decors.find((o) => (o.niveau ?? 1) > 1);
-  assert.equal(V.acheter(nouvelle({ eclats: 9999 }), 'decors', cher).raison, 'niveau');
 });
 
 test('douceurs : ses goûts sont stables, variés, et elle finit par être rassasiée', () => {
   const { douceurs } = boutique;
-  let e = nouvelle({ eclats: 9999, xp: 99999 });
+  let e = nouvelle({ eclats: 9999 });
   const avis = douceurs.map((d) => V.gout(e, douceurs, d.id));
   assert.deepEqual(avis, douceurs.map((d) => V.gout(e, douceurs, d.id)));
   assert.equal(new Set(avis).size, 3);
@@ -137,16 +125,14 @@ test('douceurs : ses goûts sont stables, variés, et elle finit par être rassa
 test('une sauvegarde de la première version reste lisible et complète', () => {
   const e = nouvelle();
   e.eclats = 77;
-  e.xp = 140;
   e.jauges.lien = 23;
   // Ce que la version 0.1 ne connaissait pas.
-  for (const cle of ['niveauVu', 'totaux', 'jeux', 'succes', 'possede', 'tenue', 'gouts']) delete e[cle];
+  for (const cle of ['totaux', 'jeux', 'succes', 'possede', 'tenue', 'gouts']) delete e[cle];
   for (const cle of ['jeux', 'eclatsJeux', 'douceurs', 'objectifs', 'objectifsFinis']) delete e.jour[cle];
   const neuf = V.mettreANiveau(JSON.parse(JSON.stringify(e)));
   assert.equal(neuf.eclats, 77);
   assert.equal(neuf.jauges.lien, 23);
   const r = V.verifierProgres(neuf, T0, { objectifs, succes });
   assert.equal(r.etat.jour.objectifs.length, 3);
-  assert.ok(r.evenements.some((x) => x.type === 'niveau'));
   assert.ok(V.terminerJeu(r.etat, T0, jeux[0], 10).etat.jeux[jeux[0].id]);
 });

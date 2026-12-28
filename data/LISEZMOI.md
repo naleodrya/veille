@@ -6,7 +6,9 @@ Tout ce qu'elle dit est dans ce dossier. Pas besoin de toucher au code.
 | --- | --- |
 | `discussions/*.json` | Les discussions, rangées par thème |
 | `discussions/index.json` | La liste des fichiers de discussions à charger (le dernier est dans `histoire/`, pour ne rien dévoiler) |
-| `causerie/*.json` | Le bouton Causer : récits, questions, devinettes… Rien n'y est retenu |
+| `presence.json` | « Tu arrives comment ? » : la question, ses réponses, et ce qu'elle dit quand ça ne va pas. À modifier avec soin |
+| `loisirs.json` | Ses sorties, sa plante (`fleurs`, `traces`, `plante`), sa chambre |
+| `causerie/*.json` | Causer, dans le menu Parler : récits, questions, devinettes… Rien n'y est retenu |
 | `trouvailles.json` | Les petits objets qu'elle trouve : nom, commentaire, rareté (1 à 3) |
 | `repliques.json` | Ses phrases courtes : accueil, soins, pensées à voix haute |
 | `reves.json` | Ce qu'elle raconte au réveil |
@@ -78,7 +80,7 @@ Règles simples :
 | `{ "drapeau": { "boisson": "the" } }` | Elle s'en souviendra |
 | `{ "si": { … }, "alors": [ … ], "sinon": [ … ] }` | Selon ce qu'elle sait déjà |
 | `{ "hasard": [ [ … ], [ … ] ] }` | Une branche tirée au sort chaque jour |
-| `{ "effet": { "energie": 5 } }` | Change une jauge : `energie` `stabilite` `curiosite` `lien` |
+| `{ "effet": { "energie": 5 } }` | Change une jauge (`energie` `integrite` `lien`) ou une émotion (`joie` `calme` `curiosite` `tendresse` `malice` `melancolie`) |
 | `{ "penchant": "malice" }` | Oriente son caractère : `tendresse` `malice` `eveil` `calme` |
 | `{ "vers": "fin2" }` | Saute à une suite nommée, écrite dans `"suites": { "fin2": [ … ] }` |
 | `{ "fin": true }` | Termine tout de suite |
@@ -94,11 +96,14 @@ Règles simples :
 | Lien | `"lienMin": 20` |
 | Jours depuis l'arrivée | `"jourMin": 3` |
 | Son humeur | `"humeur": "fatiguee"` |
+| Ce qu'elle ressent le plus | `"emotion": "melancolie"` |
+| Une émotion, de 0 à 100 | `"emotionMin": { "calme": 60 }`, `"emotionMax": { "curiosite": 36 }` |
+| Comment on a dit arriver aujourd'hui | `"arrive": ["lourd", "fond"]` (`leger` `entre` `lourd` `fond`) |
+| Plusieurs jours lourds dans la semaine | `"lourdsMin": 3` |
 | Une jauge | `"jaugeMax": { "energie": 30 }` |
 | Après une autre discussion | `"vu": "voisin-1", "attente": 1` (le lendemain) |
 | Quelque chose qu'elle sait | `"drapeau": { "boisson": "the" }` |
 | Absence, en heures | `"absenceMin": 26` |
-| Niveau | `"niveauMin": 4` |
 | Mini-jeux | `"jeuMin": { "derive": 3 }`, `"etoilesMin": { "tous": 4 }`, `"recordMin": { "echo": 2000 }` |
 | Ce qu'elle possède ou porte | `"possede": "lune"`, `"porte": "parapluie"` |
 | Taille d'une collection | `"nombreMin": { "mots": 12 }` (`notes` `mots` `reves` `bribes` `discussions` `jeux` `succes` `objectifs` `douceurs` `gouts` `objets` `formes` `soirees`…) |
@@ -139,7 +144,7 @@ Les chapitres sont dans `histoire/chapitre-1.json` à `chapitre-5.json`, les sou
 
 ## Changer la boutique, les objectifs, les succès
 
-- Une douceur : copie un bloc existant dans `boutique.json`, change l'`id`, le nom, le prix (en éclats), l'`effet` sur les jauges et ses trois réactions. Son dessin se trouve dans `js/icones.js`.
+- Une douceur : copie un bloc existant dans `boutique.json`, change l'`id`, le nom, le prix (en éclats), l'`effet` sur les jauges ou les émotions et ses trois réactions. Son dessin se trouve dans `js/icones.js`.
 - Une teinte : trois couleurs, de la plus claire à la plus sombre, puis celle des reflets.
 - Un objectif : `compte` dit ce qu'on compte dans la journée (`recharge`, `reparation`, `caresse`, `discussion`, `jeux`, `jeu:derive`, `douceurs`…), `cible` combien.
 - Un succès : `si` prend les mêmes conditions que les discussions.

@@ -74,7 +74,7 @@ test('évoluer récompense une fois, puis on peut revenir à une ancienne forme'
   const avant = naitre();
   const e = V.evoluer(avant, auJour(4), 'corolle');
   assert.equal(e.formes.actuelle, 'corolle');
-  assert.equal(e.eclats - avant.eclats, V.REGLAGES.gains.evolution.eclats);
+  assert.equal(e.eclats - avant.eclats, V.REGLAGES.gains.evolution);
   assert.equal(avant.formes.actuelle, 'etincelle', 'l’ancien état reste intact');
   assert.equal(V.reprendreForme(e, 'etincelle').formes.actuelle, 'etincelle');
   assert.equal(V.reprendreForme(e, 'tapir').formes.actuelle, 'corolle', 'une forme inconnue ne se prend pas');

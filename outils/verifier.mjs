@@ -5,7 +5,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import {
   creerEtat, creerLecteur, terminerDiscussion, proposer, journeeVide, compteDuJour,
-  CATEGORIES, CONDITIONS, NOMBRES, JALONS, PENCHANTS, HEURE, JOUR, JAUGES, NOMS_HUMEUR, REGLAGES, restaurer, motJuste,
+  CATEGORIES, CONDITIONS, NOMBRES, JALONS, PENCHANTS, HEURE, JOUR, JAUGES, EMOTIONS, ARRIVEES, NOMS_HUMEUR, REGLAGES, restaurer, motJuste,
 } from '../core/index.js';
 import { EXPRESSIONS, GESTES } from '../js/rendu/expressions.js';
 import { DECORS } from '../js/rendu/decors.js';
@@ -102,6 +102,9 @@ function verifierQuand(quand, ou) {
     if (cle === 'semaine') inconnus(SEMAINE);
     if (cle === 'humeur') inconnus(Object.keys(NOMS_HUMEUR));
     if (cle === 'jaugeMin' || cle === 'jaugeMax') Object.keys(v).filter((x) => !JAUGES.includes(x)).forEach((x) => err(ou, `jauge inconnue « ${x} »`));
+    if (cle === 'emotion') inconnus(EMOTIONS);
+    if (cle === 'emotionMin' || cle === 'emotionMax') Object.keys(v).filter((x) => !EMOTIONS.includes(x)).forEach((x) => err(ou, `émotion inconnue « ${x} »`));
+    if (cle === 'arrive') inconnus(ARRIVEES);
     if (cle === 'dates') liste(v).filter((d) => !/^\d\d-\d\d(\/\d\d-\d\d)?$/.test(d)).forEach((d) => err(ou, `date « ${d} » : attendu "12-31" ou "12-24/12-26"`));
     if (cle === 'heures' && !(Array.isArray(v) && v.length === 2 && v.every(Number.isFinite))) err(ou, '« heures » : attendu [de, à], par exemple [22, 24]');
     if (cle === 'vu' || cle === 'pasVu') liste(v).forEach((id) => idsCites.push([id, ou]));
@@ -131,6 +134,9 @@ function noterLecture(drapeau, valeur, ou) {
 
 const PAS = ['choix', 'si', 'alors', 'sinon', 'vers', 'fin', 'drapeau', 'effet', 'penchant', 'note', 'mot', 'sens', 'geste', 'silence', 'demande', 'hasard', 'grand', 'image', 'reporter'];
 
+const EFFETS = [...JAUGES, ...EMOTIONS];
+const DEMANDES = ['nom', 'respirer', 'quelquun', 'danger'];
+
 function verifierPas(pas, ou, suites) {
   if (typeof pas === 'string') return verifierLigne(pas, ou);
   if (!pas || typeof pas !== 'object' || Array.isArray(pas)) return err(ou, `pas incompréhensible : ${JSON.stringify(pas).slice(0, 80)}`);
@@ -159,7 +165,8 @@ function verifierPas(pas, ou, suites) {
   if (pas.geste && !GESTES.includes(pas.geste)) err(ou, `geste inconnu « ${pas.geste} ». Possibles : ${GESTES.join(', ')}`);
   if (pas.penchant && !PENCHANTS.includes(pas.penchant)) err(ou, `penchant inconnu « ${pas.penchant} ». Possibles : ${PENCHANTS.join(', ')}`);
   if ('silence' in pas && !(pas.silence > 0 && pas.silence <= 12000)) err(ou, '« silence » est une durée en millièmes de seconde, entre 1 et 12000');
-  if (pas.effet) Object.keys(pas.effet).filter((j) => !JAUGES.includes(j)).forEach((j) => err(ou, `effet : jauge inconnue « ${j} »`));
+  if (pas.effet) Object.keys(pas.effet).filter((j) => !EFFETS.includes(j)).forEach((j) => err(ou, `effet inconnu « ${j} ». Possibles : ${EFFETS.join(', ')}`));
+  if (pas.demande && !DEMANDES.includes(pas.demande)) err(ou, `demande inconnue « ${pas.demande} ». Possibles : ${DEMANDES.join(', ')}`);
   if (pas.mot && !pas.sens) err(ou, `le mot « ${pas.mot} » n'a pas de « sens »`);
   if (pas.note) verifierLigne(pas.note, `${ou} › note`);
   if (pas.sens) verifierLigne(pas.sens, `${ou} › mot`);
@@ -221,12 +228,12 @@ for (const f of readdirSync(`${RACINE}data/discussions`)) {
 
 const repliques = lire('data/repliques.json') ?? {};
 const ATTENDUES = [
-  'accueil.court', 'accueil.jour', 'accueil.long', 'pensees', 'toucher.simple', 'toucher.oeil', 'toucher.trop', 'toucher.caresse', 'toucher.calin', 'toucher.porte', 'toucher.lache', 'toucher.chatouille', 'toucher.tournis', 'vie.bailler', 'vie.eternuer', 'visiteur.attrape', 'melodie.gardee', 'melodie.fredonne', 'etagere.pose',
+  'accueil.court', 'accueil.jour', 'accueil.long', 'pensees', 'toucher.simple', 'toucher.oeil', 'toucher.trop', 'toucher.caresse', 'toucher.calin', 'toucher.porte', 'toucher.lache', 'toucher.chatouille', 'toucher.tournis', 'vie.bailler', 'vie.eternuer', 'visiteur.attrape', 'respirer.apres', 'respirer.court', 'respirer.minute', ...EMOTIONS.map((x) => `ressenti.${x}`),
   'recharge.parfait', 'recharge.bien', 'recharge.court', 'recharge.deborde', 'recharge.pleine', 'recharge.finie',
   'reparation.rien', 'reparation.un', 'reparation.finie',
   'jeux.fatigue', 'jeux.abandon', 'jeux.record', 'jeux.etoiles0', 'jeux.etoiles1', 'jeux.etoiles2', 'jeux.etoiles3', ...Object.keys(JEUX).map((j) => `jeux.${j}`),
-  'boutique.accueil', 'boutique.pauvre', 'boutique.niveau', 'boutique.assez', 'boutique.teintes', 'boutique.regards', 'boutique.orbites', 'boutique.decors',
-  'progres.niveau', 'progres.journee', 'mue.appel', 'mue.avant', 'mue.reprise',
+  'boutique.accueil', 'boutique.pauvre', 'boutique.assez', 'boutique.teintes', 'boutique.regards', 'boutique.orbites', 'boutique.decors',
+  'progres.journee', 'mue.appel', 'mue.avant', 'mue.reprise',
   'veille.avant', 'veille.derniere', 'veille.presque', 'veille.parle', 'veille.tropTot', 'veille.reveil', 'veille.seule', 'discuter.rien',
   'souvenir.appel', 'souvenir.secret', 'souvenir.corrige', 'souvenir.change',
 ];
@@ -308,7 +315,7 @@ const court = (texte, max, ou) => {
 };
 
 const loisirs = lire('data/loisirs.json') ?? {};
-for (const [cle, l] of [['lieux', loisirs.lieux], ['graines', loisirs.graines], ['meubles', loisirs.meubles]]) {
+for (const [cle, l] of [['lieux', loisirs.lieux], ['fleurs', loisirs.fleurs], ['meubles', loisirs.meubles]]) {
   if (!l?.length) err('loisirs.json', `la liste « ${cle} » est vide`);
   uniques(`loisirs.json › ${cle}`, l);
 }
@@ -321,14 +328,16 @@ for (const l of loisirs.lieux ?? []) {
   l.cartes?.forEach((c) => verifierLigne(c.texte, `${ou} › ${c.id}`));
 }
 if (!loisirs.lieux?.some((l) => l.apres === 0)) err('loisirs.json', 'un lieu au moins doit être ouvert dès le départ');
-for (const g of loisirs.graines ?? []) {
-  const ou = `loisirs.json › ${g.id}`;
-  court(g.nom, 22, ou);
-  if (!entier(g.prix) || !entier(g.recolte, 1) || !(g.heures > 0) || !/^#[0-9a-f]{6}$/i.test(g.couleur)) err(ou, '« prix », « recolte », « heures » et « couleur » sont attendus');
-  if (g.recolte <= g.prix) err(ou, 'la récolte doit rapporter plus que la graine');
-  verifierLigne(g.texte, ou);
+for (const f of loisirs.fleurs ?? []) {
+  const ou = `loisirs.json › ${f.id}`;
+  court(f.nom, 22, ou);
+  if (!/^#[0-9a-f]{6}$/i.test(f.couleur)) err(ou, '« couleur » : une couleur comme "#5cccff"');
+  if (!f.faits?.length) err(ou, 'il manque « faits »');
+  f.faits?.forEach((t) => verifierLigne(t, ou));
 }
-if (!loisirs.graines?.some((g) => g.prix === 0)) err('loisirs.json', 'une graine au moins doit être gratuite');
+for (const sorte of Object.keys(REGLAGES.plante.sortes)) if (loisirs.fleurs?.filter((f) => f.sorte === sorte).length !== 1) err('loisirs.json', `une fleur, et une seule, est attendue pour « ${sorte} »`);
+for (const x of EMOTIONS) if (!loisirs.traces?.[x]?.length) err('loisirs.json › traces', `il manque « ${x} »`);
+for (const x of ['vide', 'attend', 'gonfle', 'presque', 'ouverte', 'touche']) if (!loisirs.plante?.[x]?.length) err('loisirs.json › plante', `il manque « ${x} »`);
 for (const x of loisirs.meubles ?? []) {
   const ou = `loisirs.json › ${x.id}`;
   court(x.nom, 20, ou);
@@ -346,7 +355,28 @@ for (const k of loisirs.coins ?? []) {
 }
 loisirs.objets?.forEach((t) => verifierLigne(t, 'loisirs.json › objets'));
 for (const x of loisirs.meubles ?? []) if (!MEUBLES_3D[x.id]) err(`loisirs.json › ${x.id}`, 'il manque son volume dans js/rendu/meubles3d.js');
-for (const [cle, l] of [...Object.entries(loisirs.jardin ?? {}), ...Object.entries(loisirs.chambre ?? {})]) l.forEach((t) => verifierLigne(t, `loisirs.json › ${cle}`));
+for (const [cle, l] of [...Object.entries(loisirs.plante ?? {}), ...Object.entries(loisirs.traces ?? {}), ...Object.entries(loisirs.chambre ?? {})]) l.forEach((t) => verifierLigne(t, `loisirs.json › ${cle}`));
+
+/* ------------------------- « Tu arrives comment ? » ------------------------- */
+
+const presence = lire('data/presence.json') ?? {};
+const dialoguesPresence = [];
+for (const cle of ['question', 'leger', 'entre']) (presence[cle]?.length ? presence[cle] : ['']).forEach((t) => verifierLigne(t, `presence.json › ${cle}`));
+for (const cle of ['lourd', 'fond']) {
+  uniques(`presence.json › ${cle}`, presence[cle]);
+  if (!presence[cle]?.length) err('presence.json', `il manque « ${cle} »`);
+  for (const d of presence[cle] ?? []) {
+    const ou = `presence.json › ${d.id}`;
+    d.debut.forEach((p) => verifierPas(p, ou, d.suites));
+    for (const [nom, suite] of Object.entries(d.suites ?? {})) verifierSuite(suite, `${ou} › suite ${nom}`, d.suites);
+    dialoguesPresence.push({ ...d, fichier: 'presence.json' });
+    // Quand ça ne va pas, une vraie personne doit toujours être à portée.
+    const texte = JSON.stringify(d);
+    for (const quoi of cle === 'fond' ? ['respirer', 'quelquun', 'danger'] : ['quelquun']) if (!texte.includes(`"demande":"${quoi}"`)) err(ou, `il manque { "demande": "${quoi}" }`);
+  }
+}
+if (!presence.nouveautes?.dit || !presence.nouveautes.points?.length) err('presence.json', 'il manque « nouveautes »');
+[presence.nouveautes?.rendu, ...(presence.nouveautes?.points ?? [])].forEach((p) => { court(p?.titre, 40, 'presence.json › nouveautes'); verifierLigne(p?.texte, 'presence.json › nouveautes'); });
 
 const trouvailles = lire('data/trouvailles.json') ?? [];
 uniques('trouvailles.json', trouvailles);
@@ -415,7 +445,6 @@ for (const rayon of ['douceurs', 'teintes', 'regards', 'orbites', 'decors']) {
     court(o.nom, 26, ou);
     court(o.texte, 74, ou);
     if (!entier(o.prix)) err(ou, '« prix » doit être un nombre entier');
-    if (o.niveau !== undefined && !entier(o.niveau, 1)) err(ou, '« niveau » doit être un nombre entier');
     if (rayon === 'teintes' && !(o.couleurs?.length === 3 && o.couleurs.every((c) => /^#[0-9a-f]{6}$/i.test(c)))) err(ou, '« couleurs » : trois couleurs comme "#5cccff"');
     if (rayon === 'regards' && !entier(o.style)) err(ou, 'il manque « style »');
     if (rayon === 'regards' && !OBJETS[`regard_${o.id}`]) err(ou, `il manque le dessin regard_${o.id} dans js/icones.js`);
@@ -424,7 +453,7 @@ for (const rayon of ['douceurs', 'teintes', 'regards', 'orbites', 'decors']) {
     if (rayon === 'decors' && !DECORS[o.id]) err(ou, 'il manque dans js/rendu/decors.js');
     if (rayon === 'decors' && !couleursCss.includes(`.decor-${o.id} `)) err(ou, `il manque .decor-${o.id} dans css/boutique.css`);
     if (rayon === 'douceurs') {
-      Object.keys(o.effet ?? {}).filter((j) => !JAUGES.includes(j)).forEach((j) => err(ou, `effet : jauge inconnue « ${j} »`));
+      Object.keys(o.effet ?? {}).filter((j) => !EFFETS.includes(j)).forEach((j) => err(ou, `effet inconnu « ${j} »`));
       for (const a of ['adore', 'aime', 'bof']) {
         if (!o.reactions?.[a]?.length) err(ou, `il manque la réaction « ${a} »`);
         else o.reactions[a].forEach((x) => verifierLigne(x, ou));
@@ -547,14 +576,14 @@ base.nom = 'Essai';
 base.derniereVisite = base.dernierCalcul = maintenant;
 let chemins = 0;
 
-function explorer(d, etat = base) {
+function explorer(d, etat = base, contexte = {}) {
   // On rejoue la discussion depuis le début pour chaque suite de réponses possible.
   const file = [[]];
   let tours = 0;
   while (file.length && tours < 400) {
     tours += 1;
     const reponses = file.pop();
-    const lecteur = creerLecteur(d, etat, maintenant);
+    const lecteur = creerLecteur(d, etat, maintenant, contexte);
     const reste = [...reponses];
     let dites = 0;
     for (let n = 0; ; n++) {
@@ -583,6 +612,7 @@ function explorer(d, etat = base) {
 }
 if (!erreurs.length) {
   discussions.forEach((d) => explorer(d));
+  for (const lourds of [1, 4]) dialoguesPresence.forEach((d) => explorer(d, base, { arrive: 'lourd', lourds }));
   formes.filter((f) => f.naissance).forEach((f) => explorer({ id: `naissance-${f.id}`, fichier: 'formes.json', debut: f.naissance }));
   explorerHistoire();
 }
@@ -618,7 +648,7 @@ function rythme() {
   const parJour = [];
   for (let j = 1; j <= 45; j++) {
     const t = e.creeLe + j * JOUR + (j % 3 === 0 ? 1 : 0) * HEURE;
-    e.jauges = { ...e.jauges, energie: 70, stabilite: 65, curiosite: 60, lien: Math.min(100, 4 + j * 3) };
+    e.jauges = { ...e.jauges, energie: 70, lien: Math.min(100, 4 + j * 3) };
     e.jour = journeeVide(-j);
     e.fragments = [];
     let n = 0;

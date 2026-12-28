@@ -9,11 +9,15 @@ import { el, montrer, mesures, message } from './ecran.js';
 import { h, typo, nombre, borner, attendre } from './outils.js';
 import { ICONES } from './icones.js';
 import { meuble as vignette } from './dessins.js';
-import { MEUBLES_3D, nuage } from './rendu/meubles3d.js';
+import { MEUBLES_3D, nuage, plante3d, placeFleur, FLEURS_VISIBLES } from './rendu/meubles3d.js';
 import { forme, GROUPES } from './rendu/formes.js';
 import './rendu/objets.js';
 import { entrerRefuge } from './refuge.js';
 import { verifierProgres } from './progres.js';
+import { ouvrirPlante, especeDe } from './plante.js';
+
+const PLANTE = 'p:plante';
+const rgb = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16) / 255);
 
 const nuages = new Map();
 const choisir = (liste) => liste[Math.floor(Math.random() * liste.length)];
@@ -40,8 +44,11 @@ const objetsSouvenirs = () => donnees.souvenirs.filter((s) => partie.etat.histoi
 export function ouvrirChambre() {
   const { scene } = app;
   const { meubles, coins, chambre: mots, objets: motsObjets } = donnees.loisirs;
+  const nFleurs = Math.min(partie.etat.plante.fleurs.length, FLEURS_VISIBLES);
+  const plante = { id: PLANTE, nom: 'Sa plante', prix: 0, zone: 'sol', modele: plante3d(nFleurs) };
   const catalogue = () => [...meubles, ...objetsSouvenirs()];
-  const trouver = (id) => catalogue().find((m) => m.id === id);
+  const trouver = (id) => (id === PLANTE ? plante : catalogue().find((m) => m.id === id));
+  const places = () => ({ ...partie.etat.chambre.poses, [PLANTE]: partie.etat.plante.place });
   const modele = (m) => m.modele ?? MEUBLES_3D[m.id];
 
   app.mode = 'chambre';
@@ -110,11 +117,11 @@ export function ouvrirChambre() {
     return { x: borner(0.5 + (sx - piece.gauche - piece.l / 2) / piece.l, ...z.x), y: borner(z.y[0] + t * (z.y[1] - z.y[0]), ...z.y) };
   }
 
-  const placeDe = (id) => (doigt?.id === id && doigt.place ? doigt.place : partie.etat.chambre.poses[id]);
+  const placeDe = (id) => (doigt?.id === id && doigt.place ? doigt.place : places()[id]);
 
   /** Ce qui est posé, avec sa boîte à l'écran, du fond vers l'avant. */
   function poses() {
-    return Object.keys(partie.etat.chambre.poses).map((id) => {
+    return Object.keys(places()).map((id) => {
       const m = trouver(id);
       if (!m) return null;
       const mo = modele(m);
@@ -153,7 +160,7 @@ export function ouvrirChambre() {
   }
 
   function commenter(c) {
-    const ligne = c.m.image ? choisir(motsObjets) : choisir([c.m.texte, ...c.m.encore]);
+    const ligne = c.id === PLANTE ? choisir(donnees.loisirs.plante.touche) : c.m.image ? choisir(motsObjets) : choisir([c.m.texte, ...c.m.encore]);
     dire(V.lireLigne(ligne));
   }
 
@@ -175,7 +182,7 @@ export function ouvrirChambre() {
   }
 
   function poser(m, place) {
-    if (!partie.agir((e) => V.poserMeuble(e, m, place.x, place.y)).ok) return;
+    if (!partie.agir((e) => (m === plante ? V.placerPlante(e, place.x, place.y) : V.poserMeuble(e, m, place.x, place.y))).ok) return;
     choisi = m.id;
     dessiner();
   }
@@ -219,11 +226,11 @@ export function ouvrirChambre() {
     if (nouveau) {
       // La place la plus dégagée, pour ne pas tout empiler.
       const z = V.ZONES[m.zone];
-      const pris = Object.entries(partie.etat.chambre.poses).filter(([id]) => trouver(id)?.zone === m.zone).map(([, p]) => p);
+      const pris = Object.entries(places()).filter(([id]) => trouver(id)?.zone === m.zone).map(([, p]) => p);
       const hauteurs = m.zone === 'mur' ? [0.24, 0.4] : [0.75, 0.86, 0.68];
-      const places = hauteurs.flatMap((y) => [0.5, 0.2, 0.8, 0.35, 0.65].map((x) => ({ x, y })));
+      const essais = hauteurs.flatMap((y) => [0.5, 0.2, 0.8, 0.35, 0.65].map((x) => ({ x, y })));
       const degage = (p) => Math.min(9, ...pris.map((q) => Math.hypot(p.x - q.x, (p.y - q.y) * 2.2)));
-      const place = places.reduce((a, b) => (degage(b) > degage(a) + 0.04 ? b : a));
+      const place = essais.reduce((a, b) => (degage(b) > degage(a) + 0.04 ? b : a));
       poser(m, { x: place.x, y: borner(place.y, ...z.y) });
       naissances.set(m.id, 0);
       son.etincelle(Math.floor(Math.random() * 8));
@@ -253,9 +260,9 @@ export function ouvrirChambre() {
     const e = partie.etat;
     compte.textContent = nombre(e.eclats);
     for (const o of barre.children) o.setAttribute('aria-selected', o.dataset.cle === onglet);
-    const m = e.chambre.poses[choisi] && trouver(choisi);
+    const m = places()[choisi] && trouver(choisi);
     outil.replaceChildren(...(m
-      ? [h('span.quoi', {}, typo(m.nom)), h('button.puce-photo', {
+      ? [h('span.quoi', {}, typo(m.nom)), m === plante ? h('button.puce-photo', { onclick: ouvrirPlante }, 'Ses fleurs') : h('button.puce-photo', {
         onclick: () => {
           partie.agir((x) => V.rangerMeuble(x, m.id));
           choisi = null;
@@ -381,6 +388,15 @@ export function ouvrirChambre() {
         const force = 0.45 + 0.4 * Math.sin(temps * 2 + i * 1.7);
         scene.neon(0, c.x + (-1.4 + t * 2.8) * c.s, c.y - (0.2 - 0.32 * Math.abs(Math.sin(t * Math.PI * 2)) - 0.12) * c.s, 3, 3, teintes[i % 5], force);
       }
+    } else if (c.id === PLANTE) {
+      // Ses dernières fleurs, chacune de sa couleur ; elles bougent à peine, comme s'il y avait de l'air.
+      partie.etat.plante.fleurs.slice(-FLEURS_VISIBLES).forEach((f, i) => {
+        const [x, y] = placeFleur(i);
+        const teinte = rgb(especeDe(f.sorte).couleur);
+        const px = c.x + (x + Math.sin(temps * 0.8 + i) * 0.02) * c.s;
+        scene.neon(6, px, c.y - y * c.s, c.s * 0.34, c.s * 0.34, teinte, 0.3);
+        scene.neon(0, px, c.y - y * c.s, c.s * 0.1, c.s * 0.1, teinte, 0.9);
+      });
     } else if (c.id === 'lampe' && lampeAllumee) {
       scene.neon(6, c.x, c.y - c.s * 0.6, c.s * 2.2, c.s * 2.2, [1, 0.8, 0.45], 0.22);
     }
@@ -392,9 +408,9 @@ export function ouvrirChambre() {
     const liste = poses();
     const { cx, cy, R } = scene.place;
     scene.poserChoses(liste.map((c) => {
-      const cle = c.m.image ? `souvenir-${c.m.image}` : c.id;
+      const cle = c.m.image ? `souvenir-${c.m.image}` : c.id === PLANTE ? `plante-${nFleurs}` : c.id;
       let points = nuages.get(cle);
-      if (!points) nuages.set(cle, points = c.m.image ? nuageSouvenir(c.m.image) : nuage(c.id));
+      if (!points) nuages.set(cle, points = c.m.image ? nuageSouvenir(c.m.image) : nuage(c.m.modele ?? c.id));
       const nait = Math.min(1, (naissances.get(c.id) ?? 1) + dt * 1.4);
       naissances.set(c.id, nait);
       details(c);

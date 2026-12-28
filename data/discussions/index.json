@@ -17,6 +17,7 @@
     "menus.json",
     "flaneries.json",
     "veillees.json",
+    "franches.json",
     "../histoire/discussions.json"
   ]
 }

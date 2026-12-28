@@ -90,9 +90,38 @@ export const MEUBLES_3D = {
   }, dansDisque(0.85, 0.92, 0.1), { haut: 1.15 }),
 };
 
-/** Remplit un nuage de points (x, y, z, chaud) pour un meuble. */
-export function nuage(id) {
-  const m = MEUBLES_3D[id];
+/** Où s'ouvrent ses fleurs, en unités du meuble : une spirale autour de la tige. On en montre neuf au plus. */
+export const FLEURS_VISIBLES = 9;
+export const placeFleur = (i) => {
+  const a = i * 2.4 + 0.5;
+  const r = 0.34 + (i % 3) * 0.16;
+  return [cos(a) * r, 0.02 + i * 0.13, sin(a) * r * 0.8];
+};
+
+/** Sa plante : le même pot, et une branche par fleur ouverte. Sans fleur, une pousse. */
+export function plante3d(fleurs) {
+  const n = Math.min(fleurs, FLEURS_VISIBLES);
+  const cime = -0.05 + n * 0.12;
+  return M('#6fe3a0', '#ffb996', 34, () => [
+    ...plat(-0.45, 0.42), ...plat(-0.54, 0.44), ...plat(-1, 0.28),
+    ...[0, 1, 2, 3, 4, 5].flatMap((i) => { const a = (i / 6) * TOUR; return ligne([cos(a) * 0.42, -0.45, sin(a) * 0.42], [cos(a) * 0.28, -1, sin(a) * 0.28]); }),
+    ...fort(1.3, courbe(0.5 + n * 0.12, (t) => [sin(t * 4) * 0.05, -0.45 + (cime + 0.45) * t, cos(t * 4) * 0.04])),
+    // Deux premières feuilles, toujours là.
+    ...[-1, 1].flatMap((s) => [-1, 1].flatMap((c) => courbe(0.4, (t) => [s * t * 0.34, -0.22 + t * 0.16 + c * sin(t * PI) * 0.07, 0]))),
+    ...Array.from({ length: n }, (_, i) => {
+      const [x, y, z] = placeFleur(i);
+      const d = y - 0.24;
+      return [
+        ...courbe(0.5, (t) => [x * t, d + (y - d) * t * t, z * t]),
+        ...fort(2, arc(x, y, 0.1, 0.1, { z })),
+      ];
+    }).flat(),
+  ], dansDisque(0, -0.7, 0.18, 0.28), { haut: Math.max(0.1, cime + 0.2) });
+}
+
+/** Remplit un nuage de points (x, y, z, chaud) pour un meuble : son nom, ou son modèle. */
+export function nuage(meuble) {
+  const m = MEUBLES_3D[meuble] ?? meuble;
   let s = 7;
   const h = () => {
     s = (Math.imul(s, 48271) % 2147483647 + 2147483647) % 2147483647;

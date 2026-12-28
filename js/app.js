@@ -10,8 +10,12 @@ export const app = {
   gestes: null,       // { bas, bouge, haut } : ce que fait le doigt sur la scène
   surImage: null,     // appelé à chaque image par le mode en cours
   feuille: null,
-  reglages: { son: true, ambiance: true, calme: false, volume: 1, nappe: 'douce', texte: 'normal' },
+  toi: {},            // comment le joueur a dit qu'il arrivait : { arrive, lourds }
+  reglages: { arrivee: true, son: true, ambiance: true, calme: false, volume: 1, nappe: 'douce', texte: 'normal' },
 };
+
+/** Ce que les textes peuvent savoir du moment, en plus de la partie. « toi » : voir presence.js. */
+export const contexteDuJour = () => ({ absence: partie.retour?.heures, ...app.toi });
 
 const recentes = new Map();
 
@@ -24,7 +28,7 @@ export function replique(chemin) {
 
 /** Pioche dans une liste, en évitant ce qui vient d'être dit. */
 export function piocher(chemin, liste) {
-  const c = V.contexte(partie.etat, partie.maintenant, { absence: partie.retour?.heures });
+  const c = V.contexte(partie.etat, partie.maintenant, contexteDuJour());
   const deja = recentes.get(chemin) ?? [];
   const r = V.piocherReplique(liste, c, Math.random(), deja);
   if (r) recentes.set(chemin, [...deja, r.emotion ? `[${r.emotion}] ${r.texte}` : r.texte].slice(-Math.ceil(liste.length * 0.6)));

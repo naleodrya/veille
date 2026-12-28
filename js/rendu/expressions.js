@@ -41,6 +41,9 @@ const COULEURS = {
   trouble: { c1: [0.50, 0.62, 1.0], c2: [0.25, 0.10, 0.90], c3: [0.86, 0.38, 1.0] },
   nuit: { c1: [0.32, 0.46, 0.98], c2: [0.08, 0.10, 0.60], c3: [0.45, 0.36, 0.92] },
   glace: { c1: [0.55, 0.84, 1.0], c2: [0.06, 0.18, 0.55], c3: [0.70, 0.88, 1.0] },
+  tendre: { c1: [0.58, 0.76, 1.0], c2: [0.26, 0.14, 0.92], c3: [1.0, 0.50, 0.82] },
+  vert: { c1: [0.38, 0.94, 0.94], c2: [0.04, 0.32, 0.88], c3: [0.46, 1.0, 0.70] },
+  pluie: { c1: [0.42, 0.62, 0.98], c2: [0.09, 0.12, 0.74], c3: [0.50, 0.46, 0.96] },
 };
 
 const meler = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
@@ -57,6 +60,9 @@ export function decliner([c1, c2, c3]) {
     trouble: { c1: meler(c1, [0.5, 0.5, 1], 0.35), c2: meler(c2, [0.3, 0.05, 0.8], 0.5), c3: [0.86, 0.38, 1.0] },
     nuit: { c1: force(meler(c1, [0.3, 0.4, 1], 0.3), 0.72), c2: force(meler(c2, [0.08, 0.1, 0.6], 0.4), 0.6), c3: force(c3, 0.7) },
     glace: { c1: meler(c1, [0.6, 0.86, 1], 0.5), c2: force(c2, 0.55), c3: meler(c3, [0.75, 0.9, 1], 0.5) },
+    tendre: { c1: meler(c1, [1, 0.7, 0.9], 0.18), c2, c3: meler(c3, [1, 0.5, 0.82], 0.45) },
+    vert: { c1: meler(c1, [0.4, 1, 0.8], 0.18), c2, c3: meler(c3, [0.46, 1, 0.7], 0.4) },
+    pluie: { c1: force(meler(c1, [0.4, 0.55, 1], 0.25), 0.88), c2: force(c2, 0.74), c3: force(meler(c3, [0.5, 0.45, 1], 0.3), 0.88) },
   };
 }
 
@@ -75,7 +81,10 @@ export const HUMEURS = {
   epuisee: corps({ lum: 0.5, vif: 0.35, affaisse: 0.95, rythme: 0.5, couleurs: 'sourd', yeux: 'fatigue', petale: 0, clignement: 2 }),
   abimee: corps({ lum: 0.9, glitch: 0.62, couleurs: 'trouble', yeux: 'abimee', petale: 0 }),
   agitee: corps({ vif: 2, pique: 0.34, tremble: 0.35, rythme: 1.9, couleurs: 'trouble', yeux: 'peur', petale: 0, clignement: 0.6 }),
-  ennuyee: corps({ lum: 0.82, vif: 0.55, affaisse: 0.16, rythme: 0.75, couleurs: 'sourd', yeux: 'neutre', petale: 0 }),
+  joyeuse: corps({ lum: 1.1, vif: 1.3, petale: 0.12, souffle: 0.036, rythme: 1.15, couleurs: 'clair' }),
+  tendre: corps({ lum: 1.04, vif: 0.8, petale: 0.07, souffle: 0.036, rythme: 0.8, couleurs: 'tendre' }),
+  malicieuse: corps({ lum: 1.06, vif: 1.6, petale: 0.06, pique: 0.07, rythme: 1.25, couleurs: 'vert', clignement: 0.8 }),
+  melancolique: corps({ lum: 0.86, vif: 0.55, petale: 0.01, affaisse: 0.12, souffle: 0.034, rythme: 0.68, couleurs: 'pluie', clignement: 1.2 }),
   endormie: corps({ forme: 'cocon', echelle: 0.88, lum: 0.40, vif: 0.25, souffle: 0.05, rythme: 0.42, couleurs: 'nuit', yeux: 'endormie', petale: 0, ambiance: 0.42 }),
   hibernation: corps({ forme: 'cristal', echelle: 0.94, lum: 0.36, vif: 0.06, souffle: 0.006, rythme: 0.2, couleurs: 'glace', yeux: 'absente', petale: 0, ambiance: 0.34 }),
 };

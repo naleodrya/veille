@@ -1,9 +1,10 @@
 // L'état complet d'une partie : un simple objet, sérialisable en JSON.
-import { REGLAGES, PENCHANTS } from './reglages.js';
+import { REGLAGES, PENCHANTS, EMOTIONS } from './reglages.js';
+import { ressentir } from './emotions.js';
 import { numeroJour } from './temps.js';
 import { empreinte } from './hasard.js';
 
-export const VERSION = 1;
+export const VERSION = 2;
 
 export function creerEtat({ maintenant, decalage = 0, graine }) {
   const e = squelette();
@@ -60,10 +61,9 @@ function squelette() {
     jauges: {
       energie: depart.energie,
       integrite: 100,
-      stabilite: depart.stabilite,
-      curiosite: depart.curiosite,
       lien: depart.lien,
     },
+    emotions: { ...REGLAGES.emotions.depart },
     fragments: [],
     prochainFragment: 1,
     sommeil: { actif: false, depuis: 0 },
@@ -71,15 +71,13 @@ function squelette() {
     reveEnAttente: null,
     jours: { premier: 0, dernier: 0, visites: 0 },
     jour: journeeVide(),
-    soins: { recharge: 0, parfait: 0, reparation: 0, discussion: 0, veille: 0, caresse: 0 },
+    soins: { recharge: 0, parfait: 0, reparation: 0, discussion: 0, veille: 0, caresse: 0, respirer: 0 },
     penchants: Object.fromEntries(PENCHANTS.map((p) => [p, 0])),
     discussions: {},
     drapeaux: {},
     carnet: { notes: [], mots: [], reves: [], bribes: [] },
     jalons: {},
     eclats: 0,
-    xp: 0,
-    niveauVu: 1,         // dernier niveau fêté
     totaux: { objectifs: 0, joursPleins: 0, depenses: 0, douceurs: 0, soirees: 0 },
     jeux: {},            // { derive: { parties, record, etoiles } }
     succes: {},          // { id: date }
@@ -89,17 +87,15 @@ function squelette() {
     // Causer : ce qui a déjà été dit, par catégorie. Trouvailles : les objets, et quand vient le prochain.
     causerie: { vus: {}, total: 0 },
     trouvailles: { objets: {}, prochaine: 0, jour: 0, nombre: 0 },
-    // Défi du jour, photos prises, indications déjà montrées.
-    defi: { jour: 0, reussi: false, total: 0, choix: { jour: 0, jeu: '', regle: '' } },
     photos: 0,
     journal: [],      // une page de faits par journée passée
-    etagere: [],      // trouvailles exposées près d'elle
-    melodie: [],      // [[note, attente], …]
     visiteurs: { jour: 0, nombre: 0, total: 0 },
-    aides: [],
-    // Ses sorties et les cartes rapportées ; le jardin ; sa chambre.
+    aides: [],          // indications déjà montrées
+    nouveautes: null,   // après une grande mise à jour : ce qu'il faut lui raconter une fois
+    // Ses sorties et les cartes rapportées ; sa plante ; sa chambre.
     sorties: { enCours: null, cartes: {}, total: 0, jour: 0, nombre: 0 },
-    jardin: { pots: [null, null, null, null], reserve: {}, herbier: {} },
+    // seve : pour la fleur en cours ; sortes : d'où elle vient ; herbier : les fleurs de l'ancien jardin.
+    plante: { seve: 0, jour: 0, recu: 0, depuis: 0, sortes: {}, fleurs: [], vues: 0, herbier: {}, place: { x: 0.84, y: 0.7 } },
     chambre: { achetes: {}, poses: {}, coins: {} },
     // Formes découvertes et leur date ; jour et relevé de la dernière métamorphose.
     formes: { actuelle: 'etincelle', vues: {}, le: 0, repere: null },
@@ -120,8 +116,13 @@ export function recalculerIntegrite(e) {
   e.jauges.integrite = borner(100 - perdu, REGLAGES.plancher.integrite, 100);
 }
 
+/** Change une jauge, ou une émotion si c'en est une. */
 export function changerJauge(e, jauge, delta) {
   if (jauge === 'integrite') return;
+  if (EMOTIONS.includes(jauge)) {
+    ressentir(e, jauge, delta);
+    return;
+  }
   e.jauges[jauge] = borner(e.jauges[jauge] + delta, REGLAGES.plancher[jauge] ?? 0, 100);
 }
 
@@ -136,10 +137,7 @@ export function gagnerLien(e, points) {
 }
 
 export function gagner(e, source) {
-  const g = REGLAGES.gains[source];
-  if (!g) return;
-  e.eclats += g.eclats;
-  e.xp += g.xp;
+  e.eclats += REGLAGES.gains[source] ?? 0;
 }
 
 /* ------------------------------------------------------------------ */
@@ -148,7 +146,26 @@ export function gagner(e, source) {
 
 // Pour changer le format : augmenter VERSION et ajouter ici la fonction qui
 // transforme l'ancienne version en nouvelle. Exemple : MIGRATIONS[1] = (e) => { ... }
-const MIGRATIONS = {};
+// Une fonction déjà publiée ne change plus : elle garde ses propres nombres.
+const MIGRATIONS = {
+  // 0.12 : deux jauges deviennent des émotions, le jardin devient une seule plante.
+  // Niveaux, défi, étagère et mélodie disparaissent. Les graines et les pots sont rendus en éclats.
+  1(e) {
+    const { stabilite, curiosite, ...jauges } = e.jauges ?? {};
+    e.jauges = jauges;
+    e.emotions = { calme: stabilite, curiosite };
+    const prix = { trefle: 5, cloche: 10, pissenlit: 15, lanterne: 25, fougere: 35, etoile: 60, lune: 90 };
+    const recolte = { mousse: 3, trefle: 10, cloche: 20, pissenlit: 28, lanterne: 50, fougere: 66, etoile: 108, lune: 165 };
+    let rendus = 0;
+    for (const [id, n] of Object.entries(e.jardin?.reserve ?? {})) rendus += (prix[id] ?? 0) * (n > 0 ? n : 0);
+    // Ce qui poussait est payé comme si on l'avait cueilli.
+    for (const pot of e.jardin?.pots ?? []) if (pot) rendus += recolte[pot.graine] ?? 0;
+    e.eclats = (e.eclats || 0) + rendus;
+    e.plante = { herbier: e.jardin?.herbier ?? {} };
+    if (e.arriveeFinie) e.nouveautes = { version: 2, rendus };
+    for (const cle of ['jardin', 'xp', 'niveauVu', 'defi', 'etagere', 'melodie']) delete e[cle];
+  },
+};
 
 /** Met à jour une sauvegarde ancienne et complète les champs absents. */
 export function mettreANiveau(brut) {
@@ -170,6 +187,9 @@ export function mettreANiveau(brut) {
   }
   for (const [cle, valeur] of Object.entries(e.jauges)) {
     e.jauges[cle] = Number.isFinite(valeur) ? borner(valeur, 0, 100) : REGLAGES.depart[cle] ?? 50;
+  }
+  for (const [cle, valeur] of Object.entries(e.emotions)) {
+    e.emotions[cle] = Number.isFinite(valeur) ? borner(valeur, 0, 100) : REGLAGES.emotions.depart[cle] ?? 20;
   }
   recalculerIntegrite(e);
   e.formes.vues.etincelle ??= e.creeLe;

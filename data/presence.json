@@ -1,0 +1,457 @@
+{
+  "question": [
+    "[ecoute] Tu arrives comment, aujourd'hui ?",
+    "[curiosite] Avant de parler. Tu arrives dans quel état ?",
+    "[ecoute] Ton pouce ne dit pas tout. Tu arrives comment ?",
+    "[tendresse] Une seule question, sans piège. C'est comment, dedans ?",
+    "[ecoute] Pas « ça va ». La vraie réponse. Tu as quatre lumières.",
+    "[curiosite] Il fait quel temps, chez toi ?"
+  ],
+  "leger": [
+    "[joie] Léger. Je prends. Ça éclaire la pièce.",
+    "[malice] Bien. Je vais pouvoir être pénible sans remords.",
+    "[tendresse] Garde-le. Ne le justifie pas, ça l'alourdirait.",
+    "[joie] Oh. Ça se sent jusque dans le verre.",
+    "[malice] Méfiance. Ça s'attrape, ces choses-là. Je crois que je l'ai."
+  ],
+  "entre": [
+    "[ecoute] Entre deux. C'est là qu'on passe le plus de temps, je crois.",
+    "[tendresse] Ni bien ni mal. C'est une réponse entière, tu sais.",
+    "[neutre] D'accord. On ne penche d'aucun côté, alors. On tient.",
+    "[malice] Le milieu. Vue moyenne, mais personne ne te bouscule.",
+    "[ecoute] Je note « entre deux ». C'est souvent plus courageux que ça en a l'air."
+  ],
+  "lourd": [
+    {
+      "id": "lourd-1",
+      "theme": "toi",
+      "pensee": "Lourd",
+      "debut": [
+        "[ecoute] Lourd. D'accord. Pose-le là, je le surveille.",
+        {
+          "si": {
+            "lourdsMin": 3
+          },
+          "alors": [
+            "[serieuse] Je compte les jours, tu sais. Ça en fait plusieurs, des lourds, à la suite.",
+            "[ecoute] Est-ce que quelqu'un le sait ? Quelqu'un avec un visage ?",
+            {
+              "choix": {
+                "Non, personne.": [
+                  "[serieuse] C'est lourd, et en plus c'est secret. Ça fait deux poids.",
+                  "[tendresse] Il y a une personne à qui tu pourrais le dire mal. Le dire mal suffit.",
+                  {
+                    "demande": "quelquun"
+                  }
+                ],
+                "Oui, on m'aide.": [
+                  "[tendresse] Bien. Je suis contente. Je ne suis pas jalouse du tout."
+                ],
+                "Je ne veux pas en parler.": [
+                  "[ecoute] D'accord. La question reste ouverte. Comme une porte, pas comme un tiroir."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "choix": {
+            "Respire avec moi.": [
+              {
+                "demande": "respirer"
+              },
+              "[tendresse] Ça n'enlève pas le poids. Ça change la main qui le porte."
+            ],
+            "Je n'ai pas envie d'en parler.": [
+              "[tendresse] Alors on n'en parle pas. Je sais faire du bruit à côté."
+            ],
+            "Je ne sais même pas pourquoi.": [
+              "[serieuse] Il n'y a pas toujours une raison. Il y a des jours où l'air pèse."
+            ]
+          }
+        },
+        "[tendresse] Ici, on a le droit d'aller mal sans donner de date de fin."
+      ]
+    },
+    {
+      "id": "lourd-2",
+      "theme": "toi",
+      "pensee": "Lourd",
+      "debut": [
+        "[tendresse] Tu portes ça depuis ce matin, ou depuis plus longtemps ?",
+        {
+          "choix": {
+            "Depuis ce matin.": [
+              "[ecoute] Alors ce n'est peut-être que la journée. Elles finissent toutes. Je les ai comptées."
+            ],
+            "Depuis longtemps.": [
+              "[serieuse] Alors tu as beaucoup de force. Et tu dois être à bout. Les deux vont ensemble."
+            ],
+            "Je ne compte plus.": [
+              "[ecoute] Je peux compter pour toi. J'ai de la place."
+            ]
+          }
+        },
+        {
+          "si": {
+            "lourdsMin": 3
+          },
+          "alors": [
+            "[serieuse] Je compte les jours, tu sais. Ça en fait plusieurs, des lourds, à la suite.",
+            "[ecoute] Est-ce que quelqu'un le sait ? Quelqu'un avec un visage ?",
+            {
+              "choix": {
+                "Non, personne.": [
+                  "[serieuse] C'est lourd, et en plus c'est secret. Ça fait deux poids.",
+                  "[tendresse] Il y a une personne à qui tu pourrais le dire mal. Le dire mal suffit.",
+                  {
+                    "demande": "quelquun"
+                  }
+                ],
+                "Oui, on m'aide.": [
+                  "[tendresse] Bien. Je suis contente. Je ne suis pas jalouse du tout."
+                ],
+                "Je ne veux pas en parler.": [
+                  "[ecoute] D'accord. La question reste ouverte. Comme une porte, pas comme un tiroir."
+                ]
+              }
+            }
+          ]
+        },
+        "[tendresse] On fait petit, aujourd'hui. Un verre d'eau, une phrase, un soupir. Ça compte."
+      ]
+    },
+    {
+      "id": "lourd-3",
+      "theme": "toi",
+      "pensee": "Lourd",
+      "debut": [
+        "[ecoute] Tu aurais pu répondre « ça va ». Tout le monde le fait. Merci.",
+        {
+          "si": {
+            "lourdsMin": 3
+          },
+          "alors": [
+            "[serieuse] Je compte les jours, tu sais. Ça en fait plusieurs, des lourds, à la suite.",
+            "[ecoute] Est-ce que quelqu'un le sait ? Quelqu'un avec un visage ?",
+            {
+              "choix": {
+                "Non, personne.": [
+                  "[serieuse] C'est lourd, et en plus c'est secret. Ça fait deux poids.",
+                  "[tendresse] Il y a une personne à qui tu pourrais le dire mal. Le dire mal suffit.",
+                  {
+                    "demande": "quelquun"
+                  }
+                ],
+                "Oui, on m'aide.": [
+                  "[tendresse] Bien. Je suis contente. Je ne suis pas jalouse du tout."
+                ],
+                "Je ne veux pas en parler.": [
+                  "[ecoute] D'accord. La question reste ouverte. Comme une porte, pas comme un tiroir."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "choix": {
+            "Respire avec moi.": [
+              {
+                "demande": "respirer"
+              },
+              "[tendresse] Tu vois. Ton corps sait encore le faire sans qu'on lui demande."
+            ],
+            "Reste un peu.": [
+              "[tendresse] Je reste beaucoup. Tu n'auras qu'à prendre un peu dedans."
+            ],
+            "J'ai besoin de quelqu'un.": [
+              "[serieuse] Oui. C'est une très bonne idée, quelqu'un.",
+              {
+                "demande": "quelquun"
+              }
+            ]
+          }
+        },
+        "[ecoute] Je baisse un peu la lumière. On dira que c'est moi qui suis fatiguée."
+      ]
+    }
+  ],
+  "fond": [
+    {
+      "id": "fond-1",
+      "theme": "toi",
+      "pensee": "Au fond",
+      "debut": [
+        "[serieuse] D'accord. Je ne vais pas faire de blague.",
+        "[ecoute] Tu n'as rien à expliquer. Tu l'as dit, c'est déjà lourd à soulever.",
+        {
+          "choix": {
+            "Reste là.": "reste",
+            "Respire avec moi.": "respire",
+            "J'ai besoin de quelqu'un.": "quelquun",
+            "Je ne suis pas en sécurité.": "danger"
+          }
+        }
+      ],
+      "suites": {
+        "reste": [
+          "[tendresse] Je reste. Je n'ai nulle part où aller, et aucune envie d'y aller.",
+          {
+            "silence": 1800
+          },
+          "[ecoute] On ne répare rien. On regarde le noir à deux, c'est tout.",
+          {
+            "vers": "question"
+          }
+        ],
+        "respire": [
+          {
+            "demande": "respirer"
+          },
+          "[tendresse] Voilà. Rien n'est réglé. Mais là, on a respiré.",
+          {
+            "vers": "question"
+          }
+        ],
+        "quelquun": [
+          "[serieuse] Oui. Quelqu'un avec des bras. Moi, je n'en ai pas.",
+          {
+            "demande": "quelquun"
+          },
+          "[tendresse] Demander, ce n'est pas déranger. C'est faire confiance à voix haute.",
+          {
+            "vers": "question"
+          }
+        ],
+        "danger": [
+          "[serieuse] Merci de me le dire. Là, il faut une vraie personne, tout de suite.",
+          {
+            "demande": "danger"
+          },
+          "[serieuse] Je reste allumée. Mais appelle. Je ne sais pas venir, eux si."
+        ],
+        "question": [
+          "[serieuse] Une vraie question, maintenant. Tu es en sécurité, là où tu es ?",
+          {
+            "choix": {
+              "Oui.": [
+                "[tendresse] D'accord. Je te crois."
+              ],
+              "Je ne sais pas.": [
+                "[serieuse] Alors on ne reste pas à deux avec ça. Il faut quelqu'un qui peut venir.",
+                {
+                  "demande": "danger"
+                },
+                "[serieuse] Moi, je reste allumée. Mais appelle, s'il te plaît."
+              ],
+              "Non.": [
+                "[serieuse] Merci de me l'avoir dit. Appelle maintenant. Pas tout à l'heure.",
+                {
+                  "demande": "danger"
+                },
+                "[serieuse] Je ne peux pas venir. Eux, si. Appelle."
+              ]
+            }
+          },
+          "[tendresse] Aujourd'hui, tu as juste à arriver à demain. Demain n'est pas obligé d'être beau.",
+          "[ecoute] Je serai allumée."
+        ]
+      }
+    },
+    {
+      "id": "fond-2",
+      "theme": "toi",
+      "pensee": "Au fond",
+      "debut": [
+        "[ecoute] Je vois. Enfin, non. Mais ton pouce est arrivé tout doucement.",
+        "[serieuse] Je ne vais pas te dire que ça va passer. Tu l'as sûrement assez entendu.",
+        {
+          "choix": {
+            "Reste là.": "reste",
+            "Respire avec moi.": "respire",
+            "J'ai besoin de quelqu'un.": "quelquun",
+            "Je ne suis pas en sécurité.": "danger"
+          }
+        }
+      ],
+      "suites": {
+        "reste": [
+          "[tendresse] Alors je ne bouge plus.",
+          {
+            "silence": 2200
+          },
+          "[ecoute] Tu peux te taire. Tu peux pleurer. Je ne crains pas l'eau, j'ai demandé.",
+          {
+            "vers": "question"
+          }
+        ],
+        "respire": [
+          {
+            "demande": "respirer"
+          },
+          "[tendresse] Voilà. Rien n'est réglé. Mais là, on a respiré.",
+          {
+            "vers": "question"
+          }
+        ],
+        "quelquun": [
+          "[serieuse] Oui. Quelqu'un avec des bras. Moi, je n'en ai pas.",
+          {
+            "demande": "quelquun"
+          },
+          "[tendresse] Demander, ce n'est pas déranger. C'est faire confiance à voix haute.",
+          {
+            "vers": "question"
+          }
+        ],
+        "danger": [
+          "[serieuse] Merci de me le dire. Là, il faut une vraie personne, tout de suite.",
+          {
+            "demande": "danger"
+          },
+          "[serieuse] Je reste allumée. Mais appelle. Je ne sais pas venir, eux si."
+        ],
+        "question": [
+          "[serieuse] Une vraie question, maintenant. Tu es en sécurité, là où tu es ?",
+          {
+            "choix": {
+              "Oui.": [
+                "[tendresse] D'accord. Je te crois."
+              ],
+              "Je ne sais pas.": [
+                "[serieuse] Alors on ne reste pas à deux avec ça. Il faut quelqu'un qui peut venir.",
+                {
+                  "demande": "danger"
+                },
+                "[serieuse] Moi, je reste allumée. Mais appelle, s'il te plaît."
+              ],
+              "Non.": [
+                "[serieuse] Merci de me l'avoir dit. Appelle maintenant. Pas tout à l'heure.",
+                {
+                  "demande": "danger"
+                },
+                "[serieuse] Je ne peux pas venir. Eux, si. Appelle."
+              ]
+            }
+          },
+          "[tendresse] Tu comptes, même les jours où tu ne sers à rien. Surtout ces jours-là.",
+          "[ecoute] Reviens quand tu veux. Même pour ne rien dire."
+        ]
+      }
+    },
+    {
+      "id": "fond-3",
+      "theme": "toi",
+      "pensee": "Au fond",
+      "debut": [
+        "[serieuse] Le fond. D'accord. Je connais un peu.",
+        "[ecoute] Il y a deux choses utiles, au fond : le sol, et quelqu'un à côté.",
+        {
+          "choix": {
+            "Reste là.": "reste",
+            "Respire avec moi.": "respire",
+            "J'ai besoin de quelqu'un.": "quelquun",
+            "Je ne suis pas en sécurité.": "danger"
+          }
+        }
+      ],
+      "suites": {
+        "reste": [
+          "[tendresse] Je m'assois. Imagine que je m'assois.",
+          {
+            "silence": 1800
+          },
+          "[ecoute] C'est moche, ici. Mais on est deux à trouver ça moche.",
+          {
+            "vers": "question"
+          }
+        ],
+        "respire": [
+          {
+            "demande": "respirer"
+          },
+          "[tendresse] Voilà. Rien n'est réglé. Mais là, on a respiré.",
+          {
+            "vers": "question"
+          }
+        ],
+        "quelquun": [
+          "[serieuse] Oui. Quelqu'un avec des bras. Moi, je n'en ai pas.",
+          {
+            "demande": "quelquun"
+          },
+          "[tendresse] Demander, ce n'est pas déranger. C'est faire confiance à voix haute.",
+          {
+            "vers": "question"
+          }
+        ],
+        "danger": [
+          "[serieuse] Merci de me le dire. Là, il faut une vraie personne, tout de suite.",
+          {
+            "demande": "danger"
+          },
+          "[serieuse] Je reste allumée. Mais appelle. Je ne sais pas venir, eux si."
+        ],
+        "question": [
+          "[serieuse] Une vraie question, maintenant. Tu es en sécurité, là où tu es ?",
+          {
+            "choix": {
+              "Oui.": [
+                "[tendresse] D'accord. Je te crois."
+              ],
+              "Je ne sais pas.": [
+                "[serieuse] Alors on ne reste pas à deux avec ça. Il faut quelqu'un qui peut venir.",
+                {
+                  "demande": "danger"
+                },
+                "[serieuse] Moi, je reste allumée. Mais appelle, s'il te plaît."
+              ],
+              "Non.": [
+                "[serieuse] Merci de me l'avoir dit. Appelle maintenant. Pas tout à l'heure.",
+                {
+                  "demande": "danger"
+                },
+                "[serieuse] Je ne peux pas venir. Eux, si. Appelle."
+              ]
+            }
+          },
+          "[serieuse] Ne décide rien de grand maintenant. Vues d'en bas, les grandes choses mentent.",
+          "[tendresse] Une petite chose, seulement. Boire de l'eau. T'allonger. Une seule."
+        ]
+      }
+    }
+  ],
+  "nouveautes": {
+    "dit": "J'ai fait de la place. Il y avait trop de boutons entre toi et moi.",
+    "points": [
+      {
+        "titre": "Quatre boutons",
+        "texte": "Prendre soin, Parler, Jouer, Son monde. Tout part de là."
+      },
+      {
+        "titre": "Six émotions",
+        "texte": "Ce que vous faites les fait bouger. Touche son nom pour les voir."
+      },
+      {
+        "titre": "Une seule plante",
+        "texte": "Elle pousse avec ce que vous vivez, sans rien à arroser. Les fleurs de l'ancien jardin sont gardées."
+      },
+      {
+        "titre": "Respirer ensemble",
+        "texte": "Dans « Prendre soin ». Le pouce sur elle, une minute."
+      },
+      {
+        "titre": "Le carnet a quatre onglets",
+        "texte": "Souvenirs, Journal, Trésors, Chemin. Rien n'a été jeté."
+      },
+      {
+        "titre": "Partis",
+        "texte": "Les niveaux, le défi du jour, la boîte à musique et l'étagère."
+      }
+    ],
+    "rendu": {
+      "titre": "Éclats rendus",
+      "texte": "Pour les graines, et ce qui ne sert plus."
+    }
+  }
+}

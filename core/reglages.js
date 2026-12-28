@@ -1,7 +1,9 @@
 // Tous les nombres de l'équilibrage sont ici.
-// Jauges : de 0 à 100. Durées : en heures, sauf mention contraire.
+// Jauges et émotions : de 0 à 100. Durées : en heures, sauf mention contraire.
 
-export const JAUGES = ['energie', 'integrite', 'stabilite', 'curiosite', 'lien'];
+export const JAUGES = ['energie', 'integrite', 'lien'];
+
+export const EMOTIONS = ['joie', 'calme', 'curiosite', 'tendresse', 'malice', 'melancolie'];
 
 export const PENCHANTS = ['tendresse', 'malice', 'eveil', 'calme'];
 
@@ -13,21 +15,80 @@ export const REGLAGES = {
   // en une fois au retour, ou minute par minute.
   pasMinutes: 1,
 
-  depart: { energie: 30, stabilite: 40, curiosite: 74, lien: 3 },
-  plancher: { energie: 6, integrite: 12, stabilite: 10, curiosite: 8, lien: 0 },
+  depart: { energie: 30, lien: 3 },
+  plancher: { energie: 6, integrite: 12, lien: 0 },
 
-  // Vitesse à laquelle une jauge retombe vers son plancher (constante de temps).
+  // Vitesse à laquelle l'énergie retombe vers son plancher (constante de temps).
   // 28 h : une énergie pleine est à la moitié environ après une journée.
-  chute: { energie: 28, curiosite: 38 },
+  chute: { energie: 28 },
 
-  // La stabilité tend vers un équilibre qui dépend du reste.
-  stabilite: { base: 22, parEnergie: 0.38, parIntegrite: 0.4, constante: 14 },
+  emotions: {
+    depart: { joie: 24, calme: 40, curiosite: 62, tendresse: 14, malice: 20, melancolie: 14 },
+    // Là où chacune revient quand il ne se passe rien. Le calme, lui, dépend de son corps.
+    repos: { joie: 24, curiosite: 40, tendresse: 20, malice: 20, melancolie: 12 },
+    constante: { joie: 16, calme: 14, curiosite: 20, tendresse: 26, malice: 14, melancolie: 20 },
+    calme: { base: 22, parEnergie: 0.38, parIntegrite: 0.4, sensible: 72, part: 0.3 },
+    plancher: 8,
+    seuil: 0.12,       // en dessous, une émotion ne se voit pas
+    agitee: 32,        // calme trop bas : elle est agitée
+    // Ce que chaque moment lui fait.
+    par: {
+      recharge: { joie: 5 },
+      parfait: { joie: 7, calme: 2 },
+      deborde: { malice: 9, calme: -2 },
+      reparation: { calme: 1.5, tendresse: 5 },
+      caresse: { tendresse: 2, calme: 0.7, melancolie: -0.4 },
+      agacement: { malice: 3, calme: -1.5 },
+      veille: { calme: 6, melancolie: -3 },
+      tropTot: { calme: -3 },
+      reve: { curiosite: 5, melancolie: 7 },
+      discussion: { curiosite: 8, calme: 2, tendresse: 7 },
+      petite: { curiosite: 4, calme: 2, tendresse: 4 },
+      causerie: { malice: 8, joie: 3 },
+      jeu: { joie: 7, malice: 4, curiosite: 2 },
+      etoile: { joie: 5 },
+      douceur: { joie: 7 },
+      calin: { tendresse: 20, calme: 3, melancolie: -6 },
+      porte: { curiosite: 6, joie: 6 },
+      chatouille: { malice: 14, joie: 8 },
+      tournis: { malice: 16, joie: 5, calme: -2 },
+      respirer: { calme: 18, tendresse: 3, melancolie: -4 },
+      confidence: { tendresse: 22, melancolie: 8 },
+      legerete: { joie: 18 },
+      visiteur: { joie: 6, curiosite: 6 },
+      photo: { joie: 7, malice: 5 },
+      sortie: { curiosite: 9, joie: 4 },
+      carte: { joie: 8, curiosite: 8 },
+      trouvaille: { curiosite: 8, malice: 5 },
+      meuble: { joie: 3 },
+      coin: { joie: 9, malice: 7 },
+      soiree: { melancolie: 12, tendresse: 5 },
+      souvenir: { curiosite: 8, melancolie: 34, tendresse: 10 },
+    },
+  },
+
+  // Sa plante. Elle ne rapporte rien : elle se souvient. « par » : la sorte de moment, et la sève qu'il donne. « fleurs » : la sève de chaque fleur.
+  // « sortes » : ce qu'on vit d'habitude pendant une fleur, pour reconnaître ce qui sortait de l'ordinaire.
+  plante: {
+    parJour: 10,
+    fleurs: [6, 12, 18, 22],
+    sortes: { visite: 3, parler: 7, causer: 3, soigner: 6, jouer: 5, calme: 4, explorer: 4, souvenir: 5 },
+    par: {
+      visite: ['visite', 1], calin: ['visite', 1],
+      discussion: ['parler', 3], petite: ['parler', 1], confidence: ['parler', 2], legerete: ['parler', 1],
+      causerie: ['causer', 1],
+      recharge: ['soigner', 1], reparation: ['soigner', 1], douceur: ['soigner', 1],
+      jeu: ['jouer', 2],
+      veille: ['calme', 2], respirer: ['calme', 3], soiree: ['calme', 2],
+      carte: ['explorer', 2], trouvaille: ['explorer', 2], visiteur: ['explorer', 1], coin: ['explorer', 1],
+      souvenir: ['souvenir', 5],
+    },
+  },
 
   sommeil: {
     dureeMax: 9,
     energie: 6,          // constante de temps vers 100
-    stabilite: 7,
-    ralentiCuriosite: 2.6,
+    calme: 7,
     ralentiFragments: 0.3,
     minimumReve: 2.5,    // sommeil assez long pour rêver
     reveilTropTot: 0.4,
@@ -65,34 +126,33 @@ export const REGLAGES = {
     discussion: 0.9,
     visite: 0.5,
     souvenir: 1,
+    respirer: 0.5,
   },
 
-  caresse: { stabilite: 0.7, curiosite: 0.15 },
-  agacement: { stabilite: -1.5 },
+  // Respirer ensemble : en secondes ; « cycles » : à partir de combien ça compte.
+  respirer: { inspire: 4, expire: 6, cycles: 3, parJour: 3 },
 
   discussions: { parJour: 4, enMemeTemps: 3 },
 
-  // Monnaie (éclats) et expérience (xp) gagnées par les soins.
+  // Monnaie (éclats) gagnée par les soins.
   gains: {
-    recharge: { eclats: 2, xp: 3 },
-    parfait: { eclats: 2, xp: 2 },
-    reparation: { eclats: 3, xp: 4 },
-    discussion: { eclats: 4, xp: 8 },
-    veille: { eclats: 2, xp: 4 },
-    visite: { eclats: 5, xp: 6 },
-    evolution: { eclats: 30, xp: 30 },
-    souvenir: { eclats: 12, xp: 14 },
-    fin: { eclats: 100, xp: 60 },
+    recharge: 2,
+    parfait: 2,
+    reparation: 3,
+    discussion: 4,
+    veille: 2,
+    visite: 5,
+    evolution: 30,
+    souvenir: 12,
+    fin: 100,
   },
 
   // Mini-jeux. Les listes vont de 0 à 3 étoiles.
   jeux: {
     energieMin: 8,
     energie: -3,
-    curiosite: 6,
     lien: 0.25,
     eclats: [2, 4, 6, 9],
-    xp: [4, 6, 8, 11],
     bonusRecord: 3,
     bonusEtoile: 5,      // la première fois qu'une étoile est gagnée
     plafondEclats: 60,   // par jour ; au-delà, un seul éclat par partie
@@ -102,21 +162,13 @@ export const REGLAGES = {
   // Trouvailles : heures entre deux, maximum par jour ; poids et éclats selon la rareté (1 à 3).
   trouvailles: { attente: 4, parJour: 3, poids: [6, 3, 1], eclats: [3, 6, 15] },
 
-  defi: { eclats: 20, xp: 12 },
   visiteur: { eclats: 2, parJour: 3 },
-  etagere: { places: 4 },
   // Sorties : départs par jour ; éclats au retour, plus un peu par heure de route.
   sorties: { parJour: 4, eclats: 2, parHeure: 2 },
-  // Jardin : un arrosage par jour et par pot avance la pousse de cette part.
-  jardin: { pots: 4, arrosage: 0.2 },
   // Chambre : deux meubles « ensemble » s'ils sont assez près ; récompense d'un coin découvert.
   chambre: { pres: { x: 0.27, y: 0.17 }, eclats: 15 },
-  melodie: { lames: 7, longueur: 16 },
 
-  // Passer du niveau n au suivant demande premier + pas x (n - 1).
-  niveaux: { premier: 40, pas: 22, eclats: 12 },
-
-  objectifs: { parJour: 3, eclats: 10, xp: 10, bonus: { eclats: 15, xp: 15 } },
+  objectifs: { parJour: 3, eclats: 10, bonus: 15 },
 
   douceurs: { parJour: 5, adore: 1.5, bof: 0.5, lien: 0.35 },
 

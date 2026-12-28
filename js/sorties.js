@@ -6,7 +6,12 @@ import { donnees } from './donnees.js';
 import { son } from './son.js';
 import { h, typo, dureeTexte, dateTexte } from './outils.js';
 import { carte as dessin } from './dessins.js';
-import { prix, choisir } from './chez-elle.js';
+import { ICONES } from './icones.js';
+import { ouvrirFeuille } from './feuilles.js';
+import { rafraichir } from './refuge.js';
+import { app } from './app.js';
+
+const prix = (n) => h('span.prix', {}, h('span', { html: ICONES.eclat }), String(n));
 
 const numero = (id) => Number(id.split('-').pop()) - 1;
 
@@ -16,7 +21,29 @@ function postale(lieu, carte, texte = true) {
     h('figcaption', {}, h('small', {}, typo(lieu.nom)), texte ? h('p', {}, typo(V.lireLigne(carte.texte).texte)) : null));
 }
 
-export function pageSorties(racine, { dit, apres }) {
+/** Le panneau : ce qu'elle en dit, puis les lieux ou le compte à rebours, et les cartes reçues. */
+export function ouvrirSorties() {
+  const feuille = ouvrirFeuille('Sorties', { grande: true, classe: '.monde' });
+  const { contenu } = feuille;
+  // Sa voix habituelle est cachée derrière le panneau.
+  const bulle = h('p.elle-dit', { 'aria-live': 'polite' });
+  const corps = h('div');
+  const dit = (ligne) => {
+    bulle.textContent = ligne ? typo(V.lireLigne(ligne.replaceAll('{nom}', partie.etat.nom)).texte) : '';
+    bulle.classList.remove('neuve');
+    void bulle.offsetWidth;
+    bulle.classList.add('neuve');
+  };
+  contenu.append(bulle, corps);
+  const rythme = pageSorties(corps, { dit, apres: rafraichir });
+  // Le compte à rebours avance tant que le panneau est ouvert.
+  const minuterie = setInterval(() => {
+    if (!contenu.isConnected || app.feuille !== feuille) clearInterval(minuterie);
+    else if (!document.hidden) rythme();
+  }, 1000);
+}
+
+function pageSorties(racine, { dit, apres }) {
   const { lieux } = donnees.loisirs;
   let vu = '';
   let compte = null;
@@ -87,10 +114,9 @@ export function pageSorties(racine, { dit, apres }) {
     racine.replaceChildren(
       h('p.surtitre', {}, r.nouvelle ? 'Nouvelle carte' : 'Une carte déjà connue'),
       postale(r.lieu, r.carte),
-      h('p.gain', {}, prix(`+${r.eclats}`), r.graine ? h('span', {}, typo(`et une graine : ${r.graine.nom}`)) : null),
+      h('p.gain', {}, prix(`+${r.eclats}`)),
       h('button.verre.large', { onclick: () => { son.touche(); dessiner(); dit(''); } }, 'Ranger la carte'));
     racine.parentElement.scrollTop = 0;
-    if (r.graine) dit(choisir(donnees.loisirs.jardin.trouvee));
     vu = 'carte';
   }
 

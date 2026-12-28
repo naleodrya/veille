@@ -1,52 +1,27 @@
-// Le panneau « Aujourd'hui » : niveau, objectifs du jour, formes, succès.
+// L'onglet « Chemin » du carnet : les objectifs du jour, ses formes, les succès.
 import * as V from '../core/index.js';
 import { partie } from './partie.js';
 import { donnees } from './donnees.js';
 import { son } from './son.js';
-import { h, typo, dateTexte, nombre } from './outils.js';
+import { h, typo, dateTexte } from './outils.js';
 import { ICONES } from './icones.js';
-import { ouvrirFeuille } from './feuilles.js';
-import { deblocages } from './progres.js';
+import { ajouterPage } from './feuilles.js';
 import { app, dire } from './app.js';
 import { habiller } from './tenue.js';
 import { dessinerForme } from './rendu/apercu.js';
 
 const plus = (n) => h('span.plus', {}, h('span', { html: ICONES.eclat }), `+${n}`);
 
-export function ouvrirJournal(depart = 'jour') {
-  const onglets = [['jour', 'Aujourd’hui'], ['formes', 'Formes'], ['succes', 'Succès']];
-  const barre = h('div.onglets', { role: 'tablist' }, onglets.map(([cle, nom]) =>
-    h('button.onglet', { role: 'tab', 'data-cle': cle, onclick: () => { son.touche(); montrer(cle); } }, nom)));
-  const { contenu } = ouvrirFeuille('Progression', { grande: true, avant: [barre] });
-
-  function montrer(cle) {
-    for (const o of barre.children) o.setAttribute('aria-selected', o.dataset.cle === cle);
-    contenu.scrollTop = 0;
-    contenu.replaceChildren(...{ jour: pageDuJour, formes: pageDesFormes, succes: pageDesSucces }[cle]());
-  }
-  montrer(depart);
+for (const [cle, nom, page] of [['jour', 'Aujourd’hui', pageDuJour], ['formes', 'Ses formes', pageDesFormes], ['succes', 'Succès', pageDesSucces]]) {
+  ajouterPage({ cle, nom, rendre: (contenu) => contenu.replaceChildren(...page()) });
 }
 
 function pageDuJour() {
   const e = partie.etat;
-  const n = V.niveau(e);
   const objectifs = V.objectifsDuJour(e, donnees.objectifs);
   const faits = objectifs.filter((o) => o.fait).length;
-  const { bonus } = V.REGLAGES.objectifs;
-
-  // Le prochain niveau qui ouvre quelque chose.
-  let prochain = null;
-  for (let k = n.niveau + 1; k <= 14 && !prochain; k++) {
-    const neufs = deblocages(k - 1, k);
-    if (neufs.length) prochain = { k, neufs };
-  }
 
   return [
-    h('div.niveau', {},
-      h('div.disque', { style: `--part:${Math.round(n.part * 360)}deg` }, h('small', {}, 'Niveau'), h('b', {}, String(n.niveau))),
-      h('div', {},
-        h('p', {}, typo(`Encore ${nombre(n.pour - n.dans)} points d'expérience avant le niveau ${n.niveau + 1}.`)),
-        prochain ? h('small', {}, typo(`Au niveau ${prochain.k} : ${prochain.neufs.map((x) => x.nom).slice(0, 3).join(', ')}${prochain.neufs.length > 3 ? '…' : '.'}`)) : null)),
     h('div.groupe.surtitre', {}, typo(`Objectifs du jour : ${faits} sur ${objectifs.length}`)),
     ...objectifs.map((o, i) => h(`div.objectif${o.fait ? '.fait' : ''}`, { style: `animation-delay:${i * 60}ms` },
       h('span.etat', { html: o.fait ? ICONES.coche : '' }),
@@ -57,8 +32,17 @@ function pageDuJour() {
     h(`div.objectif.bonus${e.jour.objectifsFinis ? '.fait' : ''}`, {},
       h('span.etat', { html: e.jour.objectifsFinis ? ICONES.coche : ICONES.jour }),
       h('div', {}, h('strong', {}, 'Les trois dans la journée')),
-      plus(bonus.eclats)),
+      plus(V.REGLAGES.objectifs.bonus)),
     h('p.pied-note', {}, typo('Ils changent chaque jour, à 4 h du matin. Rien n’est perdu si tu n’en fais aucun.')),
+    h('div.groupe.surtitre', {}, 'Depuis le début'),
+    ...[
+      ['Jours de visite', e.jours.visites],
+      ['Discussions', e.soins.discussion],
+      ['Recharges, dont parfaites', `${e.soins.recharge}, ${e.soins.parfait}`],
+      ['Fragments réparés', e.soins.reparation],
+      ['Mises en veille', e.soins.veille],
+      ['Respirations ensemble', e.soins.respirer],
+    ].map(([quoi, v]) => h('div.ligne', { style: 'min-height:44px' }, h('span', {}, quoi), h('span.valeur', {}, String(v)))),
   ];
 }
 

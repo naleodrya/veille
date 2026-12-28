@@ -3,7 +3,7 @@ import { REGLAGES } from './reglages.js';
 import { copier, gagnerLien, changerJauge } from './etat.js';
 import { avancer } from './simulation.js';
 import { empreinte, melanger } from './hasard.js';
-import { niveau } from './niveaux.js';
+import { vivre } from './moments.js';
 
 /** Un objet se voit s'il n'est pas secret, ou s'il est déjà à elle. */
 export const objetVisible = (e, objet) => !objet.secret || e.possede[objet.id] > 0;
@@ -12,7 +12,6 @@ export const objetVisible = (e, objet) => !objet.secret || e.possede[objet.id] >
 export function acheter(etat, rayon, objet) {
   const consommable = rayon === 'douceurs';
   if (!consommable && (objet.prix === 0 || etat.possede[objet.id])) return { etat, ok: false, raison: 'deja' };
-  if (niveau(etat).niveau < (objet.niveau ?? 1)) return { etat, ok: false, raison: 'niveau' };
   if (etat.eclats < objet.prix) return { etat, ok: false, raison: 'eclats', manque: objet.prix - etat.eclats };
   const e = copier(etat);
   e.eclats -= objet.prix;
@@ -51,6 +50,7 @@ export function offrir(etat, maintenant, douceurs, id) {
   if (!e.possede[id]) delete e.possede[id];
   const force = avis === 'adore' ? r.adore : avis === 'bof' ? r.bof : 1;
   for (const [jauge, points] of Object.entries(objet.effet ?? {})) changerJauge(e, jauge, points * force);
+  vivre(e, 'douceur', force);
   gagnerLien(e, r.lien * force);
   const nouveau = !e.gouts[id];
   e.gouts[id] = avis;

@@ -388,10 +388,10 @@
   {
     "id": "niveau-cinq",
     "theme": "questions",
-    "pensee": "On est au niveau cinq. Cinq quoi ?",
-    "quand": { "niveauMin": 5 },
+    "pensee": "On est au jour cinq. Cinq quoi ?",
+    "quand": { "jourMin": 5 },
     "debut": [
-      "[curiosite] Il paraît qu'on a passé le niveau cinq. Félicitations à nous.",
+      "[curiosite] Il paraît qu'on a passé le cinquième jour. Félicitations à nous.",
       "[doute] Cinq quoi ?",
       { "choix": {
         "Cinq étages.": [

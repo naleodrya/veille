@@ -12,7 +12,8 @@ const nouvelle = (plus = {}) => {
 };
 const enForme = () => {
   const e = nouvelle({ fragments: [] });
-  Object.assign(e.jauges, { energie: 100, integrite: 100, stabilite: 90, curiosite: 90 });
+  Object.assign(e.jauges, { energie: 100, integrite: 100 });
+  Object.assign(e.emotions, { calme: 90, curiosite: 90 });
   return e;
 };
 
@@ -70,7 +71,7 @@ test('au réveil d’hibernation, les jauges repartent d’un minimum confortabl
   const { etat: r, jours } = V.sortirHibernation(etat, T0 + 200 * H);
   assert.equal(r.hibernation.actif, false);
   assert.ok(jours > 5 && jours < 6);
-  for (const j of ['energie', 'stabilite', 'curiosite']) assert.ok(r.jauges[j] >= 34);
+  assert.ok(r.jauges.energie >= 34 && r.emotions.calme >= 34);
   assert.ok(r.fragments.length <= 4);
 });
 
@@ -86,11 +87,12 @@ test('une horloge reculée ne casse rien', () => {
 
 test('la veille recharge et apaise, puis elle se réveille seule', () => {
   let e = nouvelle({ fragments: [] });
-  Object.assign(e.jauges, { energie: 30, stabilite: 30 });
+  e.jauges.energie = 30;
+  e.emotions.calme = 30;
   e = V.endormir(e, T0);
   assert.equal(V.humeur(e), 'endormie');
   const milieu = V.avancer(e, T0 + 4 * H);
-  assert.ok(milieu.sommeil.actif && milieu.jauges.energie > 60 && milieu.jauges.stabilite > 55);
+  assert.ok(milieu.sommeil.actif && milieu.jauges.energie > 60 && milieu.emotions.calme > 55);
   const matin = V.avancer(e, T0 + 10 * H);
   assert.equal(matin.sommeil.actif, false);
   assert.equal(matin.reveEnAttente, 'sommeil');

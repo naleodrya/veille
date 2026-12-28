@@ -1,10 +1,10 @@
-// Ses sorties, son jardin, sa chambre. Les catalogues sont dans data/loisirs.json.
+// Ses sorties et sa chambre. Les catalogues sont dans data/loisirs.json.
 // Rien ici ne se perd ni ne fane : un retard ne coûte jamais rien.
 import { REGLAGES } from './reglages.js';
 import { copier } from './etat.js';
 import { numeroJour, HEURE } from './temps.js';
 import { empreinte, melanger } from './hasard.js';
-import { noterMoment } from './monde.js';
+import { noterMoment, vivre } from './moments.js';
 
 /* ------------------------------- Sorties ------------------------------- */
 
@@ -38,7 +38,7 @@ export function envoyer(etat, maintenant, lieu) {
   return { etat: e, ok: true };
 }
 
-/** La carte est arrivée : on la range, avec les éclats et parfois une graine. */
+/** La carte est arrivée : on la range, avec les éclats. */
 export function ouvrirCarte(etat, maintenant, catalogue) {
   if (!carteArrivee(etat, maintenant)) return { etat, carte: null };
   const e = copier(etat);
@@ -56,74 +56,9 @@ export function ouvrirCarte(etat, maintenant, catalogue) {
   s.total += 1;
   const eclats = REGLAGES.sorties.eclats + Math.round(lieu.heures * REGLAGES.sorties.parHeure);
   e.eclats += eclats;
-  // Plus c'est loin, plus elle a de chances de rapporter une graine payante.
-  let graine = null;
-  if (melanger(graineTirage + 1) < Math.min(0.75, 0.2 + lieu.heures * 0.08)) {
-    const rares = catalogue.graines.filter((g) => g.prix > 0 && g.prix <= 15 + lieu.heures * 10);
-    graine = rares[Math.floor(melanger(graineTirage + 2) * rares.length) % rares.length] ?? null;
-    if (graine) e.jardin.reserve[graine.id] = (e.jardin.reserve[graine.id] || 0) + 1;
-  }
-  return { etat: e, carte, lieu, nouvelle, eclats, graine };
+  vivre(e, 'carte');
+  return { etat: e, carte, lieu, nouvelle, eclats };
 }
-
-/* ------------------------------- Jardin -------------------------------- */
-
-/** De 0 (la graine) à 1 (la fleur). */
-export function pousse(pot, graine, maintenant) {
-  if (!pot || !graine) return 0;
-  const duree = graine.heures * HEURE;
-  const temps = Math.max(0, maintenant - pot.le) / duree;
-  return Math.min(1, temps + pot.arrosages * REGLAGES.jardin.arrosage);
-}
-
-export const stade = (p) => (p >= 1 ? 3 : p >= 0.6 ? 2 : p >= 0.25 ? 1 : 0);
-
-export const resteFleur = (pot, graine, maintenant) => (1 - pousse(pot, graine, maintenant)) * graine.heures * HEURE;
-
-const potLibre = (e, i) => Number.isInteger(i) && i >= 0 && i < REGLAGES.jardin.pots && !e.jardin.pots[i];
-
-export function planter(etat, maintenant, i, graine) {
-  if (!graine || !potLibre(etat, i)) return { etat, ok: false, raison: 'occupe' };
-  const enReserve = etat.jardin.reserve[graine.id] > 0;
-  if (!enReserve && etat.eclats < graine.prix) return { etat, ok: false, raison: 'eclats', manque: graine.prix - etat.eclats };
-  const e = copier(etat);
-  if (enReserve) e.jardin.reserve[graine.id] -= 1;
-  else {
-    e.eclats -= graine.prix;
-    e.totaux.depenses += graine.prix;
-  }
-  e.jardin.pots = Array.from({ length: REGLAGES.jardin.pots }, (_, k) => e.jardin.pots[k] ?? null);
-  e.jardin.pots[i] = { graine: graine.id, le: maintenant, arrosages: 0, arrose: 0 };
-  return { etat: e, ok: true };
-}
-
-export const aSoif = (e, pot, maintenant) => Boolean(pot) && pot.arrose !== numeroJour(maintenant, e.decalage);
-
-export function arroser(etat, maintenant, i, graine) {
-  const pot = etat.jardin.pots[i];
-  if (!pot || pousse(pot, graine, maintenant) >= 1) return { etat, ok: false, raison: 'rien' };
-  if (!aSoif(etat, pot, maintenant)) return { etat, ok: false, raison: 'deja' };
-  const e = copier(etat);
-  e.jardin.pots[i].arrosages += 1;
-  e.jardin.pots[i].arrose = numeroJour(maintenant, e.decalage);
-  noterMoment(e, 'arrosage');
-  return { etat: e, ok: true };
-}
-
-export function cueillir(etat, maintenant, i, graine) {
-  const pot = etat.jardin.pots[i];
-  if (!pot || pot.graine !== graine?.id || pousse(pot, graine, maintenant) < 1) return { etat, ok: false };
-  const e = copier(etat);
-  e.jardin.pots[i] = null;
-  const nouvelle = !e.jardin.herbier[graine.id];
-  e.jardin.herbier[graine.id] = (e.jardin.herbier[graine.id] || 0) + 1;
-  e.eclats += graine.recolte;
-  noterMoment(e, 'fleur');
-  return { etat: e, ok: true, eclats: graine.recolte, nouvelle };
-}
-
-export const fleurPrete = (e, maintenant, graines) =>
-  e.jardin.pots.some((pot) => pot && pousse(pot, graines.find((g) => g.id === pot.graine), maintenant) >= 1);
 
 /* ------------------------------- Chambre ------------------------------- */
 
@@ -142,13 +77,21 @@ export function acheterMeuble(etat, meuble) {
   return { etat: e, ok: true };
 }
 
+const dans = (v, [a, b]) => Math.round(Math.min(b, Math.max(a, Number.isFinite(v) ? v : (a + b) / 2)) * 1000) / 1000;
+const placeDans = (zone, x, y) => ({ x: dans(x, ZONES[zone].x), y: dans(y, ZONES[zone].y) });
+
 export function poserMeuble(etat, meuble, x, y) {
   if (!meuble || !meubleAElle(etat, meuble)) return { etat, ok: false };
-  const zone = ZONES[meuble.zone];
-  const dans = (v, [a, b]) => Math.round(Math.min(b, Math.max(a, Number.isFinite(v) ? v : (a + b) / 2)) * 1000) / 1000;
   const e = copier(etat);
-  e.chambre.poses[meuble.id] = { x: dans(x, zone.x), y: dans(y, zone.y) };
+  e.chambre.poses[meuble.id] = placeDans(meuble.zone, x, y);
   noterMoment(e, 'meuble');
+  return { etat: e, ok: true };
+}
+
+/** Sa plante vit dans la chambre : elle se déplace, mais ne se range pas. */
+export function placerPlante(etat, x, y) {
+  const e = copier(etat);
+  e.plante.place = placeDans('sol', x, y);
   return { etat: e, ok: true };
 }
 
