@@ -195,7 +195,9 @@ export function message(texte, duree = 2800) {
   // Devant un panneau ouvert : un seul message à la fois, en bas, pour ne rien cacher.
   const devant = Boolean(document.querySelector('.feuille:not(.sort)'));
   el.messages.classList.toggle('bas', devant);
-  while (el.messages.children.length > (devant ? 0 : 1)) el.messages.firstChild.remove();
+  // Le bouton de mise à jour est aussi un « message » : lui reste.
+  const anciens = [...el.messages.querySelectorAll('div.message')];
+  anciens.slice(0, Math.max(0, anciens.length - (devant ? 0 : 1))).forEach((x) => x.remove());
   el.messages.append(m);
   attendre(duree).then(() => sortir(m));
 }

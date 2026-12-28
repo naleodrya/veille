@@ -125,12 +125,7 @@ export function visiter(etat, maintenant, decalage) {
   }
 
   const nouveauJour = verifierJour(e, maintenant);
-  if (e.jour.numero > e.jours.dernier) {
-    e.jours.visites += 1;
-    e.jours.dernier = e.jour.numero;
-    gagnerLien(e, REGLAGES.lien.visite);
-    gagner(e, 'visite');
-  }
+  compterVisite(e);
   noterSoiree(e, maintenant);
   e.derniereVisite = maintenant;
 
@@ -151,14 +146,20 @@ export function presence(etat, maintenant) {
   const e = avancer(etat, maintenant);
   if (!e.hibernation.actif) {
     verifierJour(e, maintenant);
-    if (e.jour.numero > e.jours.dernier) {
-      e.jours.visites += 1;
-      e.jours.dernier = e.jour.numero;
-    }
+    compterVisite(e);
     noterSoiree(e, maintenant);
   }
   e.derniereVisite = maintenant;
   return e;
+}
+
+/** La première visite d'un jour compte, et rapporte, même si l'app était restée ouverte. */
+function compterVisite(e) {
+  if (e.jour.numero <= e.jours.dernier) return;
+  e.jours.visites += 1;
+  e.jours.dernier = e.jour.numero;
+  gagnerLien(e, REGLAGES.lien.visite);
+  gagner(e, 'visite');
 }
 
 /** Une visite tardive compte une fois par jour. */

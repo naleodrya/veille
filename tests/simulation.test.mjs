@@ -165,3 +165,16 @@ test('l’aperçu pour un widget se calcule à n’importe quelle heure', () => 
   assert.ok(Number.isInteger(a.jauges.energie));
   assert.ok(a.besoin);
 });
+
+test('un jour neuf compte et rapporte, même app restée ouverte', () => {
+  const debut = V.visiter(enForme(), T0, 60).etat;
+  let e = V.presence(debut, T0 + 17 * H); // 3 h du matin
+  assert.equal(e.jours.visites, debut.jours.visites);
+  const avant = { eclats: e.eclats, visites: e.jours.visites, lien: e.jauges.lien };
+  e = V.presence(e, T0 + 19 * H); // 5 h : un nouveau jour
+  assert.equal(e.jours.visites, avant.visites + 1);
+  assert.ok(e.eclats > avant.eclats);
+  assert.ok(e.jauges.lien > avant.lien);
+  const encore = V.visiter(e, T0 + 20 * H, 60).etat;
+  assert.equal(encore.eclats, e.eclats);
+});

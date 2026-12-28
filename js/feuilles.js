@@ -9,7 +9,7 @@ import { parole } from './parole.js';
 import { el, message, JAUGES_ANNEAU, mesures, estIPhone } from './ecran.js';
 import { h, typo, sortir, dateTexte, dureeTexte } from './outils.js';
 import { ICONES } from './icones.js';
-import { proteger, toutEffacer, mettreDeCote } from './stockage.js';
+import { proteger, toutEffacer, mettreDeCote, finirEssai } from './stockage.js';
 import { VERSION_APP } from './version.js';
 import { rafraichir } from './refuge.js';
 
@@ -344,7 +344,13 @@ export function ouvrirImport() {
     }
   }
   async function remplacer(etat) {
-    if (partie.etat?.arriveeFinie) await mettreDeCote(partie.etat, partie.maintenant, 'avant-import');
+    if (partie.etat?.arriveeFinie && !await mettreDeCote(partie.etat, partie.maintenant, 'avant-import')) {
+      message('Impossible de garder ta partie actuelle. Exporte-la d’abord.');
+      return;
+    }
+    // Une partie importée est une vraie partie, à l'heure réelle.
+    horloge.revenirAuReel();
+    finirEssai();
     partie.etat = etat;
     partie.quitter();
     setTimeout(() => location.reload(), 250);

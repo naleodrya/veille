@@ -276,9 +276,16 @@ async function revenir() {
   // Une longue absence mérite un vrai accueil : on repart proprement.
   if (partie.etat.hibernation.actif || (retour.heures > 0.34 && (etaitLibre || dormait))) {
     // Déjà en train de dormir ou d'être réchauffée à l'écran : revenir dans l'app ne recharge rien.
-    if (app.mode === 'sommeil' || app.mode === 'hibernation') return;
+    const veillait = app.mode === 'sommeil';
+    if (app.mode === 'hibernation' || (veillait && !partie.etat.hibernation.actif)) return;
     app.feuille?.fermer();
-    if (etaitLibre) await accueillir(retour);
+    // Partie en veille, retrouvée en hibernation : l'écran de veille laisse la place.
+    if (veillait) {
+      app.surBattement = null;
+      app.infoSommeil?.remove();
+      parole.effacer();
+    }
+    if (etaitLibre || veillait) await accueillir(retour);
     else location.reload();
   }
 }

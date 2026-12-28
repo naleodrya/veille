@@ -402,7 +402,8 @@ ajouterPage({
     });
     contenu.replaceChildren(...lignes);
     const derniere = donnees.souvenirs.find((s) => s.derniere);
-    if (faits[derniere?.id]) {
+    // Une scène ne démarre que depuis le refuge : le carnet s'ouvre aussi pendant la veille.
+    if (faits[derniere?.id] && app.mode === 'libre') {
       contenu.append(h('div.pile', {}, h('button.verre', {
         onclick: () => {
           app.feuille?.fermer();

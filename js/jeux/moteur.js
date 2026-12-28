@@ -238,6 +238,7 @@ export async function jouer(jeu, defi = null) {
     await decompter(2);
     if (etat !== 'pause' || panneau) return;
     lancer();
+    if (document.hidden) mettreEnPause();
   }
   function quitter() {
     etat = 'fini';
