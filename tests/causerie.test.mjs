@@ -11,7 +11,7 @@ const debut = Date.UTC(2027, 0, 12, 10);
 const neuve = () => Object.assign(creerEtat({ maintenant: debut, graine: 4 }), { arriveeFinie: true });
 
 test('causer : tout passe avant que quelque chose revienne', () => {
-  for (const cle of ['recits', 'questions', 'preferes', 'devinettes']) {
+  for (const cle of ['recits', 'questions', 'preferes', 'devinettes', 'blagues', 'vraifaux', 'aventures', 'mots']) {
     let e = neuve();
     const vus = [];
     for (let i = 0; i < textes[cle].length * 2; i++) {

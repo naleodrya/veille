@@ -23,6 +23,7 @@ Créature virtuelle en PWA, pour iPhone (cible : 402×874, iOS 27). Aucun outil 
 ```
 npm test             simulation, code, imports
 npm run verifier     textes : format, longueur, branches, drapeaux, genre
+npm run parcours     joue à l'app dans Chromium (Playwright requis, non installé par le projet)
 npm run assembler    prépare site/ (ce qui est publié), avec le sw.js rempli
 node outils/robots.mjs derive 40   fait jouer des robots à un mini-jeu, pour régler ses paliers
 npm run essai        http://localhost:5173 ; DOSSIER=site npm run essai pour tester le hors-ligne
@@ -51,4 +52,5 @@ npm run essai        http://localhost:5173 ; DOSSIER=site npm run essai pour tes
 7. Causer (conversation sans limite, `data/causerie/`, ne pèse jamais sur l'histoire : ni lien, ni drapeau), trois mini-jeux, trouvailles, câlin, corrections du tactile. **Faits (0.6).**
 8. Studio photo (`js/studio.js`), défi du jour (`core/defi.js`), porter, chatouiller, tournis et gestes spontanés (`js/vie.js`), indications (`js/aides.js`), reflet net. **Faits (0.7).**
 9. Journal (`core/journal.js`), saisons, fêtes et visiteur (`core/monde.js`, `js/monde.js`), étagère, boîte à musique, album (base à part, hors sauvegarde), mode d'emploi, confort. **Faits (0.8).**
-10. Ensuite : retours d'essai sur le vrai iPhone.
+10. « Causer » étoffé : onze rubriques, un millier d'échanges. **Fait (0.9).**
+11. Ensuite : retours d'essai sur le vrai iPhone.
