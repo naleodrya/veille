@@ -85,7 +85,7 @@ export const ajouterPage = (page) => { pagesPlus.push(page); };
 export function ouvrirCarnet(depart = Object.keys(partie.etat.histoire.souvenirs).length ? 'souvenirs' : 'toi') {
   partie.modifier((e) => { e.carnet.vu = tailleCarnet(e); });
   const onglets = [...pagesPlus.map((p) => [p.cle, p.nom]), ['toi', 'Toi'], ['mots', 'Mots'], ['reves', 'Rêves'], ['bribes', 'Bribes']];
-  const barre = h('div.onglets', { role: 'tablist' }, onglets.map(([cle, nom]) =>
+  const barre = h('div.onglets.quatre', { role: 'tablist' }, onglets.map(([cle, nom]) =>
     h('button.onglet', { role: 'tab', 'data-cle': cle, onclick: () => { son.touche(); montrer(cle); } }, nom)));
   const { contenu } = ouvrirFeuille('Carnet', { grande: true, avant: [barre] });
 

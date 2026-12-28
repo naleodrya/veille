@@ -36,7 +36,8 @@ const COMPAGNONS = {
     const a = t * 0.42;
     const z = Math.sin(a);
     const px = x + Math.cos(a) * R * 1.62;
-    const py = y - R * 0.18 + z * R * 0.42;
+    // Orbite penchée : devant, elle passe sous le menton ; derrière, au-dessus de la tête.
+    const py = y - R * 0.1 + z * R * 0.95;
     const q = R * (0.155 + z * 0.02);
     const devant = z > 0;
     s.neon(NEON.disque, px, py, q, q, c[1], 0.7, { devant });
@@ -66,7 +67,7 @@ const COMPAGNONS = {
       const a = t * (0.5 + n * 0.09) + n * 2.1;
       const z = Math.sin(a);
       const px = x + Math.cos(a) * R * (1.45 + n * 0.14) + Math.sin(t * 3.1 + n) * R * 0.06;
-      const py = y - R * 0.3 + z * R * 0.35 + Math.sin(t * 2.3 + n * 2) * R * 0.2;
+      const py = y - R * 0.05 + z * R * 0.85 + Math.sin(t * 2.3 + n * 2) * R * 0.15;
       const k = R * 0.13;
       const aile = 0.25 + 0.75 * Math.abs(Math.sin(t * (8 + n) + n));
       const teinte = n === 1 ? AMBRE : c[0];
@@ -82,7 +83,7 @@ const COMPAGNONS = {
       const a = (i / n) * Math.PI * 2 + t * 0.22;
       const z = Math.sin(a);
       const px = x + Math.cos(a) * R * 1.68;
-      const py = y + z * R * 0.34 - Math.cos(a) * R * 0.2;
+      const py = y + z * R * 0.78 - Math.cos(a) * R * 0.2;
       const k = R * (0.052 + z * 0.014);
       const g = (i * 7 + 3) % 11;
       const f = (0.38 + 0.42 * (z * 0.5 + 0.5)) * (((i + Math.floor(t * 1.6)) % 13) === 0 ? 1.9 : 1);
@@ -129,7 +130,7 @@ const COMPAGNONS = {
       const q = a - i * 0.05;
       const z = Math.sin(q);
       const px = x + Math.cos(q) * R * 1.95;
-      const py = y + z * R * 0.55 - Math.cos(q) * R * 0.5;
+      const py = y + z * R * 0.9 - Math.cos(q) * R * 0.5;
       const f = 1 - i / 18;
       const k = R * (0.17 * f + 0.02);
       s.neon(NEON.halo, px, py, k * 1.5, k * 1.5, i < 3 ? BLANC : [0.45, 0.8, 1], 0.55 * f * f, { devant: z > 0 });

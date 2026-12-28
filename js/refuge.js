@@ -4,7 +4,7 @@ import { app, dire, piocher, distance } from './app.js';
 import { partie } from './partie.js';
 import { donnees } from './donnees.js';
 import { son } from './son.js';
-import { parole } from './parole.js';
+import { parole, ajusterParole } from './parole.js';
 import { el, montrer, disposer, consigne, JAUGES_ANNEAU, TEINTES_HUMEUR, mesures } from './ecran.js';
 import { h, typo, sortir, borner } from './outils.js';
 import { occupee } from './vie.js';
@@ -338,5 +338,6 @@ export function expliquerJauge(cle) {
     h('br'),
     h('span', { style: 'font-size:16.5px;color:var(--texte)' }, typo(j.aide)));
   el.texte.replaceChildren(carte);
+  ajusterParole();
   setTimeout(() => { if (carte.isConnected) parole.effacer(); }, 5200);
 }

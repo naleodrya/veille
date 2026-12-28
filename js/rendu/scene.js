@@ -944,6 +944,7 @@ export class Scene {
     gl.uniform1f(u.uForceHalo, 0.45);
     gl.uniform1f(u.uGlitch, glitch * 0.8);
     gl.uniform1f(u.uSol, this.place.sol);
+    gl.uniform1f(u.uSolForce, this.place.solForce);
     gl.uniform1f(u.uSombre, this.sombre);
     gl.uniform1f(u.uHaut, this.haut);
     gl.uniform3fv(u.uFond, FOND);

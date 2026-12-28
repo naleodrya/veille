@@ -56,8 +56,7 @@ let vu = '';
 
 /** Pose les objets exposés autour du socle. À rappeler quand la place ou le choix change. */
 export function remplirEtagere() {
-  const { cx, sol } = app.scene.placeCible;
-  const cle = `${partie.etat.etagere.join()}|${Math.round(cx)}|${Math.round(sol)}`;
+  const cle = partie.etat.etagere.join();
   if (cle === vu) return;
   vu = cle;
   // En arc devant le socle : au-dessus, les jauges et les invitations ; plus bas, les boutons.
@@ -65,17 +64,17 @@ export function remplirEtagere() {
   el.etagere.replaceChildren(...partie.etat.etagere.map((id, i) => {
     const objet = donnees.trouvailles.find((o) => o.id === id);
     if (!objet) return null;
-    const x = cx + places[i][0];
-    const y = sol + places[i][1];
+    const [dx, dy] = places[i];
     return h('button.expose', {
       'aria-label': objet.nom,
-      style: `left:${x}px;top:${y}px;animation-delay:${-i * 1.3}s`,
+      style: `left:calc(50% + ${dx}px);top:calc(var(--sol-refuge) + ${dy}px);animation-delay:${-i * 1.3}s`,
       html: dessin(id),
-      onclick: () => {
+      onclick: (ev) => {
         if (app.mode !== 'libre' || app.feuille) return;
         occupee();
         son.poc();
-        app.scene.regarder(x, y);
+        const place = ev.currentTarget.getBoundingClientRect();
+        app.scene.regarder(place.x + 22, place.y + 22);
         setTimeout(() => { if (app.mode === 'libre') app.scene.regarder(null); }, 2200);
         dire({ texte: objet.texte, emotion: 'curiosite' });
       },

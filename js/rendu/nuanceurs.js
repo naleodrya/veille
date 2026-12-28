@@ -497,7 +497,7 @@ void main(){
 export const FINAL_F = `${ENTETE}
 in vec2 vUv; in vec2 vPos; out vec4 o;
 uniform sampler2D uImage, uHalo, uFlou;
-uniform vec2 uTaille; uniform float uT, uForceHalo, uGlitch, uSol, uSombre, uHaut;
+uniform vec2 uTaille; uniform float uT, uForceHalo, uGlitch, uSol, uSolForce, uSombre, uHaut;
 uniform vec3 uFond;
 float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233)))*43758.5453); }
 void main(){
@@ -527,7 +527,8 @@ void main(){
       r += max(texture(uImage, m+d/uTaille).rgb-uFond, 0.);
     }
     r = r/12. + texture(uFlou, m).rgb*.05;
-    c += r*.55*smoothstep(0., .035, dy)*exp(-dy*5.);
+    // Sans sol (dans les jeux), pas de reflet : il recopiait le plateau par-dessus lui-même.
+    c += r*.55*smoothstep(0., .035, dy)*exp(-dy*5.)*smoothstep(.05, .45, uSolForce);
   }
   c = max(c, 0.);
   c = 1.-exp(-c*1.32);

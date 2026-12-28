@@ -4,7 +4,7 @@ import { app, dire } from './app.js';
 import { partie } from './partie.js';
 import { donnees } from './donnees.js';
 import { son } from './son.js';
-import { parole } from './parole.js';
+import { parole, ajusterParole } from './parole.js';
 import { el, montrer, disposer, message, mesures } from './ecran.js';
 import { h, typo, attendre } from './outils.js';
 import { entrerRefuge } from './refuge.js';
@@ -158,5 +158,6 @@ function proposerReponses(options, grand = false) {
       },
     }, typo(texte))));
     el.app.append(zone);
+    ajusterParole();
   });
 }

@@ -41,7 +41,7 @@
 
 .reglage { display: grid; gap: 8px; padding: 10px 0; }
 .reglage strong { font-weight: 400; font-size: 17px; color: var(--vif); }
-.reglage input { width: 100%; accent-color: var(--cyan); touch-action: none; }
+.reglage input { width: 100%; height: 34px; accent-color: var(--cyan); touch-action: none; }
 .segments { display: flex; flex-wrap: wrap; gap: 7px; }
 
 html.texte-grand .parole p { font-size: 21.5px; }
@@ -54,3 +54,14 @@ html.texte-tres-grand .parole.dialogue p { font-size: 25.5px; }
 html.texte-tres-grand :is(.note p, .emploi li, .vide) { font-size: 21.5px; }
 html.texte-tres-grand :is(.verre, .ligne strong) { font-size: 20px; }
 html.texte-tres-grand :is(.ligne small, .trouvaille p, .carte-defi span) { font-size: 18px; }
+
+/* Petit écran : « Causer » ne doit pas lui couvrir le visage, même en gros caractères. */
+@media (max-height: 720px) {
+  html .pensees.causer { gap: 7px; }
+  html .pensees.causer .verre { min-height: 42px; padding-top: 7px; padding-bottom: 7px; font-size: 16px; line-height: 1.2; }
+}
+
+/* Petit écran, clavier ouvert : pas la place pour sa question, le nom passe d'abord. */
+@media (max-height: 720px) {
+  #app:has(.nommer.saisie) > .parole { visibility: hidden; }
+}

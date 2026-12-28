@@ -35,6 +35,8 @@ npm run essai        http://localhost:5173 ; DOSSIER=site npm run essai pour tes
 - `viewport-fit=cover` et barre d'état transparente. Les marges sont mesurées dans `mesurer()` (`js/ecran.js`), avec une table de secours. Aucune hauteur en `vh` : utiliser `--ecran`, `--haut`, `--bas`, `--clavier`.
 - Le haut de l'écran reste d'une couleur unie sur toute la hauteur de `--haut` : iOS peut flouter cette zone.
 - Pas de vibration, pas de notification programmée, 60 images par seconde.
+- Pas de `scrollIntoView` : il fait aussi glisser toute l'interface (icônes décalées). Faire défiler la seule zone avec `scrollTo`.
+- Essayer au vrai tactile, avec les marges de l'encoche (CDP `Input.dispatchTouchEvent` et `Emulation.setSafeAreaInsetsOverride`), et en 375×667 avec le texte « Très grande » : un clic de souris ne montre ni un curseur bloqué, ni deux textes superposés.
 - Safari et l'app installée ont chacun leur stockage : l'écran titre propose d'installer d'abord.
 - Le diagnostic d'écran est en bas du mode développeur (Réglages, sept touches sur la version).
 

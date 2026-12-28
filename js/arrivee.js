@@ -8,6 +8,7 @@ import { h, typo, attendre, sortir } from './outils.js';
 import { ICONES } from './icones.js';
 import { garderLeDoigt } from './contact.js';
 import { jouerDiscussion } from './discussion.js';
+import { ajusterParole } from './parole.js';
 import { entrerRefuge, rafraichir } from './refuge.js';
 import { nettoyerNom, ouvrirImport } from './feuilles.js';
 
@@ -166,6 +167,7 @@ function demanderNom() {
         app.surClavier = null;
         disposer(app.scene, 'arrivee');
         formulaire.remove();
+        ajusterParole();
         resoudre();
       },
     }, idees, champ, donner);
@@ -178,7 +180,11 @@ function demanderNom() {
     app.surClavier = (ouvert) => {
       formulaire.classList.toggle('saisie', ouvert);
       disposer(app.scene, ouvert ? 'saisie' : 'arrivee');
+      // Le formulaire glisse avec le clavier : ses mots se replacent une fois qu'il est arrivé.
+      ajusterParole();
+      setTimeout(ajusterParole, 320);
     };
     el.app.append(formulaire);
+    ajusterParole();
   });
 }

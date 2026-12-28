@@ -215,21 +215,24 @@ export async function modeReparation() {
   scene.anneauCible = 0;
   // Le dessin est centré entre les pastilles et le bouton du bas.
   const hautLibre = v.cy + v.R * 1.45 + 44;
-  const haut = hautLibre + Math.max(0, (v.h - v.bas - 64 - hautLibre - COTE) * 0.32);
+  // Sur un petit écran, le dessin rétrécit pour laisser la consigne au-dessus du bouton.
+  const place = v.h - v.bas - 66 - hautLibre;
+  const taille = Math.min(COTE, Math.round(place - 62));
+  const haut = hautLibre + Math.max(0, (place - taille) * 0.24);
   const compte = h('div.compte', { style: `top:${hautLibre - 22}px` }, partie.etat.fragments.map(() => h('i')));
   let quitter;
   const abandon = new Promise((r) => { quitter = () => r('quitter'); });
   const bas = boutonBas('Plus tard', () => quitter());
   el.app.append(compte, bas);
   if (partie.etat.soins.reparation === 0) {
-    consigne('Relie les points dans l’ordre où la lumière passe. Évite les points roses.', `top:${haut + COTE + 34}px`);
+    consigne('Relie les points dans l’ordre où la lumière passe. Évite les points roses.', `top:${haut + taille + 14}px`);
   }
 
   let n = 0;
   let sorti = false;
   for (const fragment of [...partie.etat.fragments]) {
     scene.ressentir('concentration', Infinity);
-    const issue = await jouerGlyphe(fragment, haut, abandon);
+    const issue = await jouerGlyphe(fragment, haut, taille, abandon);
     if (issue === 'quitter') {
       sorti = true;
       break;
@@ -243,7 +246,7 @@ export async function modeReparation() {
     if (bribe) {
       partie.etat = etat;
       partie.garder();
-      await montrerBribe(bribe.texte, haut + COTE * 0.42);
+      await montrerBribe(bribe.texte, haut + taille * 0.42);
     } else {
       await attendre(500);
     }
@@ -258,10 +261,11 @@ export async function modeReparation() {
   if (n) dire(partie.etat.fragments.length ? 'reparation.un' : 'reparation.finie');
 }
 
-function jouerGlyphe(fragment, haut, abandon) {
+function jouerGlyphe(fragment, haut, cote, abandon) {
+  const k = cote / COTE;
   const { scene } = app;
   const { points, pieges } = creerGlyphe(fragment);
-  const svg = trait('svg', { viewBox: `0 0 ${COTE} ${COTE}`, width: COTE, height: COTE });
+  const svg = trait('svg', { viewBox: `0 0 ${COTE} ${COTE}`, width: cote, height: cote });
   const fantomes = points.slice(1).map((p, i) => trait('line', { class: 'lien-fantome', x1: points[i][0], y1: points[i][1], x2: p[0], y2: p[1] }));
   const halo = trait('polyline', { class: 'trace-halo' });
   const trace = trait('polyline', { class: 'trace' });
@@ -270,7 +274,7 @@ function jouerGlyphe(fragment, haut, abandon) {
   const noeuds = points.map((p) => trait('circle', { class: 'noeud', cx: p[0], cy: p[1], r: 11 }));
   const guide = trait('circle', { r: 6, fill: '#eafcff', opacity: 0 });
   svg.append(...fantomes, halo, trace, fil, ...casses, ...noeuds, guide);
-  const zone = h('div.glyphe.montre', { style: `left:${(mesures.l - COTE) / 2}px;top:${haut}px;width:${COTE}px;height:${COTE}px` });
+  const zone = h('div.glyphe.montre', { style: `left:${(mesures.l - cote) / 2}px;top:${haut}px;width:${cote}px;height:${cote}px` });
   zone.append(svg);
   el.app.append(zone);
 
@@ -299,7 +303,7 @@ function jouerGlyphe(fragment, haut, abandon) {
       if (issue === 'fait') {
         son.repare();
         const { cx, cy } = scene.place;
-        points.forEach((p) => scene.flux((mesures.l - COTE) / 2 + p[0], haut + p[1], 9, CYAN));
+        points.forEach((p) => scene.flux((mesures.l - cote) / 2 + p[0] * k, haut + p[1] * k, 9, CYAN));
         zone.classList.add('fini');
         setTimeout(() => { zone.remove(); scene.gerbe(cx, cy, 30, CYAN, 0.8); scene.onde(); }, 520);
         setTimeout(() => resoudre('fait'), 560);
@@ -329,7 +333,7 @@ function jouerGlyphe(fragment, haut, abandon) {
 
     const lieu = (ev) => {
       const r = zone.getBoundingClientRect();
-      return [ev.clientX - r.left, ev.clientY - r.top];
+      return [(ev.clientX - r.left) / k, (ev.clientY - r.top) / k];
     };
     const avancer = (x, y) => {
       if (termine) return;

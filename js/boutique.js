@@ -61,7 +61,9 @@ export function ouvrirBoutique(depart = 'douceurs') {
   function montrerRayon(cle) {
     rayon = cle;
     for (const o of onglets.children) o.setAttribute('aria-selected', o.dataset.cle === cle);
-    onglets.querySelector('[aria-selected=true]')?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: app.reglages.calme ? 'auto' : 'smooth' });
+    // Seule la rangée d'onglets défile : scrollIntoView faisait aussi glisser toute l'interface vers le haut.
+    const o = onglets.querySelector('[aria-selected=true]');
+    if (o) onglets.scrollTo({ left: o.offsetLeft - (onglets.clientWidth - o.offsetWidth) / 2, behavior: app.reglages.calme ? 'auto' : 'smooth' });
     habiller();
     choisi = cle === 'douceurs' ? null : objets().find(estPorte) ?? null;
     grille.scrollTop = 0;

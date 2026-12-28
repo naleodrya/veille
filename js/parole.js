@@ -3,11 +3,19 @@ import { h, typo } from './outils.js';
 import { son } from './son.js';
 import { remplir } from '../core/index.js';
 import { partie } from './partie.js';
-import { el } from './ecran.js';
+import { el, mesures } from './ecran.js';
 import { ICONES } from './icones.js';
 
 const PAR_LETTRE = 27;
 const PAUSES = { ',': 130, ';': 170, ':': 170, '.': 250, '?': 250, '!': 230, '…': 380 };
+
+/** Sur un petit écran ou en gros caractères, ses mots remontent au lieu de passer sous les boutons. */
+export function ajusterParole() {
+  const dessous = [el.soins, ...el.app.querySelectorAll('.reponses, .info, .comptoir, .nommer, .resultat')].filter((x) => !x.classList.contains('retrait') && !x.classList.contains('sort'));
+  const limite = Math.min(mesures.h - mesures.bas - 6, ...dessous.map((x) => x.offsetTop - 8));
+  const trop = (mesures.parole ?? 0) + el.texte.offsetHeight - limite;
+  el.texte.style.transform = trop > 0 ? `translateY(${-Math.round(trop)}px)` : '';
+}
 
 class Parole {
   jeton = 0;
@@ -48,6 +56,7 @@ class Parole {
     el.texte.replaceChildren(...(this.dejaDit ? [this.dejaDit] : []), p, ...(suite ? [suite] : []));
     this.dejaDit = null;
     el.annonce.textContent = propre;
+    ajusterParole();
 
     const complet = await this.#deployer(lettres, emotion, jeton);
     if (!complet) return false;

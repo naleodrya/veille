@@ -157,6 +157,17 @@ function battre() {
 
 /* ------------------------------ Événements ----------------------------- */
 
+/** Un curseur, ou quelque chose qui a vraiment de quoi défiler : là, le doigt peut glisser. */
+function peutGlisser(n) {
+  for (; n && n !== document.body; n = n.parentElement) {
+    if (n.matches?.('input[type=range]')) return true;
+    const s = getComputedStyle(n);
+    if (/auto|scroll/.test(s.overflowX) && n.scrollWidth > n.clientWidth) return true;
+    if (/auto|scroll/.test(s.overflowY) && n.scrollHeight > n.clientHeight) return true;
+  }
+  return false;
+}
+
 function brancher() {
   const { scene } = app;
   const c = scene.canvas;
@@ -190,7 +201,7 @@ function brancher() {
     });
   }
   document.addEventListener('touchmove', (ev) => {
-    if (!ev.target.closest?.('.contenu, .onglets')) ev.preventDefault();
+    if (!peutGlisser(ev.target)) ev.preventDefault();
   }, { passive: false });
 
   const seulementLibre = (f) => () => { if (app.mode === 'libre' && !app.feuille) f(); };
@@ -264,8 +275,8 @@ async function revenir() {
   rafraichir();
   // Une longue absence mérite un vrai accueil : on repart proprement.
   if (partie.etat.hibernation.actif || (retour.heures > 0.34 && (etaitLibre || dormait))) {
-    if (app.mode === 'sommeil' && partie.etat.sommeil.actif) return;
-    if (app.mode === 'sommeil') return;
+    // Déjà en train de dormir ou d'être réchauffée à l'écran : revenir dans l'app ne recharge rien.
+    if (app.mode === 'sommeil' || app.mode === 'hibernation') return;
     app.feuille?.fermer();
     if (etaitLibre) await accueillir(retour);
     else location.reload();

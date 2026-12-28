@@ -4,7 +4,7 @@ import horloge from './horloge.js';
 import { app } from './app.js';
 import { partie } from './partie.js';
 import { donnees } from './donnees.js';
-import { el, message, mesures } from './ecran.js';
+import { el, message, mesures, JAUGES_ANNEAU } from './ecran.js';
 import { h, typo } from './outils.js';
 import { ouvrirFeuille } from './feuilles.js';
 import { commencerEssai, enEssai, finirEssai, lireDeCote } from './stockage.js';
@@ -122,7 +122,8 @@ export function ouvrirAtelier() {
 
   const curseurs = {};
   const jauges = ['energie', 'stabilite', 'curiosite', 'lien'].map((cle) => {
-    const input = h('input', { type: 'range', min: 0, max: 100, 'aria-label': cle });
+    const { nom } = JAUGES_ANNEAU.find((j) => j.cle === cle);
+    const input = h('input', { type: 'range', min: 0, max: 100, 'aria-label': nom });
     const sortie = h('span');
     input.addEventListener('input', essayer(() => {
       partie.modifier((e) => { e.jauges[cle] = Number(input.value); });
@@ -130,7 +131,7 @@ export function ouvrirAtelier() {
       maj();
     }));
     curseurs[cle] = { input, sortie };
-    return h('label', {}, cle, input, sortie);
+    return h('label', {}, nom, input, sortie);
   });
 
   const recherche = h('input', { type: 'search', placeholder: 'Chercher une discussion', style: 'margin:8px 0' });

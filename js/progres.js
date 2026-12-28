@@ -119,8 +119,17 @@ async function montrerNiveau(ev) {
   scene.geste('ondes');
   scene.sursaut(0.6);
   scene.ressentir('fierte', 2.4);
+  // Si un jeu, la boutique ou une feuille s'ouvre entre-temps, la carte s'efface et reviendra au refuge.
+  let interrompue = false;
+  const guet = setInterval(() => {
+    if (app.mode === 'libre' && !app.feuille) return;
+    interrompue = true;
+    passer();
+  }, 150);
   await Promise.race([touche, attendre(neufs.length ? 4600 : 3000)]);
+  clearInterval(guet);
   await sortir(carte, 'sort', 300);
+  if (interrompue) file.unshift(ev);
   if (app.mode === 'libre') direDoucement('progres.niveau');
 }
 

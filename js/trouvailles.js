@@ -37,7 +37,10 @@ async function montrerTrouvaille() {
   scene.ressentir(r.nouveau ? 'emerveillement' : 'malice', 2);
   // Un instant sans réagir : le doigt qui a touché l'invitation ne referme pas la carte.
   await attendre(400);
+  // La carte ne reste pas en travers si on part jouer ou ouvrir une feuille : l'objet est déjà au carnet.
+  const guet = setInterval(() => { if (app.mode !== 'libre' || app.feuille) passer(); }, 150);
   await Promise.race([touche, attendre(9000)]);
+  clearInterval(guet);
   await sortir(carte, 'sort', 300);
   rafraichir();
 }

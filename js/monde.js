@@ -81,7 +81,8 @@ function passer(dt) {
     prochain ||= maintenant + entre(35, 80) * 1000;
     if (maintenant < prochain) return;
     const { cy, R } = scene.place;
-    visiteur = { age: 0, sens: Math.random() < 0.5 ? 1 : -1, y0: cy + entre(-1.5, 1.3) * R, x: -40, y: 0 };
+    const haute = Math.random() < 0.5;
+    visiteur = { age: 0, sens: Math.random() < 0.5 ? 1 : -1, y0: cy + (haute ? entre(-1.65, -1.45) : entre(1.3, 1.6)) * R, x: -40, y: 0 };
   }
   const v = visiteur;
   v.age += dt;

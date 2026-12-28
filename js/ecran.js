@@ -125,6 +125,8 @@ export function montrer({ entete = false, jauges = false, soins = false }) {
   el.soins.classList.toggle('retrait', !soins);
   el.etagere.classList.toggle('retrait', !soins);
   el.messages.classList.toggle('haut', !entete);
+  // Le studio ne s'ouvre que depuis le refuge : ailleurs, pas de bouton qui ne fait rien.
+  el.studio.hidden = !soins;
 }
 
 /** Pendant qu'on écrit son nom : elle tient entre le haut de l'écran et le champ, au-dessus du clavier. */
@@ -168,11 +170,13 @@ export function disposer(scene, vue, net = false) {
   v.sol ??= solSous(v.cy, v.R * 1.9 + 92);
   v.parole ??= vue === 'discussion' || vue === 'arrivee' ? v.cy + v.R * 1.5 + 34 : v.cy + v.R * 1.9 + 60;
   scene.placer({ cx, cy: v.cy, R: v.R, sol: v.sol, solForce: v.solForce }, net);
-  document.documentElement.style.setProperty('--parole-haut', `${Math.round(v.parole)}px`);
+  mesures.parole = Math.round(v.parole);
+  document.documentElement.style.setProperty('--parole-haut', `${mesures.parole}px`);
   document.documentElement.style.setProperty('--sol', `${Math.round(v.sol)}px`);
   if (v.texte) document.documentElement.style.setProperty('--memoire-haut', `${v.texte}px`);
 
   if (vue === 'refuge' || vue === 'choix') {
+    document.documentElement.style.setProperty('--sol-refuge', `${Math.round(v.sol)}px`);
     const r = anneau + 23;
     JAUGES_ANNEAU.forEach((j, i) => {
       const a = ((i - 2) * 62 * Math.PI) / 180;
