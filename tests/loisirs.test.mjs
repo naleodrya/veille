@@ -20,7 +20,7 @@ test('une ancienne sauvegarde reçoit son monde vide, sans rien perdre', () => {
   assert.equal(e.eclats, 12);
   assert.equal(e.sorties.enCours, null);
   assert.equal(e.jardin.pots.length, 4);
-  assert.deepEqual(e.chambre, { achetes: {}, poses: {} });
+  assert.deepEqual(e.chambre, { achetes: {}, poses: {}, coins: {} });
 });
 
 test('son monde survit à la sauvegarde', () => {
@@ -115,4 +115,29 @@ test('chambre : acheter, poser dans sa zone, ranger', () => {
   e = V.rangerMeuble(e, meuble.id).etat;
   assert.deepEqual(e.chambre.poses, {});
   assert.ok(e.chambre.achetes[meuble.id]);
+});
+
+test('chambre : deux meubles rapprochés forment un coin, une seule fois', () => {
+  const [a, b] = C.coins[0].paire.map((id) => C.meubles.find((m) => m.id === id));
+  let e = V.acheterMeuble(V.acheterMeuble(neuve(1000), a).etat, b).etat;
+  e = V.poserMeuble(e, a, 0.2, 0.75).etat;
+  e = V.poserMeuble(e, b, 0.8, 0.75).etat;
+  assert.equal(V.decouvrirCoins(e, debut, C.coins).nouveaux.length, 0);
+  e = V.poserMeuble(e, b, 0.34, 0.8).etat;
+  const r = V.decouvrirCoins(e, debut, C.coins);
+  assert.deepEqual(r.nouveaux.map((c) => c.id), [C.coins[0].id]);
+  assert.equal(r.etat.eclats, e.eclats + V.REGLAGES.chambre.eclats);
+  assert.equal(V.decouvrirCoins(r.etat, debut, C.coins).nouveaux.length, 0);
+  assert.ok(V.depuisCode(V.versCode(r.etat)).etat.chambre.coins[C.coins[0].id]);
+});
+
+test('chambre : un coin peut relier le mur et le sol', () => {
+  const coin = C.coins.find((c) => c.paire.some((id) => C.meubles.find((m) => m.id === id).zone === 'mur'));
+  let e = neuve(5000);
+  for (const id of coin.paire) {
+    const m = C.meubles.find((x) => x.id === id);
+    e = V.acheterMeuble(e, m).etat;
+    e = V.poserMeuble(e, m, 0.5, m.zone === 'mur' ? 0.2 : 0.85).etat;
+  }
+  assert.ok(V.decouvrirCoins(e, debut, C.coins).nouveaux.some((c) => c.id === coin.id));
 });

@@ -190,6 +190,28 @@ void main(){
   o = vec4(vC.rgb*vC.a*a*a, 0.);
 }`;
 
+/** Les choses posées dans sa chambre : des points fixes, qui scintillent. aP.w : 0 = trait, 1 = lueur chaude. */
+export const MEUBLE_V = `${ENTETE}
+layout(location=0) in vec4 aP;
+uniform vec2 uTaille, uCentre; uniform float uS, uDpr, uT, uLum, uNait;
+uniform vec3 uTeinte, uChaud; uniform mat3 uRot;
+out vec4 vC;
+${HASARD}
+void main(){
+  vec3 a = h3(ivec3(gl_VertexID, 7, 3));
+  vec3 p = aP.xyz + bruit(aP.xyz*5. + uT*.25)*.012 + (a-.5)*(1.-uNait)*2.6;
+  p = uRot*p;
+  float persp = 1. + p.z*.09;
+  vec2 e = uCentre + vec2(p.x, -p.y)*uS*persp;
+  vec2 n = e/uTaille*2.-1.;
+  gl_Position = vec4(n.x, -n.y, 0., 1.);
+  float chaud = aP.w;
+  gl_PointSize = uDpr*(chaud > .5 ? 4.6 : 2.3)*(.75+.5*a.x);
+  float eclat = .72 + .28*sin(uT*(1.+2.*a.y) + a.z*30.);
+  float devant = clamp(.75 + .35*p.z, .4, 1.15);
+  vC = vec4(mix(uTeinte, uChaud, chaud), (chaud > .5 ? .2 : .5)*eclat*devant*uLum*uNait);
+}`;
+
 /** Étincelles, flux et poussières : simulés sur le processeur, en points CSS. */
 export const ETINCELLE_V = `${ENTETE}
 layout(location=0) in vec4 aP;

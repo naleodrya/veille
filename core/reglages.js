@@ -109,6 +109,8 @@ export const REGLAGES = {
   sorties: { parJour: 4, eclats: 2, parHeure: 2 },
   // Jardin : un arrosage par jour et par pot avance la pousse de cette part.
   jardin: { pots: 4, arrosage: 0.2 },
+  // Chambre : deux meubles « ensemble » s'ils sont assez près ; récompense d'un coin découvert.
+  chambre: { pres: { x: 0.27, y: 0.17 }, eclats: 15 },
   melodie: { lames: 7, longueur: 16 },
 
   // Passer du niveau n au suivant demande premier + pas x (n - 1).

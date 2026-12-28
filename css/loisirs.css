@@ -46,22 +46,29 @@
 .note.fleur .dessin { position: absolute; left: 0; top: 16px; width: 40px; height: 44px; }
 .note.fleur .dessin svg { width: 100%; height: 100%; }
 
-/* La pièce : un mur, un plancher, et elle en petit. */
-.piece { position: relative; width: 100%; max-width: 420px; margin: 0 auto; aspect-ratio: 1 / 1; border-radius: 20px; overflow: hidden; isolation: isolate; background: linear-gradient(#111d46, #1a2a5e 56%); box-shadow: inset 0 0 0 1px var(--bord); }
-.plancher { position: absolute; left: 0; right: 0; top: 56%; bottom: 0; background: repeating-linear-gradient(90deg, transparent 0 38px, rgba(150, 190, 255, .09) 38px 39px), linear-gradient(#241a3e, #120e26); border-top: 2px solid rgba(150, 190, 255, .35); }
-.meuble { position: absolute; aspect-ratio: 1; transform: translate(-50%, -50%); padding: 0; touch-action: none; border-radius: 10px; }
-.meuble svg { width: 100%; height: 100%; pointer-events: none; }
-.meuble.choisi { filter: drop-shadow(0 0 7px rgba(91, 227, 255, .95)); }
-.petite-elle { position: absolute; width: 34px; height: 34px; margin: -34px 0 0 -17px; display: flex; align-items: center; justify-content: center; gap: 6px; border-radius: 50%; background: radial-gradient(circle, #eaffff 0 30%, #5be3ff 62%, rgba(47, 123, 255, .55)); box-shadow: 0 0 22px 4px rgba(91, 227, 255, .55); pointer-events: none; transition: left .9s var(--douceur), top .9s var(--douceur); z-index: 60; }
-.petite-elle i { width: 5px; height: 8px; border-radius: 3px; background: #0b1c44; }
-.outil-meuble { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 46px; color: var(--vif); }
-.outil-meuble .doux { color: var(--doux); font-size: 14.5px; }
-.meubles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
-.meubles .objet { display: grid; justify-items: center; gap: 5px; padding: 10px 4px; border-radius: 18px; background: var(--verre); box-shadow: inset 0 0 0 1px var(--bord); }
-.meubles .objet.choisi { box-shadow: inset 0 0 0 1.5px var(--cyan); }
-.meubles .vignette { width: 46px; height: 46px; }
-.meubles .vignette svg { width: 100%; height: 100%; }
-.meubles .nom-objet { font-size: 13.5px; line-height: 1.2; text-align: center; color: var(--texte); }
+/* La chambre : la pièce est dessinée sur la scène, seul le tiroir du bas est en HTML. */
+.tiroir { display: flex; flex-direction: column; }
+.tiroir .onglets { flex: none; overflow: visible; }
+.tiroir .onglet { flex: 1 1 0; }
+.outil-meuble { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 40px; padding: 0 18px; color: var(--vif); }
+.outil-meuble .doux { color: var(--doux); font-size: 13.5px; line-height: 1.25; }
+.outil-meuble[hidden] { display: none; }
+.rangee-chambre { flex: 1; min-height: 0; display: flex; gap: 8px; padding: 2px 14px calc(var(--bas) + 8px); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; touch-action: pan-x; overscroll-behavior: contain; }
+.rangee-chambre::-webkit-scrollbar { display: none; }
+.rangee-chambre .objet { flex: none; width: 96px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 6px 4px; border-radius: 18px; background: var(--verre); box-shadow: inset 0 0 0 1px var(--bord); }
+.rangee-chambre .objet.choisi { box-shadow: inset 0 0 0 1.5px var(--cyan), 0 0 18px rgba(91, 227, 255, .35); }
+.rangee-chambre .vignette { width: 40px; height: 40px; flex: none; color: #9fdcff; }
+.rangee-chambre .vignette svg { width: 100%; height: 100%; display: block; }
+.rangee-chambre .nom-objet { font-size: 12.5px; line-height: 1.15; text-align: center; color: var(--texte); }
+.rangee-chambre .prix { display: inline-flex; align-items: center; gap: 4px; font: 500 12.5px/1 Jura, sans-serif; color: var(--cyan); }
+.rangee-chambre .prix > span { width: 12px; height: 12px; }
+.rangee-chambre .prix svg { width: 100%; height: 100%; display: block; }
+.rangee-chambre > .vide { flex: 1; align-self: center; padding: 0 12px; }
+.rangee-chambre.liste { flex-direction: column; overflow-x: hidden; overflow-y: auto; touch-action: pan-y; }
+.coin { flex: none; padding: 9px 14px; border-radius: 14px; background: var(--verre); box-shadow: inset 0 0 0 1px var(--bord); }
+.coin strong { display: block; font-weight: 400; font-size: 16px; color: var(--doux); }
+.coin.vu strong { color: #ffe2a8; }
+.coin small { display: block; margin-top: 2px; font-size: 13.5px; color: var(--doux); }
 
 html.texte-grand :is(.elle-dit, .postale figcaption p) { font-size: 19.5px; }
 html.texte-grand :is(.lieu small, .graine small, .pot small) { font-size: 15.5px; }

@@ -13,9 +13,10 @@ import { ouvrirFeuille } from './feuilles.js';
 import { montrerCompteurs } from './progres.js';
 import { pageSorties } from './sorties.js';
 import { pageJardin } from './jardin.js';
-import { pageChambre } from './chambre.js';
+import { ouvrirChambre } from './chambre.js';
 
-const PAGES = [['sorties', 'Sorties', pageSorties], ['jardin', 'Jardin', pageJardin], ['chambre', 'Chambre', pageChambre]];
+// La chambre n'est pas une page : c'est un lieu, en plein écran.
+const PAGES = [['sorties', 'Sorties', pageSorties], ['jardin', 'Jardin', pageJardin], ['chambre', 'Chambre', null]];
 
 const carteLa = () => V.carteArrivee(partie.etat, partie.maintenant);
 const fleurLa = () => V.fleurPrete(partie.etat, partie.maintenant, donnees.loisirs.graines);
@@ -41,6 +42,11 @@ export function ouvrirMonde(depart = carteLa() ? 'sorties' : fleurLa() ? 'jardin
   };
 
   function montrer(cle) {
+    if (cle === 'chambre') {
+      feuille.fermer();
+      ouvrirChambre();
+      return;
+    }
     for (const o of barre.children) o.setAttribute('aria-selected', o.dataset.cle === cle);
     const [, , rendre] = PAGES.find((p) => p[0] === cle);
     const corps = h('div');

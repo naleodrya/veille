@@ -158,3 +158,22 @@ export function rangerMeuble(etat, id) {
   delete e.chambre.poses[id];
   return { etat: e, ok: true };
 }
+
+/** Deux meubles rapprochés forment un coin. Au mur et au sol, seule la largeur compte. */
+function ensemble(a, b) {
+  const { x, y } = REGLAGES.chambre.pres;
+  const memeHauteur = (a.y < 0.56) !== (b.y < 0.56) || Math.abs(a.y - b.y) <= y;
+  return Math.abs(a.x - b.x) <= x && memeHauteur;
+}
+
+/** Les coins formés pour la première fois. Rien ne se reperd quand on déplace les meubles. */
+export function decouvrirCoins(etat, maintenant, coins) {
+  const { poses, coins: connus } = etat.chambre;
+  const nouveaux = coins.filter((c) => !connus[c.id] && poses[c.paire[0]] && poses[c.paire[1]] && ensemble(poses[c.paire[0]], poses[c.paire[1]]));
+  if (!nouveaux.length) return { etat, nouveaux };
+  const e = copier(etat);
+  for (const c of nouveaux) e.chambre.coins[c.id] = maintenant;
+  e.eclats += REGLAGES.chambre.eclats * nouveaux.length;
+  noterMoment(e, 'coin');
+  return { etat: e, nouveaux };
+}

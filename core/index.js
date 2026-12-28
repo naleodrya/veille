@@ -23,7 +23,7 @@ export { saisonDe, feteDe, noterMoment, attraperVisiteur, exposer, garderMelodie
 export {
   lieuOuvert, sortiesRestantes, resteSortie, carteArrivee, envoyer, ouvrirCarte,
   pousse, stade, resteFleur, planter, aSoif, arroser, cueillir, fleurPrete,
-  ZONES, meubleAElle, acheterMeuble, poserMeuble, rangerMeuble,
+  ZONES, meubleAElle, acheterMeuble, poserMeuble, rangerMeuble, decouvrirCoins,
 } from './loisirs.js';
 export { faitsDuJour, pageDuJour } from './journal.js';
 export { acheter, porter, offrir, gout, objetVisible } from './boutique.js';

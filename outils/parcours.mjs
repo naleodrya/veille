@@ -97,19 +97,29 @@ try {
   await page.locator('.pot').first().tap();
   verifier('jardin : semer puis cueillir', await page.evaluate(() => veille.partie.etat.jardin.herbier.mousse === 1));
   await page.locator('.onglet', { hasText: 'Chambre' }).tap();
-  await page.locator('.meubles .objet').first().tap();
-  await page.waitForTimeout(1000);
-  const boite = await page.locator('.meuble').first().boundingBox();
+  await page.locator('.rangee-chambre .objet').first().tap();
+  await page.waitForTimeout(800);
+  // Le meuble est dessiné sur la scène : on cherche sa place à l'écran en le touchant là où il doit être.
+  const prise = await page.evaluate(() => {
+    const p = Object.values(veille.partie.etat.chambre.poses)[0];
+    const tiroir = document.querySelector('.comptoir').offsetTop;
+    const haut = veille.mesures.haut + 138;
+    const bas = tiroir - 10;
+    const mur = haut + (bas - haut) * 0.44;
+    return { x: p.x * veille.mesures.l, y: mur + 18 + ((p.y - 0.66) / 0.24) * (bas - mur - 26) - 10, avant: p.x };
+  });
   const cdp = await page.context().newCDPSession(page);
   const doigt = (type, x, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
-  const [x0, y0] = [boite.x + boite.width / 2, boite.y + boite.height / 2];
-  await doigt('touchStart', x0, y0);
-  for (let i = 1; i <= 8; i++) await doigt('touchMove', x0 + i * 10, y0);
+  await doigt('touchStart', prise.x, prise.y);
+  for (let i = 1; i <= 8; i++) await doigt('touchMove', prise.x - i * 10, prise.y);
   await doigt('touchEnd');
   await page.waitForTimeout(600);
-  verifier('chambre : un meuble se glisse', await page.evaluate(() => Object.values(veille.partie.etat.chambre.poses)[0].x > 0.6));
-  await page.locator('.feuille header button').tap();
+  verifier('chambre : un meuble se glisse', await page.evaluate((x) => Object.values(veille.partie.etat.chambre.poses)[0].x < x - 0.1, prise.avant));
+  await page.locator('.onglet', { hasText: 'Coins' }).tap();
+  verifier('chambre : les coins à découvrir', await page.locator('.coin').count() === 12);
+  await page.locator('.boutique-tete button').tap();
   await page.waitForTimeout(800);
+  verifier('chambre : on revient au refuge', await page.evaluate(() => veille.app.mode === 'libre' && !document.querySelector('.tiroir')));
 
   // Le bouton de mise à jour reste là quand d'autres messages passent.
   verifier('le bouton de mise à jour survit aux messages', await page.evaluate(async () => {

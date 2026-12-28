@@ -144,6 +144,7 @@ export class Scene {
     this.prog = {
       corps: programme(gl, N.CORPS_V, N.POINT_F),
       etincelles: programme(gl, N.ETINCELLE_V, N.POINT_F),
+      meuble: programme(gl, N.MEUBLE_V, N.POINT_F),
       neon: programme(gl, N.NEON_V, N.NEON_F),
       yeux: programme(gl, N.CARRE, N.YEUX_F),
       anneau: programme(gl, N.CARRE, N.ANNEAU_F),
@@ -192,6 +193,8 @@ export class Scene {
       gl.vertexAttribDivisor(i, 1);
     }
     gl.bindVertexArray(null);
+    // Les tampons des meubles se recréent à la demande (contexte graphique retrouvé compris).
+    this.tamponsChoses = new Map();
     this.cibles = null;
     this.pret = true;
   }
@@ -438,6 +441,44 @@ export class Scene {
     d[o + 4] = genre; d[o + 5] = rot; d[o + 6] = e; d[o + 7] = p;
     d[o + 8] = c[0]; d[o + 9] = c[1]; d[o + 10] = c[2]; d[o + 11] = i;
     couche.n += 1;
+  }
+
+  /** Une chose en points, pour cette image et les suivantes : { cle, points (x, y, z, chaud), x, y, s, teinte, chaud, lum, nait, rot }. */
+  poserChoses(liste) {
+    this.choses = liste;
+  }
+
+  #dessinerChoses() {
+    if (!this.choses?.length) return;
+    const { gl } = this;
+    const { p: pr, u } = this.prog.meuble;
+    gl.useProgram(pr);
+    gl.uniform2f(u.uTaille, this.w, this.h);
+    gl.uniform1f(u.uDpr, this.echelle);
+    gl.uniform1f(u.uT, this.t);
+    for (const c of this.choses) {
+      let t = this.tamponsChoses.get(c.cle);
+      if (!t) {
+        const vao = gl.createVertexArray();
+        gl.bindVertexArray(vao);
+        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+        gl.bufferData(gl.ARRAY_BUFFER, c.points, gl.STATIC_DRAW);
+        gl.enableVertexAttribArray(0);
+        gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0);
+        t = { vao, n: c.points.length / 4 };
+        this.tamponsChoses.set(c.cle, t);
+      }
+      gl.uniform2f(u.uCentre, c.x, c.y);
+      gl.uniform1f(u.uS, c.s);
+      gl.uniform1f(u.uLum, c.lum);
+      gl.uniform1f(u.uNait, c.nait);
+      gl.uniform3fv(u.uTeinte, c.teinte);
+      gl.uniform3fv(u.uChaud, c.chaud);
+      gl.uniformMatrix3fv(u.uRot, false, rotation(...c.rot));
+      gl.bindVertexArray(t.vao);
+      gl.drawArrays(gl.POINTS, 0, t.n);
+    }
+    gl.bindVertexArray(this.vide);
   }
 
   /** Un segment lumineux entre deux points. */
@@ -747,6 +788,7 @@ export class Scene {
       dessinerCompagnon(this, this.compagnon, { x: centre[0], y: centre[1], R: p.R, t: this.t, c: [this.couleurs.c1, this.couleurs.c2] });
     }
     this.#dessinerNeons(this.neons[0]);
+    this.#dessinerChoses();
 
     // 3. Le corps
     const g = this.regard;

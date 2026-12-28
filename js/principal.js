@@ -259,6 +259,11 @@ function redimensionner(force) {
     app.pause?.();
     return;
   }
+  // La chambre calcule ses places elle-même.
+  if (app.mode === 'chambre') {
+    app.surTaille?.();
+    return;
+  }
   // Une scène de l'histoire change de vue en route : on garde celle du moment.
   const vue = app.mode === 'souvenir' ? mesures.vue : { libre: 'refuge', choix: 'choix', discussion: 'discussion', arrivee: 'arrivee', mue: 'arrivee', recharge: 'recharge', sommeil: 'veille', hibernation: 'veille', bascule: 'veille', reparation: 'reparation', boutique: 'boutique', resultat: 'resultat' }[app.mode] ?? 'refuge';
   disposer(app.scene, vue, true);

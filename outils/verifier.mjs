@@ -14,6 +14,7 @@ import { NOMS_OBJETS } from '../js/rendu/objets.js';
 import { NOMS_COMPAGNONS } from '../js/rendu/compagnons.js';
 import { ICONES, OBJETS } from '../js/icones.js';
 import { MEUBLES } from '../js/dessins.js';
+import { MEUBLES_3D } from '../js/rendu/meubles3d.js';
 import { JEUX } from './robots.mjs';
 
 const RACINE = fileURLToPath(new URL('..', import.meta.url));
@@ -335,6 +336,16 @@ for (const x of loisirs.meubles ?? []) {
   if (!MEUBLES[x.id]) err(ou, 'il manque son dessin dans js/dessins.js');
   [x.texte, ...(x.encore ?? [])].forEach((t) => verifierLigne(t, ou));
 }
+uniques('loisirs.json › coins', loisirs.coins);
+for (const k of loisirs.coins ?? []) {
+  const ou = `loisirs.json › ${k.id}`;
+  court(k.nom, 24, ou);
+  court(k.indice, 62, ou);
+  if (k.paire?.length !== 2 || k.paire.some((id) => !loisirs.meubles?.some((x) => x.id === id))) err(ou, '« paire » : deux meubles existants');
+  verifierLigne(k.texte, ou);
+}
+loisirs.objets?.forEach((t) => verifierLigne(t, 'loisirs.json › objets'));
+for (const x of loisirs.meubles ?? []) if (!MEUBLES_3D[x.id]) err(`loisirs.json › ${x.id}`, 'il manque son volume dans js/rendu/meubles3d.js');
 for (const [cle, l] of [...Object.entries(loisirs.jardin ?? {}), ...Object.entries(loisirs.chambre ?? {})]) l.forEach((t) => verifierLigne(t, `loisirs.json › ${cle}`));
 
 const trouvailles = lire('data/trouvailles.json') ?? [];

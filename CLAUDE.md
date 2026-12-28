@@ -55,4 +55,5 @@ npm run essai        http://localhost:5173 ; DOSSIER=site npm run essai pour tes
 10. « Causer » étoffé : onze rubriques, un millier d'échanges. **Fait (0.9).**
     Répliques des interactions, rêves, journal et pensées élargis de même. **Fait (0.9).**
 11. Son monde (`js/chez-elle.js`, `core/loisirs.js`, `data/loisirs.json`) : sorties et cartes postales, jardin, chambre. Rien n'y fane ni ne presse, et elle reste disponible pendant une sortie. **Fait (0.10).**
-12. Ensuite : retours d'essai sur le vrai iPhone.
+12. La chambre en plein écran (`js/chambre.js`) : elle en vrai, meubles en points (`js/rendu/meubles3d.js`), coins à découvrir, et les objets des souvenirs déjà retrouvés (jamais les autres). **Fait (0.11).**
+13. Ensuite : retours d'essai sur le vrai iPhone.

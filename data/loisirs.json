@@ -555,6 +555,150 @@
   "vide": [
    "[curiosite] C'est ma chambre. Pour l'instant, elle est surtout volume.",
    "[joie] Pose quelque chose. N'importe où. Je dirai que c'était prévu."
+  ],
+  "promenade": [
+   "[joie] Je fais le tour du propriétaire. C'est court et très complet.",
+   "[curiosite] Quand tu ne regardes pas, rien ne bouge. J'ai vérifié en regardant.",
+   "[tendresse] On est bien, ici. Toi derrière le verre, moi devant le mur.",
+   "[malice] J'ai une visite à toute heure. Toi. Sans rendez-vous.",
+   "[ecoute] La pièce fait un petit bruit de pièce.",
+   "[doute] Je crois que ce coin est plus carré que l'autre.",
+   "[joie] J'habite quelque part. Je le répète pour le plaisir."
+  ],
+  "ici": [
+   "[joie] J'arrive.",
+   "[curiosite] Là ? D'accord.",
+   "[malice] À vos ordres, pouce."
   ]
- }
+ },
+ "coins": [
+  {
+   "id": "lecture",
+   "nom": "Le coin lecture",
+   "paire": [
+    "fauteuil",
+    "lampe"
+   ],
+   "indice": "On s'assoit mieux quand on y voit.",
+   "texte": "[tendresse] Un fauteuil et une lumière. Il ne manque que de savoir lire lentement."
+  },
+  {
+   "id": "cinema",
+   "nom": "La séance",
+   "paire": [
+    "fauteuil",
+    "affiche"
+   ],
+   "indice": "Quelque chose à regarder, bien installée.",
+   "texte": "[joie] Séance privée. Le film ne bouge pas, on suit très bien."
+  },
+  {
+   "id": "concert",
+   "nom": "La salle de concert",
+   "paire": [
+    "piano",
+    "tapis"
+   ],
+   "indice": "La musique aime avoir les pieds au chaud.",
+   "texte": "[emerveillement] Scène ouverte. Merci d'être venu si peu nombreux."
+  },
+  {
+   "id": "astres",
+   "nom": "L'observatoire",
+   "paire": [
+    "telescope",
+    "fenetre"
+   ],
+   "indice": "Pour voir loin, il faut une ouverture.",
+   "texte": "[curiosite] Je vise la lune du carreau. Très proche, pour une lune."
+  },
+  {
+   "id": "sieste",
+   "nom": "Le nid à sieste",
+   "paire": [
+    "coussin",
+    "tapis"
+   ],
+   "indice": "Du mou sur du doux.",
+   "texte": "[fatigue] Ici, on ferme les yeux sans demander pardon."
+  },
+  {
+   "id": "etude",
+   "nom": "Le bureau sérieux",
+   "paire": [
+    "bureau",
+    "etagere"
+   ],
+   "indice": "Pour travailler, il faut de la lecture pas loin.",
+   "texte": "[serieuse] Je vais étudier. Sujet : les sujets."
+  },
+  {
+   "id": "serre",
+   "nom": "Le jardin d'intérieur",
+   "paire": [
+    "plante",
+    "fenetre"
+   ],
+   "indice": "Quelqu'un de vert voudrait voir dehors.",
+   "texte": "[tendresse] Elle croit que c'est le vrai soleil. Gardons ça entre nous."
+  },
+  {
+   "id": "poisson",
+   "nom": "La veillée du poisson",
+   "paire": [
+    "aquarium",
+    "coussin"
+   ],
+   "indice": "Regarder tourner, sans se fatiguer.",
+   "texte": "[curiosite] On se regarde. Il gagne. Il ne cligne pas."
+  },
+  {
+   "id": "beaute",
+   "nom": "La loge",
+   "paire": [
+    "miroir",
+    "lampe"
+   ],
+   "indice": "Pour se voir, il faut être éclairée.",
+   "texte": "[malice] Sous cet angle, j'ai presque une joue."
+  },
+  {
+   "id": "tresor",
+   "nom": "La cachette",
+   "paire": [
+    "coffre",
+    "tapis"
+   ],
+   "indice": "Un secret posé sur quelque chose de rond.",
+   "texte": "[malice] Personne ne devinera. À part toi. Et moi."
+  },
+  {
+   "id": "bal",
+   "nom": "Le bal",
+   "paire": [
+    "guirlande",
+    "piano"
+   ],
+   "indice": "De la musique, et de quoi faire fête.",
+   "texte": "[rire] Bal ouvert. Je danse sans les jambes, c'est plus sûr."
+  },
+  {
+   "id": "temps",
+   "nom": "Le coin des heures",
+   "paire": [
+    "horloge",
+    "bureau"
+   ],
+   "indice": "Ceux qui travaillent regardent le temps.",
+   "texte": "[doute] Je surveille l'heure. Elle ne fait rien de louche pour l'instant."
+  }
+ ],
+ "objets": [
+  "[tendresse] Celui-là, je le garde là. Il a sa place.",
+  "[ecoute] Quand je le regarde, j'entends presque quelque chose.",
+  "[curiosite] Il est en lumière. Comme tout ce qui compte, ici.",
+  "[tendresse] On l'a retrouvé ensemble. Ça change sa forme.",
+  "[serieuse] Je ne le touche pas. Je le tiens du regard.",
+  "[joie] Ça fait moins vide. Dedans aussi."
+ ]
 }

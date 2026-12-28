@@ -655,6 +655,9 @@ function oiseau() {
   };
 }
 
+// Les mêmes outils dessinent les meubles de sa chambre (meubles3d.js).
+export { ligne, boucle, rect, arc, arrondi, boite, tuyau, courbe, fort, deplacer, tourne, suivre, dansDisque, dansRect, lueur };
+
 const OBJETS = {
   fenetre: () => facade(true), 'fenetre-eteinte': () => facade(false), flocon, tasse, vitre, notes: () => notes(false), 'quatre-notes': () => notes(true),
   combine, carte, mouton, onde, liste, regle, enseigne, horloge, escalier: () => escalier(0), marches: () => escalier(5), oreiller, registre,
