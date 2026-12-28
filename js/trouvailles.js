@@ -12,6 +12,9 @@ import { ajouterPage } from './feuilles.js';
 import { montrerCompteurs } from './progres.js';
 import { dessin, basculerExposition, remplirEtagere } from './etagere.js';
 
+// Retrouvé une deuxième fois, un objet ne lui inspire pas forcément la même chose.
+const encore = (o) => V.lireLigne(o.encore?.[Math.floor(Math.random() * o.encore.length)] ?? o.texte).texte;
+
 ajouterAppel(() => (V.trouvailleEnVue(partie.etat, partie.maintenant)
   ? { cle: 'trouvaille', texte: 'Elle a trouvé quelque chose', icone: ICONES.eclat, teinte: '#ffd98a', action: montrerTrouvaille }
   : null));
@@ -28,7 +31,7 @@ async function montrerTrouvaille() {
   const carte = h('button.montee.trouvaille', { onclick: () => passer() },
     h('span.surtitre', {}, r.nouveau ? 'Nouvelle trouvaille' : 'Encore une'),
     h('span.nom-trouve', {}, typo(r.objet.nom)),
-    h('p', {}, typo(r.objet.texte)),
+    h('p', {}, typo(r.nouveau ? r.objet.texte : encore(r.objet))),
     h('span.plus', {}, h('span', { html: ICONES.eclat }), `+${r.eclats}`));
   el.app.append(carte);
   son.carnet();

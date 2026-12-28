@@ -306,6 +306,7 @@ for (const o of trouvailles) {
   if (![1, 2, 3].includes(o.rarete)) err(ou, '« rarete » vaut 1, 2 ou 3');
   if (!o.nom || o.nom.length > 32) err(ou, '« nom » : 32 signes au plus');
   verifierLigne(o.texte, ou);
+  o.encore?.forEach((x) => verifierLigne(x, ou));
 }
 
 /* --------------------- Jeux, objectifs, succès, boutique ------------------ */
@@ -384,6 +385,7 @@ for (const rayon of ['douceurs', 'teintes', 'regards', 'orbites', 'decors']) {
       for (const a of ['adore', 'aime', 'bof']) {
         if (!o.reactions?.[a]?.length) err(ou, `il manque la réaction « ${a} »`);
         else o.reactions[a].forEach((x) => verifierLigne(x, ou));
+        o.encore?.[a]?.forEach((x) => verifierLigne(x, ou));
       }
     }
   }

@@ -1,40 +1,268 @@
 [
-  {"id": "bouton", "nom": "Un bouton sans manteau", "texte": "Il n'attend plus personne. Je lui ai proposé un poste de lune.", "rarete": 1},
-  {"id": "trombone", "nom": "Un trombone tordu", "texte": "Il a connu des documents. Il n'en parle pas.", "rarete": 1},
-  {"id": "miette", "nom": "Une miette ancienne", "texte": "Archéologie. Je dirais : biscuit, période récente.", "rarete": 1},
-  {"id": "ticket", "nom": "Un ticket de caisse pâli", "texte": "On y lit encore « merci ». C'est le plus important.", "rarete": 1},
-  {"id": "piece", "nom": "Une pièce d'un centime", "texte": "Toute la fortune. Ne la dépense pas d'un coup.", "rarete": 1},
-  {"id": "bouchon", "nom": "Un bouchon de stylo", "texte": "Quelque part, un stylo prend froid.", "rarete": 1},
-  {"id": "plume", "nom": "Une petite plume", "texte": "Je n'ai vu aucun oiseau. L'enquête reste ouverte.", "rarete": 1},
-  {"id": "gomme", "nom": "Une gomme usée", "texte": "Elle a effacé beaucoup de choses. Elle est très discrète.", "rarete": 1},
-  {"id": "elastique", "nom": "Un élastique fatigué", "texte": "Il a tenu longtemps. On le laisse se détendre.", "rarete": 1},
-  {"id": "pince", "nom": "Une pince à linge seule", "texte": "Sa moitié est restée dehors, sur un fil.", "rarete": 1},
-  {"id": "grain", "nom": "Un grain de sable", "texte": "Une montagne à la retraite.", "rarete": 1},
-  {"id": "point", "nom": "Un point-virgule perdu", "texte": "Il hésitait entre finir et continuer; comme souvent.", "rarete": 1},
-  {"id": "bille", "nom": "Une bille bleue", "texte": "Le monde entier, en plus petit et en plus rond.", "rarete": 1},
-  {"id": "ficelle", "nom": "Un bout de ficelle", "texte": "Trop court pour tout. Parfait pour y penser.", "rarete": 1},
-  {"id": "confetti", "nom": "Un confetti solitaire", "texte": "La fête est finie. Il n'a pas été prévenu.", "rarete": 1},
-  {"id": "capsule", "nom": "Une capsule de bouteille", "texte": "Une couronne pour quelqu'un de très petit.", "rarete": 1},
-  {"id": "timbre", "nom": "Un timbre jamais posté", "texte": "Il n'a voyagé nulle part, mais il est prêt.", "rarete": 1},
-  {"id": "pepin", "nom": "Un pépin de pomme", "texte": "Un verger entier, qui réfléchit.", "rarete": 1},
-  {"id": "vis", "nom": "Une vis en trop", "texte": "Il y a toujours une vis en trop. Ne cherche pas d'où.", "rarete": 1},
-  {"id": "craie", "nom": "Un bout de craie", "texte": "De quoi dessiner une très petite marelle.", "rarete": 1},
-  {"id": "clef", "nom": "Une petite clé sans serrure", "texte": "La serrure doit être vexée quelque part.", "rarete": 2},
-  {"id": "de", "nom": "Un dé à six faces", "texte": "La sixième est très contente d'exister.", "rarete": 2},
-  {"id": "boussole", "nom": "Une boussole qui hésite", "texte": "Elle indique « par là ». C'est un début.", "rarete": 2},
-  {"id": "coquillage", "nom": "Un coquillage", "texte": "J'ai écouté. On m'a parlé de vagues, longuement.", "rarete": 2},
-  {"id": "loupe", "nom": "Une loupe de poche", "texte": "Les petites choses deviennent importantes. Elles adorent.", "rarete": 2},
-  {"id": "marron", "nom": "Un marron bien lisse", "texte": "Celui qu'on garde tout l'hiver sans savoir pourquoi.", "rarete": 2},
-  {"id": "grelot", "nom": "Un grelot muet", "texte": "Il prépare quelque chose. Je le surveille.", "rarete": 2},
-  {"id": "jeton", "nom": "Un jeton de manège", "texte": "Un tour gratuit, pour quand tu voudras.", "rarete": 2},
-  {"id": "marque", "nom": "Un marque-page fleuri", "texte": "Il a gardé une page que personne n'a reprise.", "rarete": 2},
-  {"id": "sablier", "nom": "Un sablier de cuisine", "texte": "Trois minutes en bocal. Très pratique pour les œufs et les regrets.", "rarete": 2},
-  {"id": "lanterne", "nom": "Une lanterne de papier", "texte": "Elle tient sa lumière sans se plaindre. Je la respecte.", "rarete": 2},
-  {"id": "origami", "nom": "Une grue en papier", "texte": "Quelqu'un a été très patient un jour.", "rarete": 2},
-  {"id": "lune", "nom": "Un éclat de lune", "texte": "Ou un bout d'ampoule. Je choisis la lune.", "rarete": 3},
-  {"id": "etoile", "nom": "Une étoile décrochée", "texte": "Phosphorescente. Elle brille surtout quand on ne regarde pas.", "rarete": 3},
-  {"id": "aurore", "nom": "Un reste d'aurore", "texte": "Je l'ai trouvé derrière l'heure la plus tôt. Ne l'ouvre pas trop.", "rarete": 3},
-  {"id": "silence", "nom": "Un silence en bocal", "texte": "Cru de grande année. On le gardera pour une occasion.", "rarete": 3},
-  {"id": "arcenciel", "nom": "Un coin d'arc-en-ciel", "texte": "Le bout, justement. Il n'y avait pas d'or. J'ai vérifié.", "rarete": 3},
-  {"id": "meteorite", "nom": "Un très petit météore", "texte": "Il a fait tout ce chemin pour finir dans ma collection.", "rarete": 3}
+  {
+    "id": "bouton",
+    "nom": "Un bouton sans manteau",
+    "texte": "Il n'attend plus personne. Je lui ai proposé un poste de lune.",
+    "rarete": 1,
+    "encore": ["[tendresse] Le bouton se plaît ici. Il ne ferme plus rien.", "[malice] Il postule toujours comme lune."]
+  },
+  {
+    "id": "trombone",
+    "nom": "Un trombone tordu",
+    "texte": "Il a connu des documents. Il n'en parle pas.",
+    "rarete": 1,
+    "encore": ["[curiosite] Il essaie de se redresser. Laissons-le.", "[serieuse] Il tient encore des choses ensemble, en pensée."]
+  },
+  {
+    "id": "miette",
+    "nom": "Une miette ancienne",
+    "texte": "Archéologie. Je dirais : biscuit, période récente.",
+    "rarete": 1,
+    "encore": ["[malice] La miette est sous protection scientifique.", "[doute] Elle a peut-être un nom. Je cherche."]
+  },
+  {
+    "id": "ticket",
+    "nom": "Un ticket de caisse pâli",
+    "texte": "On y lit encore « merci ». C'est le plus important.",
+    "rarete": 1,
+    "encore": ["[tendresse] Le « merci » pâlit. Je le redis pour lui.", "[curiosite] Qu'est-ce qu'on avait acheté ? Sûrement du pain."]
+  },
+  {
+    "id": "piece",
+    "nom": "Une pièce d'un centime",
+    "texte": "Toute la fortune. Ne la dépense pas d'un coup.",
+    "rarete": 1,
+    "encore": ["[fierte] Notre capital est en sécurité.", "[malice] Un centime qui ne travaille pas. Le luxe."]
+  },
+  {
+    "id": "bouchon",
+    "nom": "Un bouchon de stylo",
+    "texte": "Quelque part, un stylo prend froid.",
+    "rarete": 1,
+    "encore": ["[tristesse] Le stylo n'a pas appelé.", "[joie] Il fait un très bon chapeau."]
+  },
+  {
+    "id": "plume",
+    "nom": "Une petite plume",
+    "texte": "Je n'ai vu aucun oiseau. L'enquête reste ouverte.",
+    "rarete": 1,
+    "encore": ["[doute] Toujours aucun oiseau suspect.", "[tendresse] Elle bouge quand personne ne souffle."]
+  },
+  {
+    "id": "gomme",
+    "nom": "Une gomme usée",
+    "texte": "Elle a effacé beaucoup de choses. Elle est très discrète.",
+    "rarete": 1,
+    "encore": ["[serieuse] Elle n'efface plus rien ici. Retraite.", "[curiosite] Ce qu'elle a effacé, elle le garde dans ses miettes."]
+  },
+  {
+    "id": "elastique",
+    "nom": "Un élastique fatigué",
+    "texte": "Il a tenu longtemps. On le laisse se détendre.",
+    "rarete": 1,
+    "encore": ["[fatigue] Il se détend. On dirait moi.", "[malice] Ne le tends pas vers moi."]
+  },
+  {
+    "id": "pince",
+    "nom": "Une pince à linge seule",
+    "texte": "Sa moitié est restée dehors, sur un fil.",
+    "rarete": 1,
+    "encore": ["[tendresse] Elle pince le vide avec constance.", "[curiosite] Sa moitié pense-t-elle à elle ?"]
+  },
+  {
+    "id": "grain",
+    "nom": "Un grain de sable",
+    "texte": "Une montagne à la retraite.",
+    "rarete": 1,
+    "encore": ["[emerveillement] Une plage entière commence comme ça.", "[neutre] La montagne va bien."]
+  },
+  {
+    "id": "point",
+    "nom": "Un point-virgule perdu",
+    "texte": "Il hésitait entre finir et continuer; comme souvent.",
+    "rarete": 1,
+    "encore": ["[malice] Il hésite encore ; moi aussi.", "[tendresse] Je lui laisse finir sa phrase."]
+  },
+  {
+    "id": "bille",
+    "nom": "Une bille bleue",
+    "texte": "Le monde entier, en plus petit et en plus rond.",
+    "rarete": 1,
+    "encore": ["[emerveillement] Il fait jour d'un côté, là-dedans.", "[joie] Elle roule quand on a le dos tourné."]
+  },
+  {
+    "id": "ficelle",
+    "nom": "Un bout de ficelle",
+    "texte": "Trop court pour tout. Parfait pour y penser.",
+    "rarete": 1,
+    "encore": ["[curiosite] Toujours trop courte. Fidèle.", "[doute] Un jour, elle servira. Pas ce jour."]
+  },
+  {
+    "id": "confetti",
+    "nom": "Un confetti solitaire",
+    "texte": "La fête est finie. Il n'a pas été prévenu.",
+    "rarete": 1,
+    "encore": ["[joie] Fête à une personne. Il est invité.", "[tendresse] Il n'ose pas partir."]
+  },
+  {
+    "id": "capsule",
+    "nom": "Une capsule de bouteille",
+    "texte": "Une couronne pour quelqu'un de très petit.",
+    "rarete": 1,
+    "encore": ["[fierte] Sa Majesté trône.", "[curiosite] Elle entend encore le « pschit »."]
+  },
+  {
+    "id": "timbre",
+    "nom": "Un timbre jamais posté",
+    "texte": "Il n'a voyagé nulle part, mais il est prêt.",
+    "rarete": 1,
+    "encore": ["[emerveillement] Il regarde les enveloppes avec envie.", "[malice] Pas encore posté. Grand voyageur de salon."]
+  },
+  {
+    "id": "pepin",
+    "nom": "Un pépin de pomme",
+    "texte": "Un verger entier, qui réfléchit.",
+    "rarete": 1,
+    "encore": ["[serieuse] Ne le presse pas. Il réfléchit à un arbre.", "[curiosite] La pomme lui manque-t-elle ?"]
+  },
+  {
+    "id": "vis",
+    "nom": "Une vis en trop",
+    "texte": "Il y a toujours une vis en trop. Ne cherche pas d'où.",
+    "rarete": 1,
+    "encore": ["[doute] Quelque chose, quelque part, tient avec une de moins.", "[malice] La vis en trop vit sa meilleure vie."]
+  },
+  {
+    "id": "craie",
+    "nom": "Un bout de craie",
+    "texte": "De quoi dessiner une très petite marelle.",
+    "rarete": 1,
+    "encore": ["[joie] On a dessiné la case « ciel ».", "[curiosite] Elle laisse des traces rien qu'en existant."]
+  },
+  {
+    "id": "clef",
+    "nom": "Une petite clé sans serrure",
+    "texte": "La serrure doit être vexée quelque part.",
+    "rarete": 2,
+    "encore": ["[curiosite] J'ai essayé sur une idée. Elle n'a pas ouvert.", "[tendresse] Elle attend une porte. C'est permis."]
+  },
+  {
+    "id": "de",
+    "nom": "Un dé à six faces",
+    "texte": "La sixième est très contente d'exister.",
+    "rarete": 2,
+    "encore": ["[joie] Il est tombé sur quatre, en signe d'amitié.", "[malice] Ne le lance pas, il a le vertige."]
+  },
+  {
+    "id": "boussole",
+    "nom": "Une boussole qui hésite",
+    "texte": "Elle indique « par là ». C'est un début.",
+    "rarete": 2,
+    "encore": ["[doute] Ce matin, « par là » avait changé.", "[joie] Elle indique parfois toi. Coïncidence."]
+  },
+  {
+    "id": "coquillage",
+    "nom": "Un coquillage",
+    "texte": "J'ai écouté. On m'a parlé de vagues, longuement.",
+    "rarete": 2,
+    "encore": ["[ecoute] La mer a encore des choses à dire.", "[curiosite] Est-ce qu'il m'entend aussi ?"]
+  },
+  {
+    "id": "loupe",
+    "nom": "Une loupe de poche",
+    "texte": "Les petites choses deviennent importantes. Elles adorent.",
+    "rarete": 2,
+    "encore": ["[curiosite] J'ai regardé un pixel de près. Il a rougi.", "[malice] Les petites choses font la queue devant."]
+  },
+  {
+    "id": "marron",
+    "nom": "Un marron bien lisse",
+    "texte": "Celui qu'on garde tout l'hiver sans savoir pourquoi.",
+    "rarete": 2,
+    "encore": ["[tendresse] Toujours lisse. Touche, pour voir.", "[curiosite] Le garder porte chance, dit-on. On dit beaucoup."]
+  },
+  {
+    "id": "grelot",
+    "nom": "Un grelot muet",
+    "texte": "Il prépare quelque chose. Je le surveille.",
+    "rarete": 2,
+    "encore": ["[doute] Il a failli sonner. J'ai vu.", "[malice] Le silence de ce grelot a du caractère."]
+  },
+  {
+    "id": "jeton",
+    "nom": "Un jeton de manège",
+    "texte": "Un tour gratuit, pour quand tu voudras.",
+    "rarete": 2,
+    "encore": ["[joie] Le tour gratuit tient toujours.", "[curiosite] Quel manège on choisira ?"]
+  },
+  {
+    "id": "marque",
+    "nom": "Un marque-page fleuri",
+    "texte": "Il a gardé une page que personne n'a reprise.",
+    "rarete": 2,
+    "encore": ["[tendresse] Il garde notre page, maintenant.", "[serieuse] Une fleur sèche, c'est une fleur patiente."]
+  },
+  {
+    "id": "sablier",
+    "nom": "Un sablier de cuisine",
+    "texte": "Trois minutes en bocal. Très pratique pour les œufs et les regrets.",
+    "rarete": 2,
+    "encore": ["[concentration] Trois minutes. On les passe ensemble ?", "[malice] Retourne-le, il aime ça."]
+  },
+  {
+    "id": "lanterne",
+    "nom": "Une lanterne de papier",
+    "texte": "Elle tient sa lumière sans se plaindre. Je la respecte.",
+    "rarete": 2,
+    "encore": ["[tendresse] Une collègue. On échange des conseils.", "[joie] Elle danse un peu dans l'air chaud."]
+  },
+  {
+    "id": "origami",
+    "nom": "Une grue en papier",
+    "texte": "Quelqu'un a été très patient un jour.",
+    "rarete": 2,
+    "encore": ["[emerveillement] Elle n'a jamais volé et ça ne la gêne pas.", "[tendresse] Chaque pli a été fait avec soin."]
+  },
+  {
+    "id": "lune",
+    "nom": "Un éclat de lune",
+    "texte": "Ou un bout d'ampoule. Je choisis la lune.",
+    "rarete": 3,
+    "encore": ["[serieuse] Il reste lune. J'ai voté.", "[emerveillement] Il brille un peu quand tu reviens."]
+  },
+  {
+    "id": "etoile",
+    "nom": "Une étoile décrochée",
+    "texte": "Phosphorescente. Elle brille surtout quand on ne regarde pas.",
+    "rarete": 3,
+    "encore": ["[joie] Elle fait son travail la nuit, sans prime.", "[malice] Ne la regarde pas. Elle se gêne. Voilà, elle brille."]
+  },
+  {
+    "id": "aurore",
+    "nom": "Un reste d'aurore",
+    "texte": "Je l'ai trouvé derrière l'heure la plus tôt. Ne l'ouvre pas trop.",
+    "rarete": 3,
+    "encore": ["[emerveillement] Un peu de rose s'échappe. Chut.", "[tendresse] Pour les matins difficiles, à petite dose."]
+  },
+  {
+    "id": "silence",
+    "nom": "Un silence en bocal",
+    "texte": "Cru de grande année. On le gardera pour une occasion.",
+    "rarete": 3,
+    "encore": ["[ecoute] Toujours fermé. Il vieillit bien.", "[serieuse] L'occasion viendra. Ce n'est pas aujourd'hui, il est trop bon."]
+  },
+  {
+    "id": "arcenciel",
+    "nom": "Un coin d'arc-en-ciel",
+    "texte": "Le bout, justement. Il n'y avait pas d'or. J'ai vérifié.",
+    "rarete": 3,
+    "encore": ["[joie] Il range les couleurs dans le bon ordre, tout seul.", "[doute] L'or est peut-être à l'autre bout."]
+  },
+  {
+    "id": "meteorite",
+    "nom": "Un très petit météore",
+    "texte": "Il a fait tout ce chemin pour finir dans ma collection.",
+    "rarete": 3,
+    "encore": ["[emerveillement] Un voyageur. Il se repose enfin.", "[curiosite] Il a vu des choses. Il ne parle que caillou."]
+  }
 ]

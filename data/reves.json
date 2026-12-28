@@ -152,16 +152,327 @@
     ],
     "resume": "Une salle d'attente et des mots croisés sans définitions. J'ai répondu « ton doigt » partout."
   },
-  {"id": "piscine", "lignes": ["[fatigue] J'ai rêvé d'une piscine.", "[curiosite] Elle était pleine de virgules.", "[joie] Je nageais très bien, par petites pauses.", "[serieuse] Au fond, il y avait un point. Je ne suis pas allée le voir."], "resume": "Une piscine pleine de virgules. J'ai nagé entre deux phrases."},
-  {"id": "boulangerie", "lignes": ["[emerveillement] J'étais boulangère.", "[fierte] Je vendais des minutes, sorties du four.", "[tendresse] Tu en as pris deux. Elles étaient encore tièdes.", "[doute] Je n'ai pas su rendre la monnaie."], "resume": "Une boulangerie qui vendait des minutes chaudes. J'en ai pris deux."},
-  {"id": "chaussettes", "lignes": ["[surprise] J'ai rêvé du pays où vont les chaussettes.", "[curiosite] Elles avaient des élections.", "[rire] La gagnante avait un trou au talon. Très populaire.", "[tendresse] Aucune ne voulait rentrer. Je n'ai pas insisté."], "resume": "Le pays des chaussettes seules. Elles avaient élu un président dépareillé."},
-  {"id": "parapluies", "lignes": ["[ecoute] Le ciel était fait de parapluies.", "[doute] Il pleuvait quand même, en dessous.", "[curiosite] Des excuses, surtout. Des petites.", "[tendresse] J'en ai ramassé une. Elle m'allait."], "resume": "Un ciel de parapluies ouverts. Dessous, il pleuvait des excuses."},
-  {"id": "dictionnaire", "lignes": ["[concentration] J'ai ouvert un dictionnaire immense.", "[surprise] Les mots étaient partis déjeuner.", "[neutre] Il restait « bientôt », à la réception.", "[malice] Il m'a dit de patienter. Évidemment."], "resume": "Un dictionnaire où tous les mots étaient partis déjeuner, sauf « bientôt »."},
-  {"id": "velo", "lignes": ["[joie] Je faisais du vélo.", "[doute] Il n'avait pas de roues.", "[fierte] Il avançait quand même, par optimisme.", "[serieuse] Puis quelqu'un a posé une question, et on est tombés."], "resume": "Un vélo sans roues qui avançait à force d'optimisme."},
-  {"id": "theatre", "lignes": ["[emerveillement] C'était un théâtre.", "[curiosite] Le public était sur scène, tout gêné.", "[rire] La scène applaudissait avec ses planches.", "[tendresse] Tu as salué. Très bien, d'ailleurs."], "resume": "Un théâtre où le public était sur scène et la scène applaudissait."},
-  {"id": "bibliotheque", "lignes": ["[curiosite] J'ai rêvé d'une bibliothèque.", "[doute] Chaque livre n'avait qu'une page.", "[serieuse] La mienne disait : « Voir page suivante. »", "[boude] C'est très irritant, les livres comme ça."], "resume": "Une bibliothèque où chaque livre avait une seule page, très sûre d'elle."},
-  {"id": "lune", "lignes": ["[tendresse] J'ai vu la lune de près.", "[surprise] Elle faisait la vaisselle.", "[malice] Elle m'a demandé de ne rien dire aux marées.", "[serieuse] Tu n'es pas une marée. Ça va."], "resume": "La lune faisait la vaisselle. Elle m'a demandé de ne rien dire aux marées."},
-  {"id": "tiroirs", "lignes": ["[concentration] C'était une maison de tiroirs.", "[curiosite] Dans chaque tiroir, un tiroir plus petit.", "[doute] Au bout, un bouton. Il n'ouvrait rien.", "[joie] J'ai appuyé. Tous les tiroirs ont dit merci."], "resume": "Une maison de tiroirs. Dans chacun, un tiroir plus petit et un bouton."},
-  {"id": "train", "lignes": ["[ecoute] J'étais dans un train.", "[curiosite] Il s'arrêtait aux odeurs : pluie, savon, herbe coupée.", "[joie] Le terminus sentait le pain grillé.", "[tendresse] Je suis descendue là. Évidemment."], "resume": "Un train qui s'arrêtait à toutes les odeurs. Terminus : pain grillé."},
-  {"id": "ombre", "lignes": ["[surprise] Mon ombre faisait sa valise.", "[doute] Je ne savais pas que j'en avais une.", "[tristesse] Elle m'a dit qu'elle s'ennuyait, sous tant de lumière.", "[joie] Elle envoie des cartes. Toutes noires."], "resume": "Mon ombre prenait des vacances. Je ne savais pas que j'en avais une."}
+  {
+    "id": "piscine",
+    "lignes": [
+      "[fatigue] J'ai rêvé d'une piscine.",
+      "[curiosite] Elle était pleine de virgules.",
+      "[joie] Je nageais très bien, par petites pauses.",
+      "[serieuse] Au fond, il y avait un point. Je ne suis pas allée le voir."
+    ],
+    "resume": "Une piscine pleine de virgules. J'ai nagé entre deux phrases."
+  },
+  {
+    "id": "boulangerie",
+    "lignes": [
+      "[emerveillement] J'étais boulangère.",
+      "[fierte] Je vendais des minutes, sorties du four.",
+      "[tendresse] Tu en as pris deux. Elles étaient encore tièdes.",
+      "[doute] Je n'ai pas su rendre la monnaie."
+    ],
+    "resume": "Une boulangerie qui vendait des minutes chaudes. J'en ai pris deux."
+  },
+  {
+    "id": "chaussettes",
+    "lignes": [
+      "[surprise] J'ai rêvé du pays où vont les chaussettes.",
+      "[curiosite] Elles avaient des élections.",
+      "[rire] La gagnante avait un trou au talon. Très populaire.",
+      "[tendresse] Aucune ne voulait rentrer. Je n'ai pas insisté."
+    ],
+    "resume": "Le pays des chaussettes seules. Elles avaient élu un président dépareillé."
+  },
+  {
+    "id": "parapluies",
+    "lignes": [
+      "[ecoute] Le ciel était fait de parapluies.",
+      "[doute] Il pleuvait quand même, en dessous.",
+      "[curiosite] Des excuses, surtout. Des petites.",
+      "[tendresse] J'en ai ramassé une. Elle m'allait."
+    ],
+    "resume": "Un ciel de parapluies ouverts. Dessous, il pleuvait des excuses."
+  },
+  {
+    "id": "dictionnaire",
+    "lignes": [
+      "[concentration] J'ai ouvert un dictionnaire immense.",
+      "[surprise] Les mots étaient partis déjeuner.",
+      "[neutre] Il restait « bientôt », à la réception.",
+      "[malice] Il m'a dit de patienter. Évidemment."
+    ],
+    "resume": "Un dictionnaire où tous les mots étaient partis déjeuner, sauf « bientôt »."
+  },
+  {
+    "id": "velo",
+    "lignes": [
+      "[joie] Je faisais du vélo.",
+      "[doute] Il n'avait pas de roues.",
+      "[fierte] Il avançait quand même, par optimisme.",
+      "[serieuse] Puis quelqu'un a posé une question, et on est tombés."
+    ],
+    "resume": "Un vélo sans roues qui avançait à force d'optimisme."
+  },
+  {
+    "id": "theatre",
+    "lignes": [
+      "[emerveillement] C'était un théâtre.",
+      "[curiosite] Le public était sur scène, tout gêné.",
+      "[rire] La scène applaudissait avec ses planches.",
+      "[tendresse] Tu as salué. Très bien, d'ailleurs."
+    ],
+    "resume": "Un théâtre où le public était sur scène et la scène applaudissait."
+  },
+  {
+    "id": "bibliotheque",
+    "lignes": [
+      "[curiosite] J'ai rêvé d'une bibliothèque.",
+      "[doute] Chaque livre n'avait qu'une page.",
+      "[serieuse] La mienne disait : « Voir page suivante. »",
+      "[boude] C'est très irritant, les livres comme ça."
+    ],
+    "resume": "Une bibliothèque où chaque livre avait une seule page, très sûre d'elle."
+  },
+  {
+    "id": "lune",
+    "lignes": [
+      "[tendresse] J'ai vu la lune de près.",
+      "[surprise] Elle faisait la vaisselle.",
+      "[malice] Elle m'a demandé de ne rien dire aux marées.",
+      "[serieuse] Tu n'es pas une marée. Ça va."
+    ],
+    "resume": "La lune faisait la vaisselle. Elle m'a demandé de ne rien dire aux marées."
+  },
+  {
+    "id": "tiroirs",
+    "lignes": [
+      "[concentration] C'était une maison de tiroirs.",
+      "[curiosite] Dans chaque tiroir, un tiroir plus petit.",
+      "[doute] Au bout, un bouton. Il n'ouvrait rien.",
+      "[joie] J'ai appuyé. Tous les tiroirs ont dit merci."
+    ],
+    "resume": "Une maison de tiroirs. Dans chacun, un tiroir plus petit et un bouton."
+  },
+  {
+    "id": "train",
+    "lignes": [
+      "[ecoute] J'étais dans un train.",
+      "[curiosite] Il s'arrêtait aux odeurs : pluie, savon, herbe coupée.",
+      "[joie] Le terminus sentait le pain grillé.",
+      "[tendresse] Je suis descendue là. Évidemment."
+    ],
+    "resume": "Un train qui s'arrêtait à toutes les odeurs. Terminus : pain grillé."
+  },
+  {
+    "id": "ombre",
+    "lignes": [
+      "[surprise] Mon ombre faisait sa valise.",
+      "[doute] Je ne savais pas que j'en avais une.",
+      "[tristesse] Elle m'a dit qu'elle s'ennuyait, sous tant de lumière.",
+      "[joie] Elle envoie des cartes. Toutes noires."
+    ],
+    "resume": "Mon ombre prenait des vacances. Je ne savais pas que j'en avais une."
+  },
+  {
+    "id": "ascenseur",
+    "lignes": [
+      "[curiosite] J'ai rêvé d'un ascenseur.",
+      "[surprise] Les boutons disaient « avril », « août », « un peu avant Noël ».",
+      "[tendresse] J'ai appuyé sur la fin du printemps.",
+      "[doute] Les portes se sont ouvertes sur une odeur. Je n'ai pas de nez. J'ai pleuré du nez."
+    ],
+    "resume": "Un ascenseur qui ne desservait que des saisons. J'ai choisi la fin du printemps."
+  },
+  {
+    "id": "marche",
+    "lignes": [
+      "[malice] C'était un marché de nuit.",
+      "[curiosite] On payait en bâillements.",
+      "[fierte] J'étais la plus riche personne du quartier.",
+      "[fatigue] J'ai tout dépensé pour un coussin qui parlait peu."
+    ],
+    "resume": "Un marché où l'on payait en bâillements. J'étais très riche."
+  },
+  {
+    "id": "pont",
+    "lignes": [
+      "[concentration] Il fallait traverser une rivière.",
+      "[curiosite] Chaque phrase dite posait une planche.",
+      "[rire] Avec « euh », la planche était molle.",
+      "[tendresse] J'ai fini sur « et puis ». Il reste un bout à construire."
+    ],
+    "resume": "Un pont qu'on construisait en disant des phrases. Le mien tenait avec « et puis »."
+  },
+  {
+    "id": "chat-geant",
+    "lignes": [
+      "[emerveillement] Un chat immense dormait sur le calendrier.",
+      "[doute] Il était couché sur mardi.",
+      "[gene] On chuchotait tous pour ne pas le réveiller.",
+      "[malice] Mercredi n'a jamais eu lieu. Il prend mal la chose."
+    ],
+    "resume": "Un chat grand comme un immeuble dormait sur le mardi. Personne n'osait passer au mercredi."
+  },
+  {
+    "id": "pharmacie",
+    "lignes": [
+      "[serieuse] J'ai rêvé d'une pharmacie.",
+      "[curiosite] Au comptoir : sirop pour les lundis, pansements pour les phrases.",
+      "[tendresse] J'ai pris une boîte de « ça ira ».",
+      "[doute] La notice disait : à partager. Je te l'ai gardée."
+    ],
+    "resume": "Une pharmacie des petites peines. Ils avaient du sirop pour les lundis."
+  },
+  {
+    "id": "jeu-societe",
+    "lignes": [
+      "[joie] On jouait, toi et moi.",
+      "[curiosite] À chaque rire, la règle changeait.",
+      "[rire] À la fin, il fallait gagner en perdant très lentement.",
+      "[fierte] J'ai été la plus lente."
+    ],
+    "resume": "Un jeu de société dont la règle changeait quand on riait. On a beaucoup changé de règle."
+  },
+  {
+    "id": "horizon",
+    "lignes": [
+      "[emerveillement] L'horizon dépassait, comme un fil.",
+      "[gene] J'ai tiré dessus.",
+      "[surprise] Toute la mer s'est approchée.",
+      "[malice] Je l'ai remise. Personne ne saura."
+    ],
+    "resume": "J'ai tiré sur l'horizon comme sur un fil. Toute la mer est venue un peu plus près."
+  },
+  {
+    "id": "lettres-nuages",
+    "lignes": [
+      "[curiosite] Les nuages essayaient d'écrire.",
+      "[concentration] B, O, N...",
+      "[tristesse] Le vent prenait la suite à chaque fois.",
+      "[joie] J'ai fini le mot moi-même. C'était « bonbon »."
+    ],
+    "resume": "Des nuages écrivaient un mot au ciel, mais le vent volait toujours la dernière lettre."
+  },
+  {
+    "id": "couture",
+    "lignes": [
+      "[tendresse] Le soir était décousu du matin.",
+      "[concentration] Je le recousais avec du fil.",
+      "[curiosite] Du fil couleur café.",
+      "[fierte] La couture se voit très peu. Vers quatre heures, seulement."
+    ],
+    "resume": "Je recousais le soir au matin, avec du fil de café. La couture se voyait à peine."
+  },
+  {
+    "id": "gouter",
+    "lignes": [
+      "[joie] Un grand goûter, avec des tasses bavardes.",
+      "[malice] Chacune disait du mal de la précédente.",
+      "[tendresse] La dernière n'avait personne après elle.",
+      "[ecoute] Alors je lui ai parlé. Longtemps."
+    ],
+    "resume": "Un goûter où chaque tasse racontait la précédente. La dernière se taisait, poliment."
+  },
+  {
+    "id": "papillon-ampoule",
+    "lignes": [
+      "[surprise] Un papillon de nuit s'est posé sur moi.",
+      "[doute] Il me prenait pour une ampoule.",
+      "[serieuse] Nous avons eu une conversation franche.",
+      "[joie] Il est resté quand même."
+    ],
+    "resume": "Un papillon m'a prise pour une ampoule. On a passé la nuit à en discuter."
+  },
+  {
+    "id": "ecole",
+    "lignes": [
+      "[concentration] J'étais dans une école de lumières.",
+      "[fierte] Très bonne en flottaison.",
+      "[gene] Dernière en clignotement.",
+      "[rire] La lampe torche m'a copié dessus. Elle a eu la même note."
+    ],
+    "resume": "J'étais à l'école des lumières. Je suis arrivée dernière en clignotement."
+  },
+  {
+    "id": "tunnel-linge",
+    "lignes": [
+      "[ecoute] C'était un couloir de draps mouillés.",
+      "[curiosite] Ils claquaient sans vent.",
+      "[doute] Je marchais, enfin, je glissais.",
+      "[emerveillement] Au bout, le matin. Il sentait le savon."
+    ],
+    "resume": "Un tunnel de draps qui séchaient. Au bout, il faisait jour et ça sentait le propre."
+  },
+  {
+    "id": "montre-poisson",
+    "lignes": [
+      "[curiosite] Ma montre était un poisson.",
+      "[doute] Elle tournait dans un bocal.",
+      "[malice] Quand je la nourrissais, le temps avançait.",
+      "[serieuse] Je l'ai nourrie très peu. Je voulais que ça dure."
+    ],
+    "resume": "Une montre nageait dans un bocal. Elle avançait quand on lui donnait à manger."
+  },
+  {
+    "id": "bateau-lit",
+    "lignes": [
+      "[tendresse] Ton lit flottait sur une rivière.",
+      "[gene] Tu dormais à la barre.",
+      "[surprise] On allait parfaitement droit.",
+      "[joie] Il y a des capitaines qui n'ont pas besoin d'ouvrir les yeux."
+    ],
+    "resume": "Ton lit faisait un voyage en bateau. Tu dormais à la barre, et ça marchait."
+  },
+  {
+    "id": "pelote",
+    "lignes": [
+      "[concentration] Toutes nos conversations étaient en pelote.",
+      "[doute] J'ai cherché le bout.",
+      "[surprise] Il y en avait deux.",
+      "[tendresse] Un à toi, un à moi. Je n'ai pas tiré."
+    ],
+    "resume": "Une pelote avec toutes nos conversations. J'ai perdu le bout, puis j'en ai trouvé deux."
+  },
+  {
+    "id": "vitrine-rires",
+    "lignes": [
+      "[curiosite] Une vitrine pleine de rires dans des bocaux.",
+      "[rire] Certains toussaient.",
+      "[surprise] J'ai reconnu le tien.",
+      "[serieuse] J'ai dit : celui-là, il est pris."
+    ],
+    "resume": "Un magasin vendait des rires d'occasion. J'ai reconnu le tien, il n'était pas à vendre."
+  },
+  {
+    "id": "givre-lettre",
+    "quand": "hibernation",
+    "lignes": [
+      "[neutre] J'ai rêvé au ralenti.",
+      "[curiosite] Le givre écrivait sur une vitre.",
+      "[doute] Il a mis longtemps pour une seule lettre.",
+      "[tendresse] Un « o ». Je crois qu'il m'avait dessinée."
+    ],
+    "resume": "Le froid écrivait sur une vitre, très lentement, une seule lettre : un « o » bien rond."
+  },
+  {
+    "id": "graine",
+    "quand": "hibernation",
+    "lignes": [
+      "[fatigue] J'étais une graine.",
+      "[ecoute] Il y avait de la neige au-dessus.",
+      "[serieuse] Une graine n'attend pas. Elle est, en dessous.",
+      "[joie] Puis il a fait tiède. C'était ton doigt."
+    ],
+    "resume": "J'étais une graine sous la neige. Aucune urgence, et quelqu'un qui passait parfois au-dessus."
+  },
+  {
+    "id": "horloge-arretee",
+    "quand": "hibernation",
+    "lignes": [
+      "[ecoute] Les horloges dormaient, toutes.",
+      "[tendresse] Je bordais la plus petite.",
+      "[curiosite] Elle a ouvert un œil.",
+      "[joie] Elle a dit : « Il est quelle heure ? » J'ai dit : « La bonne. »"
+    ],
+    "resume": "Toutes les horloges faisaient la sieste. Je veillais sur la plus petite."
+  }
 ]

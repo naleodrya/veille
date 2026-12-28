@@ -53,4 +53,5 @@ npm run essai        http://localhost:5173 ; DOSSIER=site npm run essai pour tes
 8. Studio photo (`js/studio.js`), défi du jour (`core/defi.js`), porter, chatouiller, tournis et gestes spontanés (`js/vie.js`), indications (`js/aides.js`), reflet net. **Faits (0.7).**
 9. Journal (`core/journal.js`), saisons, fêtes et visiteur (`core/monde.js`, `js/monde.js`), étagère, boîte à musique, album (base à part, hors sauvegarde), mode d'emploi, confort. **Faits (0.8).**
 10. « Causer » étoffé : onze rubriques, un millier d'échanges. **Fait (0.9).**
+    Répliques des interactions, rêves, journal et pensées élargis de même. **Fait (0.9).**
 11. Ensuite : retours d'essai sur le vrai iPhone.

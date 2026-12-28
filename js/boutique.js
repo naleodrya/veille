@@ -201,7 +201,9 @@ export function ouvrirBoutique(depart = 'douceurs') {
     if (r.avis === 'adore') scene.geste('ondes');
     son.petitCri(r.avis === 'adore' ? 'joie' : r.avis === 'bof' ? 'doute' : 'curiosite');
     dessiner();
-    const phrases = o.reactions[r.avis].map((x) => V.lireLigne(x));
+    // La réaction d'origine, ou une de ses variantes : elle ne redit pas toujours la même chose.
+    const choix = [o.reactions[r.avis], ...(o.encore?.[r.avis] ?? []).map((x) => [x])];
+    const phrases = choix[Math.floor(Math.random() * choix.length)].map((x) => V.lireLigne(x));
     for (const p of phrases) {
       const ok = await parole.dire(p.texte, { emotion: p.emotion, attendre: 1500 + p.texte.length * 42 });
       if (!ok) break;

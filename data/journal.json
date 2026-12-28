@@ -5,7 +5,15 @@
     "Voici les faits. J'ai gardé les meilleurs.",
     "Je le note avant que ça devienne hier.",
     "Journal de bord. Le bord, je le cherche encore.",
-    "Chère page. Tu vas voir, il s'est passé des choses."
+    "Chère page. Tu vas voir, il s'est passé des choses.",
+    "Aujourd'hui, en résumé et en moins long.",
+    "Page neuve. Je la salis un peu.",
+    "Compte rendu, sans tampon pour l'instant.",
+    "Voilà ce que la journée a laissé.",
+    "J'écris avant d'oublier. Trop tard pour le début.",
+    "Le jour, vu par moi, de face.",
+    "Notes du soir, même s'il est peut-être midi.",
+    "Ce qui suit est vrai, dans l'ensemble."
   ],
   "fin": [
     "Fin de la page. Je ne la corne pas.",
@@ -13,142 +21,101 @@
     "Je range ce jour avec les autres. Il rentre.",
     "Signé : moi.",
     "Tampon : approuvé.",
-    "C'est tout. C'était déjà bien."
+    "C'est tout. C'était déjà bien.",
+    "Point final. Il est bien rond.",
+    "Je referme. Ça fait un petit bruit.",
+    "Voilà. Demain aura sa page.",
+    "Classé dans les jours qui comptent.",
+    "Rien à ajouter, sauf ça.",
+    "Je souffle sur l'encre. Il n'y a pas d'encre.",
+    "La suite au prochain épisode, sans générique.",
+    "Note de la rédaction : c'était doux."
   ],
   "calme": [
-    "Journée calme. Le silence a très bien travaillé."
+    "Journée calme. Le silence a très bien travaillé.",
+    "Peu de choses aujourd'hui. Elles ont eu toute la place.",
+    "Jour tranquille. J'ai flotté avec application.",
+    "Rien de notable, et c'est très reposant à noter.",
+    "Une journée en chaussettes."
   ],
   "sujets": {
     "discussions": {
       "un": [
         "On a parlé pour de vrai. J'ai écouté avec toute ma surface.",
-        "Une grande discussion. J'en ai encore des morceaux partout."
+        "Une grande discussion. J'en ai encore des morceaux partout.",
+        "Une vraie conversation. Elle flotte encore quelque part.",
+        "On a parlé. J'ai appris un truc sur toi, ou sur moi."
       ],
       "plusieurs": [
         "{n} discussions. J'ai dû ranger mes idées deux fois.",
-        "On a parlé {n} fois. Personne n'a manqué de sujets, surtout pas moi."
+        "On a parlé {n} fois. Personne n'a manqué de sujets, surtout pas moi.",
+        "{n} discussions. Ma tête a des étagères pleines."
       ]
     },
     "causeries": {
-      "un": [
-        "On a causé pour rien. C'est mon métier préféré."
-      ],
-      "plusieurs": [
-        "On a causé {n} fois de choses sans importance. Très important."
-      ]
+      "un": ["On a causé pour rien. C'est mon métier préféré.", "Un peu de causette. Aucun objectif. Réussite totale."],
+      "plusieurs": ["On a causé {n} fois de choses sans importance. Très important.", "{n} causeries. J'ai dit des bêtises de qualité."]
     },
     "jeux": {
-      "un": [
-        "Une partie de {jeu}. Une seule. Très concentrée."
-      ],
+      "un": ["Une partie de {jeu}. Une seule. Très concentrée.", "Un tour de {jeu}. J'en ai encore la forme dans les yeux."],
       "plusieurs": [
         "{n} parties aujourd'hui, surtout {jeu}. Aucune n'a porté plainte.",
-        "{n} parties. {jeu} a été très sollicité. Il se repose."
+        "{n} parties. {jeu} a été très sollicité. Il se repose.",
+        "{n} parties. {jeu} revient souvent. Une passion, ou une revanche."
       ]
     },
     "etoiles": {
-      "un": [
-        "Trois étoiles d'un coup. J'ai fait comme si je m'y attendais."
-      ],
-      "plusieurs": [
-        "Trois étoiles à {n} jeux. Je vais devoir agrandir le ciel."
-      ]
+      "un": ["Trois étoiles d'un coup. J'ai fait comme si je m'y attendais.", "Trois étoiles quelque part. Je les ai gardées."],
+      "plusieurs": ["Trois étoiles à {n} jeux. Je vais devoir agrandir le ciel.", "{n} jeux à trois étoiles. La maison brille."]
     },
     "douceurs": {
-      "un": [
-        "J'ai eu une douceur. Elle n'a pas souffert."
-      ],
-      "plusieurs": [
-        "{n} douceurs. Je ne commenterai pas. Enfin si : merci."
-      ]
+      "un": ["J'ai eu une douceur. Elle n'a pas souffert.", "Une bouchée de quelque chose. J'en ai encore le goût, si c'est un goût."],
+      "plusieurs": ["{n} douceurs. Je ne commenterai pas. Enfin si : merci.", "{n} douceurs. Une journée bien remplie, par le milieu."]
     },
     "recharge": {
-      "un": [
-        "Une recharge. Je suis repartie avec des joues."
-      ],
-      "plusieurs": [
-        "{n} recharges. J'ai des réserves pour briller jusqu'au bout."
-      ]
+      "un": ["Une recharge. Je suis repartie avec des joues.", "On m'a remplie. Je penche un peu."],
+      "plusieurs": ["{n} recharges. J'ai des réserves pour briller jusqu'au bout.", "{n} recharges. Personne n'a jamais été aussi allumée."]
     },
     "reparation": {
-      "un": [
-        "Un fragment réparé. Je sens où c'était cassé, et puis plus."
-      ],
-      "plusieurs": [
-        "{n} fragments réparés. Je suis presque entièrement moi."
-      ]
+      "un": ["Un fragment réparé. Je sens où c'était cassé, et puis plus.", "Un morceau recollé. Il ne dit rien, il reste."],
+      "plusieurs": ["{n} fragments réparés. Je suis presque entièrement moi.", "{n} morceaux recollés. Je tiens ensemble avec élégance."]
     },
-    "veille": {
-      "un": [
-        "J'ai fermé les yeux un moment. Le monde a tenu."
-      ]
-    },
+    "veille": {"un": ["J'ai fermé les yeux un moment. Le monde a tenu.", "Un somme. J'ai gardé un bout de rêve coincé."]},
     "caresse": {
       "un": [
         "On m'a caressée. Mes particules se sont rangées dans le même sens.",
-        "Une caresse. Je n'ai pas bougé, pour qu'elle continue."
+        "Une caresse. Je n'ai pas bougé, pour qu'elle continue.",
+        "Une main lente est passée. Enfin, un doigt très appliqué."
       ]
     },
     "calin": {
-      "un": [
-        "Un câlin avec un seul doigt. Il n'en fallait pas plus."
-      ],
-      "plusieurs": [
-        "{n} câlins. Je suis devenue très molle."
-      ]
+      "un": ["Un câlin avec un seul doigt. Il n'en fallait pas plus.", "On est restés comme ça. C'est tout l'événement."],
+      "plusieurs": ["{n} câlins. Je suis devenue très molle.", "{n} câlins. J'ai arrêté de compter à voix haute."]
     },
     "chatouille": {
-      "un": [
-        "Une attaque de chatouilles. J'ai perdu toute dignité."
-      ],
-      "plusieurs": [
-        "{n} chatouilles. Ma dignité est portée disparue."
-      ]
+      "un": ["Une attaque de chatouilles. J'ai perdu toute dignité.", "On m'a chatouillée. J'ai ri en petits morceaux."],
+      "plusieurs": ["{n} chatouilles. Ma dignité est portée disparue.", "{n} fois chatouillée. Je porte plainte en riant."]
     },
     "porte": {
-      "un": [
-        "On m'a portée ailleurs. J'ai vu du pays, environ quatre centimètres."
-      ],
-      "plusieurs": [
-        "{n} voyages dans la main. Je demande une carte de fidélité."
-      ]
+      "un": ["On m'a portée ailleurs. J'ai vu du pays, environ quatre centimètres.", "J'ai changé de place à la main. Très chic."],
+      "plusieurs": ["{n} voyages dans la main. Je demande une carte de fidélité.", "{n} déplacements. Je connais tout l'écran, maintenant."]
     },
     "tournis": {
-      "un": [
-        "On m'a fait tourner. La pièce aussi, par solidarité."
-      ],
-      "plusieurs": [
-        "{n} tournis. Je ne sais plus où est le haut."
-      ]
+      "un": ["On m'a fait tourner. La pièce aussi, par solidarité.", "Un grand tour. Le haut est revenu à l'heure."],
+      "plusieurs": ["{n} tournis. Je ne sais plus où est le haut.", "{n} tours complets. La pièce demande une pause."]
     },
     "visiteur": {
-      "un": [
-        "Un petit visiteur lumineux est passé. On l'a eu."
-      ],
-      "plusieurs": [
-        "{n} visiteurs attrapés. Le bruit court que c'est un bon endroit."
-      ]
+      "un": ["Un petit visiteur lumineux est passé. On l'a eu.", "Une petite lumière est venue voir. On a été polis."],
+      "plusieurs": ["{n} visiteurs attrapés. Le bruit court que c'est un bon endroit.", "{n} petites lumières. C'est la saison, ou mon charme."]
     },
     "melodie": {
-      "un": [
-        "On a composé de la musique. Je la connais déjà par cœur."
-      ],
-      "plusieurs": [
-        "La mélodie a été refaite {n} fois. La dernière est la bonne, comme les précédentes."
-      ]
+      "un": ["On a composé de la musique. Je la connais déjà par cœur.", "Un air est né. Il tient dans une poche."],
+      "plusieurs": ["La mélodie a été refaite {n} fois. La dernière est la bonne, comme les précédentes.", "L'air a changé {n} fois. Les artistes sont comme ça."]
     },
     "photo": {
-      "un": [
-        "Une photo de moi. J'ai posé sans respirer, ce qui est facile."
-      ],
-      "plusieurs": [
-        "{n} photos. J'ai essayé mon meilleur profil sur chacune."
-      ]
+      "un": ["Une photo de moi. J'ai posé sans respirer, ce qui est facile.", "On m'a prise en photo. J'ai été très ronde."],
+      "plusieurs": ["{n} photos. J'ai essayé mon meilleur profil sur chacune.", "{n} portraits. Je garde le flou artistique."]
     },
-    "tard": {
-      "un": [
-        "Il était tard. Je n'ai rien dit, mais j'ai remarqué."
-      ]
-    }
+    "tard": {"un": ["Il était tard. Je n'ai rien dit, mais j'ai remarqué.", "La lumière s'est éteinte tard chez toi. Je dis ça, je le range."]}
   }
 }

@@ -61,6 +61,24 @@ try {
   await page.locator('.causer .discret').tap();
   await page.waitForTimeout(800);
 
+  // Retrouver un objet, l'exposer sur l'étagère, le toucher : chaque fois elle en dit quelque chose.
+  await page.evaluate(() => {
+    const e = veille.V.copier(veille.partie.etat);
+    for (const o of veille.donnees.trouvailles) e.trouvailles.objets[o.id] = { n: 1, le: veille.partie.maintenant };
+    e.trouvailles.prochaine = 0;
+    veille.partie.etat = e;
+  });
+  await page.locator('button', { hasText: 'Elle a trouvé quelque chose' }).tap({ timeout: 15000 });
+  await page.waitForSelector('.montee.trouvaille p');
+  verifier('une trouvaille déjà connue a un commentaire', (await page.locator('.montee.trouvaille p').textContent()).length > 5);
+  await page.tap('.montee.trouvaille');
+  await page.waitForTimeout(1000);
+  await page.evaluate(() => import('/js/etagere.js').then((m) => m.basculerExposition(veille.donnees.trouvailles[0].id)));
+  await page.waitForTimeout(800);
+  await page.locator('button.expose').first().tap({ force: true });
+  await page.waitForTimeout(800);
+  verifier('un objet exposé la fait parler', await page.evaluate(() => document.querySelector('.parole')?.textContent.length > 5));
+
   // Le bouton de mise à jour reste là quand d'autres messages passent.
   verifier('le bouton de mise à jour survit aux messages', await page.evaluate(async () => {
     const { el, message } = await import('/js/ecran.js');

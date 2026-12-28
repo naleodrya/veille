@@ -643,7 +643,8 @@ export function modeHibernation() {
     son.eveil();
     scene.cligner(3);
     const lignes = donnees.repliques.hibernation;
-    const suite = lignes[Math.abs(partie.etat.graine) % lignes.length];
+    // Une autre scène d'un jour à l'autre.
+    const suite = lignes[(Math.abs(partie.etat.graine) + Math.floor(partie.maintenant / 86400000)) % lignes.length];
     await jouerDiscussion({ id: 'hibernation', debut: suite }, { enregistrer: false });
     if (!(await raconterReve())) entrerRefuge();
   }

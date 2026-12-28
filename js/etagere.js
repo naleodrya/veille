@@ -1,6 +1,6 @@
 // L'étagère : jusqu'à quatre trouvailles exposées près d'elle. On en touche une, elle en parle.
 import * as V from '../core/index.js';
-import { app, dire } from './app.js';
+import { app, dire, replique } from './app.js';
 import { partie } from './partie.js';
 import { donnees } from './donnees.js';
 import { son } from './son.js';
@@ -76,7 +76,8 @@ export function remplirEtagere() {
         const place = ev.currentTarget.getBoundingClientRect();
         app.scene.regarder(place.x + 22, place.y + 22);
         setTimeout(() => { if (app.mode === 'libre') app.scene.regarder(null); }, 2200);
-        dire({ texte: objet.texte, emotion: 'curiosite' });
+        const redites = [objet.texte, ...(objet.encore ?? []).map((x) => V.lireLigne(x).texte)];
+        dire({ texte: redites[Math.floor(Math.random() * redites.length)], emotion: 'curiosite' });
       },
     });
   }).filter(Boolean));
@@ -93,5 +94,5 @@ export function basculerExposition(id) {
   partie.etat = r.etat;
   partie.garder();
   son.valider();
-  if (r.expose) message(donnees.repliques.etagere.pose[partie.etat.etagere.length % 3].replace(/^\[\w+\] /, ''), 2400);
+  if (r.expose) message(replique('etagere.pose').texte, 2400);
 }

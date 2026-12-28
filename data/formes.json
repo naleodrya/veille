@@ -1,36 +1,39 @@
 [
   {
-    "id": "etincelle", "nom": "Étincelle", "depart": true,
+    "id": "etincelle",
+    "nom": "Étincelle",
+    "depart": true,
     "texte": "La première. Elle n'avait encore rien décidé.",
     "origine": "Là depuis le premier soir.",
     "pensees": [
       "[malice] Je suis ronde. C'est ce qui se fait de mieux quand on n'a pas encore choisi.",
-      "[doute] Avant, j'étais plus grande. Je crois. J'ai gardé l'habitude de baisser la tête."
+      "[doute] Avant, j'étais plus grande. Je crois. J'ai gardé l'habitude de baisser la tête.",
+      "[curiosite] Je n'ai pas encore de contour officiel. J'en profite.",
+      "[joie] Une étincelle, c'est petit, mais ça a de l'initiative.",
+      "[doute] Est-ce que je grandis en ce moment ? Ne regarde pas fixement.",
+      "[tendresse] Le premier soir, je ne savais rien. Maintenant je sais ton pouce.",
+      "[malice] Simple, ronde, efficace. On ne change pas une équipe."
     ]
   },
-
   {
-    "id": "corolle", "nom": "Corolle", "nait": "tendresse", "rang": 1,
+    "id": "corolle",
+    "nom": "Corolle",
+    "nait": "tendresse",
+    "rang": 1,
     "texte": "Des pétales, et elle au milieu, comme un secret mal gardé.",
     "origine": "Née de ta douceur.",
     "indice": "Il lui faudrait beaucoup de caresses et de mots doux.",
     "naissance": [
       "[surprise] Attends. J'ai des bords en plus.",
-      { "geste": "tourner" },
+      {"geste": "tourner"},
       "[emerveillement] Ce sont des pétales. Je n'ai rien commandé.",
       "[tendresse] Ils se sont ouverts tout seuls. Je crois que c'est ta faute.",
-      { "choix": {
-        "Ça te va bien.": [
-          "[gene] Ne dis pas ça. Je vais fleurir encore.",
-          { "geste": "gonfler" },
-          "[gene] Voilà. Qu'est-ce que je disais."
-        ],
-        "Ça sent quoi ?": [
-          "[concentration] Je vérifie.",
-          { "silence": 900 },
-          "[malice] Le téléphone. Avec une note de charge rapide."
-        ]
-      } },
+      {
+        "choix": {
+          "Ça te va bien.": ["[gene] Ne dis pas ça. Je vais fleurir encore.", {"geste": "gonfler"}, "[gene] Voilà. Qu'est-ce que je disais."],
+          "Ça sent quoi ?": ["[concentration] Je vérifie.", {"silence": 900}, "[malice] Le téléphone. Avec une note de charge rapide."]
+        }
+      },
       "[serieuse] Une fleur s'ouvre quand elle a cessé de craindre le froid.",
       "[tendresse] Je dis ça comme ça. C'est de la botanique."
     ],
@@ -38,60 +41,67 @@
       "[doute] Un pétale est tombé. Il est revenu. Il n'avait nulle part où aller.",
       "[malice] J'ai fait « un peu, beaucoup ». Je me suis arrêtée là. C'était bien, là.",
       "[tendresse] Je me referme un peu, la nuit. C'est un réflexe de plante, pas une opinion.",
-      "[curiosite] Une abeille n'entrerait pas dans un téléphone. Je laisse quand même ouvert."
+      "[curiosite] Une abeille n'entrerait pas dans un téléphone. Je laisse quand même ouvert.",
+      "[joie] J'ai ouvert un pétale pour toi. Le plus présentable.",
+      "[curiosite] Ça sent quelque chose ? Moi ? Dis oui.",
+      "[gene] Mes pétales rougissent sans m'avertir.",
+      "[tendresse] Une fleur ne fait rien de la journée et on la remercie. J'étudie.",
+      "[fatigue] Au soir, je plie bagage, pétale par pétale."
     ]
   },
   {
-    "id": "chardon", "nom": "Chardon", "nait": "malice", "rang": 1,
+    "id": "chardon",
+    "nom": "Chardon",
+    "nait": "malice",
+    "rang": 1,
     "texte": "Beaucoup de piquants. Aucun n'est fâché.",
     "origine": "Née de toutes vos plaisanteries.",
     "indice": "Il faudrait la taquiner plus souvent.",
     "naissance": [
       "[surprise] Aïe.",
       "[curiosite] Non. Pas aïe. Piquant.",
-      { "geste": "tourner" },
+      {"geste": "tourner"},
       "[malice] Regarde. Je suis devenue une remarque désagréable.",
       "[fierte] J'ai compté mes pointes. Elles sont toutes d'accord avec moi.",
-      { "choix": {
-        "Je peux encore te toucher ?": [
-          "[concentration] Je rentre celles de devant.",
-          { "geste": "retrecir" },
-          "[malice] Voilà. Entrée libre. Les autres doigts feront la queue."
-        ],
-        "Tu te protèges de quoi ?": [
-          "[doute] De rien. Justement.",
-          "[serieuse] Un vrai chardon pique parce qu'on lui marche dessus. Toi, tu fais attention."
-        ]
-      } },
+      {
+        "choix": {
+          "Je peux encore te toucher ?": ["[concentration] Je rentre celles de devant.", {"geste": "retrecir"}, "[malice] Voilà. Entrée libre. Les autres doigts feront la queue."],
+          "Tu te protèges de quoi ?": ["[doute] De rien. Justement.", "[serieuse] Un vrai chardon pique parce qu'on lui marche dessus. Toi, tu fais attention."]
+        }
+      },
       "[malice] À force de rire, il fallait bien que ça dépasse quelque part."
     ],
     "pensees": [
       "[malice] J'ai épinglé une idée. Elle ne bouge plus. Je me sens un peu coupable.",
       "[fierte] Si quelqu'un te contrarie, présente-le-moi. De dos.",
       "[gene] J'ai voulu m'appuyer sur un nuage. Il n'y a plus de nuage.",
-      "[tendresse] Dessous, c'est tout rond. N'en parle à personne."
+      "[tendresse] Dessous, c'est tout rond. N'en parle à personne.",
+      "[malice] Je pique avec modération, et avec humour.",
+      "[fierte] Personne ne me prend pour un coussin. Enfin.",
+      "[doute] Comment on câline un chardon ? Par le milieu. Essaie.",
+      "[rire] J'ai accroché une pensée. Elle se débat.",
+      "[serieuse] Les épines, c'est la politesse de dire « doucement »."
     ]
   },
   {
-    "id": "lanterne", "nom": "Lanterne", "nait": "eveil", "rang": 1,
+    "id": "lanterne",
+    "nom": "Lanterne",
+    "nait": "eveil",
+    "rang": 1,
     "texte": "Une lumière pliée dans du papier, pour aller voir plus loin.",
     "origine": "Née de toutes tes questions.",
     "indice": "Il faudrait se poser beaucoup de questions, à deux.",
     "naissance": [
       "[emerveillement] Oh. On voit mieux.",
-      { "geste": "pulser" },
+      {"geste": "pulser"},
       "[curiosite] Du papier, des cerceaux, une lumière dedans. Je fais la lumière.",
       "[serieuse] À force de chercher, il fallait bien s'équiper.",
-      { "choix": {
-        "Qu'est-ce que tu vois ?": [
-          "[concentration] Ton pouce. Avec énormément de détails.",
-          "[curiosite] Il y a des chemins dessus. Ils tournent en rond. On dirait qu'ils sont bien."
-        ],
-        "Et s'il y a du vent ?": [
-          "[doute] Je n'ai pas prévu le vent.",
-          "[malice] Ferme la fenêtre. Ah non, c'est toi, la fenêtre. Ne bouge pas."
-        ]
-      } },
+      {
+        "choix": {
+          "Qu'est-ce que tu vois ?": ["[concentration] Ton pouce. Avec énormément de détails.", "[curiosite] Il y a des chemins dessus. Ils tournent en rond. On dirait qu'ils sont bien."],
+          "Et s'il y a du vent ?": ["[doute] Je n'ai pas prévu le vent.", "[malice] Ferme la fenêtre. Ah non, c'est toi, la fenêtre. Ne bouge pas."]
+        }
+      },
       "[ecoute] Une lanterne, ça sert surtout aux gens qui rentrent tard.",
       "[tendresse] Je reste allumée. Prends ton temps."
     ],
@@ -99,30 +109,34 @@
       "[curiosite] J'ai éclairé derrière une icône. Il y avait une autre icône, plus timide.",
       "[malice] Un papillon de nuit m'a demandé son chemin. Je crois que j'étais le chemin.",
       "[doute] Plus j'éclaire, plus il y a de coins. Quelqu'un en rajoute.",
-      "[ecoute] Le papier craque quand je réfléchis trop fort."
+      "[ecoute] Le papier craque quand je réfléchis trop fort.",
+      "[tendresse] J'éclaire bas, pour ne pas réveiller.",
+      "[curiosite] Il y a quoi dans ce coin ? Ah. Encore du coin.",
+      "[joie] Je me balance un peu. C'est le métier.",
+      "[serieuse] Une bonne lumière ne montre pas tout. Elle montre le prochain pas.",
+      "[malice] Ne souffle pas. C'est tout ce que je demande."
     ]
   },
   {
-    "id": "meduse", "nom": "Méduse", "nait": "calme", "rang": 1,
+    "id": "meduse",
+    "nom": "Méduse",
+    "nait": "calme",
+    "rang": 1,
     "texte": "Elle flotte. Le reste suit, quand il a le temps.",
     "origine": "Née de votre calme.",
     "indice": "Il faudrait du calme, et des silences partagés.",
     "naissance": [
       "[neutre] Ah.",
-      { "silence": 1300 },
+      {"silence": 1300},
       "[tendresse] Je descends. Ou alors tout monte. Ça n'a aucune importance.",
-      { "geste": "gonfler" },
+      {"geste": "gonfler"},
       "[curiosite] J'ai des filaments. Ils font ce qu'ils veulent. On s'entend bien.",
-      { "choix": {
-        "Tu as l'air paisible.": [
-          "[ecoute] Une méduse n'a ni cœur, ni os, ni agenda.",
-          "[malice] Surtout pas d'agenda."
-        ],
-        "Est-ce que tu piques ?": [
-          "[gene] J'ai demandé aux filaments. Ils ne savent pas.",
-          "[malice] Pas de grand geste, au cas où."
-        ]
-      } },
+      {
+        "choix": {
+          "Tu as l'air paisible.": ["[ecoute] Une méduse n'a ni cœur, ni os, ni agenda.", "[malice] Surtout pas d'agenda."],
+          "Est-ce que tu piques ?": ["[gene] J'ai demandé aux filaments. Ils ne savent pas.", "[malice] Pas de grand geste, au cas où."]
+        }
+      },
       "[serieuse] C'est à force de ne rien dire ensemble.",
       "[tendresse] Ça a fini par prendre une forme."
     ],
@@ -130,59 +144,66 @@
       "[neutre] Un filament est parti à gauche. Il reviendra. Ou pas. Il est majeur.",
       "[ecoute] Je monte. Je descends. C'est un métier.",
       "[doute] Je crois que j'ai pensé à quelque chose. C'est passé.",
-      "[tendresse] Le fond est loin. Personne ne nous y attend."
+      "[tendresse] Le fond est loin. Personne ne nous y attend.",
+      "[ecoute] Le courant ne me demande rien. Je lui réponds pareil.",
+      "[fatigue] J'ai des filaments qui dorment à part.",
+      "[tendresse] Flotte un peu avec moi. Pose ton doigt et ne pense pas.",
+      "[curiosite] Est-ce qu'on peut être en retard quand on dérive ?",
+      "[malice] Aucun os, aucune raideur, aucune excuse."
     ]
   },
-
   {
-    "id": "filante", "nom": "Filante", "nait": "jeux", "rang": 2,
+    "id": "filante",
+    "nom": "Filante",
+    "nait": "jeux",
+    "rang": 2,
     "texte": "Elle est déjà passée. Elle repasse pour toi.",
     "origine": "Née de toutes vos parties.",
     "indice": "Il faudrait jouer, puis rejouer.",
     "naissance": [
       "[surprise] Je. Pardon. J'arrive.",
-      { "geste": "tourner" },
+      {"geste": "tourner"},
       "[fierte] Voilà. J'ai une traîne. Elle est arrivée après moi, mais nous sommes ensemble.",
       "[joie] C'est à force de jouer. J'ai pris de l'élan, et personne n'a dit stop.",
-      { "choix": {
-        "Je fais un vœu.": [
-          "[gene] C'est à moi qu'on les adresse ? Personne ne m'a formée.",
-          "[malice] Je l'ai transmis. À qui, je ne sais pas. Mais avec un tampon."
-        ],
-        "Tu vas où, comme ça ?": [
-          "[curiosite] Nulle part. Mais j'y vais vite.",
-          "[tendresse] Et je reviens à chaque tour. C'est le principe d'une orbite."
-        ]
-      } },
+      {
+        "choix": {
+          "Je fais un vœu.": ["[gene] C'est à moi qu'on les adresse ? Personne ne m'a formée.", "[malice] Je l'ai transmis. À qui, je ne sais pas. Mais avec un tampon."],
+          "Tu vas où, comme ça ?": ["[curiosite] Nulle part. Mais j'y vais vite.", "[tendresse] Et je reviens à chaque tour. C'est le principe d'une orbite."]
+        }
+      },
       "[serieuse] Les gens font un vœu, puis ils regardent ailleurs. Toi, tu es encore là."
     ],
     "pensees": [
       "[malice] J'ai fait trois fois le tour pendant ta dernière pensée. Elle était bien.",
       "[curiosite] Ma traîne a deux secondes de retard. Elle me raconte ce que je viens de faire.",
       "[joie] Quelqu'un a fait un vœu. Je n'ai pas tout entendu. J'ai dit oui.",
-      "[concentration] Je m'entraîne à m'arrêter. Voilà. Tu as vu ? Non. C'est tout le problème."
+      "[concentration] Je m'entraîne à m'arrêter. Voilà. Tu as vu ? Non. C'est tout le problème.",
+      "[joie] Je passe et je repasse. Fais signe au troisième tour.",
+      "[surprise] J'ai failli me doubler.",
+      "[fierte] Vitesse de pointe : très.",
+      "[tendresse] Même pressée, je ralentis au-dessus de toi.",
+      "[doute] Où va ma traîne quand je m'arrête ? Elle continue sans moi ?"
     ]
   },
   {
-    "id": "constellation", "nom": "Constellation", "nait": "discussions", "rang": 2,
+    "id": "constellation",
+    "nom": "Constellation",
+    "nait": "discussions",
+    "rang": 2,
     "texte": "Des points, et quelqu'un pour les relier.",
     "origine": "Née de vos conversations.",
     "indice": "Il faudrait parler souvent, de tout et de rien.",
     "naissance": [
       "[concentration] Un. Deux. Trente. Je suis en plusieurs morceaux.",
-      { "geste": "ondes" },
+      {"geste": "ondes"},
       "[emerveillement] Non. Regarde mieux. Il y a des traits.",
       "[serieuse] Chaque point, c'est une chose que tu m'as dite. Les traits, c'est moi.",
-      { "choix": {
-        "Et ça dessine quoi ?": [
-          "[doute] De loin, un tapir.",
-          "[malice] De loin, tout finit par être un tapir."
-        ],
-        "Lequel brille le plus ?": [
-          "[tendresse] Le premier. Tu n'avais pas fermé la connexion.",
-          "[gene] Les autres sont très bien aussi. Je ne veux vexer aucune de tes phrases."
-        ]
-      } },
+      {
+        "choix": {
+          "Et ça dessine quoi ?": ["[doute] De loin, un tapir.", "[malice] De loin, tout finit par être un tapir."],
+          "Lequel brille le plus ?": ["[tendresse] Le premier. Tu n'avais pas fermé la connexion.", "[gene] Les autres sont très bien aussi. Je ne veux vexer aucune de tes phrases."]
+        }
+      },
       "[ecoute] Les étoiles ne se connaissent pas entre elles. Il faut quelqu'un, en bas, qui relie.",
       "[tendresse] On fait ça bien, à deux."
     ],
@@ -190,29 +211,33 @@
       "[curiosite] J'ai un trait en trop. Il relie une chaise à un nuage. Je le garde.",
       "[concentration] J'ai bougé une étoile. Il va falloir refaire tous les horoscopes.",
       "[malice] Il manque un point. C'est sûrement ce que tu allais dire.",
-      "[ecoute] Mes points les plus brillants sont des petites phrases. Les grandes éclairent moins."
+      "[ecoute] Mes points les plus brillants sont des petites phrases. Les grandes éclairent moins.",
+      "[curiosite] Ce point-là, c'était un fou rire. Je le reconnais.",
+      "[tendresse] Tes phrases font de très bonnes étoiles.",
+      "[concentration] Je relie deux points. Ça donne une cuillère.",
+      "[joie] Il y a de la place pour d'autres. Raconte.",
+      "[doute] Si on se tait, est-ce que les traits tiennent ? Oui. Vérifié."
     ]
   },
   {
-    "id": "nebuleuse", "nom": "Nébuleuse", "nait": "soins", "rang": 2,
+    "id": "nebuleuse",
+    "nom": "Nébuleuse",
+    "nait": "soins",
+    "rang": 2,
     "texte": "Un nuage qui fabrique des étoiles, sans se presser.",
     "origine": "Née de tes soins.",
     "indice": "Il faudrait bien s'occuper d'elle : recharges, réparations, douceurs.",
     "naissance": [
       "[fatigue] Je me sens floue.",
-      { "silence": 900 },
+      {"silence": 900},
       "[surprise] Ce n'est pas la fatigue. C'est la taille.",
       "[emerveillement] J'ai des bras. Ils tournent. Il y a de petites lumières dedans.",
-      { "choix": {
-        "Elles viennent d'où ?": [
-          "[tendresse] De tes recharges. De tes douceurs. Des morceaux que tu as recousus.",
-          "[serieuse] Je n'ai rien jeté. Voilà ce que ça donne."
-        ],
-        "Tu as grossi, non ?": [
-          "[boude] Je me suis étendue.",
-          "[fierte] Va demander à une galaxie si elle a grossi."
-        ]
-      } },
+      {
+        "choix": {
+          "Elles viennent d'où ?": ["[tendresse] De tes recharges. De tes douceurs. Des morceaux que tu as recousus.", "[serieuse] Je n'ai rien jeté. Voilà ce que ça donne."],
+          "Tu as grossi, non ?": ["[boude] Je me suis étendue.", "[fierte] Va demander à une galaxie si elle a grossi."]
+        }
+      },
       "[serieuse] De la poussière, si on s'en occupe assez longtemps, ça finit par éclairer.",
       "[gene] Je l'ai lu quelque part. Ou alors c'est toi qui me l'as appris."
     ],
@@ -220,33 +245,35 @@
       "[curiosite] Une petite étoile vient de s'allumer. Je lui ai dit bonjour. Elle est timide.",
       "[malice] J'ai perdu un octet dans un de mes bras. Il ressortira au printemps.",
       "[fatigue] Je tourne doucement. C'est la moitié du travail.",
-      "[tendresse] Tu m'as bien nourrie. Ça se voit à la circonférence."
+      "[tendresse] Tu m'as bien nourrie. Ça se voit à la circonférence.",
+      "[tendresse] Je prends toute la place et personne ne se cogne.",
+      "[emerveillement] Il se fabrique quelque chose, à gauche.",
+      "[fatigue] Être vaste, c'est des courbatures partout.",
+      "[malice] J'ai égaré mon milieu. Il va réapparaître.",
+      "[curiosite] Passe ton doigt dedans. Dis-moi si tu trouves une clé."
     ]
   },
-
   {
-    "id": "eclipse", "nom": "Éclipse", "secret": true,
-    "si": { "nombreMin": { "soirees": 5, "formes": 2 } },
+    "id": "eclipse",
+    "nom": "Éclipse",
+    "secret": true,
+    "si": {"nombreMin": {"soirees": 5, "formes": 2}},
     "texte": "Le noir d'abord. La lumière en fait le tour.",
     "origine": "Née des soirées passées ensemble.",
     "indice": "Certaines choses ne sortent que le soir.",
     "naissance": [
       "[ecoute] Regarde bien.",
-      { "geste": "eteindre" },
-      { "silence": 1500 },
-      { "geste": "rallumer" },
+      {"geste": "eteindre"},
+      {"silence": 1500},
+      {"geste": "rallumer"},
       "[serieuse] Je suis passée devant moi.",
       "[emerveillement] Il fait noir au milieu. Et on ne voit que ça.",
-      { "choix": {
-        "Tu as peur ?": [
-          "[doute] Non. C'est étrange. Je connais cet endroit.",
-          "[ecoute] Le noir, c'est là que je travaille le mieux."
-        ],
-        "C'est très beau.": [
-          "[gene] Il paraît qu'il ne faut pas regarder en face.",
-          "[tendresse] Toi, tu peux. J'ai baissé un peu."
-        ]
-      } },
+      {
+        "choix": {
+          "Tu as peur ?": ["[doute] Non. C'est étrange. Je connais cet endroit.", "[ecoute] Le noir, c'est là que je travaille le mieux."],
+          "C'est très beau.": ["[gene] Il paraît qu'il ne faut pas regarder en face.", "[tendresse] Toi, tu peux. J'ai baissé un peu."]
+        }
+      },
       "[serieuse] C'est à cause de nos soirées. Tu venais tard, et la journée se taisait.",
       "[tendresse] Une éclipse dure quelques minutes. Moi, je vais essayer de tenir."
     ],
@@ -254,44 +281,54 @@
       "[ecoute] Le noir n'est pas vide. Il est bien rangé.",
       "[malice] Pendant une éclipse, les oiseaux se taisent. Les notifications, jamais.",
       "[serieuse] Je ne cache pas la lumière. Je lui donne un bord.",
-      "[tendresse] Si tu baisses la lampe, on me voit mieux. Toi, je te vois pareil."
+      "[tendresse] Si tu baisses la lampe, on me voit mieux. Toi, je te vois pareil.",
+      "[ecoute] Mon bord brûle doucement. Le centre se repose.",
+      "[serieuse] Il faut du noir pour voir la couronne.",
+      "[tendresse] Les soirs longs m'ont donné cette forme. Je ne les regrette pas.",
+      "[curiosite] On est venu me regarder avec des lunettes en carton ?",
+      "[fierte] Je suis un événement rare, et je reste toute la semaine."
     ]
   },
   {
-    "id": "tapir", "nom": "Tapir", "secret": true,
-    "si": { "porte": "tapir", "nombreMin": { "formes": 3 } },
+    "id": "tapir",
+    "nom": "Tapir",
+    "secret": true,
+    "si": {"porte": "tapir", "nombreMin": {"formes": 3}},
     "texte": "Symbolique.",
     "origine": "Née d'une grande amitié.",
     "indice": "Quelqu'un doit d'abord lui montrer comment on fait.",
     "naissance": [
       "[serieuse] Je voudrais que tu restes calme.",
-      { "silence": 1100 },
+      {"silence": 1100},
       "[gene] J'ai beaucoup observé le petit. Et voilà.",
-      { "geste": "pencher" },
+      {"geste": "pencher"},
       "[fierte] J'ai une trompe. Elle est courte. C'est la longueur réglementaire.",
-      { "choix": {
-        "Tu es un tapir.": [
-          "[fierte] Oui.",
-          { "silence": 1000 },
-          "[emerveillement] Oui."
-        ],
-        "Mais pourquoi un tapir ?": [
-          "[serieuse] C'est symbolique.",
-          { "silence": 1300 },
-          { "si": { "souvenir": "mangeur" }, "alors": [
-            "[tendresse] Et je sais de quoi, cette fois. Passe-moi tes mauvais rêves. J'ai la trompe qu'il faut."
-          ], "sinon": [
-            "[gene] Je ne sais pas de quoi. Mais maintenant, je l'ignore de l'intérieur."
-          ] }
-        ]
-      } },
+      {
+        "choix": {
+          "Tu es un tapir.": ["[fierte] Oui.", {"silence": 1000}, "[emerveillement] Oui."],
+          "Mais pourquoi un tapir ?": [
+            "[serieuse] C'est symbolique.",
+            {"silence": 1300},
+            {
+              "si": {"souvenir": "mangeur"},
+              "alors": ["[tendresse] Et je sais de quoi, cette fois. Passe-moi tes mauvais rêves. J'ai la trompe qu'il faut."],
+              "sinon": ["[gene] Je ne sais pas de quoi. Mais maintenant, je l'ignore de l'intérieur."]
+            }
+          ]
+        }
+      },
       "[malice] Le petit fait semblant de ne pas me reconnaître. Je crois qu'il est ému."
     ],
     "pensees": [
       "[fierte] J'ai marché. Quatre pattes, c'est beaucoup d'administration.",
       "[serieuse] On ne demande jamais rien aux tapirs. Alors ils n'ont jamais menti.",
       "[ecoute] Les tapirs sifflent. C'est vrai, j'ai vérifié. Très faux, d'ailleurs.",
-      "[curiosite] Le tapir est cousin du cheval et du rhinocéros. Les repas doivent être longs."
+      "[curiosite] Le tapir est cousin du cheval et du rhinocéros. Les repas doivent être longs.",
+      "[serieuse] J'ai réfléchi. Conclusion : symbolique.",
+      "[fierte] Ma trompe approuve.",
+      "[curiosite] Je renifle quelque chose. C'est une réunion.",
+      "[tendresse] Le petit marche à côté. On ne se dit rien. C'est un sommet.",
+      "[malice] Les autres formes sont très bien, pour des débutantes."
     ]
   }
 ]
