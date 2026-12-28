@@ -48,6 +48,8 @@ const FICHIERS = {
   formes: 'data/formes.json',
   fins: 'data/histoire/fins.json',
   trouvailles: 'data/trouvailles.json',
+  aide: 'data/aide.json',
+  journal: 'data/journal.json',
 };
 const CHAPITRES = ['chapitre-1', 'chapitre-2', 'chapitre-3', 'chapitre-4', 'chapitre-5', 'secrets'];
 

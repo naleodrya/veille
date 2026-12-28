@@ -75,6 +75,9 @@ export const NOMBRES = {
   trouvailles: (e) => Object.keys(e.trouvailles.objets).length,
   defis: (e) => e.defi.total,
   photos: (e) => e.photos,
+  visiteurs: (e) => e.visiteurs.total,
+  exposes: (e) => e.etagere.length,
+  melodie: (e) => e.melodie.length,
 };
 
 /** Combien de mots, dans ses souvenirs, ne sont pas les bons. */

@@ -10,6 +10,7 @@ import { ICONES } from './icones.js';
 import { ajouterAppel, rafraichir } from './refuge.js';
 import { ajouterPage } from './feuilles.js';
 import { montrerCompteurs } from './progres.js';
+import { dessin, basculerExposition, remplirEtagere } from './etagere.js';
 
 ajouterAppel(() => (V.trouvailleEnVue(partie.etat, partie.maintenant)
   ? { cle: 'trouvaille', texte: 'Elle a trouvé quelque chose', icone: ICONES.eclat, teinte: '#ffd98a', action: montrerTrouvaille }
@@ -20,6 +21,7 @@ async function montrerTrouvaille() {
   if (!r.objet) return;
   partie.etat = r.etat;
   partie.garder();
+  remplirEtagere();
   montrerCompteurs();
   let passer;
   const touche = new Promise((ok) => { passer = ok; });
@@ -43,14 +45,24 @@ async function montrerTrouvaille() {
 ajouterPage({
   cle: 'trouvailles',
   nom: 'Trouvés',
-  rendre(contenu) {
+  rendre(contenu, revenir) {
     const objets = partie.etat.trouvailles.objets;
     const vus = donnees.trouvailles.filter((o) => objets[o.id]).sort((a, b) => objets[b.id].le - objets[a.id].le);
-    contenu.scrollTop = 0;
+    const exposes = partie.etat.etagere;
     contenu.replaceChildren(...(vus.length
-      ? [h('p.surtitre', {}, `${vus.length} sur ${donnees.trouvailles.length}`), ...vus.map((o) => h('div.note', {},
+      ? [h('p.surtitre', {}, `${vus.length} sur ${donnees.trouvailles.length} · ${exposes.length} sur 4 exposés`), ...vus.map((o) => h('div.note.trouve', {},
+        h('span.dessin', { html: dessin(o.id) }),
         h('dl', {}, h('dt', {}, typo(o.nom)), h('p', {}, typo(o.texte))),
-        h('time', {}, `${dateTexte(objets[o.id].le)}${objets[o.id].n > 1 ? `, ×${objets[o.id].n}` : ''}`)))]
+        h('time', {}, `${dateTexte(objets[o.id].le)}${objets[o.id].n > 1 ? `, ×${objets[o.id].n}` : ''}`),
+        h('button.puce-photo', {
+          'aria-pressed': String(exposes.includes(o.id)),
+          onclick: () => {
+            const place = contenu.scrollTop;
+            basculerExposition(o.id);
+            revenir();
+            contenu.scrollTop = place;
+          },
+        }, exposes.includes(o.id) ? 'Ranger' : 'Exposer')))]
       : [h('div.vide', {}, typo('Rien encore. Quand elle trouve quelque chose, une invitation s’allume près d’elle.'))]));
   },
 });

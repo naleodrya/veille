@@ -4,16 +4,40 @@ import { app, dire } from './app.js';
 import { partie } from './partie.js';
 import { son } from './son.js';
 import { el, disposer } from './ecran.js';
+import { jouerMelodie } from './boite.js';
 import { attendre } from './outils.js';
 
 let prochain = 0;
 const entre = (a, b) => a + Math.random() * (b - a);
-const libre = () => app.mode === 'libre' && !app.feuille && !document.hidden;
+// Jamais pendant qu'on la tient : elle partirait de sous le doigt.
+const libre = () => app.mode === 'libre' && !app.feuille && !app.doigtPose && !document.hidden;
 const attendrePlus = () => { prochain = performance.now() + entre(9, 17) * 1000; };
 /** Le doigt vient de la toucher : elle ne commence rien tout de suite. */
 export const occupee = attendrePlus;
 
 const GESTES = {
+  // Elle chantonne votre air.
+  async fredonner() {
+    app.scene.ressentir('joie', 4);
+    jouerMelodie(partie.etat.melodie, 0.5);
+    await attendre(partie.etat.melodie.reduce((s, [, a]) => s + a, 600));
+    if (libre()) dire('melodie.fredonne', { emotion: 'joie' });
+  },
+  // Elle va voir ce que devient son étagère.
+  async etagere() {
+    const boutons = el.etagere.children;
+    const i = Math.floor(Math.random() * boutons.length);
+    const b = boutons[i];
+    if (!b) return;
+    const { x, y } = b.getBoundingClientRect();
+    app.scene.ressentir('curiosite', 2.4);
+    app.scene.regarder(x + 22, y + 22);
+    b.classList.add('regarde');
+    await attendre(2200);
+    b.classList.remove('regarde');
+    if (app.mode !== 'libre') return;
+    app.scene.regarder(null);
+  },
   async regarder() {
     const cote = Math.random() < 0.5 ? -1 : 1;
     app.scene.fixer(cote * 0.8, entre(-0.3, 0.5));
@@ -89,6 +113,10 @@ export function vivre() {
   if (t < prochain) return;
   attendrePlus();
   const fatiguee = partie.etat.jauges.energie < 30 || V.contexte(partie.etat, partie.maintenant).moment === 'nuit';
-  const possibles = app.reglages.calme ? ['regarder'] : Object.keys(GESTES).filter((g) => (fatiguee ? !['bondir', 'pirouette'].includes(g) : g !== 'bailler'));
+  const e = partie.etat;
+  const possible = (g) => (fatiguee ? !['bondir', 'pirouette'].includes(g) : g !== 'bailler')
+    && (g !== 'fredonner' || (e.melodie.length && app.reglages.son))
+    && (g !== 'etagere' || e.etagere.length);
+  const possibles = app.reglages.calme ? ['regarder'] : Object.keys(GESTES).filter(possible);
   GESTES[possibles[Math.floor(Math.random() * possibles.length)]]();
 }

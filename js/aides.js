@@ -10,6 +10,9 @@ const AIDES = [
   ['defi', '**Jouer** : un défi différent chaque jour.'],
   ['tournis', 'Dessine des **cercles** autour d’elle.'],
   ['photo', 'L’appareil photo, en haut, ouvre le **studio**.'],
+  ['visiteur', 'Une petite lumière passe parfois. **Touche-la.**'],
+  ['etagere', 'Dans le carnet, **Trouvés** : expose tes trouvailles près d’elle.'],
+  ['boite', 'Dans **Jouer** : une boîte à musique. Elle chantera ton air.'],
 ];
 
 let prochaine = 0;

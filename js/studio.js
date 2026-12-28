@@ -11,6 +11,7 @@ import { h, typo, borner, dateTexte } from './outils.js';
 import { ICONES } from './icones.js';
 import { habiller } from './tenue.js';
 import { entrerRefuge } from './refuge.js';
+import { ouvrirCarnet } from './feuilles.js';
 
 // « mode » est à la fois le mélange CSS de l'aperçu et celui de la photo : les deux se ressemblent.
 const FILTRES = [
@@ -26,7 +27,14 @@ const AIRS = [
   ['emerveillement', 'Éblouie'], ['curiosite', 'Curieuse'], ['boude', 'Boude'], ['fierte', 'Fière'], ['gene', 'Gênée'], ['fatigue', 'Fatiguée'],
 ];
 
+// Chargé à la demande : la page « Album » du carnet garde ainsi sa place parmi les autres.
+let garderPhoto;
+let partagerImage;
+let nomPhoto;
+const chargerAlbum = () => import('./album.js').then((m) => ({ garderPhoto, partagerImage, nomPhoto } = m));
+
 export function ouvrirStudio() {
+  chargerAlbum();
   const { scene } = app;
   const e = partie.etat;
   app.mode = 'studio';
@@ -46,7 +54,8 @@ export function ouvrirStudio() {
   const onglets = h('div.onglets');
   const declencheur = h('button.declencheur', { 'aria-label': 'Prendre la photo', onclick: () => photographier() });
   const panneau = h('div.studio', {}, onglets, choix,
-    h('div.studio-bas', {}, h('button.verre.discret', { onclick: () => fermer() }, 'Quitter'), declencheur, h('span')));
+    h('div.studio-bas', {}, h('button.verre.discret', { onclick: () => fermer() }, 'Quitter'), declencheur,
+      h('button.verre.discret', { onclick: () => { fermer(); ouvrirCarnet('album'); } }, 'Album')));
   el.app.append(vue, panneau);
 
   function placer(net = false) {
@@ -181,12 +190,13 @@ export function ouvrirStudio() {
         return;
       }
       montrerTirage(blob);
-    }, 'image/png');
+    }, 'image/jpeg', 0.93);
   }
 
   function montrerTirage(blob) {
     const url = URL.createObjectURL(blob);
-    const fichier = new File([blob], `veille-photo-${Date.now()}.png`, { type: 'image/png' });
+    const le = partie.maintenant;
+    const etatAlbum = h('p.etat-album', {}, '…');
     const ranger = () => {
       tirage.remove();
       URL.revokeObjectURL(url);
@@ -194,26 +204,21 @@ export function ouvrirStudio() {
     };
     const tirage = h('div.tirage', {},
       h('img', { src: url, alt: 'La photo' }),
-      h('button.verre.plein', { onclick: enregistrer }, 'Enregistrer ou partager'),
+      etatAlbum,
+      h('button.verre.plein', { onclick: () => partagerImage(blob, url, nomPhoto(le, blob)) }, 'Enregistrer ou partager'),
       h('button.verre', { onclick: ranger }, 'Une autre'));
     el.app.append(tirage);
-    partie.modifier((etat) => { etat.photos += 1; });
-
-    async function enregistrer() {
-      if (estIPhone() && navigator.canShare?.({ files: [fichier] })) {
-        try {
-          await navigator.share({ files: [fichier] });
-          return;
-        } catch (erreur) {
-          if (erreur.name === 'AbortError') return;
-        }
-      }
-      const lien = h('a', { href: url, download: fichier.name });
-      document.body.append(lien);
-      lien.click();
-      lien.remove();
-      message('Photo enregistrée.');
-    }
+    partie.modifier((etat) => {
+      etat.photos += 1;
+      V.noterMoment(etat, 'photo');
+    });
+    garderPhoto(blob, le).then((r) => {
+      etatAlbum.textContent = typo({
+        gardee: 'Rangée dans l’album, dans le carnet.',
+        pleine: 'Album plein : retire une photo pour en garder d’autres.',
+        echec: 'L’album n’a pas pu la garder. Enregistre-la.',
+      }[r]);
+    });
   }
 
   function fermer() {

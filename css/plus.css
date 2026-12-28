@@ -1,0 +1,56 @@
+/* Étagère, boîte à musique, album, mode d'emploi et réglages de confort. */
+
+/* La couche est invisible et couvre l'écran : seuls les objets attrapent le doigt. */
+.etagere { position: absolute; inset: 0; transition: opacity .3s; }
+#app > .etagere { pointer-events: none; }
+/* Quand elle parle, ses mots passent devant. */
+#app:has(.parole p:not(.sort)) > .etagere { opacity: .12; }
+#app:has(.parole p:not(.sort)) .expose { pointer-events: none; }
+.etagere.retrait { opacity: 0; visibility: hidden; }
+.expose { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 10px; border-radius: 50%; color: #ffe2a8; pointer-events: auto; background: radial-gradient(circle at 50% 30%, rgba(255, 214, 140, .2), rgba(8, 14, 34, .7)); box-shadow: inset 0 0 0 1px rgba(255, 214, 140, .42), 0 0 14px rgba(255, 190, 90, .22); animation: flotte 5s ease-in-out infinite; }
+.expose svg, .trouve .dessin svg { width: 100%; height: 100%; display: block; }
+.expose.regarde { box-shadow: inset 0 0 0 1.5px #ffd98a, 0 0 22px rgba(255, 200, 100, .8); }
+@keyframes flotte { 50% { translate: 0 -5px; } }
+
+.note.trouve { position: relative; padding-left: 52px; }
+.note.trouve .dessin { position: absolute; left: 0; top: 18px; width: 36px; height: 36px; color: #ffe2a8; }
+.note.trouve .puce-photo { margin-top: 8px; }
+
+.portee { display: flex; align-items: center; justify-content: center; gap: 4px; height: 76px; margin-bottom: 10px; }
+.portee i { width: 14px; height: 14px; border-radius: 50%; background: var(--teinte); box-shadow: 0 0 10px var(--teinte); translate: 0 calc((var(--haut) - 3) * 8px); }
+.portee i.joue { scale: 1.45; }
+.portee p { color: var(--doux); font-size: 16px; text-align: center; }
+.lames { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; align-items: end; height: 132px; touch-action: none; }
+.lame { height: calc(100% - var(--rang) * 7px); border-radius: 14px; background: linear-gradient(180deg, color-mix(in srgb, var(--teinte) 75%, transparent), color-mix(in srgb, var(--teinte) 22%, #081230)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--teinte) 70%, transparent); touch-action: none; }
+.lame:active { filter: brightness(1.6); transform: translateY(3px); }
+.boite-boutons { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 8px; margin-top: 14px; }
+.boite-boutons .verre { padding: 12px 6px; }
+.carte-boite { background: linear-gradient(165deg, rgba(120, 220, 255, .18), rgba(150, 100, 255, .1)), rgba(6, 13, 32, .5); box-shadow: inset 0 0 0 1px var(--bord); }
+.carte-boite small { color: var(--cyan) !important; }
+
+.album { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.cliche { aspect-ratio: 41 / 50; border-radius: 10px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--bord); }
+.cliche img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.etat-album { font: 500 14px/1.35 Jura, sans-serif; color: var(--doux); text-align: center; }
+
+.page-journal dt { font: 500 18px/1.2 Jura, sans-serif; color: var(--cyan); margin-bottom: 8px; }
+.page-journal p + p { margin-top: 4px; }
+
+.emploi { list-style: none; padding: 0; margin: 0 0 6px; display: grid; gap: 7px; }
+.emploi li { font-size: 16.5px; line-height: 1.42; color: var(--texte); }
+
+.reglage { display: grid; gap: 8px; padding: 10px 0; }
+.reglage strong { font-weight: 400; font-size: 17px; color: var(--vif); }
+.reglage input { width: 100%; accent-color: var(--cyan); touch-action: none; }
+.segments { display: flex; flex-wrap: wrap; gap: 7px; }
+
+html.texte-grand .parole p { font-size: 21.5px; }
+html.texte-grand .parole.dialogue p { font-size: 23.5px; }
+html.texte-grand :is(.note p, .emploi li, .vide) { font-size: 19.5px; }
+html.texte-grand :is(.verre, .ligne strong) { font-size: 18.5px; }
+html.texte-grand :is(.ligne small, .trouvaille p, .carte-defi span) { font-size: 16.5px; }
+html.texte-tres-grand .parole p { font-size: 23.5px; }
+html.texte-tres-grand .parole.dialogue p { font-size: 25.5px; }
+html.texte-tres-grand :is(.note p, .emploi li, .vide) { font-size: 21.5px; }
+html.texte-tres-grand :is(.verre, .ligne strong) { font-size: 20px; }
+html.texte-tres-grand :is(.ligne small, .trouvaille p, .carte-defi span) { font-size: 18px; }

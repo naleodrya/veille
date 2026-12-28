@@ -19,6 +19,7 @@ import { ouvrirBoutique } from './boutique.js';
 import { ouvrirPensees } from './discussion.js';
 import { ouvrirCauserie } from './causerie.js';
 import { ouvrirStudio } from './studio.js';
+import { dessinerMonde } from './monde.js';
 import { vivre } from './vie.js';
 import { conseiller } from './aides.js';
 import { modeRecharge, modeReparation, modeVeille, modeSommeil, modeHibernation, raconterReve } from './soins.js';
@@ -29,6 +30,8 @@ import './mue.js';
 import './souvenirs.js';
 import { attendreRetour } from './fins.js';
 import './trouvailles.js'; // en dernier : la métamorphose et les souvenirs passent devant
+import './journal-elle.js'; // l'ordre de ces lignes est celui des pages du carnet
+import './album.js';
 import { surveillerMisesAJour } from './miseajour.js';
 
 const parametres = new URLSearchParams(location.search);
@@ -129,6 +132,7 @@ function image(t) {
   const dt = derniere ? (t - derniere) / 1000 : 1 / 60;
   derniere = t;
   app.surImage?.(Math.min(dt, 0.05));
+  dessinerMonde(Math.min(dt, 0.05));
   app.scene.dessiner(dt);
 }
 
@@ -163,6 +167,7 @@ function brancher() {
     // d'annoncer qu'un doigt s'était levé, on ne reste pas bloqué dessus.
     if (doigt != null && !ev.isPrimary) return;
     doigt = ev.pointerId;
+    app.doigtPose = true;
     try { c.setPointerCapture(ev.pointerId); } catch { /* sans importance */ }
     app.gestes?.bas?.(ev.clientX, ev.clientY);
   });
@@ -173,6 +178,7 @@ function brancher() {
     c.addEventListener(type, (ev) => {
       if (ev.pointerId !== doigt) return;
       doigt = null;
+      app.doigtPose = false;
       son.reveiller();
       app.gestes?.haut?.(ev.clientX, ev.clientY);
     });
@@ -220,6 +226,7 @@ function brancher() {
 
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
+      app.doigtPose = false;
       app.pause?.();
       partie.quitter();
       son.suspendre();

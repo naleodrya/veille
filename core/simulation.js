@@ -1,5 +1,6 @@
 // Le cœur de la simulation : ce qui se passe pendant que le temps s'écoule.
 // Aucune dépendance à l'écran. Un widget peut appeler avancer() puis apercu().
+import { faitsDuJour, PAGES_MAX } from './journal.js';
 import { REGLAGES, PALIERS_LIEN } from './reglages.js';
 import { MINUTE, HEURE, numeroJour, momentDe, heureLocale } from './temps.js';
 import { copier, borner, recalculerIntegrite, changerJauge, gagnerLien, gagner, journeeVide } from './etat.js';
@@ -97,6 +98,8 @@ function entrerEnHibernation(e) {
 export function verifierJour(e, maintenant) {
   const n = numeroJour(maintenant, e.decalage);
   if (n === e.jour.numero) return false;
+  const page = e.arriveeFinie ? faitsDuJour(e.jour) : null;
+  if (page) e.journal = [...e.journal.filter((p) => p.j !== page.j), page].slice(-PAGES_MAX);
   e.jour = journeeVide(n);
   return true;
 }

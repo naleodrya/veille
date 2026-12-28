@@ -3,6 +3,7 @@
 // Chaque jeu est une fonction (ctx) => { image(dt), bas, bouge, haut, demarrer, vies ou duree }.
 // Il dessine avec ctx.scene.neon(…) et raconte ce qui se passe avec ctx.marquer, ctx.blesser…
 // Il ne touche ni à la page ni à la sauvegarde : les tests peuvent donc y jouer tout seuls.
+import { ouvrirBoite } from '../boite.js';
 import * as V from '../../core/index.js';
 import { app, dire, replique } from '../app.js';
 import { partie } from '../partie.js';
@@ -33,6 +34,11 @@ export const etoilesHtml = (n) =>
   h('span.etoiles', { 'aria-label': `${n} étoile${n > 1 ? 's' : ''} sur 3` }, [0, 1, 2].map((i) => h(`i${i < n ? '.pleine' : ''}`, { html: ICONES.etoile })));
 
 export function ouvrirJeux() {
+  const fixe = V.fixerDefi(partie.etat, partie.maintenant, donnees.jeux);
+  if (fixe !== partie.etat) {
+    partie.etat = fixe;
+    partie.garder();
+  }
   const e = partie.etat;
   const { contenu, fermer } = ouvrirFeuille('Jouer', { classe: '.jeux' });
   if (!V.peutJouer(e)) contenu.append(h('p.sans-energie', {}, typo('Elle n’a plus assez d’énergie pour jouer. Recharge-la d’abord.')));
@@ -46,6 +52,8 @@ export function ouvrirJeux() {
     h('strong', {}, typo(`${defi.jeu.nom} : ${V.REGLES_DEFI[defi.regle].nom.toLowerCase()}`)),
     h('span', {}, typo(`${V.REGLES_DEFI[defi.regle].texte} Marque ${nombre(defi.cible)} points.`))));
   }
+  contenu.append(h('button.carte-defi.carte-boite', { onclick: () => { fermer(); ouvrirBoite(); } },
+    h('small', {}, 'Avec elle'), h('strong', {}, 'Boîte à musique'), h('span', {}, typo('Compose un air. Elle le chantera.'))));
   contenu.append(h('div.cartes-jeux', {}, donnees.jeux.map((jeu, i) => {
     const ouvert = V.jeuOuvert(e, jeu);
     const fiche = e.jeux[jeu.id];

@@ -10,7 +10,7 @@ export const app = {
   gestes: null,       // { bas, bouge, haut } : ce que fait le doigt sur la scène
   surImage: null,     // appelé à chaque image par le mode en cours
   feuille: null,
-  reglages: { son: true, ambiance: true, calme: false },
+  reglages: { son: true, ambiance: true, calme: false, volume: 1, nappe: 'douce', texte: 'normal' },
 };
 
 const recentes = new Map();

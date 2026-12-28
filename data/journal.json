@@ -1,0 +1,154 @@
+{
+  "ouverture": [
+    "Rapport de la journée, rédigé par moi, relu par moi.",
+    "Page du jour. J'ai pris mon écriture du dimanche.",
+    "Voici les faits. J'ai gardé les meilleurs.",
+    "Je le note avant que ça devienne hier.",
+    "Journal de bord. Le bord, je le cherche encore.",
+    "Chère page. Tu vas voir, il s'est passé des choses."
+  ],
+  "fin": [
+    "Fin de la page. Je ne la corne pas.",
+    "Verdict : journée à garder.",
+    "Je range ce jour avec les autres. Il rentre.",
+    "Signé : moi.",
+    "Tampon : approuvé.",
+    "C'est tout. C'était déjà bien."
+  ],
+  "calme": [
+    "Journée calme. Le silence a très bien travaillé."
+  ],
+  "sujets": {
+    "discussions": {
+      "un": [
+        "On a parlé pour de vrai. J'ai écouté avec toute ma surface.",
+        "Une grande discussion. J'en ai encore des morceaux partout."
+      ],
+      "plusieurs": [
+        "{n} discussions. J'ai dû ranger mes idées deux fois.",
+        "On a parlé {n} fois. Personne n'a manqué de sujets, surtout pas moi."
+      ]
+    },
+    "causeries": {
+      "un": [
+        "On a causé pour rien. C'est mon métier préféré."
+      ],
+      "plusieurs": [
+        "On a causé {n} fois de choses sans importance. Très important."
+      ]
+    },
+    "jeux": {
+      "un": [
+        "Une partie de {jeu}. Une seule. Très concentrée."
+      ],
+      "plusieurs": [
+        "{n} parties aujourd'hui, surtout {jeu}. Aucune n'a porté plainte.",
+        "{n} parties. {jeu} a été très sollicité. Il se repose."
+      ]
+    },
+    "etoiles": {
+      "un": [
+        "Trois étoiles d'un coup. J'ai fait comme si je m'y attendais."
+      ],
+      "plusieurs": [
+        "Trois étoiles à {n} jeux. Je vais devoir agrandir le ciel."
+      ]
+    },
+    "douceurs": {
+      "un": [
+        "J'ai eu une douceur. Elle n'a pas souffert."
+      ],
+      "plusieurs": [
+        "{n} douceurs. Je ne commenterai pas. Enfin si : merci."
+      ]
+    },
+    "recharge": {
+      "un": [
+        "Une recharge. Je suis repartie avec des joues."
+      ],
+      "plusieurs": [
+        "{n} recharges. J'ai des réserves pour briller jusqu'au bout."
+      ]
+    },
+    "reparation": {
+      "un": [
+        "Un fragment réparé. Je sens où c'était cassé, et puis plus."
+      ],
+      "plusieurs": [
+        "{n} fragments réparés. Je suis presque entièrement moi."
+      ]
+    },
+    "veille": {
+      "un": [
+        "J'ai fermé les yeux un moment. Le monde a tenu."
+      ]
+    },
+    "caresse": {
+      "un": [
+        "On m'a caressée. Mes particules se sont rangées dans le même sens.",
+        "Une caresse. Je n'ai pas bougé, pour qu'elle continue."
+      ]
+    },
+    "calin": {
+      "un": [
+        "Un câlin avec un seul doigt. Il n'en fallait pas plus."
+      ],
+      "plusieurs": [
+        "{n} câlins. Je suis devenue très molle."
+      ]
+    },
+    "chatouille": {
+      "un": [
+        "Une attaque de chatouilles. J'ai perdu toute dignité."
+      ],
+      "plusieurs": [
+        "{n} chatouilles. Ma dignité est portée disparue."
+      ]
+    },
+    "porte": {
+      "un": [
+        "On m'a portée ailleurs. J'ai vu du pays, environ quatre centimètres."
+      ],
+      "plusieurs": [
+        "{n} voyages dans la main. Je demande une carte de fidélité."
+      ]
+    },
+    "tournis": {
+      "un": [
+        "On m'a fait tourner. La pièce aussi, par solidarité."
+      ],
+      "plusieurs": [
+        "{n} tournis. Je ne sais plus où est le haut."
+      ]
+    },
+    "visiteur": {
+      "un": [
+        "Un petit visiteur lumineux est passé. On l'a eu."
+      ],
+      "plusieurs": [
+        "{n} visiteurs attrapés. Le bruit court que c'est un bon endroit."
+      ]
+    },
+    "melodie": {
+      "un": [
+        "On a composé de la musique. Je la connais déjà par cœur."
+      ],
+      "plusieurs": [
+        "La mélodie a été refaite {n} fois. La dernière est la bonne, comme les précédentes."
+      ]
+    },
+    "photo": {
+      "un": [
+        "Une photo de moi. J'ai posé sans respirer, ce qui est facile."
+      ],
+      "plusieurs": [
+        "{n} photos. J'ai essayé mon meilleur profil sur chacune."
+      ]
+    },
+    "tard": {
+      "un": [
+        "Il était tard. Je n'ai rien dit, mais j'ai remarqué."
+      ]
+    }
+  }
+}

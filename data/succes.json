@@ -77,5 +77,10 @@
   {"id": "causer-100", "groupe": "lien", "nom": "Moulin à paroles", "texte": "Cause avec elle 100 fois.", "si": {"nombreMin": {"causeries": 100}}, "eclats": 40},
   {"id": "trouvailles-10", "groupe": "chambre", "nom": "Début de musée", "texte": "Réunis 10 trouvailles différentes.", "si": {"nombreMin": {"trouvailles": 10}}, "eclats": 25},
   {"id": "trouvailles-25", "groupe": "chambre", "nom": "Il faudra une étagère", "texte": "Réunis 25 trouvailles différentes.", "si": {"nombreMin": {"trouvailles": 25}}, "eclats": 60},
-  {"id": "photo-1", "groupe": "chambre", "nom": "Souriez", "texte": "Prends une photo d'elle.", "si": {"nombreMin": {"photos": 1}}, "eclats": 10}
+  {"id": "photo-1", "groupe": "chambre", "nom": "Souriez", "texte": "Prends une photo d'elle.", "si": {"nombreMin": {"photos": 1}}, "eclats": 10},
+  {"id": "etagere-1", "groupe": "chambre", "nom": "Pièce à conviction", "texte": "Expose une trouvaille.", "si": {"nombreMin": {"exposes": 1}}, "eclats": 10},
+  {"id": "etagere-4", "groupe": "chambre", "nom": "Vitrine complète", "texte": "Expose quatre trouvailles.", "si": {"nombreMin": {"exposes": 4}}, "eclats": 30},
+  {"id": "visiteur-1", "groupe": "chambre", "nom": "Entrez donc", "texte": "Attrape un visiteur lumineux.", "si": {"nombreMin": {"visiteurs": 1}}, "eclats": 10},
+  {"id": "visiteur-30", "groupe": "chambre", "nom": "Table ouverte", "texte": "Attrape 30 visiteurs.", "si": {"nombreMin": {"visiteurs": 30}}, "eclats": 40},
+  {"id": "melodie-1", "groupe": "lien", "nom": "Votre chanson", "texte": "Compose une mélodie.", "si": {"nombreMin": {"melodie": 4}}, "eclats": 15}
 ]

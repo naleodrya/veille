@@ -18,7 +18,9 @@ export { verifierProgres, objectifsDuJour, compteDuJour } from './progression.js
 export { terminerJeu, etoilesPour, peutJouer, jeuOuvert } from './jeux.js';
 export { CATEGORIES, composer } from './causerie.js';
 export { trouvailleEnVue, ramasser } from './trouvailles.js';
-export { REGLES_DEFI, defiDuJour, terminerDefi } from './defi.js';
+export { REGLES_DEFI, defiDuJour, fixerDefi, terminerDefi } from './defi.js';
+export { saisonDe, feteDe, noterMoment, attraperVisiteur, exposer, garderMelodie } from './monde.js';
+export { faitsDuJour, pageDuJour } from './journal.js';
 export { acheter, porter, offrir, gout, objetVisible } from './boutique.js';
 export { prochaineMue, affinites, tendance, mueEnVue, evoluer, reprendreForme } from './evolution.js';
 export { motJuste, motFaux, compterFaux, totalFaux, souvenirEnVue, reporter, restaurer, partir, devraitRevenir, revenir, finir } from './histoire.js';

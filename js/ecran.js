@@ -103,6 +103,7 @@ export function construireEcran() {
 
   el.texte = h('div');
   el.parole = h('div.parole', {}, el.texte);
+  el.etagere = h('div.etagere.retrait');
   el.annonce = h('div.lecteur', { 'aria-live': 'polite' });
 
   el.soins = h('div.soins.retrait');
@@ -112,7 +113,7 @@ export function construireEcran() {
     el.soins.append(el.soin[s.cle]);
   }
   el.messages = h('div.messages', { 'aria-live': 'polite' });
-  app.append(el.entete, el.sousTete, el.jauges, el.parole, el.annonce, el.soins, el.messages,
+  app.append(el.entete, el.sousTete, el.jauges, el.etagere, el.parole, el.annonce, el.soins, el.messages,
     h('div.tourner', {}, h('p', {}, 'Remets ton téléphone à la verticale.'), h('small', {}, 'Elle glisse.')));
 }
 
@@ -122,6 +123,7 @@ export function montrer({ entete = false, jauges = false, soins = false }) {
   el.sousTete.classList.toggle('retrait', !(entete && soins));
   el.jauges.classList.toggle('retrait', !jauges);
   el.soins.classList.toggle('retrait', !soins);
+  el.etagere.classList.toggle('retrait', !soins);
   el.messages.classList.toggle('haut', !entete);
 }
 

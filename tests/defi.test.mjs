@@ -41,5 +41,5 @@ test('une partie de la 0.6 reçoit défi, photos et indications sans rien perdre
   delete vieille.jour.causeries;
   vieille.eclats = 12;
   const e = mettreANiveau(vieille);
-  assert.deepEqual([e.defi, e.photos, e.aides, e.jour.causeries, e.eclats], [{ jour: 0, reussi: false, total: 0 }, 0, [], 0, 12]);
+  assert.deepEqual([e.defi, e.photos, e.aides, e.jour.causeries, e.eclats], [{ jour: 0, reussi: false, total: 0, choix: { jour: 0, jeu: '', regle: '' } }, 0, [], 0, 12]);
 });

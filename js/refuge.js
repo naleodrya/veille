@@ -8,6 +8,8 @@ import { parole } from './parole.js';
 import { el, montrer, disposer, consigne, JAUGES_ANNEAU, TEINTES_HUMEUR, mesures } from './ecran.js';
 import { h, typo, sortir, borner } from './outils.js';
 import { occupee } from './vie.js';
+import { toucherVisiteur } from './monde.js';
+import { remplirEtagere } from './etagere.js';
 
 let prochainePensee = Infinity;
 
@@ -40,6 +42,9 @@ export function entrerRefuge() {
   rafraichir();
 }
 
+/** Pour son journal. */
+const noter = (cle) => partie.modifier((e) => V.noterMoment(e, cle));
+
 const programmerPensee = (min = 22, max = 48) => {
   prochainePensee = performance.now() + (min + Math.random() * (max - min)) * 1000;
 };
@@ -51,6 +56,7 @@ export function rafraichir() {
   const hum = V.humeur(e);
   const { scene } = app;
   scene.humeur(hum);
+  remplirEtagere();
   scene.jauges(
     JAUGES_ANNEAU.map((j) => e.jauges[j.cle] / 100),
     JAUGES_ANNEAU.map((j) => (e.jauges[j.cle] < j.seuil && !e.sommeil.actif ? 1 : 0)),
@@ -145,6 +151,7 @@ const gestes = {
     const d = distance(x, y);
     app.scene.regarder(x, y);
     occupee();
+    if (toucherVisiteur(x, y)) return;
     contact = { angle: null, tour: 0, x, y, x0: x, y0: y, debut: performance.now(), parcours: 0, reste: 0, sur: d < 1.3, caresse: false };
     if (contact.sur) app.scene.toucher(x, y, 0.75);
     else app.scene.gerbe(x, y, 5, [0.5, 0.8, 1], 0.35);
@@ -157,6 +164,7 @@ const gestes = {
       c.pret = true; // à partir d'ici, bouger le doigt la porte
       programmerPensee();
       partie.agir(V.caresser);
+      noter('calin');
       app.scene.ressentir('tendresse', Infinity);
       app.scene.geste('pulser');
       app.scene.gerbe(c.x, c.y, 14, [1, 0.55, 0.82], 0.5);
@@ -231,6 +239,7 @@ function prendre(c) {
   retirerAppel();
   app.scene.ressentir('surprise', 0.7);
   son.petitCri('surprise');
+  noter('porte');
   dire('toucher.porte', { emotion: 'surprise' });
 }
 
@@ -270,6 +279,7 @@ function tourner(c, x, y) {
   app.scene.geste('trembler');
   app.scene.ressentir('surprise', 1.2);
   son.petitCri('surprise');
+  noter('tournis');
   dire('toucher.tournis', { emotion: 'rire' });
   return true;
 }
@@ -297,6 +307,7 @@ function tapoter(x, y) {
     scene.sursaut(0.7);
     scene.ressentir('rire', 1.8);
     son.petitCri('joie');
+    noter('chatouille');
     dire('toucher.chatouille', { emotion: 'rire' });
     return;
   }

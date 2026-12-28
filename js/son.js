@@ -29,6 +29,8 @@ let dernierBlip = 0;
 export const son = {
   actif: true,
   ambiance: true,
+  volume: 1,
+  nappe: 'douce',
 
   /** À appeler depuis un vrai toucher : iOS refuse le son sinon. */
   reveiller() {
@@ -41,7 +43,12 @@ export const son = {
     }
   },
 
-  regler({ actif, ambiance }) {
+  regler({ actif, ambiance, volume, nappe }) {
+    if (volume !== undefined) this.volume = volume;
+    if (nappe !== undefined && nappe !== this.nappe) {
+      this.nappe = nappe;
+      if (ctx) this.taire();
+    }
     if (actif !== undefined) this.actif = actif;
     if (ambiance !== undefined) this.ambiance = ambiance;
     if (!this.actif) {
@@ -50,7 +57,7 @@ export const son = {
       return;
     }
     this.reveiller();
-    if (ctx) sortie.gain.setTargetAtTime(0.9, ctx.currentTime, 0.05);
+    if (ctx) sortie.gain.setTargetAtTime(0.9 * this.volume, ctx.currentTime, 0.05);
     if (this.ambiance) this.lancerAmbiance();
     else this.taire();
   },
@@ -66,7 +73,7 @@ export const son = {
   reprendre() {
     if (this.actif && ctx) {
       ctx.resume?.();
-      if (ambianceNoeuds) cloches();
+      if (ambianceNoeuds?.cloches) cloches();
     }
   },
 
@@ -300,9 +307,19 @@ export const son = {
     [0, 5, 7].forEach((n, i) => note(degre(n), 2.6, 0.05, 'sine', 1.2, i * 0.3));
   },
 
+  /** Une lame de la boîte à musique, de 0 (grave) à 6. */
+  lame(n, force = 1) {
+    note(degre(10 + n), 0.9, 0.075 * force, 'sine', 0.8);
+    note(degre(15 + n), 0.4, 0.02 * force, 'triangle', 0.7);
+  },
+
   /* ---------------- Ambiance ---------------- */
   lancerAmbiance() {
     if (!pret() || ambianceNoeuds) return;
+    if (this.nappe === 'pluie' || this.nappe === 'grillons') {
+      ambianceNoeuds = this.nappe === 'pluie' ? averse() : grillons();
+      return;
+    }
     const g = ctx.createGain();
     g.gain.value = 0;
     g.gain.setTargetAtTime(0.05, ctx.currentTime, 3);
@@ -331,7 +348,7 @@ export const son = {
     filtre.connect(g);
     g.connect(sortie);
     g.connect(espace);
-    ambianceNoeuds = { g, oscs: oscs.flat() };
+    ambianceNoeuds = { g, oscs: oscs.flat(), cloches: true };
     cloches();
   },
   taire() {
@@ -348,6 +365,75 @@ export const son = {
 
 const pret = () => son.actif && ctx && ctx.state === 'running';
 
+/** Une source qui tourne en boucle, filtrée, qui arrive doucement. */
+function fond(volume, sources) {
+  const g = ctx.createGain();
+  g.gain.value = 0;
+  g.gain.setTargetAtTime(volume, ctx.currentTime, 2);
+  g.connect(sortie);
+  return { g, oscs: sources(g) };
+}
+
+/** La pluie : du bruit adouci, qui enfle et retombe lentement. */
+const averse = () => fond(0.05, (g) => {
+  // Deux secondes de bruit : une seule, et la boucle s'entendrait.
+  const tampon = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+  const d = tampon.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  const s = ctx.createBufferSource();
+  s.buffer = tampon;
+  s.loop = true;
+  const grave = ctx.createBiquadFilter();
+  grave.type = 'lowpass';
+  grave.frequency.value = 1500;
+  const aigu = ctx.createBiquadFilter();
+  aigu.type = 'highpass';
+  aigu.frequency.value = 260;
+  const vague = ctx.createOscillator();
+  const prof = ctx.createGain();
+  vague.frequency.value = 0.07;
+  prof.gain.value = 420;
+  vague.connect(prof);
+  prof.connect(grave.frequency);
+  s.connect(grave);
+  grave.connect(aigu);
+  aigu.connect(g);
+  s.start();
+  vague.start();
+  return [s, vague];
+});
+
+/** Les grillons : deux voix aiguës qui battent chacune à leur rythme, sur une nuit grave. */
+const grillons = () => fond(0.05, (g) => [[4100, 17, 0.62, 0.09], [4480, 21, 0.47, 0.06]].flatMap(([f, battement, phrase, volume]) => {
+  const o = ctx.createOscillator();
+  o.frequency.value = f;
+  const trille = ctx.createGain();
+  const souffle = ctx.createGain();
+  trille.gain.value = volume / 2;
+  souffle.gain.value = 0.5;
+  const b = ctx.createOscillator();
+  const pb = ctx.createGain();
+  b.type = 'square';
+  b.frequency.value = battement;
+  pb.gain.value = volume / 2;
+  b.connect(pb);
+  pb.connect(trille.gain);
+  const p = ctx.createOscillator();
+  const pp = ctx.createGain();
+  p.type = 'square';
+  p.frequency.value = phrase;
+  pp.gain.value = 0.5;
+  p.connect(pp);
+  pp.connect(souffle.gain);
+  o.connect(trille);
+  trille.connect(souffle);
+  souffle.connect(g);
+  o.start();
+  b.start();
+  p.start();
+  return [o, b, p];
+}));
+
 function construire() {
   const Contexte = globalThis.AudioContext || globalThis.webkitAudioContext;
   // « ambient » : se mélange à ta musique et respecte le mode silencieux.
@@ -359,7 +445,7 @@ function construire() {
   limite.threshold.value = -14;
   limite.ratio.value = 5;
   sortie = ctx.createGain();
-  sortie.gain.value = 0.9;
+  sortie.gain.value = 0.9 * son.volume;
   sortie.connect(limite);
   limite.connect(ctx.destination);
 

@@ -160,8 +160,10 @@ export function garderReglages() {
 
 export function appliquerReglages() {
   document.documentElement.classList.toggle('calme', app.reglages.calme);
+  document.documentElement.classList.toggle('texte-grand', app.reglages.texte === 'grand');
+  document.documentElement.classList.toggle('texte-tres-grand', app.reglages.texte === 'tres');
   if (app.scene) app.scene.mouvementReduit = app.reglages.calme;
-  son.regler({ actif: app.reglages.son, ambiance: app.reglages.ambiance });
+  son.regler({ actif: app.reglages.son, ambiance: app.reglages.ambiance, volume: app.reglages.volume, nappe: app.reglages.nappe });
 }
 
 function bascule(cle, nom, aide) {
@@ -176,6 +178,32 @@ function bascule(cle, nom, aide) {
     },
   });
   return h('div.ligne', {}, h('div', {}, h('strong', {}, nom), h('small', {}, typo(aide))), b);
+}
+
+/** Un choix parmi quelques mots. */
+function segments(cle, nom, options) {
+  const rangee = h('div.segments', { role: 'group', 'aria-label': nom }, options.map(([valeur, texte]) => h('button.puce-photo', {
+    'aria-pressed': String(app.reglages[cle] === valeur),
+    onclick: (ev) => {
+      app.reglages[cle] = valeur;
+      for (const b of rangee.children) b.setAttribute('aria-pressed', String(b === ev.currentTarget));
+      garderReglages();
+      appliquerReglages();
+      son.touche();
+    },
+  }, texte)));
+  return h('div.reglage', {}, h('strong', {}, nom), rangee);
+}
+
+function volume() {
+  const curseur = h('input', { type: 'range', min: 0, max: 1, step: 0.05, 'aria-label': 'Volume' });
+  curseur.value = app.reglages.volume;
+  curseur.addEventListener('input', () => {
+    app.reglages.volume = Number(curseur.value);
+    appliquerReglages();
+  });
+  curseur.addEventListener('change', () => { garderReglages(); son.valider(); });
+  return h('label.reglage', {}, h('strong', {}, 'Volume'), curseur);
 }
 
 export function ouvrirReglages() {
@@ -211,10 +239,14 @@ export function ouvrirReglages() {
   }, `Veille ${VERSION_APP}`);
 
   contenu.append(
+    h('div.pile', {}, h('button.verre', { onclick: () => import('./mode-emploi.js').then((m) => m.ouvrirModeEmploi()) }, 'Mode d’emploi')),
     h('div.groupe.surtitre', {}, 'Son et mouvement'),
     bascule('son', 'Sons', 'Sa voix, les soins, les boutons.'),
-    bascule('ambiance', 'Ambiance', 'Une nappe très douce en fond.'),
+    bascule('ambiance', 'Ambiance', 'Un fond sonore très doux.'),
+    segments('nappe', 'Fond sonore', [['douce', 'Nappe'], ['pluie', 'Pluie'], ['grillons', 'Grillons']]),
+    volume(),
     bascule('calme', 'Mouvements réduits', 'Moins de tremblements et de transitions.'),
+    segments('texte', 'Taille du texte', [['normal', 'Normale'], ['grand', 'Grande'], ['tres', 'Très grande']]),
     h('div.groupe.surtitre', {}, 'Son nom'),
     h('div.pile', {}, champNom),
     h('div.groupe.surtitre', {}, 'Ta partie'),
@@ -323,13 +355,14 @@ export function ouvrirImport() {
 function confirmerEffacement() {
   const { contenu } = ouvrirFeuille('Effacer la partie');
   contenu.append(
-    h('p', { style: 'font-size:17.5px' }, typo(`${partie.etat.nom}, ses souvenirs et son carnet disparaîtront de cet appareil. Si tu veux pouvoir revenir en arrière, exporte d'abord.`)),
+    h('p', { style: 'font-size:17.5px' }, typo(`${partie.etat.nom}, ses souvenirs, son carnet et ses photos disparaîtront de cet appareil. Si tu veux pouvoir revenir en arrière, exporte d'abord.`)),
     h('div.pile', { style: 'margin-top:18px' },
       h('button.verre', { onclick: exporterFichier }, 'Exporter d’abord'),
       h('button.verre.danger', {
         onclick: async () => {
           partie.etat = null;
           horloge.revenirAuReel();
+          await import('./album.js').then((m) => m.effacerAlbum());
           await toutEffacer();
           location.reload();
         },

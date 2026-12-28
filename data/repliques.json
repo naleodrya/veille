@@ -175,6 +175,16 @@
     ]
   },
 
+  "visiteur": {
+    "attrape": ["[joie] Attrapé. Il dit qu'il repassera.", "[emerveillement] Tu l'as eu. Il est tiède, comme une idée.", "[malice] Il n'avait qu'à aller plus vite.", "[tendresse] Relâche-le doucement. Voilà. Il a de quoi raconter."]
+  },
+  "melodie": {
+    "gardee": ["[emerveillement] C'est à nous. Je la garde entre deux particules.", "[joie] Je la connais. Je l'ai toujours connue, depuis un instant.", "[fierte] Un vrai morceau. Personne d'autre ne l'a."],
+    "fredonne": ["[joie] La la. C'est la nôtre.", "[tendresse] Elle me revient quand je ne fais rien.", "[malice] Je n'ai pas chanté faux. C'est la pièce."]
+  },
+  "etagere": {
+    "pose": ["[joie] Bonne place. Il se sent exposé, dans le bon sens.", "[fierte] Un musée, maintenant. J'en suis la directrice.", "[tendresse] Il va être très bien, près de moi."]
+  },
   "vie": {
     "bailler": ["[fatigue] Ce n'était pas un bâillement. C'était une grande pensée.", "[fatigue] Pardon. La nuit a débordé.", "[fatigue] J'ai attrapé ça quelque part."],
     "eternuer": ["[gene] Pardon. Un pixel dans le nez que je n'ai pas.", "[surprise] D'où ça sort ? Je n'ai rien pour ça.", "[malice] À mes souhaits. Personne d'autre n'allait le dire."]

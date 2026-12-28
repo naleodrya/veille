@@ -219,7 +219,7 @@ for (const f of readdirSync(`${RACINE}data/discussions`)) {
 
 const repliques = lire('data/repliques.json') ?? {};
 const ATTENDUES = [
-  'accueil.court', 'accueil.jour', 'accueil.long', 'pensees', 'toucher.simple', 'toucher.oeil', 'toucher.trop', 'toucher.caresse', 'toucher.calin', 'toucher.porte', 'toucher.lache', 'toucher.chatouille', 'toucher.tournis', 'vie.bailler', 'vie.eternuer',
+  'accueil.court', 'accueil.jour', 'accueil.long', 'pensees', 'toucher.simple', 'toucher.oeil', 'toucher.trop', 'toucher.caresse', 'toucher.calin', 'toucher.porte', 'toucher.lache', 'toucher.chatouille', 'toucher.tournis', 'vie.bailler', 'vie.eternuer', 'visiteur.attrape', 'melodie.gardee', 'melodie.fredonne', 'etagere.pose',
   'recharge.parfait', 'recharge.bien', 'recharge.court', 'recharge.deborde', 'recharge.pleine', 'recharge.finie',
   'reparation.rien', 'reparation.un', 'reparation.finie',
   'jeux.fatigue', 'jeux.abandon', 'jeux.record', 'jeux.etoiles0', 'jeux.etoiles1', 'jeux.etoiles2', 'jeux.etoiles3', ...Object.keys(JEUX).map((j) => `jeux.${j}`),
@@ -287,6 +287,18 @@ for (const { cle } of CATEGORIES) {
     else (x.debut ?? []).forEach((p) => verifierPas(p, ou));
   }
 }
+const journal = lire('data/journal.json');
+for (const cle of ['ouverture', 'fin', 'calme']) (journal?.[cle]?.length ? journal[cle] : ['']).forEach((t) => verifierLigne(t, `journal.json › ${cle}`));
+for (const [cle, formes] of Object.entries(journal?.sujets ?? {})) {
+  if (!formes.un?.length) err(`journal.json › ${cle}`, 'il manque « un »');
+  // {n} et {jeu} sont remplis à la lecture : on les vérifie une fois remplacés.
+  [...(formes.un ?? []), ...(formes.plusieurs ?? [])].forEach((t) => verifierLigne(t.replaceAll('{n}', '12').replaceAll('{jeu}', 'Lucioles'), `journal.json › ${cle}`));
+}
+for (const s of lire('data/aide.json') ?? []) {
+  if (!s.titre || !s.lignes?.length) err('aide.json', 'chaque partie a un « titre » et des « lignes »');
+  s.lignes?.forEach((t) => verifierLigne(t, `aide.json › ${s.titre}`));
+}
+
 const trouvailles = lire('data/trouvailles.json') ?? [];
 uniques('trouvailles.json', trouvailles);
 for (const o of trouvailles) {

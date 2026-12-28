@@ -103,6 +103,9 @@ export const REGLAGES = {
   trouvailles: { attente: 4, parJour: 3, poids: [6, 3, 1], eclats: [3, 6, 15] },
 
   defi: { eclats: 20, xp: 12 },
+  visiteur: { eclats: 2, parJour: 3 },
+  etagere: { places: 4 },
+  melodie: { lames: 7, longueur: 16 },
 
   // Passer du niveau n au suivant demande premier + pas x (n - 1).
   niveaux: { premier: 40, pas: 22, eclats: 12 },
