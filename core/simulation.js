@@ -24,6 +24,10 @@ export function avancer(etat, maintenant) {
     e.dernierCalcul = maintenant;
     e.derniereVisite = Math.min(e.derniereVisite, maintenant);
     if (e.sommeil.actif) e.sommeil.depuis = Math.min(e.sommeil.depuis, maintenant);
+    // Sinon une sortie ou une plante attendrait que l'heure revienne.
+    const s = e.sorties.enCours;
+    if (s && s.depart > maintenant) e.sorties.enCours = { ...s, depart: maintenant, retour: maintenant + s.retour - s.depart };
+    for (const pot of e.jardin.pots) if (pot) pot.le = Math.min(pot.le, maintenant);
     return e;
   }
 

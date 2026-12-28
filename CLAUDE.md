@@ -54,4 +54,5 @@ npm run essai        http://localhost:5173 ; DOSSIER=site npm run essai pour tes
 9. Journal (`core/journal.js`), saisons, fêtes et visiteur (`core/monde.js`, `js/monde.js`), étagère, boîte à musique, album (base à part, hors sauvegarde), mode d'emploi, confort. **Faits (0.8).**
 10. « Causer » étoffé : onze rubriques, un millier d'échanges. **Fait (0.9).**
     Répliques des interactions, rêves, journal et pensées élargis de même. **Fait (0.9).**
-11. Ensuite : retours d'essai sur le vrai iPhone.
+11. Son monde (`js/chez-elle.js`, `core/loisirs.js`, `data/loisirs.json`) : sorties et cartes postales, jardin, chambre. Rien n'y fane ni ne presse, et elle reste disponible pendant une sortie. **Fait (0.10).**
+12. Ensuite : retours d'essai sur le vrai iPhone.

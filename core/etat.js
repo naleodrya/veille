@@ -97,6 +97,10 @@ function squelette() {
     melodie: [],      // [[note, attente], …]
     visiteurs: { jour: 0, nombre: 0, total: 0 },
     aides: [],
+    // Ses sorties et les cartes rapportées ; le jardin ; sa chambre.
+    sorties: { enCours: null, cartes: {}, total: 0, jour: 0, nombre: 0 },
+    jardin: { pots: [null, null, null, null], reserve: {}, herbier: {} },
+    chambre: { achetes: {}, poses: {} },
     // Formes découvertes et leur date ; jour et relevé de la dernière métamorphose.
     formes: { actuelle: 'etincelle', vues: {}, le: 0, repere: null },
     // Souvenirs remis en ordre : { id: { le, mots, faux } } ; combien aujourd'hui ; « pas maintenant » ;

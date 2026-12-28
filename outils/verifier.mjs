@@ -13,6 +13,7 @@ import { NOMS_FORMES } from '../js/rendu/formes.js';
 import { NOMS_OBJETS } from '../js/rendu/objets.js';
 import { NOMS_COMPAGNONS } from '../js/rendu/compagnons.js';
 import { ICONES, OBJETS } from '../js/icones.js';
+import { MEUBLES } from '../js/dessins.js';
 import { JEUX } from './robots.mjs';
 
 const RACINE = fileURLToPath(new URL('..', import.meta.url));
@@ -299,6 +300,43 @@ for (const s of lire('data/aide.json') ?? []) {
   s.lignes?.forEach((t) => verifierLigne(t, `aide.json › ${s.titre}`));
 }
 
+const entier = (n, min = 0) => Number.isInteger(n) && n >= min;
+const court = (texte, max, ou) => {
+  if (typeof texte !== 'string' || !texte) err(ou, 'il manque un texte');
+  else if (texte.length > max) avertir(ou, `texte long (${texte.length} signes, ${max} conseillés) : « ${texte} »`);
+};
+
+const loisirs = lire('data/loisirs.json') ?? {};
+for (const [cle, l] of [['lieux', loisirs.lieux], ['graines', loisirs.graines], ['meubles', loisirs.meubles]]) {
+  if (!l?.length) err('loisirs.json', `la liste « ${cle} » est vide`);
+  uniques(`loisirs.json › ${cle}`, l);
+}
+uniques('loisirs.json › cartes', loisirs.lieux?.flatMap((l) => l.cartes));
+for (const l of loisirs.lieux ?? []) {
+  const ou = `loisirs.json › ${l.id}`;
+  court(l.nom, 24, ou);
+  if (!(l.heures > 0) || !entier(l.apres)) err(ou, '« heures » et « apres » sont attendus');
+  verifierLigne(l.depart, ou);
+  l.cartes?.forEach((c) => verifierLigne(c.texte, `${ou} › ${c.id}`));
+}
+if (!loisirs.lieux?.some((l) => l.apres === 0)) err('loisirs.json', 'un lieu au moins doit être ouvert dès le départ');
+for (const g of loisirs.graines ?? []) {
+  const ou = `loisirs.json › ${g.id}`;
+  court(g.nom, 22, ou);
+  if (!entier(g.prix) || !entier(g.recolte, 1) || !(g.heures > 0) || !/^#[0-9a-f]{6}$/i.test(g.couleur)) err(ou, '« prix », « recolte », « heures » et « couleur » sont attendus');
+  if (g.recolte <= g.prix) err(ou, 'la récolte doit rapporter plus que la graine');
+  verifierLigne(g.texte, ou);
+}
+if (!loisirs.graines?.some((g) => g.prix === 0)) err('loisirs.json', 'une graine au moins doit être gratuite');
+for (const x of loisirs.meubles ?? []) {
+  const ou = `loisirs.json › ${x.id}`;
+  court(x.nom, 20, ou);
+  if (!entier(x.prix) || !['mur', 'sol'].includes(x.zone)) err(ou, '« prix » et « zone » (mur ou sol) sont attendus');
+  if (!MEUBLES[x.id]) err(ou, 'il manque son dessin dans js/dessins.js');
+  [x.texte, ...(x.encore ?? [])].forEach((t) => verifierLigne(t, ou));
+}
+for (const [cle, l] of [...Object.entries(loisirs.jardin ?? {}), ...Object.entries(loisirs.chambre ?? {})]) l.forEach((t) => verifierLigne(t, `loisirs.json › ${cle}`));
+
 const trouvailles = lire('data/trouvailles.json') ?? [];
 uniques('trouvailles.json', trouvailles);
 for (const o of trouvailles) {
@@ -310,12 +348,6 @@ for (const o of trouvailles) {
 }
 
 /* --------------------- Jeux, objectifs, succès, boutique ------------------ */
-
-const entier = (n, min = 0) => Number.isInteger(n) && n >= min;
-const court = (texte, max, ou) => {
-  if (typeof texte !== 'string' || !texte) err(ou, 'il manque un texte');
-  else if (texte.length > max) avertir(ou, `texte long (${texte.length} signes, ${max} conseillés) : « ${texte} »`);
-};
 
 const jeux = lire('data/jeux.json') ?? [];
 uniques('jeux.json', jeux);

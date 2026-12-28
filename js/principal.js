@@ -30,6 +30,7 @@ import './mue.js';
 import './souvenirs.js';
 import { attendreRetour } from './fins.js';
 import './trouvailles.js'; // en dernier : la métamorphose et les souvenirs passent devant
+import './chez-elle.js';
 import './journal-elle.js'; // l'ordre de ces lignes est celui des pages du carnet
 import './album.js';
 import { surveillerMisesAJour } from './miseajour.js';

@@ -1,0 +1,70 @@
+/* Son monde : la puce, les sorties, le jardin, la chambre. */
+.puce-monde { position: absolute; right: 0; top: 37px; }
+.puce-tete .voyant { position: absolute; right: -2px; top: -2px; width: 10px; height: 10px; border-radius: 50%; background: #ffd98a; box-shadow: 0 0 9px #ffb347; }
+.puce-tete .voyant[hidden] { display: none; }
+
+.monde .onglets .onglet { flex: 1 1 0; }
+.elle-dit { min-height: 2.8em; margin: 0 0 8px; text-align: center; font-size: 17.5px; line-height: 1.38; color: var(--vif); text-wrap: balance; text-shadow: 0 0 16px rgba(72, 146, 255, .65); }
+.elle-dit:empty { min-height: 0; margin: 0; }
+.elle-dit.neuve { animation: monte .4s; }
+.large { width: 100%; }
+.monde .prix { display: inline-flex; align-items: center; gap: 4px; flex: none; font: 500 14px/1 Jura, sans-serif; color: var(--cyan); }
+.monde .prix > span { display: block; width: 14px; height: 14px; }
+.monde .prix svg { width: 100%; height: 100%; display: block; }
+.monde svg { display: block; }
+.pot-vide { opacity: .55; }
+
+.lieu, .graine { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 8px; padding: 10px 14px 10px 10px; border-radius: 18px; text-align: left; background: var(--verre); box-shadow: inset 0 0 0 1px var(--bord); }
+.lieu:active, .graine:active { background: rgba(91, 160, 255, .26); }
+.lieu:disabled { opacity: .42; }
+.lieu > span:last-child, .graine > span:nth-child(2) { flex: 1; min-width: 0; }
+.lieu strong, .graine strong { display: block; font-weight: 400; font-size: 17px; color: var(--vif); }
+.lieu small, .graine small { display: block; margin-top: 2px; font-size: 14px; color: var(--doux); }
+.vignette-lieu { flex: none; width: 72px; height: 45px; border-radius: 9px; overflow: hidden; }
+.vignette-lieu svg, .postale svg { width: 100%; height: 100%; }
+.en-route { padding: 20px 14px; border-radius: 20px; text-align: center; background: var(--verre); box-shadow: inset 0 0 0 1px var(--bord); color: var(--texte); }
+.en-route b { display: block; margin-top: 8px; font: 500 22px/1.2 Jura, sans-serif; color: var(--cyan); }
+
+.postale { margin: 10px 0 14px; border-radius: 14px; overflow: hidden; background: #eef4ff; box-shadow: 0 8px 26px rgba(2, 8, 30, .6); }
+.postale .image { aspect-ratio: 16 / 10; }
+.postale figcaption { padding: 10px 14px 12px; color: #13213f; }
+.postale figcaption small { font: 600 12.5px/1.2 Jura, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #4a63a0; }
+.postale figcaption p { margin-top: 4px; font-size: 16.5px; line-height: 1.4; }
+.postale figcaption time { display: block; margin-top: 6px; font: 500 12px/1 Jura, sans-serif; color: #7486b4; }
+.gain { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; margin-bottom: 12px; color: var(--texte); }
+
+.pots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pot { position: relative; display: grid; justify-items: center; align-content: start; gap: 3px; padding: 10px 6px 12px; border-radius: 20px; text-align: center; background: var(--verre); box-shadow: inset 0 0 0 1px var(--bord); }
+.pot.mur { box-shadow: inset 0 0 0 1.5px #ffd98a, 0 0 24px rgba(255, 200, 100, .45); }
+.pot .plante { width: 84px; height: 92px; }
+.pot .plante svg { width: 100%; height: 100%; }
+.pot strong { font-weight: 400; font-size: 15.5px; color: var(--vif); }
+.pot small { font-size: 13.5px; color: var(--doux); }
+.pot em { position: absolute; right: 8px; top: 8px; padding: 3px 8px; border-radius: 10px; font: 500 12px/1.3 Jura, sans-serif; font-style: normal; color: #04132a; background: #7cd6ff; }
+.graine i { flex: none; width: 22px; height: 22px; margin: 0 6px; border-radius: 50%; background: var(--teinte); box-shadow: 0 0 12px var(--teinte); }
+.note.fleur { position: relative; padding-left: 52px; }
+.note.fleur .dessin { position: absolute; left: 0; top: 16px; width: 40px; height: 44px; }
+.note.fleur .dessin svg { width: 100%; height: 100%; }
+
+/* La pièce : un mur, un plancher, et elle en petit. */
+.piece { position: relative; width: 100%; max-width: 420px; margin: 0 auto; aspect-ratio: 1 / 1; border-radius: 20px; overflow: hidden; isolation: isolate; background: linear-gradient(#111d46, #1a2a5e 56%); box-shadow: inset 0 0 0 1px var(--bord); }
+.plancher { position: absolute; left: 0; right: 0; top: 56%; bottom: 0; background: repeating-linear-gradient(90deg, transparent 0 38px, rgba(150, 190, 255, .09) 38px 39px), linear-gradient(#241a3e, #120e26); border-top: 2px solid rgba(150, 190, 255, .35); }
+.meuble { position: absolute; aspect-ratio: 1; transform: translate(-50%, -50%); padding: 0; touch-action: none; border-radius: 10px; }
+.meuble svg { width: 100%; height: 100%; pointer-events: none; }
+.meuble.choisi { filter: drop-shadow(0 0 7px rgba(91, 227, 255, .95)); }
+.petite-elle { position: absolute; width: 34px; height: 34px; margin: -34px 0 0 -17px; display: flex; align-items: center; justify-content: center; gap: 6px; border-radius: 50%; background: radial-gradient(circle, #eaffff 0 30%, #5be3ff 62%, rgba(47, 123, 255, .55)); box-shadow: 0 0 22px 4px rgba(91, 227, 255, .55); pointer-events: none; transition: left .9s var(--douceur), top .9s var(--douceur); z-index: 60; }
+.petite-elle i { width: 5px; height: 8px; border-radius: 3px; background: #0b1c44; }
+.outil-meuble { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 46px; color: var(--vif); }
+.outil-meuble .doux { color: var(--doux); font-size: 14.5px; }
+.meubles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+.meubles .objet { display: grid; justify-items: center; gap: 5px; padding: 10px 4px; border-radius: 18px; background: var(--verre); box-shadow: inset 0 0 0 1px var(--bord); }
+.meubles .objet.choisi { box-shadow: inset 0 0 0 1.5px var(--cyan); }
+.meubles .vignette { width: 46px; height: 46px; }
+.meubles .vignette svg { width: 100%; height: 100%; }
+.meubles .nom-objet { font-size: 13.5px; line-height: 1.2; text-align: center; color: var(--texte); }
+
+html.texte-grand :is(.elle-dit, .postale figcaption p) { font-size: 19.5px; }
+html.texte-grand :is(.lieu small, .graine small, .pot small) { font-size: 15.5px; }
+html.texte-tres-grand :is(.elle-dit, .postale figcaption p) { font-size: 21.5px; }
+html.texte-tres-grand :is(.lieu strong, .graine strong, .pot strong) { font-size: 19px; }
+html.texte-tres-grand :is(.lieu small, .graine small, .pot small) { font-size: 17px; }

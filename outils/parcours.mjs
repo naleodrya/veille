@@ -79,6 +79,38 @@ try {
   await page.waitForTimeout(800);
   verifier('un objet exposé la fait parler', await page.evaluate(() => document.querySelector('.parole')?.textContent.length > 5));
 
+  // Son monde : une sortie et sa carte, une plante, un meuble glissé au doigt.
+  await page.evaluate(() => { veille.partie.modifier((e) => { e.eclats = 500; }); document.querySelectorAll('.parole p').forEach((p) => p.remove()); });
+  await page.locator('.puce-monde').tap();
+  await page.locator('.lieu').first().tap();
+  await page.waitForTimeout(500);
+  await page.evaluate(() => veille.horloge.avancer(3600000));
+  await page.locator('button', { hasText: 'Lire la carte' }).tap();
+  verifier('sortie : la carte arrive', await page.locator('.feuille .postale').count() > 0);
+  await page.locator('button', { hasText: 'Ranger la carte' }).tap();
+  await page.locator('.onglet', { hasText: 'Jardin' }).tap();
+  await page.locator('.pot').first().tap();
+  await page.waitForTimeout(600);
+  await page.locator('.graine').first().tap();
+  await page.evaluate(() => veille.horloge.avancer(9 * 3600000));
+  await page.waitForTimeout(1500);
+  await page.locator('.pot').first().tap();
+  verifier('jardin : semer puis cueillir', await page.evaluate(() => veille.partie.etat.jardin.herbier.mousse === 1));
+  await page.locator('.onglet', { hasText: 'Chambre' }).tap();
+  await page.locator('.meubles .objet').first().tap();
+  await page.waitForTimeout(1000);
+  const boite = await page.locator('.meuble').first().boundingBox();
+  const cdp = await page.context().newCDPSession(page);
+  const doigt = (type, x, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
+  const [x0, y0] = [boite.x + boite.width / 2, boite.y + boite.height / 2];
+  await doigt('touchStart', x0, y0);
+  for (let i = 1; i <= 8; i++) await doigt('touchMove', x0 + i * 10, y0);
+  await doigt('touchEnd');
+  await page.waitForTimeout(600);
+  verifier('chambre : un meuble se glisse', await page.evaluate(() => Object.values(veille.partie.etat.chambre.poses)[0].x > 0.6));
+  await page.locator('.feuille header button').tap();
+  await page.waitForTimeout(800);
+
   // Le bouton de mise à jour reste là quand d'autres messages passent.
   verifier('le bouton de mise à jour survit aux messages', await page.evaluate(async () => {
     const { el, message } = await import('/js/ecran.js');

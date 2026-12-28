@@ -105,6 +105,10 @@ export const REGLAGES = {
   defi: { eclats: 20, xp: 12 },
   visiteur: { eclats: 2, parJour: 3 },
   etagere: { places: 4 },
+  // Sorties : départs par jour ; éclats au retour, plus un peu par heure de route.
+  sorties: { parJour: 4, eclats: 2, parHeure: 2 },
+  // Jardin : un arrosage par jour et par pot avance la pousse de cette part.
+  jardin: { pots: 4, arrosage: 0.2 },
   melodie: { lames: 7, longueur: 16 },
 
   // Passer du niveau n au suivant demande premier + pas x (n - 1).

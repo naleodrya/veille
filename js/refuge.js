@@ -19,6 +19,9 @@ let prochainePensee = Infinity;
  */
 const sources = [];
 export const ajouterAppel = (source) => { sources.push(source); };
+/** Appelé à chaque mise à jour de l'écran principal. */
+const suivis = [];
+export const ajouterSuivi = (suivi) => { suivis.push(suivi); };
 let appel = null;
 const annonces = new Set();
 let contact = null;
@@ -57,6 +60,7 @@ export function rafraichir() {
   const { scene } = app;
   scene.humeur(hum);
   remplirEtagere();
+  for (const suivi of suivis) suivi();
   scene.jauges(
     JAUGES_ANNEAU.map((j) => e.jauges[j.cle] / 100),
     JAUGES_ANNEAU.map((j) => (e.jauges[j.cle] < j.seuil && !e.sommeil.actif ? 1 : 0)),

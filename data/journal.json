@@ -116,6 +116,10 @@
       "un": ["Une photo de moi. J'ai posé sans respirer, ce qui est facile.", "On m'a prise en photo. J'ai été très ronde."],
       "plusieurs": ["{n} photos. J'ai essayé mon meilleur profil sur chacune.", "{n} portraits. Je garde le flou artistique."]
     },
-    "tard": {"un": ["Il était tard. Je n'ai rien dit, mais j'ai remarqué.", "La lumière s'est éteinte tard chez toi. Je dis ça, je le range."]}
+    "tard": {"un": ["Il était tard. Je n'ai rien dit, mais j'ai remarqué.", "La lumière s'est éteinte tard chez toi. Je dis ça, je le range."]},
+    "sortie": {"un": ["Je suis allée voir du pays. Il était petit et intéressant.", "J'ai fait une sortie. J'ai gardé les chaussures imaginaires."], "plusieurs": ["Je suis sortie {n} fois. Je connais presque la porte.", "{n} expéditions. Je demande un badge d'exploratrice."]},
+    "fleur": {"un": ["J'ai cueilli une fleur. Elle n'a pas protesté.", "Récolte d'une fleur. Le pot s'en remet bien."], "plusieurs": ["{n} fleurs cueillies. Je deviens quelqu'un dans le milieu.", "J'ai récolté {n} fois. La terre et moi, on s'entend."]},
+    "arrosage": {"un": ["Tu as arrosé. J'ai supervisé.", "Un pot a bu. J'ai tenu le compte."], "plusieurs": ["{n} arrosages. Personne n'a eu soif sous ma garde.", "On a arrosé {n} fois. Le jardin se sent regardé."]},
+    "meuble": {"un": ["Ma chambre a changé. Je fais semblant de m'y retrouver.", "Un meuble a bougé. J'approuve."], "plusieurs": ["{n} choses ont bougé chez moi. J'ai tout mémorisé, à peu près.", "Grand ménage : {n} déplacements. Le sol est ému."]}
   }
 }

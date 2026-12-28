@@ -20,6 +20,11 @@ export { CATEGORIES, composer } from './causerie.js';
 export { trouvailleEnVue, ramasser } from './trouvailles.js';
 export { REGLES_DEFI, defiDuJour, fixerDefi, terminerDefi } from './defi.js';
 export { saisonDe, feteDe, noterMoment, attraperVisiteur, exposer, garderMelodie } from './monde.js';
+export {
+  lieuOuvert, sortiesRestantes, resteSortie, carteArrivee, envoyer, ouvrirCarte,
+  pousse, stade, resteFleur, planter, aSoif, arroser, cueillir, fleurPrete,
+  ZONES, meubleAElle, acheterMeuble, poserMeuble, rangerMeuble,
+} from './loisirs.js';
 export { faitsDuJour, pageDuJour } from './journal.js';
 export { acheter, porter, offrir, gout, objetVisible } from './boutique.js';
 export { prochaineMue, affinites, tendance, mueEnVue, evoluer, reprendreForme } from './evolution.js';

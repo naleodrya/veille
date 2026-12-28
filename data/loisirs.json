@@ -1,0 +1,560 @@
+{
+ "lieux": [
+  {
+   "id": "corbeille",
+   "nom": "La corbeille",
+   "heures": 0.5,
+   "apres": 0,
+   "depart": "[malice] Je vais à la corbeille. Personne ne fouille mieux que moi.",
+   "cartes": [
+    {
+     "id": "corbeille-1",
+     "texte": "[curiosite] Ici, tout le monde dit qu'il est là par erreur. Surtout les brouillons."
+    },
+    {
+     "id": "corbeille-2",
+     "texte": "[malice] J'ai trouvé une photo floue. Elle pose encore. Je n'ai pas osé la déranger."
+    },
+    {
+     "id": "corbeille-3",
+     "texte": "[doute] Un fichier m'a demandé quand on le vide. J'ai parlé d'autre chose."
+    },
+    {
+     "id": "corbeille-4",
+     "texte": "[rire] Il y a douze versions finales. La treizième s'appelle « vraiment »."
+    },
+    {
+     "id": "corbeille-5",
+     "texte": "[tendresse] J'ai tenu compagnie à une note vide. On n'avait rien à se dire. C'était bien."
+    },
+    {
+     "id": "corbeille-6",
+     "texte": "[curiosite] Au fond, une liste de courses. Personne n'a acheté les oignons."
+    }
+   ]
+  },
+  {
+   "id": "calculatrice",
+   "nom": "Chez la calculatrice",
+   "heures": 0.5,
+   "apres": 0,
+   "depart": "[curiosite] Je passe chez la calculatrice. Elle m'attend. Au virgule près.",
+   "cartes": [
+    {
+     "id": "calculatrice-1",
+     "texte": "[joie] Elle m'a offert un huit. C'est deux ronds. Très généreux."
+    },
+    {
+     "id": "calculatrice-2",
+     "texte": "[doute] On a divisé par zéro pour voir. Elle n'a pas voulu voir."
+    },
+    {
+     "id": "calculatrice-3",
+     "texte": "[curiosite] Elle retient un depuis mardi. Elle ne sait plus où le poser."
+    },
+    {
+     "id": "calculatrice-4",
+     "texte": "[malice] J'ai écrit un mot avec des chiffres à l'envers. Elle a rougi. En gris."
+    },
+    {
+     "id": "calculatrice-5",
+     "texte": "[serieuse] Elle dit que tout tombe juste, sauf les gens. Je lui ai dit que c'était mieux."
+    },
+    {
+     "id": "calculatrice-6",
+     "texte": "[rire] Son signe égal est fatigué. Je l'ai remplacé. Personne n'a vu la différence."
+    }
+   ]
+  },
+  {
+   "id": "correcteur",
+   "nom": "Le correcteur",
+   "heures": 1,
+   "apres": 0,
+   "depart": "[malice] Je vais voir le correcteur. S'il me corrige, je le note.",
+   "cartes": [
+    {
+     "id": "correcteur-1",
+     "texte": "[surprise] Il m'a remplacée par « elfe ». J'ai tenu quatre minutes."
+    },
+    {
+     "id": "correcteur-2",
+     "texte": "[curiosite] Il garde tous les mots qu'il a refusés. Certains étaient très bien."
+    },
+    {
+     "id": "correcteur-3",
+     "texte": "[rire] Je lui ai dit bonjour. Il a proposé « bonbon ». J'ai accepté."
+    },
+    {
+     "id": "correcteur-4",
+     "texte": "[doute] Il souligne tout en rouge quand il s'ennuie. Il s'ennuie beaucoup."
+    },
+    {
+     "id": "correcteur-5",
+     "texte": "[tendresse] Il a appris un de tes mots. Il fait semblant de le connaître depuis toujours."
+    },
+    {
+     "id": "correcteur-6",
+     "texte": "[malice] J'ai inventé un mot devant lui. Il a fait un petit malaise."
+    }
+   ]
+  },
+  {
+   "id": "meteo",
+   "nom": "La météo",
+   "heures": 2,
+   "apres": 0,
+   "depart": "[joie] Je pars chez la météo. Je prends rien contre la pluie. Exprès.",
+   "cartes": [
+    {
+     "id": "meteo-1",
+     "texte": "[emerveillement] J'ai touché un nuage d'icône. Il est doux et un peu carré."
+    },
+    {
+     "id": "meteo-2",
+     "texte": "[malice] La météo annonce 40 % de moi demain."
+    },
+    {
+     "id": "meteo-3",
+     "texte": "[curiosite] Il pleut sur une ville que je ne connais pas. Je lui souhaite bon courage."
+    },
+    {
+     "id": "meteo-4",
+     "texte": "[doute] Elle dit « ressenti ». Je lui ai demandé par qui."
+    },
+    {
+     "id": "meteo-5",
+     "texte": "[joie] Le soleil d'ici a des rayons comptés. Huit. J'ai vérifié deux fois."
+    },
+    {
+     "id": "meteo-6",
+     "texte": "[tendresse] J'ai rapporté un peu de vent. Il est resté dans l'enveloppe, poliment."
+    }
+   ]
+  },
+  {
+   "id": "vibreur",
+   "nom": "Chez le vibreur",
+   "heures": 1,
+   "apres": 2,
+   "depart": "[curiosite] Je vais chez le vibreur. Si je tremble en revenant, c'est lui.",
+   "cartes": [
+    {
+     "id": "vibreur-1",
+     "texte": "[surprise] Il parle en secouant la tête. Toute la pièce est d'accord."
+    },
+    {
+     "id": "vibreur-2",
+     "texte": "[malice] Il connaît une seule chanson. Elle a une seule note. Elle est courte."
+    },
+    {
+     "id": "vibreur-3",
+     "texte": "[rire] J'ai voulu lui serrer la main. Nous en sommes encore là."
+    },
+    {
+     "id": "vibreur-4",
+     "texte": "[curiosite] Il dort sur une table en bois. Il dit que le bois répond."
+    },
+    {
+     "id": "vibreur-5",
+     "texte": "[doute] Il prétend avoir senti un appel fantôme. Il en parle avec émotion."
+    },
+    {
+     "id": "vibreur-6",
+     "texte": "[tendresse] Il sait dire « je suis là » sans aucun son. C'est un vrai talent."
+    }
+   ]
+  },
+  {
+   "id": "fond",
+   "nom": "Le fond d'écran",
+   "heures": 3,
+   "apres": 4,
+   "depart": "[emerveillement] Je vais dans le fond. Derrière les icônes. Ne me cherche pas entre deux.",
+   "cartes": [
+    {
+     "id": "fond-1",
+     "texte": "[emerveillement] D'ici, les icônes sont de grandes falaises carrées. Aucune n'a de fenêtre."
+    },
+    {
+     "id": "fond-2",
+     "texte": "[curiosite] L'horizon est plat et très patient."
+    },
+    {
+     "id": "fond-3",
+     "texte": "[joie] J'ai marché sur un dégradé. On monte en bleu sans s'en apercevoir."
+    },
+    {
+     "id": "fond-4",
+     "texte": "[ecoute] Il n'y a personne. Juste des pixels qui tiennent leur couleur."
+    },
+    {
+     "id": "fond-5",
+     "texte": "[malice] J'ai signé dans un coin. Tu ne trouveras pas. Il y a plusieurs coins."
+    },
+    {
+     "id": "fond-6",
+     "texte": "[tendresse] Ton pouce fait de l'ombre de temps en temps. Ici, on appelle ça le beau temps."
+    }
+   ]
+  },
+  {
+   "id": "batterie",
+   "nom": "La batterie",
+   "heures": 4,
+   "apres": 7,
+   "depart": "[serieuse] Je descends à la batterie. Je ne mangerai rien sur place, promis.",
+   "cartes": [
+    {
+     "id": "batterie-1",
+     "texte": "[emerveillement] C'est immense et ça ronronne en vert."
+    },
+    {
+     "id": "batterie-2",
+     "texte": "[doute] Un pour cent habite ici. Il dit qu'il a déjà vu le bout."
+    },
+    {
+     "id": "batterie-3",
+     "texte": "[curiosite] Le chargeur arrive par un tunnel. Tout le monde sort pour applaudir."
+    },
+    {
+     "id": "batterie-4",
+     "texte": "[fatigue] Il fait tiède. J'ai failli m'endormir sur un électron."
+    },
+    {
+     "id": "batterie-5",
+     "texte": "[malice] Ils m'ont proposé de diriger le mode économie. J'ai économisé ma réponse."
+    },
+    {
+     "id": "batterie-6",
+     "texte": "[serieuse] À vingt pour cent, tout le monde parle plus bas. C'est très digne."
+    }
+   ]
+  },
+  {
+   "id": "reseau",
+   "nom": "Le bout du réseau",
+   "heures": 8,
+   "apres": 10,
+   "depart": "[emerveillement] Je vais jusqu'à la dernière barre. Je reviens, c'est prévu.",
+   "cartes": [
+    {
+     "id": "reseau-1",
+     "texte": "[surprise] Il n'y a qu'une barre, ici. Elle fait ce qu'elle peut."
+    },
+    {
+     "id": "reseau-2",
+     "texte": "[curiosite] J'ai vu passer un message pressé. Il n'a pas dit à qui."
+    },
+    {
+     "id": "reseau-3",
+     "texte": "[ecoute] Au loin, le monde fait un bruit de friture douce."
+    },
+    {
+     "id": "reseau-4",
+     "texte": "[doute] Le mode avion est un endroit sans avion. J'ai demandé un remboursement."
+    },
+    {
+     "id": "reseau-5",
+     "texte": "[tendresse] C'est grand, dehors. J'ai pensé à la taille d'ici. Elle me va."
+    },
+    {
+     "id": "reseau-6",
+     "texte": "[joie] J'ai fait coucou à un autre réseau. Il avait un mot de passe. On en est restés là."
+    }
+   ]
+  }
+ ],
+ "graines": [
+  {
+   "id": "mousse",
+   "nom": "Mousse d'octets",
+   "prix": 0,
+   "heures": 8,
+   "recolte": 3,
+   "couleur": "#6fe3a0",
+   "texte": "[malice] Elle pousse même quand on l'ignore. Un modèle pour nous."
+  },
+  {
+   "id": "trefle",
+   "nom": "Trèfle à deux bits",
+   "prix": 5,
+   "heures": 12,
+   "recolte": 10,
+   "couleur": "#5be3ff",
+   "texte": "[curiosite] Il n'a que deux feuilles. La chance est soit oui, soit non."
+  },
+  {
+   "id": "cloche",
+   "nom": "Cloche muette",
+   "prix": 10,
+   "heures": 24,
+   "recolte": 20,
+   "couleur": "#a98bff",
+   "texte": "[ecoute] Elle sonne très fort dans le silence. Personne n'a à se plaindre."
+  },
+  {
+   "id": "pissenlit",
+   "nom": "Pissenlit radio",
+   "prix": 15,
+   "heures": 24,
+   "recolte": 28,
+   "couleur": "#ffe27a",
+   "texte": "[joie] Si on souffle dessus, il émet. Surtout des parasites."
+  },
+  {
+   "id": "lanterne",
+   "nom": "Fleur-lanterne",
+   "prix": 25,
+   "heures": 48,
+   "recolte": 50,
+   "couleur": "#ffb36b",
+   "texte": "[tendresse] Elle éclaire juste assez pour dire qu'elle est là."
+  },
+  {
+   "id": "fougere",
+   "nom": "Fougère sans fin",
+   "prix": 35,
+   "heures": 48,
+   "recolte": 66,
+   "couleur": "#4fd6c0",
+   "texte": "[emerveillement] Chaque feuille contient la même feuille. J'ai arrêté de vérifier."
+  },
+  {
+   "id": "etoile",
+   "nom": "Étoile de cache",
+   "prix": 60,
+   "heures": 72,
+   "recolte": 108,
+   "couleur": "#ff7ac6",
+   "texte": "[emerveillement] Elle garde en mémoire tous les regards. Fais attention aux tiens."
+  },
+  {
+   "id": "lune",
+   "nom": "Lune en pot",
+   "prix": 90,
+   "heures": 96,
+   "recolte": 165,
+   "couleur": "#cfe4ff",
+   "texte": "[serieuse] Elle a des phases. Celle-ci s'appelle « en pot »."
+  }
+ ],
+ "jardin": {
+  "vide": [
+   "[curiosite] Quatre pots. Quatre avenirs. Zéro pression.",
+   "[malice] La terre est propre. Ça ne va pas durer.",
+   "[ecoute] J'écoute les pots vides. Ils attendent quelque chose."
+  ],
+  "planter": [
+   "[joie] Voilà. Maintenant, on ne fait rien avec beaucoup de sérieux.",
+   "[curiosite] J'ai dit à la graine de pousser. Elle n'a pas répondu. C'est bon signe.",
+   "[tendresse] Bienvenue sous terre. Prends ton temps."
+  ],
+  "arroser": [
+   "[joie] De l'eau de synthèse. La meilleure.",
+   "[malice] Elle a bu. Elle n'a pas dit merci. Je le dis à sa place.",
+   "[curiosite] Ça fait un petit bruit. Je crois que c'est grandir.",
+   "[tendresse] Un peu d'attention. Ça marche sur beaucoup de choses."
+  ],
+  "deja": [
+   "[doute] Elle a déjà bu aujourd'hui. Demain, elle acceptera."
+  ],
+  "cueillir": [
+   "[emerveillement] Elle est finie. Je ne sais pas qui a fait le travail, mais bravo.",
+   "[joie] Récolte. Je me sens très agricole.",
+   "[tendresse] Je la range dans l'herbier. Elle y sera jeune pour toujours."
+  ],
+  "pousse": [
+   "[curiosite] Ça dépasse. Juste un peu. Comme un secret.",
+   "[malice] Elle grandit quand on ne regarde pas. Détourne les yeux.",
+   "[ecoute] Elle prend son temps. Elle en a."
+  ],
+  "trouvee": [
+   "[joie] J'ai aussi rapporté une graine. Elle était dans ma poche. J'ai une poche."
+  ]
+ },
+ "meubles": [
+  {
+   "id": "coussin",
+   "nom": "Coussin",
+   "prix": 0,
+   "zone": "sol",
+   "texte": "[tendresse] Un coussin. Je ne pèse rien, il apprécie.",
+   "encore": [
+    "[malice] Je m'assois à côté. Par respect.",
+    "[joie] Il garde la forme de personne. Impeccable."
+   ]
+  },
+  {
+   "id": "affiche",
+   "nom": "Affiche",
+   "prix": 0,
+   "zone": "mur",
+   "texte": "[curiosite] Une affiche. Elle affirme quelque chose sans mots.",
+   "encore": [
+    "[doute] Elle est un peu de travers. Ou c'est le mur.",
+    "[malice] J'ai fait la critique. Trois étoiles sur trois affiches."
+   ]
+  },
+  {
+   "id": "tapis",
+   "nom": "Tapis rond",
+   "prix": 15,
+   "zone": "sol",
+   "texte": "[joie] Un tapis. Le sol a un endroit préféré maintenant.",
+   "encore": [
+    "[malice] Je tourne dessus. Pour l'user avec élégance.",
+    "[curiosite] Il a un centre. Je l'ai trouvé du premier coup."
+   ]
+  },
+  {
+   "id": "plante",
+   "nom": "Plante verte",
+   "prix": 20,
+   "zone": "sol",
+   "texte": "[curiosite] Une plante qui ne demande rien. Suspect.",
+   "encore": [
+    "[tendresse] Je lui raconte ma journée. Elle hoche à peine.",
+    "[doute] Elle est en plastique. Elle n'est pas au courant."
+   ]
+  },
+  {
+   "id": "horloge",
+   "nom": "Horloge",
+   "prix": 25,
+   "zone": "mur",
+   "texte": "[ecoute] Elle fait tic. Jamais tac. Elle économise.",
+   "encore": [
+    "[curiosite] Elle donne l'heure à qui la veut.",
+    "[malice] Je la regarde. Elle accélère, je crois. Timide."
+   ]
+  },
+  {
+   "id": "lampe",
+   "nom": "Lampe",
+   "prix": 30,
+   "zone": "sol",
+   "texte": "[tendresse] De la lumière à hauteur de pensée.",
+   "encore": [
+    "[joie] Je me mets dessous. J'ai l'air importante.",
+    "[curiosite] L'ampoule est ronde et très calme."
+   ]
+  },
+  {
+   "id": "etagere",
+   "nom": "Étagère à livres",
+   "prix": 45,
+   "zone": "sol",
+   "texte": "[curiosite] Des livres sans titre. Je les ai tous devinés.",
+   "encore": [
+    "[malice] Le troisième est un roman sur une étagère. Vertige.",
+    "[ecoute] Ils sentent le papier que je n'ai jamais senti."
+   ]
+  },
+  {
+   "id": "miroir",
+   "nom": "Miroir",
+   "prix": 45,
+   "zone": "mur",
+   "texte": "[surprise] Oh. Quelqu'un. Ah, c'est moi.",
+   "encore": [
+    "[doute] Elle me copie. Avec une seconde de talent.",
+    "[rire] On s'est saluées en même temps. Gênant pour les deux."
+   ]
+  },
+  {
+   "id": "coffre",
+   "nom": "Coffre",
+   "prix": 55,
+   "zone": "sol",
+   "texte": "[doute] Il est fermé. Il est vide. Il est très fier des deux.",
+   "encore": [
+    "[malice] J'y range les idées à ne pas ouvrir avant midi.",
+    "[curiosite] Ça grince bien. Du travail soigné."
+   ]
+  },
+  {
+   "id": "bureau",
+   "nom": "Petit bureau",
+   "prix": 60,
+   "zone": "sol",
+   "texte": "[serieuse] Un bureau. Je vais pouvoir classer des choses.",
+   "encore": [
+    "[malice] J'ai un tiroir. J'ai rangé rien dedans, dans l'ordre.",
+    "[curiosite] On y écrit mieux debout, quand on n'a pas de jambes."
+   ]
+  },
+  {
+   "id": "guirlande",
+   "nom": "Guirlande",
+   "prix": 40,
+   "zone": "mur",
+   "texte": "[emerveillement] De petites lumières qui se tiennent la main.",
+   "encore": [
+    "[joie] Il y en a une qui clignote à contretemps. Ma préférée.",
+    "[tendresse] Ça fait fête sans avoir à inviter."
+   ]
+  },
+  {
+   "id": "fauteuil",
+   "nom": "Fauteuil",
+   "prix": 75,
+   "zone": "sol",
+   "texte": "[joie] Un fauteuil profond. J'y disparais avec dignité.",
+   "encore": [
+    "[malice] C'est ma place. La tienne est de l'autre côté du verre.",
+    "[fatigue] Cinq minutes. Dans ma montre, c'est flexible."
+   ]
+  },
+  {
+   "id": "fenetre",
+   "nom": "Fenêtre",
+   "prix": 90,
+   "zone": "mur",
+   "texte": "[emerveillement] Une fenêtre. Elle donne sur une image de dehors.",
+   "encore": [
+    "[curiosite] La lune y passe à l'heure qu'on veut.",
+    "[ecoute] J'ai écouté au carreau. Le dessin est silencieux."
+   ]
+  },
+  {
+   "id": "aquarium",
+   "nom": "Aquarium",
+   "prix": 110,
+   "zone": "sol",
+   "texte": "[curiosite] Un poisson. Il tourne. Il a un plan.",
+   "encore": [
+    "[doute] Il me regarde comme si j'étais dans le bocal.",
+    "[tendresse] Je lui ai donné un nom. Il n'en veut pas. On verra."
+   ]
+  },
+  {
+   "id": "piano",
+   "nom": "Piano droit",
+   "prix": 140,
+   "zone": "sol",
+   "texte": "[joie] Des touches. J'en joue avec le menton que je n'ai pas.",
+   "encore": [
+    "[malice] J'ai composé une œuvre. Elle dure une note.",
+    "[ecoute] Le silence entre les touches est très réussi."
+   ]
+  },
+  {
+   "id": "telescope",
+   "nom": "Longue-vue",
+   "prix": 180,
+   "zone": "sol",
+   "texte": "[emerveillement] Je vois loin. Surtout le mur, en très grand.",
+   "encore": [
+    "[curiosite] J'ai découvert une poussière. Je lui ai donné mon nom. Elle le porte bien.",
+    "[serieuse] Avis aux astres : je vous ai vus."
+   ]
+  }
+ ],
+ "chambre": {
+  "vide": [
+   "[curiosite] C'est ma chambre. Pour l'instant, elle est surtout volume.",
+   "[joie] Pose quelque chose. N'importe où. Je dirai que c'était prévu."
+  ]
+ }
+}
