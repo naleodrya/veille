@@ -79,13 +79,17 @@ const VIDES = {
   bribes: 'Rien. Chaque fragment réparé peut laisser remonter une phrase dont elle ne sait rien.',
 };
 
-/** Quatre onglets, et ce que chacun range. Une page est ici, ou ajoutée par un autre fichier. */
+/** Trois onglets, et ce que chacun range. Une page est ici, ou ajoutée par un autre fichier. */
 const ONGLETS = [
   ['souvenirs', 'Souvenirs', ['souvenirs', 'reves', 'bribes']],
   ['journal', 'Journal', ['journal', 'toi', 'album']],
-  ['tresors', 'Trésors', ['trouvailles', 'mots']],
-  ['chemin', 'Chemin', ['jour', 'formes', 'succes']],
+  ['tresors', 'Trésors', ['trouvailles', 'mots', 'succes']],
 ];
+/** Ces pages n'apparaissent qu'une fois qu'elles ont quelque chose à montrer. */
+const REMPLIE = {
+  reves: (e) => e.carnet.reves.length, bribes: (e) => e.carnet.bribes.length, toi: (e) => e.carnet.notes.length,
+  mots: (e) => e.carnet.mots.length, album: (e) => e.photos,
+};
 const pages = {};
 /** { cle, nom, rendre(contenu, revenir) } */
 export const ajouterPage = (page) => { pages[page.cle] = page; };
@@ -108,10 +112,21 @@ pageDeNotes('mots', 'Ses mots', (c) => [...c.mots].sort((a, b) => a.mot.localeCo
 pageDeNotes('reves', 'Rêves', (c) => parDate(c.reves).map((r) => [h('p', {}, typo(trouver(donnees.reves, r.id)?.resume ?? 'Un rêve effacé.')), r.le]));
 pageDeNotes('bribes', 'Bribes', (c) => parDate(c.bribes).map((b) => [h('p', { style: 'font-family:Jura' }, typo(trouver(donnees.bribes, b.id)?.texte ?? '…')), b.le]));
 
-/** « depart » : la clé d'une page. Par défaut, ses souvenirs s'il y en a, sinon son journal. */
-export function ouvrirCarnet(depart = Object.keys(partie.etat.histoire.souvenirs).length ? 'souvenirs' : 'journal') {
+/** La page où le carnet s'ouvre : ce qui vient d'y entrer, sinon ses souvenirs, sinon son journal. */
+function pageDAccueil(e) {
+  if (carnetNonLu(e)) {
+    const { notes, mots, reves, bribes } = e.carnet;
+    const [cle, le] = Object.entries({ toi: notes, mots, reves, bribes })
+      .map(([c, liste]) => [c, Math.max(0, ...liste.map((x) => x.le || 0))]).sort((a, b) => b[1] - a[1])[0];
+    if (le) return cle;
+  }
+  return Object.keys(e.histoire.souvenirs).length ? 'souvenirs' : 'journal';
+}
+
+/** « depart » : la clé d'une page. */
+export function ouvrirCarnet(depart = pageDAccueil(partie.etat)) {
   partie.modifier((e) => { e.carnet.vu = tailleCarnet(e); });
-  const barre = h('div.onglets.quatre', { role: 'tablist' }, ONGLETS.map(([cle, nom, contenues]) =>
+  const barre = h('div.onglets.egaux', { role: 'tablist' }, ONGLETS.map(([cle, nom, contenues]) =>
     h('button.onglet', { role: 'tab', 'data-cle': cle, onclick: () => { son.touche(); montrer(contenues[0]); } }, nom)));
   const sous = h('div.sous-onglets', { role: 'group' });
   const { contenu } = ouvrirFeuille('Carnet', { grande: true, avant: [barre, sous] });
@@ -119,7 +134,9 @@ export function ouvrirCarnet(depart = Object.keys(partie.etat.histoire.souvenirs
   function montrer(cle) {
     const [groupe, , contenues] = ONGLETS.find((o) => o[2].includes(cle));
     for (const o of barre.children) o.setAttribute('aria-selected', o.dataset.cle === groupe);
-    sous.replaceChildren(...contenues.map((c) => h('button.sous-onglet', {
+    const visibles = contenues.filter((c) => c === cle || !REMPLIE[c] || REMPLIE[c](partie.etat));
+    sous.hidden = visibles.length < 2;
+    sous.replaceChildren(...visibles.map((c) => h('button.sous-onglet', {
       'data-cle': c, 'aria-pressed': String(c === cle), onclick: () => { son.touche(); montrer(c); },
     }, pages[c].nom)));
     contenu.scrollTop = 0;
@@ -162,11 +179,11 @@ function bascule(cle, nom, aide) {
 }
 
 /** Un choix parmi quelques mots. */
-function segments(cle, nom, options) {
+function segments(nom, options, lire, choisir) {
   const rangee = h('div.segments', { role: 'group', 'aria-label': nom }, options.map(([valeur, texte]) => h('button.puce-photo', {
-    'aria-pressed': String(app.reglages[cle] === valeur),
+    'aria-pressed': String(lire() === valeur),
     onclick: (ev) => {
-      app.reglages[cle] = valeur;
+      choisir(valeur);
       for (const b of rangee.children) b.setAttribute('aria-pressed', String(b === ev.currentTarget));
       garderReglages();
       appliquerReglages();
@@ -189,12 +206,7 @@ function volume() {
 
 export function ouvrirReglages() {
   const { contenu } = ouvrirFeuille('Réglages', { grande: true });
-  const protege = h('small', {}, '…');
-  proteger().then((ok) => {
-    protege.textContent = typo(ok
-      ? 'Safari garde ta partie même s’il manque de place.'
-      : mesures.installee ? 'Gardée sur ton iPhone. Exporte-la de temps en temps, par prudence.' : 'Installe l’app sur l’écran d’accueil pour mieux la protéger.');
-  });
+  const r = app.reglages;
 
   const champNom = h('input', { type: 'text', maxlength: 14, value: partie.etat.nom, autocomplete: 'off', autocorrect: 'off', spellcheck: 'false', 'aria-label': 'Son nom' });
   champNom.addEventListener('change', () => {
@@ -220,14 +232,18 @@ export function ouvrirReglages() {
   }, `Veille ${VERSION_APP}`);
 
   contenu.append(
-    h('div.pile', {}, h('button.verre', { onclick: () => import('./mode-emploi.js').then((m) => m.ouvrirModeEmploi()) }, 'Mode d’emploi')),
-    h('div.groupe.surtitre', {}, 'Son et mouvement'),
+    h('div.deux', {},
+      h('button.verre', { onclick: () => import('./mode-emploi.js').then((m) => m.ouvrirModeEmploi()) }, 'Mode d’emploi'),
+      h('button.verre', { 'data-cle': 'partie', onclick: ouvrirPartie }, 'Ta partie')),
+    h('div.groupe.surtitre', {}, 'Son'),
     bascule('son', 'Sons', 'Sa voix, les soins, les boutons.'),
-    bascule('ambiance', 'Ambiance', 'Un fond sonore très doux.'),
-    segments('nappe', 'Fond sonore', [['douce', 'Nappe'], ['pluie', 'Pluie'], ['grillons', 'Grillons']]),
+    segments('Fond sonore', [['aucun', 'Aucun'], ['douce', 'Nappe'], ['pluie', 'Pluie'], ['grillons', 'Grillons']],
+      () => (r.ambiance ? r.nappe : 'aucun'),
+      (v) => { r.ambiance = v !== 'aucun'; if (r.ambiance) r.nappe = v; }),
     volume(),
+    h('div.groupe.surtitre', {}, 'Affichage'),
+    segments('Taille du texte', [['normal', 'Normale'], ['grand', 'Grande'], ['tres', 'Très grande']], () => r.texte, (v) => { r.texte = v; }),
     bascule('calme', 'Mouvements réduits', 'Moins de tremblements et de transitions.'),
-    segments('texte', 'Taille du texte', [['normal', 'Normale'], ['grand', 'Grande'], ['tres', 'Très grande']]),
     h('div.groupe.surtitre', {}, 'Toi'),
     bascule('arrivee', 'Demander comment tu arrives', 'Une question par jour, un seul geste. Tes réponses restent sur ce téléphone, hors de la partie exportée.'),
     h('div.pile', {},
@@ -235,7 +251,20 @@ export function ouvrirReglages() {
       h('button.verre.discret', { onclick: () => import('./presence.js').then((m) => m.oublierArrivees()) }, 'Oublier mes réponses')),
     h('div.groupe.surtitre', {}, 'Son nom'),
     h('div.pile', {}, champNom),
-    h('div.groupe.surtitre', {}, 'Ta partie'),
+    version,
+  );
+}
+
+/** Tout ce qui touche à la sauvegarde : on y vient rarement, et jamais par hasard. */
+function ouvrirPartie() {
+  const { contenu } = ouvrirFeuille('Ta partie', { grande: true });
+  const protege = h('small', {}, '…');
+  proteger().then((ok) => {
+    protege.textContent = typo(ok
+      ? 'Safari garde ta partie même s’il manque de place.'
+      : mesures.installee ? 'Gardée sur ton iPhone. Exporte-la de temps en temps, par prudence.' : 'Installe l’app sur l’écran d’accueil pour mieux la protéger.');
+  });
+  contenu.append(
     h('div.ligne', {}, h('div', {}, h('strong', {}, 'Sauvegarde automatique'), protege)),
     h('div.pile', {},
       h('button.verre', { onclick: exporterFichier }, 'Exporter la partie'),
@@ -250,7 +279,6 @@ export function ouvrirReglages() {
       : 'Sur iPhone, ouvre cette adresse dans Safari, puis Partager et « Sur l’écran d’accueil ».'))] : []),
     h('div.groupe.surtitre', {}, 'Zone sensible'),
     h('div.pile', {}, h('button.verre.danger', { onclick: confirmerEffacement }, 'Effacer la partie')),
-    version,
   );
 }
 

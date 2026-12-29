@@ -71,7 +71,7 @@ export function ouvrirAtelier() {
     const copie = await lireDeCote('avant-essai');
     abri.replaceChildren(
       h('strong', {}, 'Partie d’essai'),
-      h('p', {}, typo(copie ? `Ta vraie partie est à l’abri : ${decrire(copie)}.` : 'La copie de ta vraie partie est introuvable. Regarde dans Réglages, Copies de secours.')),
+      h('p', {}, typo(copie ? `Ta vraie partie est à l’abri : ${decrire(copie)}.` : 'La copie de ta vraie partie est introuvable. Regarde dans Réglages, Ta partie, Copies de secours.')),
       ...(copie ? [h('button.verre.plein', { onclick: () => reprendreCopie(copie) }, 'Rendre ma vraie partie')] : []),
       h('button.verre.discret', {
         onclick: () => {

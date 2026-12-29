@@ -1,4 +1,4 @@
-// Les menus de l'écran principal : « Prendre soin » et « Son monde ». Chaque ligne dit à quoi elle sert et où ça en est.
+// Les menus de l'écran principal : « Prendre soin » et « Son monde ». Chaque tuile dit où ça en est.
 import * as V from '../core/index.js';
 import { partie } from './partie.js';
 import { donnees } from './donnees.js';
@@ -15,20 +15,21 @@ import { ouvrirPlante } from './plante.js';
 import { ouvrirSorties } from './sorties.js';
 import { ouvrirBoutique } from './boutique.js';
 import { ouvrirStudio } from './studio.js';
+import { ouvrirFormes, portrait, formesVues, mueEnVue } from './formes.js';
 
-/** Une liste de lieux ou de gestes : { icone, nom, detail, besoin, voyant, action }. */
-function ouvrirMenu(titre, lignes) {
+/** Des tuiles : { icone ou image, nom, detail, besoin, voyant, action }. Le détail tient en trois ou quatre mots. */
+function ouvrirMenu(titre, tuiles) {
   const { contenu, fermer } = ouvrirFeuille(titre, { classe: '.menu' });
-  contenu.append(...lignes.map((l, i) => h(`button.choix-menu${l.besoin ? '.besoin' : ''}`, {
-    style: `animation-delay:${i * 45}ms`,
+  contenu.append(h('div.tuiles', {}, tuiles.map((l, i) => h(`button.choix-menu${l.besoin ? '.besoin' : ''}`, {
+    style: `animation-delay:${i * 40}ms`,
     onclick: () => {
       son.valider();
       fermer();
       l.action();
     },
-  }, h('span.rond', { html: ICONES[l.icone] }),
-  h('span.mots', {}, h('strong', {}, l.nom), h('small', {}, typo(l.detail))),
-  l.voyant ? h('i.voyant') : null)));
+  }, l.image ? h('span.rond.image', {}, l.image) : h('span.rond', { html: ICONES[l.icone] }),
+  h('strong', {}, l.nom), h('small', {}, typo(l.detail)),
+  l.voyant ? h('i.voyant') : null))));
 }
 
 const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
@@ -39,13 +40,11 @@ export function ouvrirSoins() {
   const n = e.fragments.length;
   ouvrirMenu('Prendre soin d’elle', [
     { icone: 'recharger', nom: 'Recharger', besoin: besoin === 'recharger', action: modeRecharge,
-      detail: V.estPleine(e) ? 'Son énergie est pleine.' : `Énergie à ${Math.round(e.jauges.energie)} %. Garde le doigt posé sur elle.` },
+      detail: V.estPleine(e) ? 'Énergie pleine' : `Énergie à ${Math.round(e.jauges.energie)} %` },
     { icone: 'reparer', nom: 'Réparer', besoin: besoin === 'reparer', action: modeReparation,
-      detail: n ? `${pluriel(n, 'fragment')} à remettre en ordre, en reliant des points.` : 'Rien d’abîmé pour l’instant.' },
-    { icone: 'respirer', nom: 'Respirer ensemble', besoin: besoin === 'veille', action: modeRespirer,
-      detail: 'Une minute, au même rythme. Ça l’apaise aussi.' },
-    { icone: 'veille', nom: 'La mettre en veille', action: modeVeille,
-      detail: 'Elle dort, récupère, et rêve parfois. Tu peux fermer l’app.' },
+      detail: n ? pluriel(n, 'fragment') : 'Rien d’abîmé' },
+    { icone: 'respirer', nom: 'Respirer', besoin: besoin === 'veille', action: modeRespirer, detail: 'Une minute, à deux' },
+    { icone: 'veille', nom: 'Mettre en veille', action: modeVeille, detail: 'Elle dort et récupère' },
   ]);
 }
 
@@ -54,31 +53,32 @@ export function ouvrirSoins() {
 const carteLa = () => V.carteArrivee(partie.etat, partie.maintenant);
 
 function detailSortie(e, t) {
-  if (carteLa()) return 'Une carte postale est arrivée.';
-  if (e.sorties.enCours) return `Elle est en route. Carte dans ${dureeTexte(V.resteSortie(e, t) / V.HEURE)}.`;
-  const reste = V.sortiesRestantes(e, t);
-  return reste ? 'Envoie-la voir un coin du téléphone.' : 'Assez voyagé pour aujourd’hui.';
+  if (carteLa()) return 'Une carte est arrivée';
+  if (e.sorties.enCours) return `Carte dans ${dureeTexte(V.resteSortie(e, t) / V.HEURE)}`;
+  return V.sortiesRestantes(e, t) ? 'Où va-t-elle ?' : 'Assez voyagé';
 }
 
 export function ouvrirMonde() {
   const e = partie.etat;
   const neuves = V.fleursNeuves(e);
+  const fleurs = e.plante.fleurs.length;
   const meubles = Object.keys(e.chambre.poses).length;
+  const prete = Boolean(mueEnVue());
   ouvrirMenu('Son monde', [
-    { icone: 'chambre', nom: 'Sa chambre', action: ouvrirChambre,
-      detail: meubles ? `${pluriel(meubles, 'chose')} chez elle. Va la voir.` : 'Presque vide. À meubler ensemble.' },
+    { image: portrait(e.formes.actuelle, { taille: 44 }), nom: 'Ses formes', voyant: prete, action: ouvrirFormes,
+      detail: prete ? 'Prête à changer' : `${formesVues()} sur ${donnees.formes.length}` },
+    { icone: 'chambre', nom: 'Sa chambre', action: ouvrirChambre, detail: meubles ? `${pluriel(meubles, 'chose')} chez elle` : 'À meubler ensemble' },
     { icone: 'plante', nom: 'Sa plante', voyant: neuves > 0, action: () => ouvrirPlante(),
-      detail: neuves ? 'Une fleur s’est ouverte.' : 'Elle pousse avec ce que vous vivez.' },
+      detail: neuves ? 'Une fleur s’est ouverte' : fleurs ? pluriel(fleurs, 'fleur') : 'Elle pousse avec vous' },
     { icone: 'monde', nom: 'Sorties', voyant: Boolean(carteLa()), action: () => ouvrirSorties(), detail: detailSortie(e, partie.maintenant) },
-    { icone: 'eclat', nom: 'Boutique', action: () => ouvrirBoutique(),
-      detail: `${nombre(e.eclats)} éclats. Couleurs, regards, décors, douceurs.` },
-    { icone: 'photo', nom: 'Photo', action: ouvrirStudio, detail: 'Un portrait d’elle, à garder ou à envoyer.' },
+    { icone: 'eclat', nom: 'Boutique', action: () => ouvrirBoutique(), detail: `${nombre(e.eclats)} éclats` },
+    { icone: 'photo', nom: 'Photo', action: ouvrirStudio, detail: 'Un portrait d’elle' },
   ]);
 }
 
 ajouterSuivi(() => {
   if (!partie.etat?.arriveeFinie) return;
-  pastille(el.menu.monde.firstChild, carteLa() || V.fleursNeuves(partie.etat) ? '' : null, 'point');
+  pastille(el.menu.monde.firstChild, carteLa() || V.fleursNeuves(partie.etat) || mueEnVue() ? '' : null, 'point');
 });
 
 /* --------------------- Ce qui l'attend, au pied de la lumière -------------------- */

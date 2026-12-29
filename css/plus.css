@@ -1,15 +1,19 @@
 /* Les menus, ce qu'elle ressent, comment on arrive, l'album, le mode d'emploi et les réglages de confort. */
 
 .trouve .dessin svg { width: 100%; height: 100%; display: block; }
-/* Une ligne par lieu ou par geste. */
-.choix-menu { position: relative; display: flex; align-items: center; gap: 14px; width: 100%; min-height: 66px; margin-bottom: 9px; padding: 10px 16px 10px 11px; border-radius: 22px; text-align: left; background: var(--verre); box-shadow: inset 0 0 0 1px var(--bord); animation: monte .4s var(--douceur) backwards; transition: transform .2s var(--elan); }
-.choix-menu:active { transform: scale(.98); background: rgba(91, 160, 255, .26); }
+/* Une tuile par lieu ou par geste. */
+.tuiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-bottom: 6px; }
+.choix-menu { position: relative; display: flex; flex-direction: column; align-items: flex-start; min-width: 0; min-height: 116px; padding: 13px 14px 14px; border-radius: 22px; text-align: left; background: var(--verre); box-shadow: inset 0 0 0 1px var(--bord); animation: monte .4s var(--douceur) backwards; transition: transform .2s var(--elan); }
+.choix-menu:active { transform: scale(.97); background: rgba(91, 160, 255, .26); }
 :is(.choix-menu, .appeler) .rond { flex: none; width: 44px; height: 44px; padding: 10px; border-radius: 50%; color: #cfe8ff; background: rgba(91, 156, 255, .16); }
-:is(.choix-menu, .appeler) .mots { flex: 1; min-width: 0; }
+.choix-menu .rond { margin-bottom: 11px; }
+.choix-menu .rond.image { display: grid; place-items: center; padding: 0; }
+.appeler .mots { flex: 1; min-width: 0; }
 :is(.choix-menu, .appeler) strong { display: block; font: 500 18px/1.25 Jura, sans-serif; color: var(--vif); }
 :is(.choix-menu, .appeler) small { display: block; margin-top: 2px; font-size: 14.5px; line-height: 1.35; color: var(--doux); }
 .choix-menu.besoin { box-shadow: inset 0 0 0 1.5px var(--cyan), 0 0 18px rgba(91, 227, 255, .25); }
 .choix-menu.besoin .rond { color: var(--cyan); }
+.choix-menu .voyant { position: absolute; top: 16px; right: 16px; }
 .voyant { flex: none; width: 10px; height: 10px; border-radius: 50%; background: #ffd98a; box-shadow: 0 0 9px #ffb347; }
 
 /* Parler : deux portes sous ses sujets. */
@@ -20,10 +24,20 @@
 .ressenti-tete { padding: 4px 0 6px; text-align: center; }
 .ressenti-tete strong { display: block; font: 400 26px/1.2 Jura, sans-serif; color: var(--teinte); text-shadow: 0 0 20px var(--teinte); }
 .ressenti-tete p { margin-top: 8px; font-size: 18px; line-height: 1.4; font-weight: 350; color: var(--vif); text-wrap: balance; }
-.emotion { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid rgba(118, 178, 255, .13); }
-.emotion > div { min-width: 0; }
-.emotion strong { display: block; font: 500 17.5px/1.25 Jura, sans-serif; color: var(--teinte); }
-.emotion small { display: block; margin-top: 2px; font-size: 14.5px; line-height: 1.35; color: var(--doux); }
+.sa-forme { display: flex; align-items: center; gap: 14px; width: 100%; margin-top: 16px; padding: 8px 16px 8px 10px; text-align: left; }
+.sa-forme strong { display: block; font: 500 18px/1.25 Jura, sans-serif; color: var(--vif); }
+.sa-forme small { display: block; margin-top: 2px; font-size: 14.5px; line-height: 1.35; color: var(--doux); }
+
+/* Un pli : l'essentiel sur une ligne, le détail quand on le touche. */
+.pli { border-bottom: 1px solid rgba(118, 178, 255, .13); }
+.pli summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; min-height: 50px; padding: 9px 0; list-style: none; cursor: pointer; }
+.pli summary::-webkit-details-marker { display: none; }
+.pli summary strong { font: 500 17.5px/1.25 Jura, sans-serif; color: var(--teinte, var(--vif)); }
+.pli > small { display: block; margin: -4px 0 13px; font-size: 14.5px; line-height: 1.4; color: var(--doux); }
+.pli > .emploi { margin: 0 0 16px; }
+.pli .succes:last-child { border: 0; }
+.jauge-pli .valeur { color: var(--teinte); }
+.jauge-pli .barre { flex: 1 0 100%; margin: 4px 0; }
 .emotion.basse strong { opacity: .7; }
 .degres { flex: none; display: flex; gap: 6px; }
 .degres i { width: 11px; height: 11px; border-radius: 50%; box-shadow: inset 0 0 0 1.3px color-mix(in srgb, var(--teinte) 55%, transparent); }
@@ -71,22 +85,27 @@
 .reglage strong { font-weight: 400; font-size: 17px; color: var(--vif); }
 .reglage input { width: 100%; height: 34px; accent-color: var(--cyan); touch-action: none; }
 .segments { display: flex; flex-wrap: wrap; gap: 7px; }
+.contenu > .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.contenu > .deux .verre { padding-left: 8px; padding-right: 8px; }
 
 html.texte-grand .parole p { font-size: 21.5px; }
 html.texte-grand .parole.dialogue p { font-size: 23.5px; }
 html.texte-grand :is(.note p, .emploi li, .vide) { font-size: 19.5px; }
 html.texte-grand :is(.verre, .ligne strong) { font-size: 18.5px; }
 html.texte-grand :is(.ligne small, .trouvaille p) { font-size: 16.5px; }
+html.texte-grand :is(.pli summary strong, .prochaine p, .prochain-souvenir, .objectif strong, .succes strong) { font-size: 19px; }
+html.texte-grand :is(.forme small, .succes small) { font-size: 16px; }
 html.texte-grand :is(.franc, .ressenti-tete p) { font-size: 20px; }
-html.texte-grand :is(.choix-menu small, .appeler small, .emotion small, .qui p, .pied-note, .souffle-aide) { font-size: 16.5px; }
+html.texte-grand :is(.choix-menu small, .appeler small, .sa-forme small, .pli > small, .qui p, .pied-note, .souffle-aide) { font-size: 16.5px; }
 html.texte-tres-grand .parole p { font-size: 23.5px; }
 html.texte-tres-grand .parole.dialogue p { font-size: 25.5px; }
 html.texte-tres-grand :is(.note p, .emploi li, .vide) { font-size: 21.5px; }
 html.texte-tres-grand :is(.verre, .ligne strong) { font-size: 20px; }
 html.texte-tres-grand :is(.ligne small, .trouvaille p) { font-size: 18px; }
-
+html.texte-tres-grand :is(.pli summary strong, .prochaine p, .prochain-souvenir, .objectif strong, .succes strong) { font-size: 20.5px; }
+html.texte-tres-grand :is(.forme small, .succes small) { font-size: 17px; }
 html.texte-tres-grand :is(.franc, .ressenti-tete p) { font-size: 21.5px; }
-html.texte-tres-grand :is(.choix-menu small, .appeler small, .emotion small, .qui p, .pied-note, .souffle-aide) { font-size: 18px; }
+html.texte-tres-grand :is(.choix-menu small, .appeler small, .sa-forme small, .pli > small, .qui p, .pied-note, .souffle-aide) { font-size: 18px; }
 
 /* Petit écran : « Causer » ne doit pas lui couvrir le visage, même en gros caractères. */
 @media (max-height: 720px) {

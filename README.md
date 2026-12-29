@@ -29,12 +29,12 @@ Installe avant de commencer : Safari et l'app installée ne partagent pas la mê
 - La pièce change avec les saisons, quelques jours sont des fêtes, et un petit visiteur lumineux passe.
 - Un mode d’emploi, et des réglages de confort : volume, fond sonore, taille du texte.
 - Une boutique : douceurs à lui faire goûter, teintes, regards, compagnons, décors.
-- Des métamorphoses : sa forme change selon ce que vous faites ensemble.
+- Dix formes : elle change selon ce que vous faites ensemble. « Son monde », puis « Ses formes », montre celles qu’elle a prises et ce que demande la prochaine.
 - Des succès, trois objectifs par jour.
-- Une histoire : des souvenirs abîmés à remettre en ordre au fil des semaines, des choix qui comptent, des secrets, plusieurs fins.
+- Une histoire : des souvenirs abîmés à remettre en ordre au fil des semaines, des choix qui comptent, des secrets, plusieurs fins. Le carnet dit quand viendra le prochain.
 - Plus de trois cent cinquante discussions écrites. Pas d'IA derrière : tout est dans des fichiers.
 - Le temps passe pour de vrai. Si tu l'oublies, elle hiberne. Elle ne meurt jamais.
-- La partie reste sur ton appareil. Dans les réglages : export, import, et une copie de secours par jour. L’album, lui, n’est pas dans l’export : enregistre les photos auxquelles tu tiens.
+- La partie reste sur ton appareil. Dans Réglages, puis « Ta partie » : export, import, et une copie de secours par jour. L’album, lui, n’est pas dans l’export : enregistre les photos auxquelles tu tiens.
 
 ## Si ça ne va pas
 

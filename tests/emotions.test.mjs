@@ -115,7 +115,7 @@ test('version 2 : une vraie partie de la 0.11 garde tout, et récupère ses grai
   assert.equal(e.nom, 'Iota');
   // 200 éclats ; en pot : lanterne 50 et mousse 3 ; en réserve : deux étoiles à 60 et un trèfle à 5.
   assert.equal(e.eclats, 200 + 50 + 3 + 120 + 5);
-  assert.equal(e.nouveautes.rendus, 178);
+  assert.deepEqual(e.nouveautes, { version: 2, rendus: 178 });
   assert.deepEqual(e.plante.herbier, { mousse: 3, cloche: 1 });
   assert.equal(e.emotions.calme, 61);
   assert.equal(e.emotions.curiosite, 47);
@@ -125,6 +125,18 @@ test('version 2 : une vraie partie de la 0.11 garde tout, et récupère ses grai
   for (const cle of ['xp', 'niveauVu', 'defi', 'etagere', 'melodie', 'jardin']) assert.ok(!(cle in e), cle);
   // Une seconde lecture ne rend pas deux fois.
   assert.deepEqual(V.depuisCode(V.versCode(e)).etat, e);
+});
+
+test('version 3 : la partie ne change pas, mais on lui dit une fois ce qui a bougé', () => {
+  const e = reposee();
+  e.arriveeFinie = true;
+  e.formes = { actuelle: 'corolle', vues: { etincelle: 1, corolle: 2 }, le: 4, repere: null };
+  const neuf = V.mettreANiveau({ ...V.copier(e), version: 2 });
+  assert.deepEqual(neuf, { ...e, nouveautes: { version: 3 } });
+  assert.deepEqual(V.mettreANiveau({ ...neuf, nouveautes: null }).nouveautes, null, 'une seule fois');
+  assert.equal(V.mettreANiveau({ ...V.copier(e), arriveeFinie: false, version: 2 }).nouveautes, null, 'rien à dire à qui commence');
+  const presence = JSON.parse(readFileSync(new URL('../data/presence.json', import.meta.url), 'utf8'));
+  assert.ok(presence.nouveautes.versions.some((v) => v.version === V.VERSION));
 });
 
 test('version 2 : une partie très ancienne ou abîmée passe aussi', () => {

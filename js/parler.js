@@ -75,6 +75,7 @@ export function ouvrirCauserie() {
   ouvrirBulles('.causer', (prendre, fermer) => [
     h('div.surtitre', {}, 'Causer, pour le plaisir'),
     ...V.CATEGORIES.map((c) => h('button.verre.pensee', { style: `--teinte:${c.teinte}`, onclick: prendre(() => causer(c.cle)) }, typo(c.nom))),
+    h('button.verre.pensee', { 'data-cle': 'hasard', onclick: prendre(() => causer(V.CATEGORIES[Math.floor(Math.random() * V.CATEGORIES.length)].cle)) }, 'Au hasard'),
     h('button.verre.discret', { onclick: fermer }, 'Assez causé'),
   ]);
 }

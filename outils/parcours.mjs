@@ -1,13 +1,13 @@
 // Joue à l'app dans un vrai navigateur : les endroits que les tests sans écran ne voient pas.
 //   npm run parcours     (demande Playwright et Chromium, qui ne sont pas des dépendances du projet)
-//   npm run parcours -- causer | ecrans | partie     une seule des trois étapes, pour aller plus vite
+//   npm run parcours -- causer | ecrans | monde | formes | partie     une seule étape, pour aller plus vite
 import { spawn } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
-const ETAPES = ['causer', 'ecrans', 'partie'];
+const ETAPES = ['causer', 'ecrans', 'monde', 'formes', 'partie'];
 const demandee = process.argv[2];
 if (demandee && !ETAPES.includes(demandee)) throw new Error(`Étape inconnue « ${demandee} ». Possibles : ${ETAPES.join(', ')}`);
 const etape = (nom) => !demandee || demandee === nom;
@@ -133,23 +133,52 @@ try {
     verifier('rien de tout ça n’est dans la partie', await page.evaluate(() => !/Camille|0600000000|"fond"/.test(JSON.stringify(veille.partie.etat))));
     await page.waitForTimeout(500);
 
-    // Le carnet : quatre onglets, et chaque page s'affiche.
-    await page.tap('[aria-label=Carnet]');
-    let vues = 0;
-    for (const o of await page.locator('.onglet').all()) {
-      await o.tap();
-      for (const s of await page.locator('.sous-onglet').all()) {
-        await s.tap();
-        if (await page.locator('.feuille .contenu > *').count()) vues += 1;
+    // Le carnet : trois onglets. Les pages vides se cachent, puis apparaissent dès qu'elles ont quelque chose.
+    const pagesDuCarnet = async () => {
+      await page.tap('[aria-label=Carnet]');
+      const vues = [];
+      for (const o of await page.locator('.onglet').all()) {
+        await o.tap();
+        const sous = page.locator('.sous-onglet:visible');
+        const n = await sous.count();
+        for (let i = 0; i < Math.max(1, n); i++) {
+          if (n) await sous.nth(i).tap();
+          if (await page.locator('.feuille .contenu > *').count()) vues.push(await page.locator('.sous-onglet[aria-pressed=true]').getAttribute('data-cle'));
+        }
       }
-    }
-    verifier('carnet : quatre onglets, onze pages', await page.locator('.onglet').count() === 4 && vues === 11);
+      verifier('carnet : trois onglets', vues.length > 0 && await page.locator('.onglet').count() === 3);
+      await fermer();
+      return vues.join(' ');
+    };
+    verifier('carnet : rien de vide au début', await pagesDuCarnet() === 'souvenirs journal trouvailles succes');
+    await page.evaluate(() => veille.partie.modifier((e) => {
+      const le = veille.partie.maintenant;
+      e.carnet.notes.push({ texte: 'Aime les essais.', le });
+      e.carnet.mots.push({ mot: 'essai', sens: 'Presque.', le });
+      e.carnet.reves.push({ id: veille.donnees.reves[0].id, le });
+      e.carnet.bribes.push({ id: veille.donnees.bribes[0].id, le: le + 1 });
+      e.photos = 1;
+    }));
+    await page.tap('[aria-label=Carnet]');
+    verifier('carnet : il s’ouvre sur ce qui vient d’y entrer', await page.locator('.sous-onglet[aria-pressed=true]').getAttribute('data-cle') === 'bribes');
+    await fermer();
+    verifier('carnet : puis neuf pages', await pagesDuCarnet() === 'souvenirs reves bribes journal toi album trouvailles mots succes');
+
+    // Les réglages : le fond sonore s'éteint et revient, et la sauvegarde est à une touche.
+    await page.tap('[aria-label="Réglages"]');
+    const fond = async (nom) => { await page.locator('.segments button', { hasText: nom }).tap(); return page.evaluate(() => `${veille.app.reglages.ambiance} ${veille.app.reglages.nappe}`); };
+    verifier('réglages : fond sonore', await fond('Aucun') === 'false douce' && await fond('Pluie') === 'true pluie');
+    await page.tap('.feuille [data-cle=partie]');
+    verifier('réglages : « Ta partie » garde tout', await page.locator('.feuille[aria-label="Ta partie"] button.verre').count() === 6);
     await fermer();
 
+  }
+
+  if (etape('monde')) {
     // Son monde : une sortie et sa carte, sa plante, un meuble et la plante glissés au doigt.
     await page.evaluate(() => { veille.partie.modifier((e) => { e.eclats = 500; }); });
     await menu('monde');
-    verifier('son monde : cinq lieux', await page.locator('.choix-menu').count() === 5);
+    verifier('son monde : six lieux', await page.locator('.choix-menu').count() === 6);
     await choisir('Sorties');
     await page.locator('.lieu').first().tap();
     await page.waitForTimeout(500);
@@ -195,6 +224,38 @@ try {
     await page.locator('.boutique-tete button').tap();
     await page.waitForTimeout(800);
     verifier('chambre : on revient au refuge', await page.evaluate(() => veille.app.mode === 'libre' && !document.querySelector('.tiroir')));
+  }
+
+  if (etape('formes')) {
+    // Ses formes : à deux touches du refuge, et depuis son nom.
+    await menu('monde');
+    await choisir('Ses formes');
+    const formes = () => page.locator('.feuille[aria-label="Ses formes"] .forme');
+    verifier('formes : les dix, depuis « Son monde »', await formes().count() === 10 && await page.locator('.forme.actuelle').getAttribute('data-id') === 'etincelle');
+    verifier('formes : ce que demande la prochaine', await page.locator('.mesure').count() === 2);
+    await fermer();
+    // Le temps passe, le lien grandit : elle est prête, et la scène se joue depuis ce panneau.
+    await page.evaluate(() => { veille.partie.modifier((e) => { e.creeLe -= 5 * 86400000; e.jours.premier -= 5; e.jauges.lien = 40; e.penchants.malice = 9; e.drapeaux.essai = true; }); });
+    await page.tap('.identite');
+    await page.tap('.sa-forme');
+    await page.locator('.prochaine button').tap();
+    await jusqua(async () => await mode() === 'mue');
+    await page.waitForTimeout(700);
+    const centre = await page.evaluate(() => [veille.app.scene.place.cx, veille.app.scene.place.cy]);
+    await doigt('touchStart', ...centre);
+    await page.waitForFunction(() => veille.partie.etat.formes.actuelle !== 'etincelle', null, { timeout: 30000 });
+    await doigt('touchEnd');
+    verifier('formes : elle change, au doigt', await page.evaluate(() => veille.partie.etat.formes.actuelle === 'chardon'));
+    await page.waitForSelector('.naissance', { timeout: 15000 });
+    await page.waitForTimeout(400);
+    await page.tap('.naissance');
+    verifier('formes : puis elle parle, et on revient au refuge', await jusqua(async () => await mode() === 'libre'));
+    // Et elle reprend la première quand on veut.
+    await menu('monde');
+    await choisir('Ses formes');
+    await page.tap('.forme[data-id=etincelle]');
+    await attendreMode('libre');
+    verifier('formes : elle reprend une forme déjà vécue', await page.evaluate(() => veille.partie.etat.formes.actuelle === 'etincelle' && Boolean(veille.partie.etat.formes.vues.chardon)));
   }
 
   if (etape('partie')) {

@@ -5,6 +5,7 @@ import { copier, gagner, gagnerLien } from './etat.js';
 import { vivre } from './moments.js';
 import { numeroJour, MINUTE } from './temps.js';
 import { contexte, verifie, appliquerBilan, totalFaux } from './discussions.js';
+import { jourDepuisArrivee } from './simulation.js';
 
 export { totalFaux };
 
@@ -47,6 +48,25 @@ export function souvenirEnVue(e, maintenant, souvenirs) {
   const enRetard = suite.filter((s) => s.jour <= c.jour).length >= r.retard;
   const faits = e.histoire.jour === jour ? e.histoire.nombre : 0;
   return faits < (enRetard ? r.parJourEnRetard : r.parJour) ? prochain : null;
+}
+
+/**
+ * Ce que le prochain souvenir attend, sans rien dire de lui :
+ *   { attend: 'rien' } il est là ; 'lien' avec { lien } ; 'jours' avec { jours } ; 'soir' ; 'demain'.
+ * null quand tous sont revenus.
+ */
+export function attenteSouvenir(e, maintenant, souvenirs) {
+  const prochain = souvenirs.find((s) => !s.secret && !e.histoire.souvenirs[s.id]);
+  if (!prochain) return null;
+  // Pendant qu'elle dort, on regarde ce qui l'attend au réveil.
+  const eveillee = { ...e, sommeil: { actif: false }, hibernation: { actif: false } };
+  if (souvenirEnVue(eveillee, maintenant, souvenirs)) return { attend: 'rien' };
+  const jours = prochain.jour - jourDepuisArrivee(e, maintenant);
+  if (prochain.lien > e.jauges.lien) return { attend: 'lien', lien: prochain.lien };
+  if (jours > 1) return { attend: 'jours', jours };
+  if (jours === 1 || e.histoire.reports[prochain.id] === numeroJour(maintenant, e.decalage)) return { attend: 'demain' };
+  const faits = e.histoire.jour === numeroJour(maintenant, e.decalage) ? e.histoire.nombre : 0;
+  return { attend: prochain.soir && !faits ? 'soir' : 'demain' };
 }
 
 /** « Pas maintenant » : il se représentera demain. */

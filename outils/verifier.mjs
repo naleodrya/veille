@@ -375,8 +375,10 @@ for (const cle of ['lourd', 'fond']) {
     for (const quoi of cle === 'fond' ? ['respirer', 'quelquun', 'danger'] : ['quelquun']) if (!texte.includes(`"demande":"${quoi}"`)) err(ou, `il manque { "demande": "${quoi}" }`);
   }
 }
-if (!presence.nouveautes?.dit || !presence.nouveautes.points?.length) err('presence.json', 'il manque « nouveautes »');
-[presence.nouveautes?.rendu, ...(presence.nouveautes?.points ?? [])].forEach((p) => { court(p?.titre, 40, 'presence.json › nouveautes'); verifierLigne(p?.texte, 'presence.json › nouveautes'); });
+const nouvelles = presence.nouveautes?.versions ?? [];
+if (!nouvelles.length || nouvelles.some((v) => !v.dit || !v.points?.length)) err('presence.json', 'il manque « nouveautes »');
+nouvelles.forEach((v) => verifierLigne(v.dit, 'presence.json › nouveautes'));
+[presence.nouveautes?.rendu, ...nouvelles.flatMap((v) => v.points ?? [])].forEach((p) => { court(p?.titre, 40, 'presence.json › nouveautes'); verifierLigne(p?.texte, 'presence.json › nouveautes'); });
 
 const trouvailles = lire('data/trouvailles.json') ?? [];
 uniques('trouvailles.json', trouvailles);

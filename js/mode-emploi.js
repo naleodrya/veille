@@ -5,10 +5,8 @@ import { h, typo } from './outils.js';
 
 export function ouvrirModeEmploi() {
   const { contenu } = ouvrirFeuille('Mode d’emploi', { grande: true });
-  const section = (titre, lignes) => [h('div.groupe.surtitre', {}, titre), h('ul.emploi', {}, lignes.map((l) => h('li', {}, typo(l))))];
-  contenu.append(
-    ...donnees.aide.flatMap((s) => section(s.titre, s.lignes)),
-    h('div.groupe.surtitre', {}, 'Les mini-jeux'),
-    ...donnees.jeux.map((j) => h('div.note', {}, h('dl', {}, h('dt', {}, j.nom)), h('ul.emploi', {}, j.notice.map((r) => h('li', {}, typo(r)))))),
-  );
+  // Un titre par sujet, et on n'ouvre que celui qu'on cherche. Chaque mini-jeu explique ses règles lui-même.
+  contenu.append(...donnees.aide.map((s, i) => h('details.pli', { open: i === 0 },
+    h('summary', {}, h('strong', {}, typo(s.titre))),
+    h('ul.emploi', {}, s.lignes.map((l) => h('li', {}, typo(l)))))));
 }

@@ -81,11 +81,11 @@ export function rafraichir() {
   }
 
   el.menu.soin.classList.toggle('besoin', Boolean(V.besoin(e)));
-  pastille(el.menu.soin.firstChild, e.fragments.length || null, 'corrompue');
+  pastille(el.menu.soin.firstChild, e.fragments.length ? '' : null, 'point.corrompue');
   const { etat, propositions } = V.proposer(e, partie.maintenant, donnees.discussions, contexteDuJour());
   partie.etat = etat;
-  const neuves = propositions.filter((d) => !d.repetable).length;
-  pastille(el.menu.parler.firstChild, neuves || null);
+  // Un point suffit : il y a du nouveau. Le nombre se voit en ouvrant.
+  pastille(el.menu.parler.firstChild, propositions.some((d) => !d.repetable) ? '' : null, 'point');
   montrerAppel();
 }
 

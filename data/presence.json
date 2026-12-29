@@ -422,36 +422,59 @@
     }
   ],
   "nouveautes": {
-    "dit": "J'ai fait de la place. Il y avait trop de boutons entre toi et moi.",
-    "points": [
-      {
-        "titre": "Quatre boutons",
-        "texte": "Prendre soin, Parler, Jouer, Son monde. Tout part de là."
-      },
-      {
-        "titre": "Six émotions",
-        "texte": "Ce que vous faites les fait bouger. Touche son nom pour les voir."
-      },
-      {
-        "titre": "Une seule plante",
-        "texte": "Elle pousse avec ce que vous vivez, sans rien à arroser. Les fleurs de l'ancien jardin sont gardées."
-      },
-      {
-        "titre": "Respirer ensemble",
-        "texte": "Dans « Prendre soin ». Le pouce sur elle, une minute."
-      },
-      {
-        "titre": "Le carnet a quatre onglets",
-        "texte": "Souvenirs, Journal, Trésors, Chemin. Rien n'a été jeté."
-      },
-      {
-        "titre": "Partis",
-        "texte": "Les niveaux, le défi du jour, la boîte à musique et l'étagère."
-      }
-    ],
     "rendu": {
       "titre": "Éclats rendus",
       "texte": "Pour les graines, et ce qui ne sert plus."
-    }
+    },
+    "versions": [
+      {
+        "version": 3,
+        "dit": "J'ai encore rangé. Et j'ai retrouvé mes formes, que j'avais trop bien pliées.",
+        "points": [
+          {
+            "titre": "Ses formes",
+            "texte": "Elles étaient au fond du carnet. Elles sont dans « Son monde », et quand tu touches son nom."
+          },
+          {
+            "titre": "Le prochain souvenir",
+            "texte": "Le carnet dit maintenant ce qu'il attend pour remonter."
+          },
+          {
+            "titre": "Un carnet plus court",
+            "texte": "Souvenirs, Journal, Trésors. Les pages vides se cachent. Les objectifs sont dans le Journal, les succès dans les Trésors."
+          },
+          {
+            "titre": "Des réglages plus courts",
+            "texte": "Sauvegarde, copies et widget sont ensemble, dans « Ta partie »."
+          }
+        ]
+      },
+      {
+        "version": 2,
+        "dit": "J'ai fait de la place. Il y avait trop de boutons entre toi et moi.",
+        "points": [
+          {
+            "titre": "Quatre boutons",
+            "texte": "Prendre soin, Parler, Jouer, Son monde. Tout part de là."
+          },
+          {
+            "titre": "Six émotions",
+            "texte": "Ce que vous faites les fait bouger. Touche son nom pour les voir."
+          },
+          {
+            "titre": "Une seule plante",
+            "texte": "Elle pousse avec ce que vous vivez, sans rien à arroser. Les fleurs de l'ancien jardin sont gardées."
+          },
+          {
+            "titre": "Respirer ensemble",
+            "texte": "Dans « Prendre soin ». Le pouce sur elle, une minute."
+          },
+          {
+            "titre": "Partis",
+            "texte": "Les niveaux, le défi du jour, la boîte à musique et l'étagère."
+          }
+        ]
+      }
+    ]
   }
 }

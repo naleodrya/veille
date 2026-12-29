@@ -4,7 +4,7 @@ import { ressentir } from './emotions.js';
 import { numeroJour } from './temps.js';
 import { empreinte } from './hasard.js';
 
-export const VERSION = 2;
+export const VERSION = 3;
 
 export function creerEtat({ maintenant, decalage = 0, graine }) {
   const e = squelette();
@@ -164,6 +164,10 @@ const MIGRATIONS = {
     e.plante = { herbier: e.jardin?.herbier ?? {} };
     if (e.arriveeFinie) e.nouveautes = { version: 2, rendus };
     for (const cle of ['jardin', 'xp', 'niveauVu', 'defi', 'etagere', 'melodie']) delete e[cle];
+  },
+  // 0.13 : rien ne change dans la partie, mais des choses ont bougé à l'écran. On le lui dit une fois.
+  2(e) {
+    if (e.arriveeFinie) e.nouveautes ??= { version: 3 };
   },
 };
 

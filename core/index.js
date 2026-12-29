@@ -29,6 +29,6 @@ export {
 export { faitsDuJour, pageDuJour } from './journal.js';
 export { acheter, porter, offrir, gout, objetVisible } from './boutique.js';
 export { prochaineMue, affinites, tendance, mueEnVue, evoluer, reprendreForme } from './evolution.js';
-export { motJuste, motFaux, compterFaux, totalFaux, souvenirEnVue, reporter, restaurer, partir, devraitRevenir, revenir, finir } from './histoire.js';
+export { motJuste, motFaux, compterFaux, totalFaux, souvenirEnVue, attenteSouvenir, reporter, restaurer, partir, devraitRevenir, revenir, finir } from './histoire.js';
 export { encoder, decoder, versCode, depuisCode, somme } from './sauvegarde.js';
 export { tirer, melanger, empreinte, choisir } from './hasard.js';

@@ -84,7 +84,7 @@ svg { display: block; width: 100%; height: 100%; }
   display: grid; place-items: center; font: 600 11.5px/1 Outfit, sans-serif; color: #05070f; background: var(--cyan);
   box-shadow: 0 0 12px rgba(91, 227, 255, .7); animation: apparait .4s var(--elan);
 }
-.pastille.corrompue { background: var(--corrompu); color: #fff; box-shadow: 0 0 13px rgba(255, 61, 150, .75); }
+.pastille.corrompue { background: var(--corrompu); box-shadow: 0 0 13px rgba(255, 61, 150, .75); }
 .pastille.point { min-width: 9px; width: 9px; height: 9px; padding: 0; top: 4px; right: 4px; }
 
 /* Un geste vient de faire monter une émotion : laquelle, un instant. */
@@ -198,9 +198,10 @@ svg { display: block; width: 100%; height: 100%; }
 .contenu::-webkit-scrollbar { display: none; }
 
 .onglets { flex: none; overflow-x: auto; scrollbar-width: none; display: flex; gap: 2px; margin: 0 14px 12px; padding: 4px; border-radius: 22px; background: rgba(4, 9, 24, .6); box-shadow: inset 0 0 0 1px rgba(118, 178, 255, .14); }
-.onglets.quatre { display: grid; grid-template-columns: repeat(4, 1fr); overflow: visible; }
-.onglets.quatre .onglet { padding-left: 2px; padding-right: 2px; }
+.onglets.egaux { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; overflow: visible; }
+.onglets.egaux .onglet { padding-left: 2px; padding-right: 2px; }
 .sous-onglets { flex: none; display: flex; justify-content: center; gap: 4px; margin: -4px 14px 8px; }
+.sous-onglets[hidden] { display: none; }
 .sous-onglet { min-height: 40px; padding: 0 13px; border-radius: 20px; font: 500 14px/1 Jura, sans-serif; color: var(--efface); transition: color .2s; }
 .sous-onglet[aria-pressed=true] { color: var(--cyan); text-shadow: 0 0 12px rgba(91, 227, 255, .5); }
 .onglet { flex: 1 0 auto; padding: 0 6px; min-height: 38px; border-radius: 19px; font: 500 14.5px/1 Jura, sans-serif; color: var(--doux); transition: background .25s, color .25s; }
@@ -286,6 +287,8 @@ textarea { min-height: 96px; resize: none; word-break: break-all; font-size: 16p
 }
 .appel span { width: 26px; height: 26px; color: var(--teinte); filter: drop-shadow(0 0 7px var(--teinte)); }
 .appel:active { background: rgba(91, 160, 255, .5); }
+/* Un autre écran s'ouvre : l'invitation s'en va tout de suite, sans attendre le prochain battement. */
+#app:has(> .soins.retrait) > .appel { opacity: 0; pointer-events: none; animation: none; transition: opacity .15s; }
 .appel.sort { opacity: 0; transform: translate(-50%, -50%) scale(.9); transition: all .24s; }
 @keyframes appel { from { opacity: 0; transform: translate(-50%, 20%) scale(.7); } }
 @keyframes souffle-appel { 50% { box-shadow: inset 0 0 0 1.4px var(--teinte), 0 0 54px color-mix(in srgb, var(--teinte) 72%, transparent); } }

@@ -31,7 +31,7 @@ import './trouvailles.js';
 import { ouvrirSoins, ouvrirMonde } from './menus.js';
 import './journal-elle.js'; // les autres pages du carnet
 import './album.js';
-import './chemin.js';
+import './succes.js';
 import { annoncerNouveautes } from './nouveautes.js';
 import { surveillerMisesAJour } from './miseajour.js';
 

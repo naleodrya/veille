@@ -52,6 +52,30 @@ test('sans assez de lien, le souvenir attend', () => {
   assert.ok(V.souvenirEnVue(naitre(souvenirs[0].lien), auJour(3), souvenirs));
 });
 
+test('le carnet dit ce qu’attend le prochain souvenir, et ne se trompe pas', () => {
+  const attend = (e, t) => V.attenteSouvenir(e, t, souvenirs)?.attend;
+  let e = naitre();
+  assert.equal(attend(e, auJour(1)), 'rien');
+  assert.equal(attend({ ...e, sommeil: { actif: true, depuis: auJour(1) } }, auJour(1)), 'rien', 'pendant la veille aussi');
+  assert.equal(attend(V.reporter(e, auJour(1), souvenirs[0].id), auJour(1)), 'demain');
+  assert.deepEqual(V.attenteSouvenir(naitre(souvenirs[0].lien - 1), auJour(3), souvenirs), { attend: 'lien', lien: souvenirs[0].lien });
+  // Jour après jour, heure après heure : « il est là » veut toujours dire qu'il est là, et « demain » qu'il vient demain.
+  for (let j = 1; j <= 60; j++) {
+    for (const heure of [9, 20]) {
+      const t = auJour(j, heure);
+      const a = V.attenteSouvenir(e, t, souvenirs);
+      const s = V.souvenirEnVue(e, t, souvenirs);
+      if (s) {
+        assert.equal(a.attend, 'rien');
+        e = vivre(e, t, s);
+      } else if (a?.attend === 'demain') assert.ok(V.souvenirEnVue(e, auJour(j + 1, 20), souvenirs), `jour ${j}, ${heure} h`);
+      else if (a?.attend === 'jours') assert.ok(!V.souvenirEnVue(e, auJour(j + a.jours - 1, 20), souvenirs) && V.souvenirEnVue(e, auJour(j + a.jours, 20), souvenirs), `jour ${j} : dans ${a.jours}`);
+      else if (a?.attend === 'soir') assert.ok(V.souvenirEnVue(e, auJour(j, 20), souvenirs), `jour ${j} : le soir`);
+    }
+  }
+  assert.equal(V.attenteSouvenir(e, auJour(61), souvenirs), null, 'tous sont revenus');
+});
+
 test('« pas maintenant » le remet au lendemain', () => {
   const e = V.reporter(naitre(), auJour(1), souvenirs[0].id);
   assert.equal(V.souvenirEnVue(e, auJour(1), souvenirs), null);

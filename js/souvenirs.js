@@ -372,6 +372,19 @@ function remplirTrou(trou, n) {
 
 /* ------------------------------ Le carnet ------------------------------ */
 
+/** Quand viendra le prochain. Jamais ce qu'il est. */
+const ATTENTES = {
+  rien: () => 'Quelque chose remonte. Regarde au pied de sa lumière.',
+  lien: ({ lien }) => `Le prochain attend que vous vous connaissiez mieux : lien à ${Math.floor(partie.etat.jauges.lien)} % sur ${lien}.`,
+  jours: ({ jours }) => `Le prochain remontera dans ${jours} jours.`,
+  soir: () => 'Le prochain préfère le soir.',
+  demain: () => 'Le prochain remontera demain.',
+};
+function prochainSouvenir() {
+  const a = V.attenteSouvenir(partie.etat, partie.maintenant, donnees.souvenirs);
+  return a && h('p.prochain-souvenir', {}, typo(ATTENTES[a.attend](a)));
+}
+
 /** Une bribe retrouvée contredit un mot : la première, ou null. */
 function bribeQuiCloche(souvenir) {
   const garde = partie.etat.histoire.souvenirs[souvenir.id];
@@ -387,7 +400,7 @@ ajouterPage({
     const commences = donnees.histoire.filter((c) => c.souvenirs.some((s) => faits[s.id]));
     contenu.scrollTop = 0;
     if (!commences.length) {
-      contenu.replaceChildren(h('div.vide', {}, typo("Rien encore. Les siens remontent quand ils veulent, un par jour, si vous vous connaissez assez.")));
+      contenu.replaceChildren(h('div.vide', {}, typo('Rien encore. Les siens remontent un par un, dans l’ordre.')), prochainSouvenir() ?? '');
       return;
     }
     const lignes = commences.reverse().flatMap((c) => {
@@ -400,7 +413,7 @@ ajouterPage({
           : h('div.ligne.souvenir.perdu', {}, h('span', {}, '· · ·')))),
       ];
     });
-    contenu.replaceChildren(...lignes);
+    contenu.replaceChildren(prochainSouvenir() ?? '', ...lignes);
     const derniere = donnees.souvenirs.find((s) => s.derniere);
     // Une scène ne démarre que depuis le refuge : le carnet s'ouvre aussi pendant la veille.
     if (faits[derniere?.id] && app.mode === 'libre') {

@@ -5,31 +5,41 @@ import { replique } from './app.js';
 import { JAUGES_ANNEAU, EMOTIONS_VUES, TEINTES_HUMEUR } from './ecran.js';
 import { h, typo } from './outils.js';
 import { ouvrirFeuille } from './feuilles.js';
+import { ouvrirFormes, portrait, formeActuelle, formesVues, mueEnVue } from './formes.js';
+import { donnees } from './donnees.js';
 
 const majuscule = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 export function ouvrirRessenti() {
   const e = partie.etat;
-  const dit = replique(`ressenti.${V.dominante(e).cle}`);
+  const forte = V.dominante(e).cle;
+  const dit = replique(`ressenti.${forte}`);
+  const forme = formeActuelle();
   const { contenu } = ouvrirFeuille(e.nom, { grande: true });
   contenu.append(
     h('div.ressenti-tete', { style: `--teinte:${TEINTES_HUMEUR[V.humeur(e)]}` },
       h('strong', {}, typo(majuscule(V.motHumeur(e)))),
       dit ? h('p', {}, typo(dit.texte)) : null),
+    h('button.sa-forme.verre', { onclick: ouvrirFormes },
+      portrait(forme.id, { taille: 64 }),
+      h('span', {}, h('strong', {}, forme.nom), h('small', {}, typo(mueEnVue() ? 'Elle est prête à changer.' : `Sa forme. ${formesVues()} sur ${donnees.formes.length} découvertes.`)))),
     h('div.groupe.surtitre', {}, 'Ce qu’elle ressent'),
     ...V.EMOTIONS.map((cle) => {
       const { nom, teinte, aide } = EMOTIONS_VUES[cle];
       const d = V.degre(e, cle);
-      return h(`div.emotion${d ? '' : '.basse'}`, { style: `--teinte:${teinte}`, 'aria-label': `${nom} : ${['à peine', 'un peu', 'nettement', 'très fort'][d]}` },
-        h('div', {}, h('strong', {}, nom), h('small', {}, typo(aide))),
-        h('span.degres', { 'aria-hidden': 'true' }, [1, 2, 3].map((k) => h(`i${k <= d ? '.plein' : ''}`))));
+      // Touchée, elle dit ce qui la fait bouger. La plus forte est déjà ouverte.
+      return h(`details.pli.emotion${d ? '' : '.basse'}`, { style: `--teinte:${teinte}`, open: cle === forte },
+        h('summary', { 'aria-label': `${nom} : ${['à peine', 'un peu', 'nettement', 'très fort'][d]}` },
+          h('strong', {}, nom),
+          h('span.degres', { 'aria-hidden': 'true' }, [1, 2, 3].map((k) => h(`i${k <= d ? '.plein' : ''}`)))),
+        h('small', {}, typo(aide)));
     }),
     h('div.groupe.surtitre', {}, 'Son corps, et vous'),
-    ...JAUGES_ANNEAU.map((j) => h('div.ligne', { style: `--teinte:${j.teinte}` },
-      h('div', { style: 'flex:1' },
-        h('strong', { style: `color:${j.teinte}` }, j.cle === 'lien' ? typo(`Lien : ${V.palierLien(e.jauges.lien).nom.toLowerCase()}`) : j.nom),
-        h('small', {}, typo(j.aide)),
+    ...JAUGES_ANNEAU.map((j) => h('details.pli.jauge-pli', { style: `--teinte:${j.teinte}` },
+      h('summary', {},
+        h('strong', {}, j.cle === 'lien' ? typo(`Lien : ${V.palierLien(e.jauges.lien).nom.toLowerCase()}`) : j.nom),
+        h('span.valeur', {}, typo(`${Math.round(e.jauges[j.cle])} %`)),
         h('div.barre', {}, h('i', { style: `width:${e.jauges[j.cle]}%` }))),
-      h('span.valeur', { style: `color:${j.teinte}` }, typo(`${Math.round(e.jauges[j.cle])} %`)))),
+      h('small', {}, typo(j.aide)))),
   );
 }

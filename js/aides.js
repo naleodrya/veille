@@ -5,6 +5,7 @@ import { message } from './ecran.js';
 
 const AIDES = [
   ['ressenti', 'Touche **son nom** pour voir ce qu’elle ressent.'],
+  ['formes', '**Son monde** : toutes ses formes y sont.'],
   ['porter', 'Garde le doigt posé sur elle, puis **déplace-le**.'],
   ['chatouille', '**Touche-la deux fois** très vite.'],
   ['respirer', '**Prendre soin** : vous pouvez respirer ensemble.'],
