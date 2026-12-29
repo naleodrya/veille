@@ -11,7 +11,7 @@ export const app = {
   surImage: null,     // appelé à chaque image par le mode en cours
   feuille: null,
   toi: {},            // comment le joueur a dit qu'il arrivait : { arrive, lourds }
-  reglages: { arrivee: true, son: true, ambiance: true, calme: false, volume: 1, nappe: 'douce', texte: 'normal' },
+  reglages: { arrivee: true, son: true, silencieux: true, ambiance: true, calme: false, volume: 1, nappe: 'douce', texte: 'normal' },
 };
 
 /** Ce que les textes peuvent savoir du moment, en plus de la partie. « toi » : voir presence.js. */

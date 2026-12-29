@@ -268,6 +268,14 @@ try {
     // Les réglages : le fond sonore s'éteint et revient, et la sauvegarde est à une touche.
     await page.tap('[aria-label="Réglages"]');
     const fond = async (nom) => { await page.locator('.segments button', { hasText: nom }).tap(); return page.evaluate(() => `${veille.app.reglages.ambiance} ${veille.app.reglages.nappe}`); };
+    // Chromium n'a pas de session audio : on en pose une fausse, et on regarde ce que l'app y écrit.
+    const session = () => page.evaluate(() => navigator.audioSession.type);
+    await page.evaluate(() => Object.defineProperty(navigator, 'audioSession', { value: { type: 'auto' }, configurable: true }));
+    const silencieux = page.locator('.bascule[aria-label="Même en mode silencieux"]');
+    await silencieux.tap();
+    const melange = await session();
+    await silencieux.tap();
+    verifier('réglages : le son passe outre le mode silencieux, ou se mélange à la musique', melange === 'ambient' && await session() === 'playback');
     verifier('réglages : fond sonore', await fond('Aucun') === 'false douce' && await fond('Pluie') === 'true pluie');
     await page.tap('.feuille [data-cle=partie]');
     verifier('réglages : « Ta partie » garde tout', await page.locator('.feuille[aria-label="Ta partie"] button.verre').count() === 6);

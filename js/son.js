@@ -31,6 +31,8 @@ export const son = {
   ambiance: true,
   volume: 1,
   nappe: 'douce',
+  /** S'entendre aussi quand l'iPhone est en mode silencieux. */
+  silencieux: true,
 
   /** À appeler depuis un vrai toucher : iOS refuse le son sinon. */
   reveiller() {
@@ -43,7 +45,7 @@ export const son = {
     }
   },
 
-  regler({ actif, ambiance, volume, nappe }) {
+  regler({ actif, ambiance, volume, nappe, silencieux }) {
     if (volume !== undefined) this.volume = volume;
     if (nappe !== undefined && nappe !== this.nappe) {
       this.nappe = nappe;
@@ -51,6 +53,8 @@ export const son = {
     }
     if (actif !== undefined) this.actif = actif;
     if (ambiance !== undefined) this.ambiance = ambiance;
+    if (silencieux !== undefined) this.silencieux = silencieux;
+    choisirSession();
     if (!this.actif) {
       this.taire();
       if (ctx) sortie.gain.setTargetAtTime(0, ctx.currentTime, 0.05);
@@ -434,12 +438,20 @@ const grillons = () => fond(0.05, (g) => [[4100, 17, 0.62, 0.09], [4480, 21, 0.4
   return [o, b, p];
 }));
 
+/**
+ * « playback » : s'entend même en mode silencieux, mais coupe la musique d'une autre app.
+ * « ambient » : se mélange à la musique, et se tait en mode silencieux.
+ */
+function choisirSession() {
+  try {
+    const type = son.actif && son.silencieux ? 'playback' : 'ambient';
+    if (navigator.audioSession && navigator.audioSession.type !== type) navigator.audioSession.type = type;
+  } catch { /* réglage facultatif */ }
+}
+
 function construire() {
   const Contexte = globalThis.AudioContext || globalThis.webkitAudioContext;
-  // « ambient » : se mélange à ta musique et respecte le mode silencieux.
-  try {
-    if (navigator.audioSession) navigator.audioSession.type = 'ambient';
-  } catch { /* réglage facultatif */ }
+  choisirSession();
   ctx = new Contexte({ latencyHint: 'interactive' });
   const limite = ctx.createDynamicsCompressor();
   limite.threshold.value = -14;

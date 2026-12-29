@@ -161,7 +161,7 @@ export function appliquerReglages() {
   document.documentElement.classList.toggle('texte-grand', app.reglages.texte === 'grand');
   document.documentElement.classList.toggle('texte-tres-grand', app.reglages.texte === 'tres');
   if (app.scene) app.scene.mouvementReduit = app.reglages.calme;
-  son.regler({ actif: app.reglages.son, ambiance: app.reglages.ambiance, volume: app.reglages.volume, nappe: app.reglages.nappe });
+  son.regler({ actif: app.reglages.son, ambiance: app.reglages.ambiance, volume: app.reglages.volume, nappe: app.reglages.nappe, silencieux: app.reglages.silencieux });
 }
 
 function bascule(cle, nom, aide) {
@@ -241,6 +241,7 @@ export function ouvrirReglages() {
       h('button.verre', { 'data-cle': 'partie', onclick: ouvrirPartie }, 'Ta partie')),
     h('div.groupe.surtitre', {}, 'Son'),
     bascule('son', 'Sons', 'Sa voix, les soins, les boutons.'),
+    bascule('silencieux', 'Même en mode silencieux', 'Coupe-le pour écouter ta musique en même temps.'),
     segments('Fond sonore', [['aucun', 'Aucun'], ['douce', 'Nappe'], ['pluie', 'Pluie'], ['grillons', 'Grillons']],
       () => (r.ambiance ? r.nappe : 'aucun'),
       (v) => { r.ambiance = v !== 'aucun'; if (r.ambiance) r.nappe = v; }),
