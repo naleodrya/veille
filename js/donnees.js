@@ -52,6 +52,12 @@ const FICHIERS = {
   journal: 'data/journal.json',
   loisirs: 'data/loisirs.json',
   presence: 'data/presence.json',
+  ecoute: 'data/ecoute.json',
+  echanges: 'data/echanges.json',
+  lubies: 'data/lubies.json',
+  absences: 'data/absences.json',
+  surprises: 'data/surprises.json',
+  duels: 'data/duels.json',
 };
 const CHAPITRES = ['chapitre-1', 'chapitre-2', 'chapitre-3', 'chapitre-4', 'chapitre-5', 'secrets'];
 

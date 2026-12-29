@@ -354,7 +354,9 @@ export function piocherReplique(liste, c, hasard, recentes = []) {
   const fraiches = possibles.filter((r) => !recentes.includes(r.texte));
   const reserve = (fraiches.length ? fraiches : possibles).flatMap((r) => (r.quand ? [r, r] : [r]));
   if (!reserve.length) return null;
-  return lireLigne(reserve[Math.min(reserve.length - 1, Math.floor(hasard * reserve.length))].texte);
+  const pris = reserve[Math.min(reserve.length - 1, Math.floor(hasard * reserve.length))];
+  // « suite » : ce qui s'ouvre quand on touche cette pensée pour y répondre.
+  return { ...lireLigne(pris.texte), ...(pris.suite ? { suite: pris.suite } : {}) };
 }
 
 /** « 3 h 12 » */

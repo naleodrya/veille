@@ -11,7 +11,7 @@ const PAUSES = { ',': 130, ';': 170, ':': 170, '.': 250, '?': 250, '!': 230, '�
 
 /** Sur un petit écran ou en gros caractères, ses mots remontent au lieu de passer sous les boutons. */
 export function ajusterParole() {
-  const dessous = [el.soins, ...el.app.querySelectorAll('.reponses, .arrivees, .info, .comptoir, .nommer, .resultat')].filter((x) => !x.classList.contains('retrait') && !x.classList.contains('sort'));
+  const dessous = [el.soins, ...el.app.querySelectorAll('.reponses, .arrivees, .info, .comptoir, .nommer, .resultat, .ecrire, .duel')].filter((x) => !x.classList.contains('retrait') && !x.classList.contains('sort'));
   const limite = Math.min(mesures.h - mesures.bas - 6, ...dessous.map((x) => x.offsetTop - 8));
   const trop = (mesures.parole ?? 0) + el.texte.offsetHeight - limite;
   el.texte.style.transform = trop > 0 ? `translateY(${-Math.round(trop)}px)` : '';
@@ -27,10 +27,11 @@ class Parole {
    * Fait dire une phrase.
    *   emotion  : expression du visage et ton de la voix
    *   attendre : true = jusqu'à ce que le joueur touche l'écran ; nombre = durée en ms ; false = rend la main tout de suite
+   *   repondre : ce qui se passe si on touche la phrase pour y répondre
    *   etat     : pour {nom}, {jour}… quand la partie n'est pas encore à jour
    * Renvoie false si une autre phrase a pris la place.
    */
-  async dire(texte, { emotion = null, attendre = false, dialogue = false, garder = false, etat = partie.etat } = {}) {
+  async dire(texte, { emotion = null, attendre = false, dialogue = false, garder = false, repondre = null, etat = partie.etat } = {}) {
     const jeton = ++this.jeton;
     this.#passer?.(false);
     const propre = typo(remplir(texte, etat, partie.maintenant, { absence: partie.retour?.heures }));
@@ -53,7 +54,12 @@ class Parole {
     }
     el.parole.classList.toggle('dialogue', dialogue);
     const suite = attendre === true ? h('div.suite', { html: ICONES.suite }) : null;
-    el.texte.replaceChildren(...(this.dejaDit ? [this.dejaDit] : []), p, ...(suite ? [suite] : []));
+    const reponse = repondre ? h('button.repondre', { onclick: () => { if (this.jeton === jeton) repondre(); } }, 'Répondre') : null;
+    if (repondre) {
+      p.classList.add('touchable');
+      p.addEventListener('click', () => reponse.click());
+    }
+    el.texte.replaceChildren(...(this.dejaDit ? [this.dejaDit] : []), p, ...(suite ? [suite] : []), ...(reponse ? [reponse] : []));
     this.dejaDit = null;
     el.annonce.textContent = propre;
     ajusterParole();
@@ -129,6 +135,7 @@ class Parole {
       return;
     }
     p.classList.add('sort');
+    el.texte.querySelector('.repondre')?.remove();
     setTimeout(() => { if (p.isConnected) el.texte.replaceChildren(); }, 260);
   }
 

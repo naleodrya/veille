@@ -4,7 +4,7 @@ import { ressentir } from './emotions.js';
 import { numeroJour } from './temps.js';
 import { empreinte } from './hasard.js';
 
-export const VERSION = 3;
+export const VERSION = 4;
 
 export function creerEtat({ maintenant, decalage = 0, graine }) {
   const e = squelette();
@@ -88,6 +88,12 @@ function squelette() {
     causerie: { vus: {}, total: 0 },
     trouvailles: { objets: {}, prochaine: 0, jour: 0, nombre: 0 },
     photos: 0,
+    // Ce qu'elle a dit dernièrement, par liste, pour ne pas le redire : { chemin: [empreinte, …] }.
+    dites: {},
+    // Ce qu'elle retient de toi : réponses à ses questions, goûts et rendez-vous écrits, prénom ; ce qu'elle a déjà rappelé.
+    retenu: { reponses: {}, gouts: [], rdv: [], prenom: '', rappels: [], lubie: 0 },
+    duels: {},          // { morpion: { toi, elle, nul } }
+    rares: { jour: 0, vus: {} },
     journal: [],      // une page de faits par journée passée
     visiteurs: { jour: 0, nombre: 0, total: 0 },
     aides: [],          // indications déjà montrées
@@ -168,6 +174,10 @@ const MIGRATIONS = {
   // 0.13 : rien ne change dans la partie, mais des choses ont bougé à l'écran. On le lui dit une fois.
   2(e) {
     if (e.arriveeFinie) e.nouveautes ??= { version: 3 };
+  },
+  // 0.14 : elle retient ce qu'on lui dit. Tout est nouveau : rien à convertir, une chose à annoncer.
+  3(e) {
+    if (e.arriveeFinie) e.nouveautes ??= { version: 4 };
   },
 };
 

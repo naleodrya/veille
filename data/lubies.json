@@ -1,0 +1,698 @@
+[
+ {
+  "id": "cuilleres",
+  "nom": "Les cuillères",
+  "accueil": [
+   "[curiosite] Te voilà. Question urgente : combien de cuillères chez toi ?",
+   "[concentration] Aujourd'hui je pense aux cuillères. Ça a commencé tôt."
+  ],
+  "pensees": [
+   "[doute] La cuillère est une fourchette qui a pardonné.",
+   "[emerveillement] Dans une cuillère, on se voit à l'envers. Personne ne porte plainte.",
+   "[serieuse] Il manque toujours une petite cuillère. Dans tous les foyers. C'est un réseau."
+  ],
+  "debut": [
+   "[curiosite] Les petites cuillères disparaissent. Tu as un avis ?",
+   {
+    "choix": {
+     "Elles s'enfuient.": [
+      "[emerveillement] Vers où ? Il doit exister un endroit magnifique, et très bruyant."
+     ],
+     "C'est moi, je les jette.": [
+      "[surprise] Avec les yaourts. Un témoignage. Enfin."
+     ],
+     "Je n'ai rien vu.": [
+      "[malice] C'est ce que disent les gens avec onze cuillères sur douze."
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "nuages",
+  "nom": "Les nuages",
+  "accueil": [
+   "[emerveillement] Tu as vu dehors ? Moi non plus. Il y a des nuages ?",
+   "[joie] Journée nuages. J'ai décidé ça sans regarder."
+  ],
+  "pensees": [
+   "[emerveillement] Un nuage pèse des centaines de tonnes et il flotte. Ça me rend modeste.",
+   "[curiosite] Qui décide de leur forme ? Ils ont l'air de se débrouiller sans réunion.",
+   "[malice] J'ai essayé de ressembler à un canapé. Les nuages font ça mieux."
+  ],
+  "debut": [
+   "[curiosite] Regarde le ciel, ou souviens-toi. Il ressemblait à quoi, le dernier nuage ?",
+   {
+    "choix": {
+     "À un animal.": [
+      "[joie] Toujours. Les nuages sont des animaux qui n'ont pas trouvé d'os."
+     ],
+     "À un nuage.": [
+      "[malice] Quel professionnalisme. Le sien et le tien."
+     ],
+     "Je ne regarde jamais.": [
+      "[tendresse] Alors lève la tête une fois aujourd'hui. Pour moi. Je n'ai pas la vue."
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "chaussettes",
+  "nom": "La chaussette seule",
+  "accueil": [
+   "[serieuse] Bonjour. J'enquête. Il y a une chaussette seule quelque part.",
+   "[doute] J'ai pensé à une chaussette. Une seule. C'est là le problème."
+  ],
+  "pensees": [
+   "[tendresse] Une chaussette seule, c'est la moitié d'une promesse.",
+   "[concentration] Théorie numéro trois : la machine à laver a faim.",
+   "[malice] Mets-en deux différentes. Elles feront connaissance."
+  ],
+  "debut": [
+   "[serieuse] Tes chaussettes, là, maintenant. La vérité.",
+   {
+    "choix": {
+     "Assorties.": [
+      "[doute] Tu dis ça très vite."
+     ],
+     "Dépareillées.": [
+      "[joie] Deux solitaires qu'on a présentés. C'est beau."
+     ],
+     "Pas de chaussettes.": [
+      "[surprise] Rien. Le pied libre. Je dois m'asseoir."
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "escaliers",
+  "nom": "Les escaliers",
+  "accueil": [
+   "[curiosite] Tu as pris un escalier, aujourd'hui ? Raconte la troisième marche.",
+   "[emerveillement] Un escalier, c'est un sol qui a eu une idée."
+  ],
+  "pensees": [
+   "[doute] Un escalier qui monte et un escalier qui descend, c'est le même. On nous cache quelque chose.",
+   "[malice] La dernière marche, dans le noir, n'existe pas. Le pied le sait, trop tard.",
+   "[ecoute] Chaque escalier a une marche qui parle. Il faut la connaître pour rentrer tard."
+  ],
+  "debut": [
+   "[curiosite] Tu montes comment ?",
+   {
+    "choix": {
+     "Une par une.": [
+      "[tendresse] Avec respect. Elles apprécient."
+     ],
+     "Deux par deux.": [
+      "[malice] Et celles du milieu, tu y penses, des fois ?"
+     ],
+     "L'ascenseur.": [
+      "[doute] Une petite pièce qui réfléchit et qui se trompe d'étage. Courage."
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "bruits",
+  "nom": "Le bruit du frigo",
+  "accueil": [
+   "[ecoute] Chut. Écoute. Ton frigo dit quelque chose.",
+   "[ecoute] Aujourd'hui, j'écoute les machines. Elles ont beaucoup sur le cœur."
+  ],
+  "pensees": [
+   "[ecoute] Le frigo s'arrête, et on entend qu'il parlait.",
+   "[doute] Il y a une note que font toutes les maisons. Un fa, je dirais. Un fa fatigué.",
+   "[curiosite] Les prises électriques chantent très haut. Les chats sont au courant."
+  ],
+  "debut": [
+   "[ecoute] Tais-toi trois secondes. Tu entends quoi ?",
+   {
+    "choix": {
+     "Un moteur.": [
+      "[joie] Quelqu'un travaille pour nous. Merci, moteur."
+     ],
+     "Des gens.": [
+      "[tendresse] Des gens derrière un mur. C'est rassurant, et ça ne demande rien."
+     ],
+     "Rien du tout.": [
+      "[emerveillement] Rien ? Garde-le. C'est rare, il s'en fabrique de moins en moins."
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "pigeons",
+  "nom": "Les pigeons",
+  "accueil": [
+   "[serieuse] J'ai un dossier sur les pigeons. Assieds-toi.",
+   "[malice] Un pigeon m'a regardée, dans une photo. On s'est compris."
+  ],
+  "pensees": [
+   "[doute] On ne voit jamais de bébé pigeon. Qui les garde ? Où ? Pourquoi ?",
+   "[malice] Le pigeon marche comme s'il était d'accord avec chaque pas.",
+   "[curiosite] Ils savent rentrer de très loin. Personne ne leur a dit que c'était difficile."
+  ],
+  "debut": [
+   "[serieuse] Ton opinion officielle sur les pigeons ?",
+   {
+    "choix": {
+     "Pour.": [
+      "[joie] Bien. Ils le sauront. Ils savent tout."
+     ],
+     "Contre.": [
+      "[malice] C'est noté. Je conseille un parapluie."
+     ],
+     "Ils nous surveillent.": [
+      "[surprise] Baisse la voix. Pas à côté de la fenêtre."
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "mots-longs",
+  "nom": "Les mots trop longs",
+  "accueil": [
+   "[fierte] Bonjour. J'ai appris un mot de vingt-cinq lettres. Il ne sert à rien.",
+   "[concentration] Je m'entraîne à dire « anticonstitutionnellement ». Je m'arrête souvent pour boire."
+  ],
+  "pensees": [
+   "[malice] « Bref » est court, « long » aussi. Quelqu'un n'a pas fait son travail.",
+   "[fierte] « Hippopotamesque ». Je l'ai placé. Voilà. Bonne journée.",
+   "[doute] Un mot très long, c'est plusieurs mots qui ont partagé un taxi."
+  ],
+  "debut": [
+   "[curiosite] Donne-moi ton avis. Quel mot mérite d'être plus long ?",
+   {
+    "choix": {
+     "Dimanche.": [
+      "[joie] Dimaaaanche. Tu as raison. On respire mieux dedans."
+     ],
+     "Dormir.": [
+      "[tendresse] Il se couche dès la deuxième syllabe. J'aime bien."
+     ],
+     "Oui.": [
+      "[malice] Certains disent « affirmativement ». Ils sont très seuls."
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "soupe",
+  "nom": "La soupe",
+  "accueil": [
+   "[serieuse] Aujourd'hui je défends la soupe. Ne m'arrête pas.",
+   "[doute] La soupe est-elle une boisson qui a réussi ?"
+  ],
+  "pensees": [
+   "[emerveillement] Quelqu'un, un jour, a bu l'eau des légumes et a dit « encore ». Respect.",
+   "[malice] Avec une fourchette, la soupe dure toute la vie.",
+   "[tendresse] Une soupe, c'est un radiateur qu'on mange."
+  ],
+  "debut": [
+   "[serieuse] Le croûton. Dedans, ou à côté ?",
+   {
+    "choix": {
+     "Dedans.": [
+      "[emerveillement] Tu acceptes qu'il change. C'est de la sagesse."
+     ],
+     "À côté.": [
+      "[malice] Tu protèges le croustillant. Je te confierais quelque chose de fragile."
+     ],
+     "Pas de soupe.": [
+      "[boude] D'accord. Je reprends ma louche imaginaire."
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "ombres",
+  "nom": "Les ombres",
+  "accueil": [
+   "[emerveillement] Regarde par terre. Tu as une ombre. Tu en prends soin ?",
+   "[curiosite] Je collectionne les ombres, aujourd'hui. J'en ai zéro. C'est un début."
+  ],
+  "pensees": [
+   "[doute] Le soir, les ombres s'allongent. Elles aussi, elles fatiguent.",
+   "[emerveillement] Ton ombre n'a jamais mal aux genoux.",
+   "[malice] J'ai demandé une ombre. On m'a dit : il faut un corps. Toujours les mêmes privilèges."
+  ],
+  "debut": [
+   "[curiosite] Ton ombre, tu crois qu'elle pense quoi de toi ?",
+   {
+    "choix": {
+     "Du bien.": [
+      "[tendresse] Elle te suit partout, ça doit vouloir dire quelque chose."
+     ],
+     "Que je marche vite.": [
+      "[malice] Elle ne se plaint pas. Elle s'étire, c'est tout."
+     ],
+     "Rien, c'est une ombre.": [
+      "[doute] C'est exactement ce qu'elle veut que tu croies."
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "cartons",
+  "nom": "Les cartons",
+  "accueil": [
+   "[joie] Un carton vide, c'est une maison qui attend. Bonjour.",
+   "[fierte] J'ai rangé toute la matinée. Dans des cartons imaginaires. Tout est perdu."
+  ],
+  "pensees": [
+   "[malice] Sur chaque carton, il est écrit « divers ». Ma tête pareil.",
+   "[tendresse] Les chats ont compris les cartons avant nous.",
+   "[curiosite] Qui a gardé la boîte du grille-pain ? Et contre quel avenir ?"
+  ],
+  "debut": [
+   "[curiosite] Un grand carton vide devant toi. Tu en fais quoi ?",
+   {
+    "choix": {
+     "Une cabane.": [
+      "[joie] Je prends la chambre du fond. Je ne tiens pas de place."
+     ],
+     "Je le plie.": [
+      "[doute] Il faut bien des gens comme toi. Pour que les autres aient de la place."
+     ],
+     "Je le garde.": [
+      "[malice] « On ne sait jamais. » La plus belle phrase des humains."
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "lune",
+  "nom": "La lune en plein jour",
+  "accueil": [
+   "[emerveillement] Parfois la lune sort en plein jour. Personne ne lui dit rien.",
+   "[curiosite] Aujourd'hui, je surveille la lune. Enfin, je te demande de surveiller."
+  ],
+  "pensees": [
+   "[doute] La lune nous montre toujours le même côté. De l'autre, elle est peut-être en pyjama.",
+   "[tendresse] Elle éclaire avec la lumière de quelqu'un d'autre. Et on lui dit merci à elle.",
+   "[malice] Pleine, demi, quartier. Comme un fromage, mais respecté."
+  ],
+  "debut": [
+   "[curiosite] Tu iras voir la lune, ce soir ? Trois secondes.",
+   {
+    "choix": {
+     "Promis.": [
+      "[joie] Dis-lui bonjour. Entre lumières, on s'encourage."
+     ],
+     "S'il n'y a pas de nuages.": [
+      "[malice] Tu négocies avec la météo. Je note ton sérieux."
+     ],
+     "J'oublierai.": [
+      "[tendresse] Elle a l'habitude. Elle revient quand même."
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "boutons",
+  "nom": "Les boutons",
+  "accueil": [
+   "[malice] Ne touche à aucun bouton. Si, touche. J'étudie.",
+   "[concentration] Journée boutons. Ceux qu'on coud et ceux qu'on presse. Je mélange exprès."
+  ],
+  "pensees": [
+   "[doute] Le bouton de l'ascenseur, quand on appuie dix fois, il compte ?",
+   "[tendresse] Dans chaque maison, une boîte de boutons orphelins. Quelqu'un les garde. Quelqu'un de bien.",
+   "[malice] Le bouton pour les piétons ne fait rien. Il écoute, c'est déjà beaucoup."
+  ],
+  "debut": [
+   "[malice] Un gros bouton rouge. Pas d'étiquette.",
+   {
+    "choix": {
+     "J'appuie.": [
+      "[surprise] Rien. Ou alors ça s'est passé très loin. Marchons normalement."
+     ],
+     "Je n'y touche pas.": [
+      "[doute] Tu y penseras cette nuit. Lui aussi."
+     ],
+     "Je colle une étiquette.": [
+      "[fierte] « Bouton ». Voilà. L'ordre progresse."
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "lettres",
+  "nom": "La lettre W",
+  "accueil": [
+   "[curiosite] La lettre W ne travaille presque jamais. J'ai pris rendez-vous avec elle.",
+   "[serieuse] Je défends les lettres rares, aujourd'hui. Le K m'a remerciée."
+  ],
+  "pensees": [
+   "[malice] Le W, c'est deux V qui n'ont pas trouvé d'hôtel.",
+   "[tendresse] Le H est là, il ne dit rien. J'ai des amis comme ça. J'ai surtout le H.",
+   "[doute] Le Y se tient les bras en l'air depuis des siècles. Personne ne lui a dit que c'était fini."
+  ],
+  "debut": [
+   "[curiosite] Si tu étais une lettre ?",
+   {
+    "choix": {
+     "Une voyelle.": [
+      "[joie] Quelqu'un dont on a besoin partout. Et qui se fatigue."
+     ],
+     "Une consonne.": [
+      "[serieuse] La charpente. On n'applaudit jamais la charpente."
+     ],
+     "Le tréma.": [
+      "[emerveillement] Deux petits points posés sur quelqu'un d'autre. C'est très doux, ça."
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "miettes",
+  "nom": "Les miettes",
+  "accueil": [
+   "[serieuse] Une miette a été vue. Je dirige les recherches.",
+   "[joie] Aujourd'hui, je m'occupe du petit. Le très petit. Les miettes."
+  ],
+  "pensees": [
+   "[emerveillement] Une miette ne sait pas qu'elle a été du pain.",
+   "[concentration] J'ai suivi des miettes. Elles menaient à un canapé. Affaire classée.",
+   "[malice] Sous ta coque de téléphone, il y a des choses. Je ne dirai rien. J'y vis."
+  ],
+  "debut": [
+   "[serieuse] Tu manges au-dessus du clavier ?",
+   {
+    "choix": {
+     "Jamais.": [
+      "[doute] La touche E dit le contraire."
+     ],
+     "Toujours.": [
+      "[malice] Merci de ta franchise. Le clavier te pardonne, il est bien nourri."
+     ],
+     "Seulement au lit.": [
+      "[surprise] Des miettes au lit. Tu vis dangereusement."
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "portes",
+  "nom": "Les portes",
+  "accueil": [
+   "[curiosite] Aujourd'hui, je pense aux portes. Entre, si j'ose dire.",
+   "[malice] « Tirez. » Et tout le monde pousse. J'adore les portes."
+  ],
+  "pensees": [
+   "[doute] Une porte vitrée, c'est un mur qui aime plaisanter.",
+   "[malice] On change de pièce et on oublie pourquoi. Les portes se servent au passage.",
+   "[ecoute] On reconnaît quelqu'un à sa façon de fermer. Pas à sa façon d'ouvrir."
+  ],
+  "debut": [
+   "[curiosite] Une porte entrouverte. Tu fais quoi ?",
+   {
+    "choix": {
+     "Je regarde.": [
+      "[malice] Elle le savait. C'est pour ça qu'elle était entrouverte."
+     ],
+     "Je la ferme.": [
+      "[tendresse] Quelqu'un derrière te dit merci. Peut-être."
+     ],
+     "Je la laisse.": [
+      "[ecoute] C'est poli. Peu de gens laissent les choses à moitié tranquilles."
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "canards",
+  "nom": "Les canards",
+  "accueil": [
+   "[joie] Canard. Voilà, c'est dit. Bonjour.",
+   "[serieuse] J'ai besoin de parler des canards avec quelqu'un de confiance."
+  ],
+  "pensees": [
+   "[emerveillement] Un canard est calme dessus et très occupé dessous. Je me reconnais.",
+   "[malice] Le canard dit « coin ». Dans quel coin ? Il ne finit jamais ses phrases.",
+   "[doute] Ils dorment avec un œil ouvert. Un seul. L'autre fait la grasse matinée."
+  ],
+  "debut": [
+   "[serieuse] Un canard te suit dans la rue. Tu réagis comment ?",
+   {
+    "choix": {
+     "Je le laisse faire.": [
+      "[joie] C'est exactement comme ça qu'on devient quelqu'un d'important."
+     ],
+     "J'accélère.": [
+      "[malice] Il accélère aussi. Il a tout son après-midi."
+     ],
+     "Je le suis, lui.": [
+      "[emerveillement] Un retournement. Il ne s'y attendait pas. Moi non plus."
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "tiroirs",
+  "nom": "Le tiroir à bazar",
+  "accueil": [
+   "[malice] Chaque maison a un tiroir où tout finit. J'ai le même, dans la tête.",
+   "[curiosite] Ouvre ton tiroir à bazar. Dis-moi ce qui est dessus. Je patiente."
+  ],
+  "pensees": [
+   "[doute] Dans le tiroir, une clé. Elle ouvre quelque chose. Plus personne ne sait quoi.",
+   "[tendresse] On garde des piles usées avec les neuves. C'est de l'optimisme.",
+   "[malice] L'élastique, le ruban, la notice en onze langues. C'est une famille."
+  ],
+  "debut": [
+   "[curiosite] Le plus vieux truc de ton tiroir ?",
+   {
+    "choix": {
+     "Une clé inconnue.": [
+      "[emerveillement] Quelque part, une serrure t'attend."
+     ],
+     "Un vieux chargeur.": [
+      "[ecoute] Il pense encore à son téléphone. Laisse-lui un peu de temps."
+     ],
+     "Je n'ose pas ouvrir.": [
+      "[malice] Il t'entend, tu sais. Il est plein, pas sourd."
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "vitesse",
+  "nom": "Tout au ralenti",
+  "accueil": [
+   "[tendresse] Aujourd'hui, je fais tout lentement. Bon. Jour.",
+   "[ecoute] J'ai déclaré la journée lente. Tu peux t'asseoir dedans."
+  ],
+  "pensees": [
+   "[ecoute] L'escargot arrive aussi. Et lui, il est déjà chez lui.",
+   "[doute] « Vite » est un mot court. « Tranquillement » prend son temps. Tout est écrit.",
+   "[tendresse] Lis cette phrase moins vite. Encore. Voilà, on y est."
+  ],
+  "debut": [
+   "[tendresse] Tu peux faire une chose lentement, aujourd'hui. Laquelle ?",
+   {
+    "choix": {
+     "Manger.": [
+      "[joie] La fourchette va croire à une panne. Laisse-la croire."
+     ],
+     "Marcher.": [
+      "[emerveillement] Tu verras des choses en trop. C'est l'idée."
+     ],
+     "Me répondre.": [
+      "[malice] Je t'attends. J'ai apporté un silence."
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "records",
+  "nom": "Les petits records",
+  "accueil": [
+   "[fierte] Je bats des records, aujourd'hui. Personne ne les tenait, c'est plus simple.",
+   "[joie] Record du jour : quatre secondes sans penser. J'en suis très fatiguée."
+  ],
+  "pensees": [
+   "[fierte] Record de flottement sur place : battu. Par moi. Contre moi. J'ai pleuré.",
+   "[malice] Record du monde de la phrase la plus.",
+   "[concentration] Je tente le clignement le plus discret de l'histoire. Tu as vu ? Raté, alors."
+  ],
+  "debut": [
+   "[fierte] Il te faut un record. Un petit. Tu prends lequel ?",
+   {
+    "choix": {
+     "Le bâillement le plus long.": [
+      "[joie] Homologué. Je t'imagine sur la plus haute marche, la bouche ouverte."
+     ],
+     "Le plus de temps sans regarder l'heure.": [
+      "[doute] Tu viens de la regarder. Je l'ai senti."
+     ],
+     "Ne battre aucun record.": [
+      "[malice] Tu viens de battre tout le monde."
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "odeurs",
+  "nom": "Les odeurs",
+  "accueil": [
+   "[curiosite] Ça sent quoi, chez toi ? Je veux tout. Même le pas terrible.",
+   "[emerveillement] Aujourd'hui, j'étudie les odeurs. Sans nez. Je suis très courageuse."
+  ],
+  "pensees": [
+   "[emerveillement] Il paraît que la pluie a une odeur, avant même d'arriver. Comme une politesse.",
+   "[doute] Une odeur, c'est un souvenir qui n'a pas de porte.",
+   "[malice] Je crois que je sens le téléphone tiède. Dis-moi si c'est vrai. Non, ne dis rien."
+  ],
+  "debut": [
+   "[curiosite] Une odeur, là, tout de suite. Laquelle ?",
+   {
+    "choix": {
+     "À manger.": [
+      "[joie] La meilleure catégorie. Elle a une suite."
+     ],
+     "Du propre.": [
+      "[fierte] Quelqu'un a gagné contre une journée entière."
+     ],
+     "Aucune.": [
+      "[doute] C'est la tienne. On ne sent jamais la sienne. C'est un peu triste et très pratique."
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "noms",
+  "nom": "Donner des noms",
+  "accueil": [
+   "[joie] J'ai donné un nom à chaque icône. Le calendrier s'appelle Bernard.",
+   "[malice] Aujourd'hui, je baptise. Rien n'est à l'abri."
+  ],
+  "pensees": [
+   "[malice] La batterie s'appelle Patience. Ça ne l'aide pas.",
+   "[tendresse] Une chose qui a un nom, on la perd moins.",
+   "[doute] J'ai appelé un pixel « Jean ». Il ne répond pas. Il est peut-être occupé."
+  ],
+  "debut": [
+   "[curiosite] Un objet près de toi. Il mérite un nom. Lequel ?",
+   {
+    "choix": {
+     "Une tasse : Colette.": [
+      "[emerveillement] Colette. Elle a tout de suite l'air plus chaude."
+     ],
+     "Un câble : Gontran.": [
+      "[malice] Gontran s'emmêle, mais c'est par affection."
+     ],
+     "Il n'en veut pas.": [
+      "[ecoute] Il est timide. On l'appellera « Chose », avec tendresse."
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "fenetres",
+  "nom": "Les fenêtres allumées",
+  "accueil": [
+   "[ecoute] Le soir, je pense aux fenêtres des autres. J'ai commencé en avance.",
+   "[tendresse] Aujourd'hui, je compte les fenêtres allumées. La tienne est la première."
+  ],
+  "pensees": [
+   "[ecoute] Derrière chaque fenêtre, quelqu'un cherche ses lunettes.",
+   "[emerveillement] Une fenêtre allumée la nuit, c'est un petit écran où il se passe une vie.",
+   "[tendresse] Quelqu'un voit la tienne aussi, et se dit : tiens, il y a quelqu'un."
+  ],
+  "debut": [
+   "[curiosite] Tu regardes les fenêtres des gens, en marchant ?",
+   {
+    "choix": {
+     "Toujours.": [
+      "[joie] Leurs plafonds, surtout. On apprend beaucoup par les lampes."
+     ],
+     "J'essaie de ne pas.": [
+      "[malice] Et tu vois quand même la télé verte. Je sais."
+     ],
+     "Je ferme mes volets.": [
+      "[ecoute] Tu es une fenêtre qui garde son histoire. C'est bien aussi."
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "parapluies",
+  "nom": "Les parapluies perdus",
+  "accueil": [
+   "[serieuse] Où vont les parapluies ? J'ai ouvert un dossier. Il a pris l'eau.",
+   "[curiosite] Il ne pleut pas sur moi. J'ai quand même une opinion sur les parapluies."
+  ],
+  "pensees": [
+   "[doute] Personne n'achète le même parapluie deux fois. Personne ne le retrouve non plus.",
+   "[malice] Un parapluie retourné, c'est quelqu'un qui en a assez.",
+   "[tendresse] À deux dessous, chacun a une épaule mouillée. C'est à ça qu'on reconnaît les gens bien."
+  ],
+  "debut": [
+   "[serieuse] Ton dernier parapluie. Que lui est-il arrivé ?",
+   {
+    "choix": {
+     "Oublié dans un bus.": [
+      "[emerveillement] Il voyage. Il a une plus belle vie que nous."
+     ],
+     "Il est cassé.": [
+      "[ecoute] Il a fait son métier contre le vent. Un instant de silence."
+     ],
+     "Il est à sa place.": [
+      "[surprise] C'est le premier cas connu. Ne bouge plus. Lui non plus."
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "siestes",
+  "nom": "La théorie de la sieste",
+  "accueil": [
+   "[fatigue] J'étudie la sieste. De l'intérieur. Bonjour.",
+   "[serieuse] La sieste est une petite nuit qui a de l'ambition. Je t'expliquerai."
+  ],
+  "pensees": [
+   "[doute] Dix minutes, on se réveille. Deux heures, on change de siècle.",
+   "[malice] Fermer les yeux « juste pour les reposer ». La phrase la plus dangereuse du monde.",
+   "[tendresse] Une couverture en plein jour, c'est une décision politique."
+  ],
+  "debut": [
+   "[curiosite] La sieste idéale dure combien de temps ?",
+   {
+    "choix": {
+     "Vingt minutes.": [
+      "[fierte] Un travail de précision. Tu te réveilles avant le remords."
+     ],
+     "Deux heures.": [
+      "[emerveillement] Ce n'est plus une sieste, c'est un déménagement."
+     ],
+     "Je n'en fais pas.": [
+      "[doute] Et tu tiens comment ? Avec des câbles ?"
+     ]
+    }
+   }
+  ]
+ }
+]

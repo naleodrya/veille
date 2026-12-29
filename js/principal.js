@@ -10,7 +10,7 @@ import { parole } from './parole.js';
 import { Scene } from './rendu/scene.js';
 import { el, construireEcran, mesurer, mesurerClavier, disposer, message, mesures, JAUGES_ANNEAU } from './ecran.js';
 import { h, typo, attendre } from './outils.js';
-import { entrerRefuge, rafraichir, battementRefuge, expliquerJauge } from './refuge.js';
+import { entrerRefuge, rafraichir, battementRefuge, expliquerJauge, surPensee } from './refuge.js';
 import { habiller } from './tenue.js';
 import { verifierProgres } from './progres.js';
 import { ouvrirJeux } from './jeux/moteur.js';
@@ -19,6 +19,10 @@ import { ouvrirRessenti } from './ressenti.js';
 import { peutDemander, demanderArrivee } from './presence.js';
 import { dessinerMonde } from './monde.js';
 import { vivre } from './vie.js';
+import { surprendre, dessinerSurprise } from './surprises.js';
+import { accueillirRetour } from './absences.js';
+import { rappeler, repondrePensee, chercherSouvenir } from './parler.js';
+import './ecrire.js';
 import { conseiller } from './aides.js';
 import { modeSommeil, modeHibernation, raconterReve } from './soins.js';
 import { ouvrirCarnet, ouvrirReglages, carnetNonLu, appliquerReglages } from './feuilles.js';
@@ -77,6 +81,7 @@ async function demarrer() {
   await ecranTitre({ premiere });
   appliquerReglages();
   app.pret = true;
+  surPensee(repondrePensee, chercherSouvenir);
   proteger();
 
   if (premiere) await jouerArrivee();
@@ -107,15 +112,16 @@ async function accueillir(retour) {
     annoncerNouveautes();
     return;
   }
+  if (V.rappelRendezVous(partie.etat, donnees.ecoute.evenements, donnees.ecoute.rappels)) {
+    await attendre(700);
+    if (app.mode === 'libre' && !app.feuille) await rappeler();
+    return;
+  }
   if (retour.type === 'clin') {
     app.scene.ressentir('joie', 1.5);
     return;
   }
-  await attendre(700);
-  if (app.mode !== 'libre') return;
-  app.scene.fixer(0, 0);
-  await dire(retour.reveillee ? 'veille.seule' : `accueil.${retour.type}`);
-  app.scene.regarder(null);
+  await accueillirRetour(retour);
   if (app.mode === 'libre') await raconterReve();
   // Puis, une fois par jour, une question qu'on peut laisser passer.
   await attendre(1600);
@@ -141,6 +147,7 @@ function image(t) {
   derniere = t;
   app.surImage?.(Math.min(dt, 0.05));
   dessinerMonde(Math.min(dt, 0.05));
+  dessinerSurprise(Math.min(dt, 0.05));
   app.scene.dessiner(dt);
 }
 
@@ -151,6 +158,7 @@ function battre() {
     rafraichir();
     battementRefuge();
     vivre();
+    surprendre();
     conseiller();
     verifierProgres();
     app.surBattement?.();
@@ -215,7 +223,7 @@ function brancher() {
   const seulementLibre = (f) => () => { if (app.mode === 'libre' && !app.feuille) f(); };
   el.menu.soin.addEventListener('click', seulementLibre(ouvrirSoins));
   el.menu.parler.addEventListener('click', seulementLibre(ouvrirParler));
-  el.menu.jouer.addEventListener('click', seulementLibre(() => (V.peutJouer(partie.etat) ? ouvrirJeux() : dire('jeux.fatigue'))));
+  el.menu.jouer.addEventListener('click', seulementLibre(ouvrirJeux));
   el.menu.monde.addEventListener('click', seulementLibre(ouvrirMonde));
   el.carnet.addEventListener('click', () => ouvrirCarnet());
   el.reglages.addEventListener('click', () => ouvrirReglages());
@@ -267,7 +275,7 @@ function redimensionner(force) {
     return;
   }
   // Une scène de l'histoire change de vue en route : on garde celle du moment.
-  const vue = app.mode === 'souvenir' ? mesures.vue : { libre: 'refuge', choix: 'choix', discussion: 'discussion', arrivee: 'arrivee', mue: 'arrivee', recharge: 'recharge', sommeil: 'veille', hibernation: 'veille', bascule: 'veille', respirer: 'veille', reparation: 'reparation', boutique: 'boutique', resultat: 'resultat' }[app.mode] ?? 'refuge';
+  const vue = app.mode === 'souvenir' ? mesures.vue : { libre: 'refuge', choix: 'choix', discussion: 'discussion', arrivee: 'arrivee', mue: 'arrivee', recharge: 'recharge', sommeil: 'veille', hibernation: 'veille', bascule: 'veille', respirer: 'veille', reparation: 'reparation', boutique: 'boutique', resultat: 'resultat', ecrire: 'ecrire', duel: 'duel' }[app.mode] ?? 'refuge';
   disposer(app.scene, vue, true);
   app.surTaille?.();
 }

@@ -6,12 +6,15 @@ import { message } from './ecran.js';
 const AIDES = [
   ['ressenti', 'Touche **son nom** pour voir ce qu’elle ressent.'],
   ['formes', '**Son monde** : toutes ses formes y sont.'],
+  ['repondre', 'Quand elle pense tout haut, **touche sa phrase** pour lui répondre.'],
   ['porter', 'Garde le doigt posé sur elle, puis **déplace-le**.'],
   ['chatouille', '**Touche-la deux fois** très vite.'],
   ['respirer', '**Prendre soin** : vous pouvez respirer ensemble.'],
   ['plante', 'Sa **plante** pousse avec ce que vous vivez. Elle est dans son monde.'],
   ['tournis', 'Dessine des **cercles** autour d’elle.'],
   ['causer', '**Parler**, puis **Causer** : sans limite, pour le plaisir.'],
+  ['ecrire', '**Parler** : tu peux lui **écrire** ce que tu veux.'],
+  ['contre', '**Jouer** : elle accepte aussi de jouer **contre toi**.'],
   ['visiteur', 'Une petite lumière passe parfois. **Touche-la.**'],
 ];
 

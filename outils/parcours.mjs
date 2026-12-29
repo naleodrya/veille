@@ -1,13 +1,13 @@
 // Joue à l'app dans un vrai navigateur : les endroits que les tests sans écran ne voient pas.
 //   npm run parcours     (demande Playwright et Chromium, qui ne sont pas des dépendances du projet)
-//   npm run parcours -- causer | ecrans | monde | formes | partie     une seule étape, pour aller plus vite
+//   npm run parcours -- causer | ecrire | duels | ecrans | monde | formes | partie     une seule étape, pour aller plus vite
 import { spawn } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
-const ETAPES = ['causer', 'ecrans', 'monde', 'formes', 'partie'];
+const ETAPES = ['causer', 'ecrire', 'duels', 'ecrans', 'monde', 'formes', 'partie'];
 const demandee = process.argv[2];
 if (demandee && !ETAPES.includes(demandee)) throw new Error(`Étape inconnue « ${demandee} ». Possibles : ${ETAPES.join(', ')}`);
 const etape = (nom) => !demandee || demandee === nom;
@@ -67,21 +67,122 @@ try {
   };
 
   if (etape('causer')) {
-    // Causer, depuis « Parler » : chaque rubrique se joue jusqu'au bout, au doigt, et ramène au menu.
+    // Causer, depuis « Parler » : elle mène, et chaque rubrique peut se choisir.
     await menu('parler');
-    verifier('parler : des sujets et deux portes', await page.locator('.parler .pensee').count() > 0 && await page.locator('.parler .deux button').count() === 2);
+    verifier('parler : des sujets, un champ et deux portes', await page.locator('.parler .pensee').count() > 0 && await page.locator('.parler .deux button').count() === 2 && await page.locator('.parler [data-cle=ecrire]').count() === 1);
     await page.waitForTimeout(600);
     await page.tap('.parler [data-cle=causer]');
+    const total = () => page.evaluate(() => veille.partie.etat.causerie.total + (veille.partie.etat.retenu.lubie ? 1 : 0));
+    await page.waitForSelector('.fil');
+    verifier('causer : elle enchaîne toute seule', await jusqua(async () => await total() >= 3));
+    let avant = await total();
+    await page.tap('.fil [data-cle=autre]');
+    await page.waitForTimeout(700);
+    verifier('causer : « Autre chose » change de sujet', await total() > avant && await mode() === 'discussion');
     const rubriques = await page.evaluate(() => veille.V.CATEGORIES.map((c) => c.nom));
     for (const nom of rubriques) {
-      await page.waitForTimeout(600);
+      await page.tap('.fil [data-cle=choisir]');
+      await page.waitForSelector('.causer .pensee');
+      await page.waitForTimeout(500);
+      avant = await total();
       await page.locator('.causer .pensee', { hasText: nom.split(',')[0] }).tap();
       await page.waitForTimeout(300);
-      verifier(`causer : ${nom}`, await jusqua(async () => await page.locator('.causer').count() > 0));
+      verifier(`causer : ${nom}`, await jusqua(async () => await total() > avant + 1));
     }
-    await page.waitForTimeout(600);
-    await page.locator('.causer .discret').tap();
+    verifier('causer : elle retient les réponses', await page.evaluate(() => Object.keys(veille.partie.etat.retenu.reponses).length > 0));
+    await page.tap('.fil [data-cle=assez]');
     await attendreMode('libre');
+    verifier('causer : on arrête quand on veut', await page.locator('.fil, .reponses').count() === 0);
+  }
+
+  if (etape('ecrire')) {
+    const dit = () => page.evaluate(() => document.querySelector('.parole p')?.textContent.replace(/\s+/g, ' ') ?? '');
+    const ecrire = async (texte) => { await page.fill('.ecrire input', texte); await page.press('.ecrire input', 'Enter'); await page.waitForTimeout(500); };
+
+    // Lui écrire.
+    await menu('parler');
+    await page.waitForTimeout(600);
+    await page.tap('.parler [data-cle=ecrire]');
+    await page.waitForSelector('.ecrire input');
+    verifier('écrire : le clavier est prêt', await page.evaluate(() => document.activeElement?.matches('.ecrire input')));
+    await ecrire('jsuis creve');
+    verifier('écrire : elle comprend une phrase mal écrite', await page.evaluate(() => veille.partie.etat.dites['ecoute.fatigue']?.length === 1) && await page.locator('.parole .toi').textContent() === 'jsuis creve');
+    await ecrire('controle de maths demain');
+    verifier('écrire : elle retient un rendez-vous', await page.evaluate(() => veille.partie.etat.retenu.rdv[0]?.quoi === 'ton contrôle de maths') && /ontrôle de maths, demain/.test(await dit()));
+    await ecrire('<b>zorglub</b> gnagna');
+    verifier('écrire : une phrase inconnue est gardée pour plus tard', await page.evaluate(() => JSON.parse(localStorage.getItem('veille:incompris')).length === 1) && await page.locator('.parole b').count() === 0);
+    await ecrire('raconte moi une histoire');
+    await page.locator('.ecrire .proposee .idee').tap();
+    await attendreMode('discussion');
+    verifier('écrire : elle raconte, puis on se retrouve au clavier', await jusqua(async () => await mode() === 'ecrire'));
+
+    // Quelqu'un va mal : les numéros s'ouvrent, et rien n'est gardé nulle part.
+    await ecrire('jai envie de mourir');
+    await page.waitForSelector('.appeler.urgent', { timeout: 20000 });
+    verifier('détresse : le 3114 et le 112 en premier', (await page.locator('.appeler.urgent').evaluateAll((l) => l.map((a) => a.getAttribute('href')))).join() === 'tel:112,tel:3114');
+    await page.waitForTimeout(800);
+    verifier('détresse : rien n’est gardé', await page.evaluate(() => !JSON.stringify([veille.partie.etat, { ...localStorage }]).includes('mourir"') && !JSON.stringify({ ...localStorage }).includes('envie de mourir')));
+    await fermer();
+    verifier('détresse : elle reste là', await mode() === 'ecrire' && await page.evaluate(() => getComputedStyle(document.querySelector('.ecrire .proposee .idee')).opacity === '1' && getComputedStyle(document.querySelector('.ecrire .idees')).opacity === '1'));
+    await ecrire('mon père me frappe');
+    await page.waitForSelector('.appeler.urgent[href="tel:119"]', { timeout: 20000 });
+    verifier('violence : le 119 en premier', await page.locator('.appeler').first().getAttribute('href') === 'tel:119');
+    await fermer();
+    await ecrire('jen peux plus');
+    await attendreMode('discussion');
+    verifier('au fond : la même conversation que « Au fond »', await jusqua(async () => await mode() === 'libre' || await page.locator('.appeler').count() > 0));
+    await fermer();
+    // Le rendez-vous de la veille.
+    await page.evaluate(() => { const p = veille.partie; p.modifier((e) => { e.retenu.rdv[0].j = e.jour.numero - 1; e.retenu.rdv[0].dit = e.jour.numero - 2; }); p.garderMaintenant(); });
+    await page.reload();
+    await page.waitForSelector('.titre');
+    await page.waitForTimeout(500);
+    await page.tap('.titre');
+    await attendreMode('discussion');
+    await page.waitForSelector('.reponses');
+    verifier('rendez-vous : elle demande comment c’était', await page.locator('.reponses button').count() === 4);
+    await jusqua(async () => await mode() === 'libre');
+  }
+
+  if (etape('duels')) {
+    // Répondre à ce qu'elle pense tout haut.
+    await page.waitForTimeout(2500);
+    await page.evaluate(async () => (await import(`${location.origin}/js/refuge.js`)).penserToutHaut());
+    await page.waitForSelector('.repondre');
+    await page.waitForTimeout(1200);
+    await page.tap('.repondre');
+    await attendreMode('discussion');
+    verifier('pensée : on peut y répondre', await jusqua(async () => await mode() === 'libre') && await page.evaluate(() => veille.partie.etat.jour.moments.reponse === 1));
+
+    // Contre elle.
+    const duel = async (nom) => { await menu('jouer'); await page.waitForTimeout(600); await page.tap(`[data-duel=${nom}]`); await attendreMode('duel'); await page.waitForTimeout(400); };
+    const finDuel = async (nom, jouer) => {
+      await duel(nom);
+      for (let i = 0; i < 60 && !await page.locator('.encore').count(); i++) { await jouer(i); await page.waitForTimeout(250); }
+      const ok = await page.locator('.encore').count() === 1 && await page.evaluate((n) => Object.values(veille.partie.etat.duels[n] ?? {}).reduce((a, b) => a + b, 0) === 1, nom);
+      await page.tap('.encore');
+      await page.waitForTimeout(500);
+      verifier(`contre elle : ${nom}, jusqu’au bout, puis encore`, ok && await page.locator('.encore').count() === 0);
+      await page.tap('.fil [data-cle=assez]');
+      await attendreMode('libre');
+    };
+    await finDuel('morpion', async () => { const c = page.locator('.case:not(.toi):not(.elle)').first(); if (await c.count()) await c.tap({ timeout: 1500 }).catch(() => {}); });
+    await finDuel('mot', async () => { const c = page.locator('.touche:not([disabled])').first(); if (await c.count()) await c.tap({ timeout: 1500 }).catch(() => {}); });
+    await finDuel('devine', async (i) => { const c = page.locator('.duel.devine .verre:not(.encore)').nth(i ? 1 : 0); if (await c.count()) await c.tap({ timeout: 1500 }).catch(() => {}); });
+
+    // Chaque scène de retour et chaque surprise se joue sans erreur, et elle reprend sa place.
+    const place = () => page.evaluate(() => Math.round(veille.app.scene.placeCible.cx + veille.app.scene.placeCible.R * 1000));
+    await page.waitForTimeout(500);
+    const chez = await place();
+    for (const pose of ['cote', 'haut', 'loin', 'pres', 'dort', 'danse']) {
+      await page.evaluate(async (p) => (await import(`${location.origin}/js/absences.js`)).jouerScene(veille.donnees.absences.find((a) => a.pose === p)), pose);
+      verifier(`retour : ${pose}`, await place() === chez && await page.evaluate(() => veille.app.scene.yeuxOuvertsCible === 1));
+    }
+    for (const id of await page.evaluate(() => veille.donnees.surprises.map((s) => s.id))) {
+      await page.evaluate(async (x) => { const m = await import(`${location.origin}/js/surprises.js`); m.lancerSurprise({ id: x, lignes: ['Oh.', 'Oh.'] }); }, id);
+      await page.waitForTimeout(900);
+    }
+    verifier('surprises : toutes dessinées', erreurs.length === 0);
   }
 
   if (etape('ecrans')) {
@@ -325,8 +426,13 @@ try {
     await autre.waitForSelector('.titre');
     await autre.waitForTimeout(500);
     await autre.tap('.titre');
-    await autre.waitForSelector('.feuille[aria-label="J’ai rangé"]', { timeout: 15000 });
+    await autre.waitForSelector('.feuille[aria-label="J’ai du nouveau"]', { timeout: 15000 });
     verifier('partie de la 0.11 : ce qui a changé est dit, une fois', await autre.evaluate(() => veille.partie.etat.nouveautes === null && !('jardin' in veille.partie.etat)));
+    await autre.waitForTimeout(700);
+    await autre.locator('.feuille .plein', { hasText: 'Lui écrire' }).tap();
+    await autre.waitForSelector('.ecrire input');
+    await autre.waitForTimeout(700);
+    verifier('nouveautés : on peut lui écrire tout de suite', await autre.evaluate(() => veille.app.mode === 'ecrire' && !veille.app.feuille));
   }
 
   verifier(`aucune erreur dans la page ${erreurs.join(' | ')}`, erreurs.length === 0);

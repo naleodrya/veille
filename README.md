@@ -21,7 +21,11 @@ Installe avant de commencer : Safari et l'app installée ne partagent pas la mê
 - Respirer ensemble, une minute, le pouce sur elle.
 - Une plante qui pousse avec ce que vous vivez : chaque fleur garde la trace de quelques jours.
 - Neuf mini-jeux d’une à deux minutes, de réflexe, de mémoire et de réflexion. Ils rapportent des éclats.
-- « Causer » : de la conversation sans limite, qui ne pèse pas sur l’histoire.
+- Une idée fixe par jour, des scènes quand tu reviens, et de temps en temps quelque chose de rare.
+- « Causer » : de la conversation sans limite, qui ne pèse pas sur l’histoire. Elle mène, change de sujet, et reparle de ce que tu as répondu.
+- « Écris-lui » : tes propres mots. Elle reconnaît une centaine de sujets, retient un contrôle ou un anniversaire, et avoue quand elle ne comprend pas. Tout se passe sur le téléphone.
+- Ses pensées à voix haute : on peut y répondre.
+- Contre elle : le morpion, un mot caché, et « Je devine ».
 - Un studio photo, et de quoi la toucher : la porter, la chatouiller, lui donner le tournis.
 - De temps en temps, elle trouve un petit objet à collectionner.
 - Son journal, écrit à la fin de chaque journée passée ensemble.

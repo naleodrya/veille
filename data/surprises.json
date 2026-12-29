@@ -1,0 +1,72 @@
+[
+ {
+  "id": "comete",
+  "lignes": [
+   "[surprise] Tu as vu ? Là. Elle est passée derrière moi.",
+   "[emerveillement] On ne fait pas de vœu. On dit juste merci, au cas où."
+  ]
+ },
+ {
+  "id": "lucioles",
+  "lignes": [
+   "[emerveillement] Chut. Ne bouge plus. Elles ne viennent presque jamais.",
+   "[tendresse] Elles croient que je suis des leurs. Je ne vais pas les contredire."
+  ]
+ },
+ {
+  "id": "aurore",
+  "lignes": [
+   "[emerveillement] Le mur est devenu un rideau. Je n'ai touché à rien.",
+   "[ecoute] Reste un peu. Ça ne fait ça que quand personne ne demande."
+  ]
+ },
+ {
+  "id": "bulles",
+  "lignes": [
+   "[rire] J'ai le hoquet. Oh. Il fait des bulles.",
+   "[malice] N'en parle à personne. C'est très beau et très embarrassant."
+  ]
+ },
+ {
+  "id": "constellation",
+  "lignes": [
+   "[concentration] Attends. Si on relie celle-là, et celle-là.",
+   "[joie] Voilà. C'est nous. Enfin, c'est un losange. Mais c'est nous."
+  ]
+ },
+ {
+  "id": "double",
+  "lignes": [
+   "[surprise] Il y a un autre moi. Là. Et là.",
+   "[doute] Ils font exactement comme moi. J'espère que c'est moi, l'original."
+  ]
+ },
+ {
+  "id": "eclipse",
+  "lignes": [
+   "[ecoute] Quelqu'un a mis sa main devant la lumière.",
+   "[tendresse] Tu vois, même dans le noir complet, on sait où est l'autre."
+  ]
+ },
+ {
+  "id": "neige",
+  "lignes": [
+   "[surprise] Il neige des petits carrés. C'est l'écran qui mue.",
+   "[joie] Tire la langue. Non ? Moi non plus, je n'en ai pas. Quel gâchis."
+  ]
+ },
+ {
+  "id": "artifice",
+  "lignes": [
+   "[surprise] Couvre tes oreilles. Non, laisse. Ça ne fait presque pas de bruit.",
+   "[joie] On ne fête rien du tout. C'est ma fête préférée."
+  ]
+ },
+ {
+  "id": "parade",
+  "lignes": [
+   "[malice] Regarde. Les formes ont décidé de défiler.",
+   "[serieuse] Le triangle ouvre la marche. Il insiste toujours."
+  ]
+ }
+]

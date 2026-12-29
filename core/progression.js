@@ -8,6 +8,7 @@ import { empreinte, melanger } from './hasard.js';
  * Un compteur de la journée. Exemples de clés :
  *   "recharge", "parfait", "caresse"… : soins ; "discussions" : nouvelles discussions ; "douceurs"
  *   "jeux" : parties jouées ; "differents" : jeux différents ; "etoiles" : meilleures étoiles obtenues
+ *   "moment:calin" : un moment noté pour son journal ; "rires" : chatouilles, tournis et blagues
  *   "jeu:derive" : parties à ce jeu ; "score:derive" : meilleur score du jour
  */
 export function compteDuJour(e, cle) {
@@ -22,6 +23,8 @@ export function compteDuJour(e, cle) {
     case 'discussions': return e.jour.discussions;
     case 'douceurs': return e.jour.douceurs;
     case 'causeries': return e.jour.causeries;
+    case 'moment': return e.jour.moments[quoi] ?? 0;
+    case 'rires': return ['chatouille', 'tournis', 'blague'].reduce((s, m) => s + (e.jour.moments[m] ?? 0), 0);
     default: return e.jour.soins[genre] ?? 0;
   }
 }

@@ -15,6 +15,7 @@ import { ICONES } from '../icones.js';
 import { ouvrirFeuille } from '../feuilles.js';
 import { entrerRefuge } from '../refuge.js';
 import { verifierProgres } from '../progres.js';
+import { jouerDuel } from '../duels.js';
 import derive from './derive.js';
 import orbites from './orbites.js';
 import circuit from './circuit.js';
@@ -35,6 +36,10 @@ export const etoilesHtml = (n) =>
 export function ouvrirJeux() {
   const e = partie.etat;
   const { contenu, fermer } = ouvrirFeuille('Jouer', { classe: '.jeux' });
+  contenu.append(
+    h('div.surtitre.groupe', {}, 'Contre elle'),
+    h('div.contre', {}, donnees.duels.jeux.map((d) => h('button.verre', { 'data-duel': d.id, onclick: () => { fermer(); jouerDuel(d.id); } }, typo(d.nom)))),
+    h('div.surtitre.groupe', {}, 'Avec elle'));
   if (!V.peutJouer(e)) contenu.append(h('p.sans-energie', {}, typo('Elle n’a plus assez d’énergie pour jouer. Recharge-la d’abord.')));
   contenu.append(h('div.cartes-jeux', {}, donnees.jeux.map((jeu, i) => {
     const fiche = e.jeux[jeu.id];

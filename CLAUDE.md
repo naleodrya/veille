@@ -20,6 +20,8 @@ Créature virtuelle en PWA, pour iPhone (cible : 402×874, iOS 27). Aucun outil 
 - Quand quelque chose change de place, on le dit une fois : une version de sauvegarde de plus (`MIGRATIONS`), et ses points dans `data/presence.json`, `nouveautes.versions`.
 - Ce qu'elle ressent passe par `vivre` ou `noterMoment` (`core/moments.js`) : un geste nouveau se déclare dans `REGLAGES.emotions.par`, et dans `REGLAGES.plante.par` s'il nourrit la plante.
 - **Quand ça ne va pas** (`js/presence.js`, `data/presence.json`) : la réponse reste dans `veille:toi`, hors de la partie, jamais exportée. Les textes peuvent être francs et sombres, vrais pour n'importe qui, mais jamais d'allusion déguisée à l'automutilation, aux cicatrices ou à un moyen de se blesser. « Au fond » parle clairement, sans blague, et garde toujours une vraie personne et le 3114 à portée. Rien n'y rapporte d'éclats.
+- **« Écris-lui » n'envoie rien** : pas de réseau, pas d'IA. La détresse se lit avant tout le reste (`alertes`, `data/ecoute.json`) et ne laisse de trace nulle part, ni dans la partie, ni dans `veille:incompris`. Toute clé ajoutée ou retirée là se vérifie dans `tests/paroles.test.mjs`, dans les deux sens (phrases graves, façons de parler).
+- Une réplique se prend avec `piocher(chemin, liste)` : c'est ce qui l'empêche de revenir trop tôt.
 - Univers et visuels originaux : aucun nom, son ou image empruntés.
 - Dépôt public : aucune information personnelle.
 
@@ -28,7 +30,7 @@ Créature virtuelle en PWA, pour iPhone (cible : 402×874, iOS 27). Aucun outil 
 ```
 npm test             simulation, code, imports
 npm run verifier     textes : format, longueur, branches, drapeaux, genre
-npm run parcours     joue à l'app dans Chromium (Playwright requis, non installé par le projet) ; `-- causer`, `ecrans`, `monde`, `formes` ou `partie` pour une seule étape ; les lancer toutes en même temps va bien plus vite
+npm run parcours     joue à l'app dans Chromium (Playwright requis, non installé par le projet) ; `-- causer`, `ecrire`, `duels`, `ecrans`, `monde`, `formes` ou `partie` pour une seule étape ; les lancer toutes en même temps va bien plus vite
 npm run assembler    prépare site/ (ce qui est publié), avec le sw.js rempli
 node outils/robots.mjs derive 40   fait jouer des robots à un mini-jeu, pour régler ses paliers
 npm run essai        http://localhost:5173 ; DOSSIER=site npm run essai pour tester le hors-ligne
@@ -54,7 +56,7 @@ npm run essai        http://localhost:5173 ; DOSSIER=site npm run essai pour tes
 4. Histoire : 5 chapitres, 30 souvenirs et 3 cachés, 6 grands choix, 4 fins. **Faite (0.4).**
 5. Finitions : 185 discussions (quatre nouvelles par jour, de quoi tenir plus de cinq semaines), copies de secours. **Faites (0.5).**
 6. Widget (0.5.1) : `widget/widget.js` tourne dans l'app Claude, pas dans la PWA. Il ne lit pas la partie : on y colle `codeWidget` (`core/simulation.js`), et il charge `widget/images/` depuis le site publié. L'ordre des formes dans `data/formes.json` numérote ces images : ne pas le changer.
-7. Causer (conversation sans limite, `data/causerie/`, ne pèse jamais sur l'histoire : ni lien, ni drapeau), trois mini-jeux, trouvailles, câlin, corrections du tactile. **Faits (0.6).**
+7. Causer (conversation sans limite, `data/causerie/`, ne pèse jamais sur l'histoire : ni lien, ni drapeau ; seules les réponses aux questions sont retenues, dans `retenu`), trois mini-jeux, trouvailles, câlin, corrections du tactile. **Faits (0.6).**
 8. Studio photo (`js/studio.js`), porter, chatouiller, tournis et gestes spontanés (`js/vie.js`), indications (`js/aides.js`), reflet net. **Faits (0.7).**
 9. Journal (`core/journal.js`), saisons, fêtes et visiteur (`core/monde.js`, `js/monde.js`), album (base à part, hors sauvegarde), mode d'emploi, confort. **Faits (0.8).**
 10. « Causer » étoffé : onze rubriques, un millier d'échanges. **Fait (0.9).**
@@ -63,4 +65,5 @@ npm run essai        http://localhost:5173 ; DOSSIER=site npm run essai pour tes
 12. La chambre en plein écran (`js/chambre.js`) : elle en vrai, meubles en points (`js/rendu/meubles3d.js`), coins à découvrir, et les objets des souvenirs déjà retrouvés (jamais les autres). **Fait (0.11).**
 13. Interface épurée : quatre boutons, trois jauges, carnet en quatre onglets, « Parler » réunit discuter et causer. Six émotions (`core/emotions.js`), une seule plante sans minuterie (`core/plante.js`), « Tu arrives comment ? » (`core/presence.js`), respirer ensemble (`js/respirer.js`), discussions plus franches (`franches.json`). Retirés : niveaux, défi, étagère, boîte à musique, jardin en pots, ce qui avait été payé est rendu (migration 1 → 2). **Fait (0.12).**
 14. Rangement (`js/formes.js`, `js/succes.js`) : « Ses formes » dans « Son monde » et sous son nom, menus en tuiles, carnet en trois onglets sans page vide, réglages allégés (« Ta partie » à part), et le carnet dit ce qu'attend le prochain souvenir (`attenteSouvenir`, `core/histoire.js`). **Fait (0.13).**
-15. Ensuite : retours d'essai sur le vrai iPhone.
+15. Une présence qui se renouvelle : elle ne redit rien (`noterDite`, `core/discussions.js`), « Écris-lui » (`core/ecoute.js`, `js/ecrire.js`, `data/ecoute.json`), mémoire des réponses, goûts et rendez-vous (`core/retenir.js`), Causer en continu, réponses à ses pensées, duels (`core/duels.js`, `js/duels.js`), lubies et surprises (`core/lubies.js`), scènes de retour (`js/absences.js`). **Fait (0.14).**
+16. Ensuite : retours d'essai sur le vrai iPhone.

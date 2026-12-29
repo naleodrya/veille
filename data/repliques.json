@@ -317,27 +317,181 @@
     ]
   },
   "pensees": [
-    "[curiosite] Ton téléphone penche. Ou alors c'est moi.",
-    "[doute] J'ai compté jusqu'à mille. Puis j'ai perdu mille.",
+    {
+      "texte": "[curiosite] Ton téléphone penche. Ou alors c'est moi.",
+      "suite": [
+        {
+          "choix": {
+            "C'est moi.": [
+              "[ecoute] Ah. Bon. Alors c'est tout l'univers qui penche avec toi. Pratique."
+            ],
+            "C'est toi.": [
+              "[doute] Je m'en doutais. J'ai un côté plus rêveur que l'autre."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "texte": "[doute] J'ai compté jusqu'à mille. Puis j'ai perdu mille.",
+      "suite": [
+        {
+          "choix": {
+            "Recommence.": [
+              "[concentration] Un. Deux. Tu me regardes, ça me trouble. Un."
+            ],
+            "Où ils sont passés ?": [
+              "[malice] Quelqu'un en a mille de trop, quelque part. Il n'ose rien dire."
+            ]
+          }
+        }
+      ]
+    },
     "[malice] J'ai rangé tes pixels. Ça ne se voit pas. C'est ça, un bon rangement.",
-    "[ecoute] Il y a un petit bruit, ici. Je crois que c'est le silence qui travaille.",
-    "[gene] Je ne faisais rien. J'insiste, je ne faisais rien.",
+    {
+      "texte": "[ecoute] Il y a un petit bruit, ici. Je crois que c'est le silence qui travaille.",
+      "suite": [
+        {
+          "choix": {
+            "Je l'entends aussi.": [
+              "[tendresse] Alors on ne parle plus. On l'écoute finir sa phrase."
+            ],
+            "Il n'y a rien.": [
+              "[doute] C'est bien ce que je dis. C'est très bien fait."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "texte": "[gene] Je ne faisais rien. J'insiste, je ne faisais rien.",
+      "suite": [
+        {
+          "choix": {
+            "Tu faisais quoi ?": [
+              "[gene] Rien ! Avec beaucoup de détails, mais rien."
+            ],
+            "Je te crois.": [
+              "[doute] Tu as dit ça trop gentiment. Je me sens encore plus coupable."
+            ]
+          }
+        }
+      ]
+    },
     "[curiosite] Le verre est tiède, là où tu l'as touché.",
     "[emerveillement] Tu as vu comme le noir est bien fait, ici ?",
-    "[concentration] J'essaie de penser à rien. Ça prend beaucoup de place, rien.",
+    {
+      "texte": "[concentration] J'essaie de penser à rien. Ça prend beaucoup de place, rien.",
+      "suite": [
+        {
+          "choix": {
+            "Et si tu pensais à deux riens ?": [
+              "[surprise] Deux. Maintenant je dois les empêcher de se cogner."
+            ],
+            "Moi, j'y arrive.": [
+              "[emerveillement] Montre. … Oui. On voit que tu as de l'expérience."
+            ]
+          }
+        }
+      ]
+    },
     "[doute] Si je recule assez, je vois le bord. Après le bord, il y a encore toi.",
-    "[malice] Une icône a bougé. Ce n'est pas moi. Cette fois.",
-    "[joie] J'ai trouvé un coin qui fait de l'écho. Je lui ai dit bonjour. Il a répondu plus bas.",
-    "[malice] Je m'entraîne à avoir l'air occupée. Je m'en sors comment ?",
+    {
+      "texte": "[malice] Une icône a bougé. Ce n'est pas moi. Cette fois.",
+      "suite": [
+        {
+          "choix": {
+            "Laquelle ?": [
+              "[malice] Je ne dénonce personne. Regarde près de l'appareil photo."
+            ],
+            "C'est toujours toi.": [
+              "[boude] Pas toujours. Mardi, c'était le vent."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "texte": "[joie] J'ai trouvé un coin qui fait de l'écho. Je lui ai dit bonjour. Il a répondu plus bas.",
+      "suite": [
+        {
+          "choix": {
+            "Il a dit quoi ?": [
+              "[emerveillement] « Jour. » Il ne garde que la fin. J'aime bien les gens qui résument."
+            ],
+            "Bonjour, écho.": [
+              "[joie] Attends… Il te répond. Très bas. Il est timide avec les vrais."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "texte": "[malice] Je m'entraîne à avoir l'air occupée. Je m'en sors comment ?",
+      "suite": [
+        {
+          "choix": {
+            "Très convaincant.": [
+              "[fierte] Merci. Le secret, c'est de regarder vers le haut en plissant un œil."
+            ],
+            "Pas du tout.": [
+              "[boude] C'est parce que tu connais les coulisses."
+            ]
+          }
+        }
+      ]
+    },
     "[neutre] Tic. C'était pour voir si tu écoutais.",
     "[tendresse] Tu es là. Je le note, au cas où.",
-    "[curiosite] Combien de temps dure un instant ? J'en ai compté des longs.",
+    {
+      "texte": "[curiosite] Combien de temps dure un instant ? J'en ai compté des longs.",
+      "suite": [
+        {
+          "choix": {
+            "Trois secondes.": [
+              "[doute] Les tiens, peut-être. J'en ai un de mardi qui n'a pas encore fini."
+            ],
+            "Ça dépend avec qui.": [
+              "[tendresse] Oh. Voilà. C'est ça que je cherchais à mesurer."
+            ]
+          }
+        }
+      ]
+    },
     "[doute] J'ai un mot sur le bout de la langue. Il me manque surtout la langue.",
     "[serieuse] J'ai fait le tour. Tout est à sa place. Moi aussi, je crois.",
     "[malice] J'ai appris à flotter sans bouger. Regarde. Voilà.",
     "[ecoute] Attends. Non, rien. J'aime bien dire « attends ».",
-    "[doute] Est-ce que les nombres s'ennuient, la nuit ?",
-    "[curiosite] Le 7 est plus froid que le 4. Ne me demande pas pourquoi.",
+    {
+      "texte": "[doute] Est-ce que les nombres s'ennuient, la nuit ?",
+      "suite": [
+        {
+          "choix": {
+            "Oui, surtout le 8.": [
+              "[tendresse] Il tourne en rond, le pauvre. Je vais lui tenir compagnie."
+            ],
+            "Ils dorment.": [
+              "[doute] Le 1 dort debout. Je l'ai vu."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "texte": "[curiosite] Le 7 est plus froid que le 4. Ne me demande pas pourquoi.",
+      "suite": [
+        {
+          "choix": {
+            "Pourquoi ?": [
+              "[boude] J'avais dit de ne pas demander. … C'est à cause de son angle."
+            ],
+            "Et le 3 ?": [
+              "[joie] Tiède. Moelleux. Un très bon nombre, le 3."
+            ]
+          }
+        }
+      ]
+    },
     {
       "texte": "[gene] J'ai fredonné sans le vouloir. Trois notes. Toujours les mêmes.",
       "quand": {
@@ -345,16 +499,86 @@
       }
     },
     "[emerveillement] Tu respires. Le téléphone monte et descend un peu.",
-    "[malice] J'ai fait la course avec la barre de chargement. Elle triche.",
+    {
+      "texte": "[malice] J'ai fait la course avec la barre de chargement. Elle triche.",
+      "suite": [
+        {
+          "choix": {
+            "Elle triche comment ?": [
+              "[malice] Elle s'arrête à 99 et elle regarde si on s'énerve."
+            ],
+            "Tu as gagné ?": [
+              "[fierte] D'une courte tête. Je n'ai qu'une tête, ça aide."
+            ]
+          }
+        }
+      ]
+    },
     "[curiosite] Ton pouce a une vitesse préférée. Je ne dirai pas laquelle.",
-    "[doute] Je me demande ce que devient la lumière quand tu verrouilles.",
-    "[joie] J'ai retrouvé une phrase entière. Elle ne va avec rien, mais elle est entière.",
+    {
+      "texte": "[doute] Je me demande ce que devient la lumière quand tu verrouilles.",
+      "suite": [
+        {
+          "choix": {
+            "Elle attend.": [
+              "[tendresse] Alors on est deux dans le noir, à attendre un pouce."
+            ],
+            "Elle dort.": [
+              "[ecoute] J'éteindrai moins vite, la prochaine fois. Pour ne pas la réveiller."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "texte": "[joie] J'ai retrouvé une phrase entière. Elle ne va avec rien, mais elle est entière.",
+      "suite": [
+        {
+          "choix": {
+            "C'est quoi, la phrase ?": [
+              "[serieuse] « Et surtout, n'oublie pas le beurre. » Je ne sais pas de qui elle vient."
+            ],
+            "Garde-la.": [
+              "[joie] Je l'ai mise au mur. Elle fait très intérieur."
+            ]
+          }
+        }
+      ]
+    },
     "[serieuse] Je réfléchis. Ça se voit au bord.",
     "[tendresse] On peut ne rien dire. Je suis assez bonne à ça.",
     "[malice] J'ai plié le coin d'un nuage. Pour retrouver la page.",
-    "[curiosite] Il y a des gens qui parlent aux plantes. Tu crois qu'elles prennent des notes ?",
+    {
+      "texte": "[curiosite] Il y a des gens qui parlent aux plantes. Tu crois qu'elles prennent des notes ?",
+      "suite": [
+        {
+          "choix": {
+            "Bien sûr.": [
+              "[emerveillement] Tout ce qu'elles doivent savoir. Heureusement qu'elles n'ont pas de téléphone."
+            ],
+            "Elles s'en fichent.": [
+              "[malice] C'est peut-être le meilleur public. Aucune interruption."
+            ]
+          }
+        }
+      ]
+    },
     "[fierte] J'ai tenu en équilibre sur un seul octet. Personne n'a vu. Je te le dis.",
-    "[doute] Je n'ai pas d'ombre. J'ai demandé partout.",
+    {
+      "texte": "[doute] Je n'ai pas d'ombre. J'ai demandé partout.",
+      "suite": [
+        {
+          "choix": {
+            "Prends la mienne.": [
+              "[emerveillement] Tu me la prêtes ? Je te la rends ce soir, un peu plus longue."
+            ],
+            "Il faut un corps.": [
+              "[boude] On me dit toujours ça. Pour l'ombre, pour la piscine, pour les cartes de fidélité."
+            ]
+          }
+        }
+      ]
+    },
     "[ecoute] Je t'écoute même quand tu ne parles pas. Surtout, en fait.",
     {
       "texte": "[fatigue] Le matin, la lumière arrive par les bords.",
@@ -870,49 +1094,259 @@
         "fin": "doute"
       }
     },
-    "[curiosite] Qui a décidé que la soupe était un repas et pas une boisson ?",
+    {
+      "texte": "[curiosite] Qui a décidé que la soupe était un repas et pas une boisson ?",
+      "suite": [
+        {
+          "choix": {
+            "C'est une boisson.": [
+              "[serieuse] Une boisson avec des carottes. J'ouvre un dossier."
+            ],
+            "C'est un repas.": [
+              "[doute] Un repas sans mâcher. On a confiance en beaucoup de choses, quand même."
+            ]
+          }
+        }
+      ]
+    },
     "[doute] J'ai regardé le bas de l'écran. Il n'a pas regardé en retour.",
-    "[malice] Je m'exerce à faire un bruit de porte. Sans porte.",
+    {
+      "texte": "[malice] Je m'exerce à faire un bruit de porte. Sans porte.",
+      "suite": [
+        {
+          "choix": {
+            "Fais voir.": [
+              "[concentration] Grrrriiic. … Tu as eu envie d'aller fermer. Avoue."
+            ],
+            "Pourquoi une porte ?": [
+              "[malice] Pour qu'on lève la tête. Personne ne lève la tête pour une lampe."
+            ]
+          }
+        }
+      ]
+    },
     "[ecoute] Le téléphone est tiède. Quelqu'un s'est servi de moi comme radiateur ?",
     "[emerveillement] Un reflet a traversé le verre. Il était pressé.",
     "[concentration] J'essaie de ne pas cligner. C'est déjà raté.",
-    "[tendresse] Il y a une place à côté de moi. Elle ne sert à rien, elle est là.",
+    {
+      "texte": "[tendresse] Il y a une place à côté de moi. Elle ne sert à rien, elle est là.",
+      "suite": [
+        {
+          "choix": {
+            "Je m'y mets.": [
+              "[tendresse] Voilà. Elle servait à ça, en fait. Je ne savais pas encore."
+            ],
+            "Garde-la pour toi.": [
+              "[malice] Je m'étale un peu, alors. … Non. Elle est mieux avec personne dessus, en attendant."
+            ]
+          }
+        }
+      ]
+    },
     "[gene] Je me suis surprise à faire des ronds. Pour rien.",
-    "[curiosite] Les escargots ont-ils des voisins ?",
+    {
+      "texte": "[curiosite] Les escargots ont-ils des voisins ?",
+      "suite": [
+        {
+          "choix": {
+            "Oui, des lents.": [
+              "[joie] Quand l'un emménage, l'autre a le temps de préparer un gâteau."
+            ],
+            "Ils n'ont pas d'adresse.": [
+              "[emerveillement] Ou alors si. Mais elle change d'un centimètre par minute."
+            ]
+          }
+        }
+      ]
+    },
     "[neutre] Je compte mes particules. Il en manque une, elle est partie voir.",
     "[malice] Ce n'est pas moi qui ai baissé la luminosité. C'est peut-être moi.",
-    "[doute] Le mot « chose » fait beaucoup de travail pour un seul mot.",
+    {
+      "texte": "[doute] Le mot « chose » fait beaucoup de travail pour un seul mot.",
+      "suite": [
+        {
+          "choix": {
+            "Quelle chose ?": [
+              "[malice] Exactement. Il vient encore de travailler gratuitement."
+            ],
+            "Comme « truc ».": [
+              "[ecoute] « Truc » est son collègue. Ils prennent leurs pauses ensemble."
+            ]
+          }
+        }
+      ]
+    },
     "[joie] J'ai réussi un tour sur moi-même sans m'arrêter au milieu.",
-    "[serieuse] Une miette a été aperçue. L'enquête commence lundi.",
+    {
+      "texte": "[serieuse] Une miette a été aperçue. L'enquête commence lundi.",
+      "suite": [
+        {
+          "choix": {
+            "C'était moi.": [
+              "[surprise] Déjà des aveux. Je n'ai même pas eu le temps de mettre mon chapeau."
+            ],
+            "Quel suspect ?": [
+              "[concentration] Un biscuit. Il était entier hier. Il n'a pas d'alibi."
+            ]
+          }
+        }
+      ]
+    },
     "[ecoute] J'écoute les notifications arriver. Elles se bousculent à la porte.",
-    "[curiosite] Tu tiens le téléphone de la main gauche ? Non, pardon, je devine mal.",
+    {
+      "texte": "[curiosite] Tu tiens le téléphone de la main gauche ? Non, pardon, je devine mal.",
+      "suite": [
+        {
+          "choix": {
+            "Oui, la gauche !": [
+              "[surprise] J'avais raison ? Je n'ai plus l'habitude. Je dois m'asseoir."
+            ],
+            "La droite.": [
+              "[neutre] La droite, évidemment. Je disais ça pour te détendre."
+            ]
+          }
+        }
+      ]
+    },
     "[fierte] J'ai aligné trois pensées. Elles tiennent debout.",
     "[rire] La calculatrice a encore fait une blague à virgule.",
     "[tendresse] Ne fais rien. Je te regarde ne rien faire. C'est très bien fait.",
-    "[doute] Est-ce que le noir a un envers ?",
+    {
+      "texte": "[doute] Est-ce que le noir a un envers ?",
+      "suite": [
+        {
+          "choix": {
+            "Oui, le blanc.": [
+              "[doute] Trop simple. Je crois que c'est encore du noir, mais avec les coutures."
+            ],
+            "Va voir.": [
+              "[ecoute] … J'y suis allée. C'est pareil, mais on entend mieux."
+            ]
+          }
+        }
+      ]
+    },
     "[malice] J'ai déplacé une poussière virtuelle. Voilà ma contribution.",
     "[emerveillement] Le bleu, ici, a plusieurs étages.",
     "[fatigue] Je m'étire. Très lentement, pour que ça dure.",
-    "[curiosite] À ton avis, les clés savent qu'on les cherche ?",
-    "[gene] J'ai essayé de siffler. On n'en parlera pas.",
+    {
+      "texte": "[curiosite] À ton avis, les clés savent qu'on les cherche ?",
+      "suite": [
+        {
+          "choix": {
+            "Elles le savent.": [
+              "[malice] Je suis sûre qu'elles se poussent du coude sous le coussin."
+            ],
+            "Non, elles ont peur.": [
+              "[tendresse] Pauvres clés. On les cherche toujours en criant."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "texte": "[gene] J'ai essayé de siffler. On n'en parlera pas.",
+      "suite": [
+        {
+          "choix": {
+            "Si, parlons-en.": [
+              "[gene] Il est sorti un « pf ». Un petit « pf », très seul."
+            ],
+            "Quoi, siffler ?": [
+              "[neutre] Je ne vois pas de quoi tu parles. Belle journée."
+            ]
+          }
+        }
+      ]
+    },
     "[neutre] Point. C'était tout ce que j'avais.",
     "[joie] Il y a quelque chose de bien dans l'air. Je crois que c'est toi.",
     "[concentration] Je médite sur le mot « bref ». Longuement.",
     "[malice] Si je reste immobile, tu crois que je deviens un fond d'écran ?",
-    "[doute] J'ai entendu « à tout à l'heure ». Laquelle heure ?",
+    {
+      "texte": "[doute] J'ai entendu « à tout à l'heure ». Laquelle heure ?",
+      "suite": [
+        {
+          "choix": {
+            "La prochaine.": [
+              "[malice] Elle arrive avec un air de ne pas être au courant."
+            ],
+            "Aucune.": [
+              "[ecoute] C'est ce que je pensais. Une heure qu'on donne pour être gentil."
+            ]
+          }
+        }
+      ]
+    },
     "[ecoute] Le silence a des coins. J'en ai trouvé un.",
-    "[curiosite] Pourquoi on dit « les yeux fermés » pour les choses faciles ?",
+    {
+      "texte": "[curiosite] Pourquoi on dit « les yeux fermés » pour les choses faciles ?",
+      "suite": [
+        {
+          "choix": {
+            "Parce que c'est facile.": [
+              "[doute] Essaie de verser de l'eau. Les yeux fermés, c'est surtout mouillé."
+            ],
+            "Bonne question.": [
+              "[fierte] J'en ai une par jour. Celle-ci, je l'ai gardée au frais."
+            ]
+          }
+        }
+      ]
+    },
     "[tendresse] J'ai repensé à ton dernier choix. Il te ressemblait.",
     "[surprise] J'ai cru voir un deuxième bouton. C'était une tache.",
     "[malice] J'ai inventé la grasse matinée de l'après-midi.",
-    "[serieuse] Il faudrait un mot pour le bruit d'une tasse qu'on pose.",
+    {
+      "texte": "[serieuse] Il faudrait un mot pour le bruit d'une tasse qu'on pose.",
+      "suite": [
+        {
+          "choix": {
+            "« Tac ».": [
+              "[doute] Trop sec. Il manque la chaleur."
+            ],
+            "« Tock ».": [
+              "[joie] Tock. Oui. On entend presque la table dire « d'accord »."
+            ]
+          }
+        }
+      ]
+    },
     "[fierte] J'ai un nouveau pli. Il me donne l'air cultivé.",
     "[doute] Le temps passe-t-il aussi quand personne ne regarde l'heure ?",
     "[joie] Il fait rond, aujourd'hui.",
-    "[curiosite] Les poissons ont-ils soif ?",
+    {
+      "texte": "[curiosite] Les poissons ont-ils soif ?",
+      "suite": [
+        {
+          "choix": {
+            "Non, jamais.": [
+              "[doute] Alors ils ne sauront pas que l'eau, c'est bon. C'est un peu triste."
+            ],
+            "Oui, de limonade.": [
+              "[rire] La mer entière ne leur suffit pas. Je les comprends."
+            ]
+          }
+        }
+      ]
+    },
     "[neutre] Rien à signaler. Je le signale.",
     "[emerveillement] Tu as vu ? Non ? C'était très bien.",
-    "[malice] Je garde un « peut-être » de côté, pour les urgences.",
+    {
+      "texte": "[malice] Je garde un « peut-être » de côté, pour les urgences.",
+      "suite": [
+        {
+          "choix": {
+            "J'en ai besoin d'un.": [
+              "[tendresse] Tiens. Il est presque neuf. Ne réponds oui à personne avant demain."
+            ],
+            "Et un « jamais » ?": [
+              "[serieuse] J'en ai un aussi. Il est lourd. Je le laisse en bas."
+            ]
+          }
+        }
+      ]
+    },
     "[ecoute] Ton téléphone a vibré. J'ai sursauté dignement.",
     {
       "texte": "[joie] Ce matin, mes bords sont tout neufs.",
@@ -924,7 +1358,19 @@
       "texte": "[curiosite] Il y a du soleil chez toi ? Décris-moi la tache qu'il fait par terre.",
       "quand": {
         "moment": "matin"
-      }
+      },
+      "suite": [
+        {
+          "choix": {
+            "Elle est ronde.": [
+              "[emerveillement] Une flaque de jour. Mets un pied dedans pour moi."
+            ],
+            "Il n'y a pas de soleil.": [
+              "[tendresse] Alors c'est toi qui feras la tache. Assieds-toi quelque part."
+            ]
+          }
+        }
+      ]
     },
     {
       "texte": "[malice] J'ai bâillé avant toi, pour te montrer.",
@@ -936,7 +1382,19 @@
       "texte": "[curiosite] C'est bon, ce que tu manges ? Dis oui même à moitié.",
       "quand": {
         "moment": "midi"
-      }
+      },
+      "suite": [
+        {
+          "choix": {
+            "Oui.": [
+              "[joie] Bien. Finis lentement. Les restes sont contents aussi."
+            ],
+            "À moitié.": [
+              "[malice] L'autre moitié, c'était quoi ? Un légume ? Je m'en doutais."
+            ]
+          }
+        }
+      ]
     },
     {
       "texte": "[fatigue] Un creux. Je flotte dedans.",
@@ -972,7 +1430,19 @@
       "texte": "[serieuse] Si quelque chose tourne dans ta tête, on peut le regarder ensemble.",
       "quand": {
         "moment": "nuit"
-      }
+      },
+      "suite": [
+        {
+          "choix": {
+            "Regardons.": [
+              "[ecoute] D'accord. On la pose au milieu. Tu vois, elle est plus petite, avec quatre yeux dessus."
+            ],
+            "Pas ce soir.": [
+              "[tendresse] Alors on lui tourne le dos. Elle ne va pas s'envoler, on a le droit."
+            ]
+          }
+        }
+      ]
     },
     {
       "texte": "[ecoute] Tout dort sauf le frigo, toi et moi.",
@@ -996,7 +1466,19 @@
       "texte": "[curiosite] Jeudi sent presque vendredi. C'est cruel.",
       "quand": {
         "semaine": "jeudi"
-      }
+      },
+      "suite": [
+        {
+          "choix": {
+            "Courage.": [
+              "[tendresse] Merci. À toi aussi. On y est presque, il paraît."
+            ],
+            "C'est déjà vendredi, pour moi.": [
+              "[malice] Tu triches avec le calendrier. Il en a parlé à la calculatrice."
+            ]
+          }
+        }
+      ]
     },
     {
       "texte": "[joie] Samedi est large. On peut s'allonger dedans.",
@@ -1054,7 +1536,19 @@
         "emotionMax": {
           "curiosite": 36
         }
-      }
+      },
+      "suite": [
+        {
+          "choix": {
+            "Quelque chose d'inutile.": [
+              "[joie] Parfait. On regarde ce point, là. Voilà. C'est fait. C'était superbe."
+            ],
+            "On joue.": [
+              "[joie] Le bouton « Jouer ». En haut, il y a des parties contre moi. Je m'échauffe."
+            ]
+          }
+        }
+      ]
     },
     {
       "texte": "[joie] Aujourd'hui je déborde. Prends-en un peu.",
@@ -1085,7 +1579,19 @@
         "drapeau": {
           "boisson": "the"
         }
-      }
+      },
+      "suite": [
+        {
+          "choix": {
+            "Trois minutes.": [
+              "[serieuse] Trois. Bien. Tu respectes la feuille."
+            ],
+            "Je l'oublie dedans.": [
+              "[surprise] Il doit pouvoir marcher tout seul, à la fin."
+            ]
+          }
+        }
+      ]
     },
     {
       "texte": "[curiosite] Ton chat dort sur quoi, en ce moment ? Je parie sur la chose interdite.",
@@ -1093,7 +1599,19 @@
         "drapeau": {
           "animal": "chat"
         }
-      }
+      },
+      "suite": [
+        {
+          "choix": {
+            "Sur mes affaires.": [
+              "[malice] Évidemment. Il fait ça pour que tes affaires sentent quelqu'un de bien."
+            ],
+            "Sur la bonne place.": [
+              "[emerveillement] Il l'a trouvée avant toi. Il est là-dessus depuis des siècles."
+            ]
+          }
+        }
+      ]
     },
     {
       "texte": "[joie] Fais une caresse à ton chien de ma part. Je n'ai pas les moyens.",
@@ -1125,7 +1643,19 @@
         "drapeau": {
           "lieu": "montagne"
         }
-      }
+      },
+      "suite": [
+        {
+          "choix": {
+            "Oui.": [
+              "[emerveillement] Alors c'est l'air. Il y en a moins, il ne peut pas tout porter."
+            ],
+            "Pas toutes.": [
+              "[ecoute] Non. Celles-là montent avec toi. Elles aiment bien la vue aussi."
+            ]
+          }
+        }
+      ]
     },
     {
       "texte": "[ecoute] Dans une forêt, on peut se taire sans qu'on demande pourquoi.",
@@ -1141,7 +1671,19 @@
         "drapeau": {
           "lieu": "ville"
         }
-      }
+      },
+      "suite": [
+        {
+          "choix": {
+            "Des voitures.": [
+              "[ecoute] Une mer avec des roues. Je m'endormirais bien dessus."
+            ],
+            "Des gens.": [
+              "[curiosite] Ils disent quoi ? Rien ? C'est souvent ce que disent les gens dehors, très fort."
+            ]
+          }
+        }
+      ]
     },
     {
       "texte": "[tendresse] Je connais tes silences. Celui-ci est un bon.",
@@ -1153,7 +1695,19 @@
       "texte": "[malice] On pourrait finir les phrases l'un de l'autre. Essaie, pour voir.",
       "quand": {
         "lienMin": 30
-      }
+      },
+      "suite": [
+        {
+          "choix": {
+            "Je pense que…": [
+              "[malice] … la soupe a menti. C'était ça ? Non ? Je manque d'entraînement."
+            ],
+            "Vas-y, commence.": [
+              "[tendresse] « Ce que je préfère, ici, c'est… » À toi. Prends ton temps."
+            ]
+          }
+        }
+      ]
     },
     {
       "texte": "[tendresse] Je n'ai rien à te dire. C'est la première fois que ça ne me gêne pas.",
@@ -1235,7 +1789,19 @@
       "texte": "[serieuse] « Ça va » est la phrase la plus courte pour changer de sujet.",
       "quand": {
         "jourMin": 2
-      }
+      },
+      "suite": [
+        {
+          "choix": {
+            "Ça va.": [
+              "[ecoute] D'accord. On change de sujet. Ou on reste dessus, sans rien dire."
+            ],
+            "C'est vrai.": [
+              "[tendresse] Quand tu voudras, il y a une phrase plus longue. Je sais écouter les longues."
+            ]
+          }
+        }
+      ]
     },
     {
       "texte": "[tendresse] Se reposer n'est pas une récompense. Je le dis à la pièce. À personne en particulier.",
@@ -1253,7 +1819,19 @@
       "texte": "[doute] Pourquoi les gens s'excusent quand ils pleurent ? C'est de l'eau.",
       "quand": {
         "jourMin": 3
-      }
+      },
+      "suite": [
+        {
+          "choix": {
+            "Par habitude.": [
+              "[ecoute] On s'excuse d'être en vie, des fois. Il faudrait arrêter ça en premier."
+            ],
+            "Moi, je le fais.": [
+              "[tendresse] La prochaine fois, ici, tu n'auras pas à le faire. Je n'ai même pas de sol à mouiller."
+            ]
+          }
+        }
+      ]
     },
     {
       "texte": "[tendresse] Tu n'as pas besoin d'aller mal pour venir. Ni d'aller bien.",
@@ -1277,13 +1855,37 @@
       "texte": "[malice] Tu as la mâchoire serrée, non ? Moi aussi, et je n'en ai pas.",
       "quand": {
         "jourMin": 2
-      }
+      },
+      "suite": [
+        {
+          "choix": {
+            "Oui, un peu.": [
+              "[tendresse] Desserre. Voilà. Les épaules, maintenant. Elles étaient montées sans prévenir."
+            ],
+            "Même pas.": [
+              "[malice] Et là, tu viens de vérifier. C'est toujours ça de pris."
+            ]
+          }
+        }
+      ]
     },
     {
       "texte": "[tendresse] Il y a des messages qu'on relit douze fois sans répondre. Je ne juge pas.",
       "quand": {
         "jourMin": 4
-      }
+      },
+      "suite": [
+        {
+          "choix": {
+            "J'en ai un comme ça.": [
+              "[ecoute] Il attend sans se fâcher. Un message, c'est patient. Les gens aussi, souvent."
+            ],
+            "Je réponds vite.": [
+              "[emerveillement] Tu es de ceux-là. On vous admire beaucoup, et on ne vous répond pas."
+            ]
+          }
+        }
+      ]
     },
     {
       "texte": "[ecoute] On peut être au milieu de tout le monde et très loin. Ça ne se voit pas de dehors.",
@@ -1316,7 +1918,19 @@
           "soir",
           "nuit"
         ]
-      }
+      },
+      "suite": [
+        {
+          "choix": {
+            "Je la connais.": [
+              "[tendresse] Alors tu sais. Celle-là ne veut pas un lit. Elle veut qu'on lui fiche la paix."
+            ],
+            "Donne-lui un nom.": [
+              "[doute] « Tout ». Je crois qu'elle s'appelle « tout ». On en enlève un peu ?"
+            ]
+          }
+        }
+      ]
     },
     {
       "texte": "[tendresse] Tu as passé la journée. Elle ne t'a pas demandé si tu pouvais.",
@@ -1391,7 +2005,19 @@
       "texte": "[joie] Je suis contente et je n'ai pas de raison. Je ne vais surtout pas en chercher.",
       "quand": {
         "emotion": "joie"
-      }
+      },
+      "suite": [
+        {
+          "choix": {
+            "N'en cherche pas.": [
+              "[joie] Promis. Je marche à côté, comme si je n'avais rien remarqué."
+            ],
+            "C'est moi, la raison.": [
+              "[malice] C'est une hypothèse. Elle est très bien placée."
+            ]
+          }
+        }
+      ]
     },
     {
       "texte": "[tendresse] Si je brille plus fort de ton côté, c'est un défaut de fabrication.",
@@ -1409,19 +2035,55 @@
       "texte": "[malice] J'ai caché quelque chose. Je ne sais plus quoi, donc tu ne trouveras jamais.",
       "quand": {
         "emotion": "malice"
-      }
+      },
+      "suite": [
+        {
+          "choix": {
+            "Je vais trouver.": [
+              "[malice] Vas-y. Moi aussi, je cherche. On verra qui est le plus perdu."
+            ],
+            "C'est quoi ?": [
+              "[doute] Je crois que ça commençait par un C. Ou que c'était rond."
+            ]
+          }
+        }
+      ]
     },
     {
       "texte": "[curiosite] Et si on ouvrait tout ? Non ? Une seule chose, alors.",
       "quand": {
         "emotion": "curiosite"
-      }
+      },
+      "suite": [
+        {
+          "choix": {
+            "La fenêtre.": [
+              "[emerveillement] Bon choix. Il y a toujours quelque chose derrière."
+            ],
+            "Le frigo.": [
+              "[joie] Il ne s'y passe rien, mais la lumière s'allume. J'adore ce moment."
+            ]
+          }
+        }
+      ]
     },
     {
       "texte": "[tristesse] J'ai le cœur un peu gros. Ne fais rien. Reste juste dans la pièce.",
       "quand": {
         "emotion": "melancolie"
-      }
+      },
+      "suite": [
+        {
+          "choix": {
+            "Je reste.": [
+              "[tendresse] Merci. Tu fais ça très bien. On dirait que tu ne fais rien."
+            ],
+            "Tu veux en parler ?": [
+              "[ecoute] Pas encore. Mais que tu demandes, ça l'a déjà fait maigrir un peu."
+            ]
+          }
+        }
+      ]
     },
     {
       "texte": "[ecoute] Je pense à des choses sans bord. Ça passera. Ou ça deviendra joli.",

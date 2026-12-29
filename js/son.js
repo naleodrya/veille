@@ -512,6 +512,7 @@ function note(f, duree, volume, forme = 'sine', reverb = 0.5, retard = 0) {
 }
 
 function glisse(f1, f2, duree, volume) {
+  if (!pret()) return;
   const t = ctx.currentTime;
   const o = ctx.createOscillator();
   const g = ctx.createGain();

@@ -428,6 +428,32 @@
     },
     "versions": [
       {
+        "version": 4,
+        "dit": "J'ai agrandi ma mémoire. Maintenant, ce que tu me dis reste.",
+        "points": [
+          {
+            "titre": "Écris-lui",
+            "texte": "Dans « Parler ». Tes propres mots. Elle comprend beaucoup de choses, et elle avoue le reste."
+          },
+          {
+            "titre": "Elle se souvient",
+            "texte": "De tes réponses, de tes goûts, de vos journées. Elle en reparle quand on ne s'y attend plus."
+          },
+          {
+            "titre": "Réponds à ses pensées",
+            "texte": "Quand elle pense tout haut, touche sa phrase."
+          },
+          {
+            "titre": "Causer",
+            "texte": "Elle mène la conversation et change de sujet toute seule. Tu arrêtes quand tu veux."
+          },
+          {
+            "titre": "Contre elle",
+            "texte": "Dans « Jouer » : le morpion, le mot caché, et « Je devine »."
+          }
+        ]
+      },
+      {
         "version": 3,
         "dit": "J'ai encore rangé. Et j'ai retrouvé mes formes, que j'avais trop bien pliées.",
         "points": [

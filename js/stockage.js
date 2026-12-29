@@ -211,7 +211,7 @@ export async function toutEffacer() {
   copieEnAttente = null;
   finirEssai();
   try {
-    for (const cle of Object.keys(localStorage)) if (CLES.includes(cle) || cle === 'veille:toi' || cle.startsWith(`veille:${COTE}`)) localStorage.removeItem(cle);
+    for (const cle of Object.keys(localStorage)) if (CLES.includes(cle) || ['veille:toi', 'veille:incompris'].includes(cle) || cle.startsWith(`veille:${COTE}`)) localStorage.removeItem(cle);
   } catch { /* rien à effacer */ }
   await operation('readwrite', (m) => m.clear());
   numero = 0;

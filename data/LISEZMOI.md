@@ -8,9 +8,15 @@ Tout ce qu'elle dit est dans ce dossier. Pas besoin de toucher au code.
 | `discussions/index.json` | La liste des fichiers de discussions à charger (le dernier est dans `histoire/`, pour ne rien dévoiler) |
 | `presence.json` | « Tu arrives comment ? » : la question, ses réponses, et ce qu'elle dit quand ça ne va pas. À modifier avec soin |
 | `loisirs.json` | Ses sorties, sa plante (`fleurs`, `traces`, `plante`), sa chambre |
-| `causerie/*.json` | Causer, dans le menu Parler : récits, questions, devinettes… Rien n'y est retenu |
+| `causerie/*.json` | Causer, dans le menu Parler : récits, questions, devinettes… Elle retient la réponse aux questions, rien d'autre |
+| `ecoute.json` | « Écris-lui » : les mots qu'elle reconnaît (`cles`) et ce qu'elle répond. `alertes` ouvre les numéros d'aide : à modifier avec beaucoup de soin |
+| `echanges.json` | Comment elle change de sujet, reparle d'une ancienne réponse, parie, réagit à ce qu'on dit de ses pensées |
+| `duels.json` | Contre elle : morpion, mot caché (`mots`), « Je devine » (`questions`, `choses`) |
+| `lubies.json` | Son idée fixe du jour |
+| `absences.json` | Ce qu'on la surprend à faire en revenant |
+| `surprises.json` | Les événements rares, un par semaine environ |
 | `trouvailles.json` | Les petits objets qu'elle trouve : nom, commentaire, rareté (1 à 3) |
-| `repliques.json` | Ses phrases courtes : accueil, soins, pensées à voix haute |
+| `repliques.json` | Ses phrases courtes : accueil, soins, pensées à voix haute (une `suite` permet d'y répondre) |
 | `reves.json` | Ce qu'elle raconte au réveil |
 | `boutique.json` | Douceurs, teintes, regards, compagnons et décors : noms, prix, réactions |
 | `objectifs.json` | Les objectifs du jour |
@@ -146,8 +152,18 @@ Les chapitres sont dans `histoire/chapitre-1.json` à `chapitre-5.json`, les sou
 
 - Une douceur : copie un bloc existant dans `boutique.json`, change l'`id`, le nom, le prix (en éclats), l'`effet` sur les jauges ou les émotions et ses trois réactions. Son dessin se trouve dans `js/icones.js`.
 - Une teinte : trois couleurs, de la plus claire à la plus sombre, puis celle des reflets.
-- Un objectif : `compte` dit ce qu'on compte dans la journée (`recharge`, `reparation`, `caresse`, `discussion`, `jeux`, `jeu:derive`, `douceurs`…), `cible` combien.
+- Un objectif : `compte` dit ce qu'on compte dans la journée (`recharge`, `reparation`, `caresse`, `discussion`, `jeux`, `jeu:derive`, `douceurs`, `rires`, `moment:calin`…), `cible` combien.
 - Un succès : `si` prend les mêmes conditions que les discussions.
 - Une forme : ses textes sont dans `formes.json`, son dessin dans `js/rendu/formes.js`. `nait` dit ce qui la fait venir. Les jours et le lien demandés sont dans `core/reglages.js` (`evolution`).
+
+## Lui apprendre des mots
+
+Dans l'app, Réglages montre ce qu'elle n'a pas compris (la ligne n'apparaît que s'il y a quelque chose). Ces phrases restent sur le téléphone. Pour qu'elle les comprenne, ajoute un sujet dans `ecoute.json` :
+
+```json
+{ "id": "tapir", "cles": ["tapir*", "un tapir"], "reponses": ["[curiosite] « {echo} ». Je le note sous « nez ».", "[malice] Encore un animal dessiné un vendredi."] }
+```
+
+Écris les mots sans te soucier des accents ni des majuscules. `tapir*` attrape tout ce qui commence ainsi. `{echo}` reprend le mot écrit.
 
 Le vérificateur signale ce qui manque.

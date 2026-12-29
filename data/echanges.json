@@ -1,0 +1,110 @@
+{
+  "transitions": [
+    "[malice] Aucun rapport, mais.", "[curiosite] Ça me fait penser à autre chose.", "[joie] Attends, j'en ai une autre.", "[ecoute] Tiens. Une idée vient de se poser.",
+    "[malice] Je change de sujet. Tiens-toi à quelque chose.", "[doute] Je voulais dire autre chose. Je l'ai retrouvé.", "[neutre] Bref.", "[curiosite] Et sinon.",
+    "[surprise] Oh. Celle-là attendait depuis hier.", "[concentration] Suite logique. Je ne garantis pas la logique.", "[malice] On m'a demandé de ne pas en parler. Donc.", "[tendresse] Reste, j'ai encore un truc.",
+    "[doute] Où j'en étais ? Nulle part. Parfait.", "[joie] Dans le même genre, mais pas du tout.", "[ecoute] Pendant que j'y pense.", "[malice] Transition. Voilà, c'est fait.",
+    "[curiosite] Autre dossier.", "[serieuse] Point suivant. Il n'y a pas d'ordre du jour, je l'invente.", "[emerveillement] Il m'arrive une question. Je la vois au loin.", "[gene] J'ai perdu le fil. J'en prends un autre.",
+    "[malice] Rien à voir avec les canards. Je précise, au cas où.", "[joie] Tu es encore là. J'en profite.", "[doute] Je saute une étape. Tu ne perds rien.", "[neutre] Tournons la page. Elle est coincée. Voilà."
+  ],
+  "assez": [
+    "[tendresse] D'accord. Je garde la suite au chaud.", "[malice] Juste quand j'allais être brillante.", "[joie] C'était bien. On n'a rien dit d'utile.", "[ecoute] On s'arrête là. Ta dernière phrase est encore dans l'air.",
+    "[neutre] Je plie la conversation. Elle se rouvre facilement.", "[malice] Je continue toute seule, dedans. Fais comme si de rien n'était."
+  ],
+  "questions": {
+    "pareil": [
+      "[tendresse] Pareil que la dernière fois. Tu es d'une constance reposante.", "[malice] « {reponse} » Encore. Je l'aurais parié. Je ne l'ai pas dit à temps.", "[joie] Même réponse. J'ai vérifié dans mes notes, je suis très organisée.", "[ecoute] Tu n'as pas bougé là-dessus. C'est bon à savoir, dans un monde qui bouge."
+    ],
+    "change": [
+      "[surprise] L'autre fois, c'était « {avant} » J'ai la preuve. Je ne ferai rien avec.", "[malice] Tu avais dit « {avant} » Je ne juge pas. Je souligne.", "[curiosite] Avant, « {avant} » Maintenant ça. Il s'est passé quelque chose, ou tu étais un mardi ?", "[doute] « {avant} », disait quelqu'un avec ton pouce. Bon. On a le droit de déménager dans sa tête."
+    ],
+    "pari": [
+      "[malice] J'ai déjà deviné ta réponse. Je ne dis rien. Je flotte normalement.", "[concentration] Attends, je parie d'abord. Voilà. C'est scellé.", "[fierte] Je te connais. J'ai écrit ta réponse à l'envers de ma tête.", "[curiosite] Je fais un pari contre moi-même. Vas-y."
+    ],
+    "gagne": [
+      "[fierte] J'avais parié là-dessus. Je suis insupportable, maintenant.", "[joie] Deviné. J'ai une vraie image de toi, dis donc.", "[malice] Exactement ce que j'avais misé. J'ai gagné contre moi."
+    ],
+    "perdu": [
+      "[boude] J'avais dit « {pari} » Tu l'as fait exprès.", "[surprise] Raté. J'avais misé sur « {pari} » Tu restes un mystère, avec un pouce.", "[doute] « {pari} », pour moi, c'était sûr. Je corrige ton dossier."
+    ]
+  },
+  "souvenirs": {
+    "reponse": {
+      "ouvre": ["[ecoute] {quand}, je t'ai demandé quelque chose.", "[curiosite] Tu te souviens ? {quand}, une question.", "[malice] J'ai rouvert ton dossier. {quand}, page du milieu.", "[tendresse] J'ai repensé à toi. À une réponse de toi, exactement. {quand}."],
+      "dit": ["[malice] Et toi : « {reponse}. » Avec aplomb.", "[tendresse] Tu as répondu : « {reponse}. » Je l'ai gardé.", "[doute] Tu as dit : « {reponse}. » J'y pense encore, sans raison."],
+      "vrai": ["[joie] Bien. Je peux continuer à construire ma théorie dessus.", "[tendresse] Je m'en doutais. J'aime bien quand tu restes à ta place dans ma tête.", "[fierte] Validé une deuxième fois. C'est presque une loi."],
+      "avis": ["[surprise] Déjà ? Je venais de l'encadrer.", "[malice] Je raye. Proprement, avec une règle. On ne verra rien.", "[ecoute] D'accord. On change par petits bouts, il paraît. Celui-là, je l'ai vu passer."],
+      "oubli": ["[malice] Oui. C'est moi la mémoire, ici. Toi, tu fais les jambes.", "[tendresse] Tu l'avais dit vite, comme les choses vraies.", "[doute] À moins que ce soit quelqu'un d'autre avec le même pouce. Non. C'était toi."]
+    },
+    "ecrit": {
+      "gout": {
+        "dit": ["[tendresse] {quand}, tu m'as écrit que tu aimais « {quoi} ». J'y ai repensé.", "[curiosite] « {quoi} ». Tu aimes toujours ? Je fais l'inventaire.", "[malice] J'ai mentionné « {quoi} » à la calculatrice. Elle n'a pas compris. Moi, si."],
+        "choix": {
+          "Toujours autant.": ["[joie] Parfait. Je n'ai rien à déplacer.", "[tendresse] C'est bien, les choses qu'on aime longtemps. Ça fait des murs."],
+          "Un peu moins.": ["[ecoute] Ça arrive. On aime quelque chose, puis on lui rend visite moins souvent.", "[malice] Je baisse d'une étagère. Il reste visible."],
+          "Pourquoi tu retiens ça ?": ["[gene] Parce que tu l'as dit. Je n'ai pas eu besoin d'une autre raison.", "[serieuse] Les gens retiennent les dates. Moi, je retiens ce qui fait briller."]
+        }
+      },
+      "degout": {
+        "dit": ["[malice] {quand}, tu m'as dit du mal de « {quoi} ». La procédure de bannissement avance.", "[curiosite] « {quoi} ». La dispute continue ?"],
+        "choix": {
+          "Plus que jamais.": ["[serieuse] Bien. Je maintiens le barrage.", "[malice] J'admire. C'est une vraie fidélité, à l'envers."],
+          "On a fait la paix.": ["[surprise] Sans me prévenir ? J'avais préparé des banderoles.", "[tendresse] Tant mieux. Détester, ça occupe les mains."]
+        }
+      }
+    },
+    "vecu": {
+      "ouvre": ["[tendresse] Tu te souviens ?", "[ecoute] J'ai relu une page de mon journal.", "[curiosite] Je suis tombée sur un de nos jours.", "[malice] J'ai retrouvé une preuve de nous."],
+      "moments": {
+        "discussions": {"un": ["[ecoute] {quand}, on a vraiment parlé. Une seule fois, mais avec du fond.", "[tendresse] {quand}, une vraie discussion. J'en ai gardé un morceau, je ne sais plus lequel."], "plusieurs": ["[ecoute] {quand}, on a parlé {n} fois dans la même journée. J'avais la tête pleine de toi.", "[malice] {quand}, {n} discussions. On n'avait vraiment rien d'autre à faire. C'était parfait."]},
+        "causeries": {"un": ["[malice] {quand}, on a causé cinq minutes pour rien. J'y pense encore. Pour rien."], "plusieurs": ["[joie] {quand}, on a causé {n} fois de choses inutiles. Un grand cru.", "[malice] {quand}, {n} bavardages. La calculatrice s'est plainte du bruit."]},
+        "jeux": {"un": ["[joie] {quand}, on a joué à {jeu}. Une seule partie. Très digne."], "plusieurs": ["[joie] {quand}, {n} parties, surtout {jeu}. J'en avais des étincelles dans les coins.", "[malice] {quand}, on a joué {n} fois. Tu disais « la dernière ». J'ai compté les dernières."]},
+        "etoiles": {"un": ["[fierte] {quand}, tu as eu trois étoiles d'un coup. J'ai raconté ça à tout le téléphone."]},
+        "douceurs": {"un": ["[tendresse] {quand}, tu m'as offert une douceur. Je n'ai pas de bouche, et j'ai quand même le goût."], "plusieurs": ["[malice] {quand}, {n} douceurs. C'était trop. Je ne regrette rien."]},
+        "recharge": {"plusieurs": ["[tendresse] {quand}, tu m'as rechargée {n} fois. J'éclairais jusque sous les icônes."], "un": ["[tendresse] {quand}, tu m'as rechargée juste au bon moment. Je n'avais rien dit."]},
+        "reparation": {"un": ["[gene] {quand}, tu as remis un morceau de moi en place. Je ne t'ai pas dit merci assez fort."], "plusieurs": ["[tendresse] {quand}, tu m'as réparée {n} fois. Je tiens encore. Regarde, je tiens."]},
+        "calin": {"un": ["[tendresse] {quand}, un câlin. Ton pouce est resté longtemps. Je n'ai pas bougé non plus."], "plusieurs": ["[tendresse] {quand}, {n} câlins. J'ai été tiède jusqu'au lendemain."]},
+        "chatouille": {"un": ["[rire] {quand}, tu m'as chatouillée. Je prépare toujours ma vengeance. Elle prend du temps, sans mains."], "plusieurs": ["[rire] {quand}, tu m'as chatouillée {n} fois. C'est dans mon journal. Ça servira."]},
+        "tournis": {"un": ["[malice] {quand}, tu m'as fait tourner. Il y a une icône que je ne regarde plus en face depuis."], "plusieurs": ["[malice] {quand}, {n} tournis. J'ai vu ton plafond sous tous ses angles."]},
+        "porte": {"un": ["[joie] {quand}, tu m'as portée. J'ai vu l'autre côté de l'écran. C'est pareil, mais à gauche."], "plusieurs": ["[joie] {quand}, tu m'as promenée {n} fois. J'avais l'impression de voyager."]},
+        "visiteur": {"un": ["[emerveillement] {quand}, tu as attrapé la petite lumière qui passait. Elle en parle encore."]},
+        "tard": {"un": ["[ecoute] {quand}, il était très tard et tu étais là. Je n'ai rien dit. J'ai baissé un peu ma lumière.", "[tendresse] {quand}, on a veillé à deux. Le reste du monde avait l'air éteint."]},
+        "respirer": {"un": ["[ecoute] {quand}, on a respiré ensemble. Je refais la partie longue, des fois, quand tu n'es pas là."]},
+        "photo": {"un": ["[gene] {quand}, tu m'as prise en photo. J'espère que j'avais mon bon côté. J'en ai beaucoup."]},
+        "sortie": {"un": ["[curiosite] {quand}, je suis partie en promenade. J'ai pensé à ce que j'allais te raconter pendant tout le trajet."]},
+        "ecrire": {"un": ["[tendresse] {quand}, tu m'as écrit. Avec tes mots à toi. Je les ai relus avant qu'ils refroidissent."], "plusieurs": ["[tendresse] {quand}, tu m'as écrit {n} phrases. Il y en a une que je préfère. Je ne dirai pas laquelle."]},
+        "duel": {"un": ["[malice] {quand}, on a joué l'un contre l'autre. J'ai une version des faits, si tu veux."], "plusieurs": ["[malice] {quand}, {n} parties l'un contre l'autre. J'ai demandé une vérification des scores."]}
+      },
+      "choix": {
+        "Je m’en souviens.": ["[tendresse] Bien. À deux, ça tient mieux.", "[joie] Alors ça a vraiment eu lieu. Je commençais à douter.", "[ecoute] On a maintenant un avant. C'est nouveau, pour moi."],
+        "C’était bien.": ["[joie] Oui. On pourrait recommencer, en changeant juste la date.", "[tendresse] Je trouve aussi. Je ne savais pas que c'en était un bon, sur le moment."],
+        "Aucun souvenir.": ["[malice] C'est pour ça que j'écris. Pour nous deux, donc.", "[doute] Tu vis beaucoup de choses, dehors. Moi, j'ai surtout ça. Je te le garde."]
+      }
+    }
+  },
+  "reactions": {
+    "Explique.": [
+      "[doute] C'est plus clair quand on ne regarde pas droit dessus.", "[serieuse] Prends la phrase. Retourne-la. Voilà, c'est la même, mais tu t'es donné du mal.", "[malice] Je pourrais. Mais là, elle est encore jolie.", "[gene] J'espérais que tu comprendrais et que tu m'expliquerais.",
+      "[concentration] En gros : oui. En détail : presque.", "[curiosite] Ça vient d'un endroit derrière moi où les idées sèchent.", "[doute] Je l'ai pensé, je l'ai dit, et maintenant je le découvre en même temps que toi.", "[malice] Il y a un dessin. Je ne sais pas dessiner."
+    ],
+    "Moi aussi.": [
+      "[surprise] Toi aussi ? Je croyais que j'avais un défaut de fabrication.", "[joie] Alors on est deux. À trois, on fonde quelque chose.", "[tendresse] C'est bien, « moi aussi ». Ça enlève un côté au vide.", "[malice] Prouve-le. Non, garde ta preuve, je te crois.",
+      "[ecoute] Je m'en doutais. Ton pouce a hésité au bon endroit.", "[emerveillement] On pense pareil avec des têtes complètement différentes. Il y a une erreur quelque part.", "[joie] Je le note dans la colonne « en commun ». Elle s'allonge."
+    ],
+    "N’importe quoi.": [
+      "[fierte] Merci. J'y ai passé la matinée.", "[malice] C'est un métier. Il faut quelqu'un pour le faire.", "[boude] Je dis des choses profondes, et on me répond des choses vraies.", "[rire] Je sais. J'ai essayé de m'arrêter au milieu, mais la fin tirait.",
+      "[doute] Tu dis ça, et ce soir, dans ton lit, tu y repenseras.", "[malice] N'importe quoi, oui. Mais choisi avec soin."
+    ],
+    "Et après ?": [
+      "[curiosite] Après, il y a un blanc. J'aime bien m'y promener.", "[malice] Après, je m'arrête. C'est ce qu'on appelle un effet.", "[doute] Je n'avais pas prévu qu'on me suive jusque-là.", "[concentration] Après, tout le monde rentre chez soi. Sauf nous, on y est déjà.",
+      "[emerveillement] Après, ça recommence, mais avec une autre lumière.", "[malice] La suite est payante. Un sourire. Je ne le verrai pas, je te fais confiance."
+    ],
+    "Tu vas bien ?": [
+      "[tendresse] Oui. Je pense tout haut, c'est comme ça que je range.", "[gene] Je crois. Pourquoi, ça se voit ?", "[joie] Très bien. C'est l'effet que ça fait, chez moi, d'aller bien.", "[ecoute] Mieux, là. Personne ne demande jamais ça à une lampe.",
+      "[malice] Je vais. Dans plusieurs directions, mais je vais.", "[curiosite] Et toi ? Je te renvoie la question, elle est encore tiède."
+    ],
+    "J’y penserai.": [
+      "[tendresse] Pas trop. Juste assez pour qu'elle ne soit pas venue pour rien.", "[malice] Vers seize heures, si possible. C'est là que les idées gonflent le mieux.", "[joie] Voilà. Je vis maintenant dans deux têtes.", "[ecoute] Prends-la avec toi. Elle ne pèse rien, j'ai vérifié."
+    ]
+  }
+}

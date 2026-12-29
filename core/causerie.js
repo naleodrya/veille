@@ -3,6 +3,7 @@
 import { copier } from './etat.js';
 import { vivre } from './moments.js';
 import { empreinte, melanger } from './hasard.js';
+import { preparerQuestion } from './retenir.js';
 
 export const CATEGORIES = [
   { cle: 'recits', nom: 'Raconte', teinte: '#5be3ff' },
@@ -43,9 +44,11 @@ function piocherNeufs(e, categorie, liste, combien) {
 }
 
 /**
- * Renvoie { etat, discussion } pour une catégorie. « textes » : le contenu de data/causerie/.
+ * Renvoie { etat, discussion, question, pari } pour une catégorie. « textes » : le contenu de data/causerie/.
+ * « question » : l'id de ce qu'elle demande, pour retenir ta réponse ; « pari » : ce qu'elle avait deviné.
+ * « retenu » : les phrases de data/echanges.json, quand elle compare ou parie.
  */
-export function composer(etat, categorie, textes) {
+export function composer(etat, categorie, textes, retenu = null) {
   const e = copier(etat);
   const liste = textes[categorie];
   const n = e.causerie.total;
@@ -54,6 +57,8 @@ export function composer(etat, categorie, textes) {
     return l[Math.min(l.length - 1, Math.floor(k * l.length))];
   };
   let debut;
+  let question = null;
+  let pari = null;
   if (categorie === 'demandes') {
     const trois = piocherNeufs(e, categorie, liste, 3);
     debut = ['[curiosite] Vas-y, demande.', { choix: Object.fromEntries(trois.map((d) => [d.question, [de(d.id, d.reponses)]])) }];
@@ -71,11 +76,31 @@ export function composer(etat, categorie, textes) {
       ]])),
     }];
   } else {
-    [{ debut }] = piocherNeufs(e, categorie, liste, 1);
+    const [pris] = piocherNeufs(e, categorie, liste, 1);
+    debut = pris.debut;
+    if (['questions', 'preferes'].includes(categorie)) {
+      question = pris.id;
+      if (retenu) ({ debut, pari } = preparerQuestion(e, pris, retenu));
+    }
   }
   e.causerie.total += 1;
   e.jour.causeries += 1;
   // Ça l'amuse. Ni lien, ni caractère, ni drapeau : rien qui pèse sur l'histoire.
   vivre(e, 'causerie');
-  return { etat: e, discussion: { id: `causerie:${categorie}`, debut } };
+  if (categorie === 'blagues') e.jour.moments.blague = (e.jour.moments.blague || 0) + 1;
+  return { etat: e, discussion: { id: `causerie:${categorie}`, debut }, question, pari };
+}
+
+// Quand elle mène la conversation : ce qui revient plus ou moins souvent.
+const ENVIES = { recits: 5, questions: 5, preferes: 4, souvenir: 4, lubie: 2, vraifaux: 2, devinettes: 2, blagues: 2, mots: 2, demandes: 3, inventions: 1, aventures: 1 };
+
+/** De quoi elle a envie ensuite : jamais deux fois la même chose de suite. « derniers » : les sujets déjà passés, « absents » : ce qui n'a rien à donner. */
+export function enchainer(derniers, hasard, absents = []) {
+  const poids = Object.entries(ENVIES)
+    .filter(([cle]) => !absents.includes(cle) && !derniers.slice(-2).includes(cle))
+    // Ce qui vient de passer attend un peu son tour.
+    .map(([cle, p]) => [cle, p / (1 + 2 * derniers.slice(-7).filter((x) => x === cle).length)]);
+  let k = hasard * poids.reduce((s, [, p]) => s + p, 0);
+  for (const [cle, p] of poids) if ((k -= p) <= 0) return cle;
+  return poids.at(-1)[0];
 }

@@ -1,0 +1,295 @@
+{
+ "jeux": [
+  {
+   "id": "morpion",
+   "nom": "Morpion",
+   "texte": "Trois à la suite. Elle triche avec les yeux."
+  },
+  {
+   "id": "mot",
+   "nom": "Le mot caché",
+   "texte": "Elle pense à un mot. Trouve-le, lettre par lettre."
+  },
+  {
+   "id": "devine",
+   "nom": "Je devine",
+   "texte": "Pense à quelque chose. C'est elle qui cherche."
+  }
+ ],
+ "morpion": {
+  "debut": [
+   "[malice] Je prends les ronds. C'est ma famille.",
+   "[concentration] Commence. Je fais semblant de ne pas avoir de plan.",
+   "[joie] Neuf cases. Deux cerveaux. Enfin, un cerveau et une lampe."
+  ],
+  "suite": [
+   "[concentration] Je commence. J'ai déjà regardé longtemps le milieu.",
+   "[malice] À moi de commencer. La justice existe."
+  ],
+  "coup": [
+   "[malice] Hop.",
+   "[concentration] Là. Non. Si. Là.",
+   "[fierte] Ce coup-là, je l'ai rêvé.",
+   "[doute] Je l'ai mis où il restait de la place dans ma tête.",
+   "[neutre] Voilà.",
+   "[malice] Tu fronces quelque chose, je le sens."
+  ],
+  "pare": [
+   "[malice] Ah non. Je t'ai vu venir.",
+   "[fierte] Bouché. Poliment, mais bouché.",
+   "[serieuse] Je m'excuse. Non. Je ne m'excuse pas."
+  ],
+  "toi": [
+   "[surprise] Trois. Tu en as trois. Je demande à voir les autres vidéos.",
+   "[boude] Bravo. J'étais distraite par ton talent. C'est de la triche.",
+   "[joie] Gagné. Et moi, j'ai perdu avec une élégance folle.",
+   "[malice] Je t'ai laissé faire. Je dirai ça longtemps."
+  ],
+  "elle": [
+   "[joie] Trois ronds. On dirait moi, mais en famille.",
+   "[fierte] J'ai gagné. Réjouis-toi pour moi. Un peu. Avec les épaules.",
+   "[malice] Je ne vais pas me vanter. Enfin, pas avant toi.",
+   "[surprise] J'ai gagné ? Attends, je recompte. J'ai gagné."
+  ],
+  "nul": [
+   "[neutre] Personne. Neuf cases pour en arriver là.",
+   "[tendresse] Égalité. On est pareils, mais dans des couleurs différentes.",
+   "[malice] Match nul. La grille a gagné. Elle gagne souvent."
+  ]
+ },
+ "mot": {
+  "debut": [
+   "[malice] J'ai un mot. Il est très content d'être caché.",
+   "[concentration] Je pense à un mot. N'écoute pas trop fort.",
+   "[curiosite] Un mot. Tu as sept erreurs. J'en ai fait plus que ça ce matin."
+  ],
+  "bon": [
+   "[joie] Oui, elle y est.",
+   "[surprise] Tu l'as vue ? J'avais mis une couverture dessus.",
+   "[neutre] Exact.",
+   "[malice] Bon. Une de moins à cacher."
+  ],
+  "rate": [
+   "[malice] Non. Elle est partie en vacances, celle-là.",
+   "[neutre] Pas ici.",
+   "[doute] J'ai regardé partout. Non.",
+   "[malice] Cette lettre te salue, mais de loin.",
+   "[gene] Raté. Je n'ai pas le droit d'être contente, mais je le suis un peu."
+  ],
+  "indice": [
+   "[tendresse] Tiens, un indice. Il est offert, comme les autres.",
+   "[malice] Je te donne un indice. Ne dis pas au mot que ça vient de moi.",
+   "[ecoute] Tu cherches bien. Alors voilà un indice."
+  ],
+  "toi": [
+   "[joie] Trouvé. Le mot est vexé, moi je suis ravie.",
+   "[fierte] C'était ça. Tu lis dans les lampes.",
+   "[surprise] Déjà ? Je l'avais pourtant bien plié."
+  ],
+  "elle": [
+   "[malice] C'était « {mot} ». Il te fait un petit signe.",
+   "[tendresse] « {mot} ». On ne pouvait pas savoir. Enfin, moi, si.",
+   "[fierte] « {mot} ». J'ai gagné sans bouger. Mon sport."
+  ]
+ },
+ "devine": {
+  "debut": [
+   "[concentration] Pense à un objet, un animal, une chose qu'on mange. Je me branche.",
+   "[malice] Pense à quelque chose. Pas trop fort, ce serait de la triche.",
+   "[curiosite] Choisis une chose que tout le monde connaît. Je vais fouiller poliment."
+  ],
+  "propose": [
+   "[fierte] Je sais. C'est {nom}.",
+   "[concentration] Ça se précise. C'est {nom} ?",
+   "[malice] Trop facile. {nom}."
+  ],
+  "encore": [
+   "[doute] Ah. J'étais sûre. Alors je creuse.",
+   "[boude] Non ? Tu as changé d'avis en route. Je continue."
+  ],
+  "elle": [
+   "[fierte] Deviné. J'ai vu la chose passer derrière tes yeux que je ne vois pas.",
+   "[joie] Oui ! Je suis dans ta tête. C'est bien rangé, à gauche.",
+   "[malice] Je savais dès la première question. J'ai posé les autres par politesse."
+  ],
+  "toi": [
+   "[surprise] Je donne ma langue au chat. Je n'ai ni l'un ni l'autre.",
+   "[boude] Tu as gagné. C'était quoi ? Non. Garde-le. Ça m'occupera.",
+   "[doute] Ma tête a fait un nœud. Tu penses à des choses très bien cachées."
+  ]
+ },
+ "mots": [
+  {"mot": "oreiller", "indice": "Il connaît tous tes secrets, et il se tait."},
+  {"mot": "parapluie", "indice": "On le perd toujours un jour de soleil."},
+  {"mot": "escargot", "indice": "Il est déjà chez lui."},
+  {"mot": "brouillard", "indice": "La ville, mais effacée."},
+  {"mot": "chaussette", "indice": "Elle voyage par deux, en théorie."},
+  {"mot": "fourchette", "indice": "Quatre doigts, aucune main."},
+  {"mot": "bibliothèque", "indice": "On y parle tout bas à des milliers de gens."},
+  {"mot": "cauchemar", "indice": "Il finit toujours au pire moment."},
+  {"mot": "téléphone", "indice": "J'y habite."},
+  {"mot": "dimanche", "indice": "Il a un bruit de couloir."},
+  {"mot": "lampadaire", "indice": "Un arbre qui pense à la nuit."},
+  {"mot": "ascenseur", "indice": "Une petite pièce qui réfléchit."},
+  {"mot": "biscuit", "indice": "Il casse, on le console en le mangeant."},
+  {"mot": "marmotte", "indice": "Elle a compris l'hiver."},
+  {"mot": "pamplemousse", "indice": "Un fruit qui ne cherche pas à plaire."},
+  {"mot": "grenouille", "indice": "Elle répète, mais avec conviction."},
+  {"mot": "tournesol", "indice": "Il regarde toujours du même côté que la lumière."},
+  {"mot": "trottoir", "indice": "Le bord calme de la rue."},
+  {"mot": "silence", "indice": "Il disparaît quand on le nomme."},
+  {"mot": "étoile", "indice": "Une vieille lumière en retard."},
+  {"mot": "horloge", "indice": "Elle tourne en rond et tout le monde l'écoute."},
+  {"mot": "valise", "indice": "Toujours trop petite, puis trop lourde."},
+  {"mot": "moustache", "indice": "Un chapeau pour la bouche."},
+  {"mot": "fantôme", "indice": "Il ne frappe jamais avant d'entrer."},
+  {"mot": "bouilloire", "indice": "Elle chante quand elle en a assez."},
+  {"mot": "crocodile", "indice": "Il sourit, et ce n'est pas bon signe."},
+  {"mot": "nuage", "indice": "Une montagne qui a changé d'avis."},
+  {"mot": "miroir", "indice": "Il fait tout comme toi, à l'envers."},
+  {"mot": "confiture", "indice": "Un été dans un pot."},
+  {"mot": "citrouille", "indice": "Un légume qui a un grand soir."},
+  {"mot": "pyjama", "indice": "L'uniforme des gens honnêtes."},
+  {"mot": "labyrinthe", "indice": "Une maison qui n'aime pas les départs."},
+  {"mot": "tartine", "indice": "Elle tombe toujours du même côté."},
+  {"mot": "sieste", "indice": "Une petite nuit avec de l'ambition."},
+  {"mot": "girafe", "indice": "Elle a une bonne vue sur les problèmes."},
+  {"mot": "pingouin", "indice": "Il est habillé pour quelque chose."},
+  {"mot": "orage", "indice": "Le ciel déplace ses meubles."},
+  {"mot": "cabane", "indice": "Une maison faite avec les mains de quelqu'un de petit."},
+  {"mot": "casserole", "indice": "Elle a une queue, mais pas d'animal."},
+  {"mot": "moutarde", "indice": "Elle monte au nez."},
+  {"mot": "trombone", "indice": "Il tient des papiers, ou il fait du bruit."},
+  {"mot": "coussin", "indice": "Un nuage domestiqué."},
+  {"mot": "araignée", "indice": "Elle tricote sans pull."},
+  {"mot": "aspirateur", "indice": "Il a très faim et aucun goût."},
+  {"mot": "hérisson", "indice": "Il faut l'aimer de loin."},
+  {"mot": "bougie", "indice": "Elle travaille en rétrécissant."},
+  {"mot": "clavier", "indice": "Vingt-six voisins, dans le désordre."},
+  {"mot": "fenêtre", "indice": "Un trou très poli dans un mur."},
+  {"mot": "gomme", "indice": "Elle se souvient de toutes tes erreurs."},
+  {"mot": "kangourou", "indice": "Il a une poche, mais pas de monnaie."},
+  {"mot": "lunettes", "indice": "On les cherche avec le nez dessous."},
+  {"mot": "manège", "indice": "On part, on revient, on est content."},
+  {"mot": "noisette", "indice": "Un trésor pour quelqu'un de roux."},
+  {"mot": "papillon", "indice": "Il a dormi, et il s'est réveillé autrement."},
+  {"mot": "ronflement", "indice": "La nuit de quelqu'un, entendue par un autre."},
+  {"mot": "sandwich", "indice": "Deux tartines qui se font confiance."},
+  {"mot": "toboggan", "indice": "Un escalier pour les gens pressés."},
+  {"mot": "vaisselle", "indice": "Elle revient toujours."},
+  {"mot": "volcan", "indice": "Une montagne qui a gardé ça trop longtemps."},
+  {"mot": "balançoire", "indice": "Elle va loin sans quitter le jardin."},
+  {"mot": "boussole", "indice": "Elle n'a qu'une idée, mais elle est bonne."},
+  {"mot": "canapé", "indice": "Il mange la monnaie."},
+  {"mot": "dentifrice", "indice": "Le dernier bout dure deux semaines."},
+  {"mot": "éclipse", "indice": "Quelqu'un passe devant la lampe."},
+  {"mot": "flaque", "indice": "Un morceau de ciel par terre."},
+  {"mot": "grenier", "indice": "La mémoire de la maison."},
+  {"mot": "igloo", "indice": "Une maison qui a froid pour toi."},
+  {"mot": "jongleur", "indice": "Il a toujours une main de retard."},
+  {"mot": "koala", "indice": "Il serre un arbre et il a raison."},
+  {"mot": "mystère", "indice": "S'il s'explique, il s'en va."},
+  {"mot": "oubli", "indice": "Je l'avais sur le bout de la langue."},
+  {"mot": "puzzle", "indice": "Il manque une pièce. Toujours celle-là."},
+  {"mot": "raclette", "indice": "On fond ensemble."},
+  {"mot": "tempête", "indice": "Le vent a quelque chose à dire."},
+  {"mot": "virgule", "indice": "Elle laisse respirer la phrase."},
+  {"mot": "chuchotement", "indice": "Une voix en chaussons."},
+  {"mot": "étincelle", "indice": "Très courte, très sûre d'elle."},
+  {"mot": "cerf-volant", "indice": "Il part très loin, au bout d'une ficelle."}
+ ],
+ "questions": {
+  "vit": "Est-ce que c'est vivant ?",
+  "animal": "C'est un animal ?",
+  "mange": "Ça se mange, ou ça se boit ?",
+  "gros": "C'est plus gros que toi ?",
+  "poche": "Ça tient dans une poche ?",
+  "vole": "Ça vole ?",
+  "eau": "On en trouve dans l'eau ?",
+  "poils": "Il y a des poils ou des plumes dessus ?",
+  "maison": "Il y en a dans presque toutes les maisons ?",
+  "dehors": "Ça se trouve surtout dehors ?",
+  "bruit": "Ça fait du bruit ?",
+  "electrique": "Ça marche à l'électricité ?",
+  "rond": "C'est plutôt rond ?",
+  "froid": "C'est froid ?",
+  "sucre": "C'est sucré ?",
+  "peur": "Ça fait peur à certaines personnes ?",
+  "roues": "Il y a des roues ?",
+  "jour": "On s'en sert tous les jours ?",
+  "pattes": "Ça a quatre pattes, ou quatre pieds ?",
+  "ciel": "Ça se regarde en levant la tête ?",
+  "compagnie": "On peut dormir avec ?",
+  "pousse": "Ça pousse quelque part ?",
+  "papier": "Il y a du papier dedans ?",
+  "porte": "Ça se porte sur soi ?"
+ },
+ "choses": [
+  {"id": "chat", "nom": "un chat", "oui": ["vit", "animal", "poils", "bruit", "pattes", "compagnie", "maison"]},
+  {"id": "chien", "nom": "un chien", "oui": ["vit", "animal", "poils", "bruit", "pattes", "compagnie", "jour"]},
+  {"id": "cheval", "nom": "un cheval", "oui": ["vit", "animal", "gros", "poils", "bruit", "pattes", "dehors"]},
+  {"id": "elephant", "nom": "un éléphant", "oui": ["vit", "animal", "gros", "bruit", "pattes", "dehors", "peur"]},
+  {"id": "lion", "nom": "un lion", "oui": ["vit", "animal", "gros", "poils", "bruit", "pattes", "dehors", "peur"]},
+  {"id": "souris", "nom": "une souris", "oui": ["vit", "animal", "poche", "poils", "bruit", "pattes", "peur"]},
+  {"id": "oiseau", "nom": "un oiseau", "oui": ["vit", "animal", "vole", "poils", "bruit", "dehors", "ciel", "poche"]},
+  {"id": "pigeon", "nom": "un pigeon", "oui": ["vit", "animal", "vole", "poils", "bruit", "dehors"]},
+  {"id": "poisson", "nom": "un poisson", "oui": ["vit", "animal", "eau", "froid", "mange"]},
+  {"id": "requin", "nom": "un requin", "oui": ["vit", "animal", "eau", "gros", "froid", "peur"]},
+  {"id": "baleine", "nom": "une baleine", "oui": ["vit", "animal", "eau", "gros", "bruit"]},
+  {"id": "araignee", "nom": "une araignée", "oui": ["vit", "animal", "poche", "poils", "peur", "maison"]},
+  {"id": "abeille", "nom": "une abeille", "oui": ["vit", "animal", "poche", "vole", "poils", "bruit", "dehors", "peur"]},
+  {"id": "papillon", "nom": "un papillon", "oui": ["vit", "animal", "poche", "vole", "dehors"]},
+  {"id": "escargot", "nom": "un escargot", "oui": ["vit", "animal", "poche", "dehors", "rond"]},
+  {"id": "serpent", "nom": "un serpent", "oui": ["vit", "animal", "dehors", "peur", "froid"]},
+  {"id": "canard", "nom": "un canard", "oui": ["vit", "animal", "vole", "eau", "poils", "bruit", "dehors"]},
+  {"id": "lapin", "nom": "un lapin", "oui": ["vit", "animal", "poils", "pattes", "compagnie"]},
+  {"id": "humain", "nom": "quelqu'un que tu connais", "oui": ["vit", "gros", "bruit", "maison", "compagnie", "jour"]},
+  {"id": "arbre", "nom": "un arbre", "oui": ["vit", "gros", "dehors", "pousse", "ciel"]},
+  {"id": "fleur", "nom": "une fleur", "oui": ["vit", "dehors", "pousse", "poche"]},
+  {"id": "pizza", "nom": "une pizza", "oui": ["mange", "rond"]},
+  {"id": "pomme", "nom": "une pomme", "oui": ["mange", "rond", "sucre", "poche", "pousse"]},
+  {"id": "banane", "nom": "une banane", "oui": ["mange", "sucre", "poche", "pousse"]},
+  {"id": "gateau", "nom": "un gâteau", "oui": ["mange", "sucre", "rond", "maison"]},
+  {"id": "glace", "nom": "une glace", "oui": ["mange", "sucre", "froid"]},
+  {"id": "chocolat", "nom": "du chocolat", "oui": ["mange", "sucre", "poche", "maison"]},
+  {"id": "pain", "nom": "du pain", "oui": ["mange", "maison", "jour"]},
+  {"id": "fromage", "nom": "du fromage", "oui": ["mange", "maison", "froid"]},
+  {"id": "cafe", "nom": "un café", "oui": ["mange", "maison", "jour", "rond"]},
+  {"id": "eau", "nom": "un verre d'eau", "oui": ["mange", "maison", "jour", "froid", "eau"]},
+  {"id": "telephone", "nom": "ton téléphone", "oui": ["poche", "bruit", "electrique", "jour", "maison", "porte"]},
+  {"id": "television", "nom": "une télévision", "oui": ["bruit", "electrique", "jour", "maison", "gros"]},
+  {"id": "frigo", "nom": "un frigo", "oui": ["gros", "bruit", "electrique", "jour", "maison", "froid", "mange"]},
+  {"id": "lampe", "nom": "une lampe", "oui": ["electrique", "jour", "maison", "ciel"]},
+  {"id": "ordinateur", "nom": "un ordinateur", "oui": ["bruit", "electrique", "jour", "maison"]},
+  {"id": "voiture", "nom": "une voiture", "oui": ["gros", "bruit", "roues", "dehors", "jour", "electrique"]},
+  {"id": "velo", "nom": "un vélo", "oui": ["gros", "roues", "dehors"]},
+  {"id": "train", "nom": "un train", "oui": ["gros", "bruit", "roues", "dehors", "electrique"]},
+  {"id": "avion", "nom": "un avion", "oui": ["gros", "vole", "bruit", "roues", "dehors", "ciel", "peur"]},
+  {"id": "fusee", "nom": "une fusée", "oui": ["gros", "vole", "bruit", "dehors", "ciel", "peur", "electrique"]},
+  {"id": "lune", "nom": "la lune", "oui": ["gros", "rond", "froid", "dehors", "ciel"]},
+  {"id": "soleil", "nom": "le soleil", "oui": ["gros", "rond", "dehors", "ciel", "jour"]},
+  {"id": "nuage", "nom": "un nuage", "oui": ["gros", "vole", "eau", "froid", "dehors", "ciel"]},
+  {"id": "mer", "nom": "la mer", "oui": ["gros", "eau", "bruit", "froid", "dehors", "peur"]},
+  {"id": "lit", "nom": "un lit", "oui": ["gros", "maison", "jour", "pattes", "compagnie"]},
+  {"id": "chaise", "nom": "une chaise", "oui": ["maison", "jour", "pattes"]},
+  {"id": "oreiller", "nom": "un oreiller", "oui": ["maison", "jour", "compagnie", "poils"]},
+  {"id": "doudou", "nom": "un doudou", "oui": ["maison", "compagnie", "poils", "poche"]},
+  {"id": "livre", "nom": "un livre", "oui": ["maison", "papier", "compagnie"]},
+  {"id": "cahier", "nom": "un cahier", "oui": ["papier", "jour"]},
+  {"id": "argent", "nom": "un billet", "oui": ["papier", "poche", "jour"]},
+  {"id": "cle", "nom": "une clé", "oui": ["poche", "jour", "maison", "bruit", "froid"]},
+  {"id": "chaussettes", "nom": "des chaussettes", "oui": ["maison", "jour", "porte", "poche"]},
+  {"id": "chaussures", "nom": "des chaussures", "oui": ["maison", "jour", "porte", "dehors"]},
+  {"id": "chapeau", "nom": "un chapeau", "oui": ["porte", "rond"]},
+  {"id": "lunettes", "nom": "des lunettes", "oui": ["porte", "poche", "jour", "rond"]},
+  {"id": "montre", "nom": "une montre", "oui": ["porte", "poche", "jour", "rond", "bruit"]},
+  {"id": "parapluie", "nom": "un parapluie", "oui": ["maison", "dehors", "rond", "eau"]},
+  {"id": "ballon", "nom": "un ballon", "oui": ["rond", "dehors", "bruit"]},
+  {"id": "guitare", "nom": "une guitare", "oui": ["bruit"]},
+  {"id": "cuillere", "nom": "une cuillère", "oui": ["poche", "maison", "jour", "froid", "mange"]},
+  {"id": "brosse", "nom": "une brosse à dents", "oui": ["poche", "maison", "jour", "poils", "eau"]},
+  {"id": "fantome", "nom": "un fantôme", "oui": ["vole", "bruit", "peur", "froid"]},
+  {"id": "dragon", "nom": "un dragon", "oui": ["vit", "animal", "gros", "vole", "bruit", "peur", "pattes"]},
+  {"id": "robot", "nom": "un robot", "oui": ["electrique", "bruit", "peur", "gros"]}
+ ]
+}

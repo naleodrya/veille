@@ -245,6 +245,10 @@ for (const chemin of ATTENDUES) {
   }
   if (!l.some((r) => typeof r === 'string')) avertir('repliques.json', `« ${chemin} » n'a que des répliques à condition : il peut n'y avoir rien à dire`);
   l.forEach((r) => {
+    if (r?.suite) {
+      verifierSuite(r.suite, `repliques.json › ${chemin} › suite`);
+      if (chemin !== 'pensees') err('repliques.json', `« ${chemin} » : seules les pensées ont une « suite »`);
+    }
     verifierLigne(typeof r === 'string' ? r : r?.texte, `repliques.json › ${chemin}`);
     if (typeof r === 'object') verifierQuand(r.quand, `repliques.json › ${chemin}`);
   });
@@ -307,6 +311,119 @@ for (const s of lire('data/aide.json') ?? []) {
   if (!s.titre || !s.lignes?.length) err('aide.json', 'chaque partie a un « titre » et des « lignes »');
   s.lignes?.forEach((t) => verifierLigne(t, `aide.json › ${s.titre}`));
 }
+
+/* ---------------- Lui écrire, causer sans fin, jouer contre elle ---------------- */
+
+// Ce qui est rempli au moment de le dire, avec une valeur d'une longueur ordinaire.
+const REMPLIS = {
+  echo: 'pamplemousse', quoi: 'ton contrôle de maths', quand: 'il y a 12 jours', reponse: 'Ça dépend du fromage', avant: 'Ça dépend.', pari: 'Ça dépend.', n: '12', jeu: 'Lucioles', prenom: 'Camille', mot: 'pamplemousse', nom: 'un pamplemousse',
+};
+const remplir = (x, sauf = []) => JSON.parse(Object.entries(REMPLIS).filter(([k]) => !sauf.includes(k)).reduce((t, [k, v]) => t.replaceAll(`{${k}}`, v), JSON.stringify(x)));
+const listeDe = (l, ou, mini = 1) => {
+  if (!Array.isArray(l) || l.length < mini) {
+    err(ou, `attendu une liste d'au moins ${mini} phrase${mini > 1 ? 's' : ''}`);
+    return;
+  }
+  l.forEach((r) => {
+    verifierLigne(typeof r === 'string' ? r : r?.texte, ou);
+    if (r?.quand) verifierQuand(r.quand, ou);
+  });
+  const nus = l.map((r) => (typeof r === 'string' ? r : r.texte));
+  if (new Set(nus).size !== nus.length) err(ou, 'une phrase est en double');
+};
+const choixDe = (choix, ou) => {
+  const reponses = Object.keys(choix ?? {});
+  if (reponses.length < 2 || reponses.length > 4) err(ou, 'deux à quatre réponses');
+  reponses.forEach((r) => { if (r.length > REPONSE_MAX) err(ou, `réponse trop longue « ${r} »`); listeDe(choix[r], `${ou} › ${r}`); });
+};
+
+const ecoute = remplir(lire('data/ecoute.json') ?? {}, ['nom']);
+uniques('ecoute.json › sujets', ecoute.sujets);
+for (const s of ecoute.sujets ?? []) {
+  const ou = `ecoute.json › ${s.id}`;
+  if (!s.cles?.length) err(ou, 'il manque « cles »');
+  if (s.action && !['recits', 'blagues', 'devinettes', 'vraifaux', 'inventions', 'souviens', 'jeux'].includes(s.action)) err(ou, `action inconnue « ${s.action} »`);
+  listeDe(s.reponses, ou, 2);
+}
+(ecoute.courts ?? []).forEach((c) => listeDe(c.reponses, `ecoute.json › courts › ${c.id}`, 2));
+for (const id of ['nombre']) if (!ecoute.courts?.some((c) => c.id === id)) err('ecoute.json › courts', `il manque « ${id} »`);
+for (const sorte of ['aime', 'pourquoi', 'comment', 'combien', 'ou', 'quand', 'qui', 'quoi', 'oui-non']) listeDe(ecoute.questions?.[sorte], `ecoute.json › questions › ${sorte}`, 2);
+for (const quoi of ['negation', 'gout', 'degout', 'changeGout', 'rendezvous', 'prenom', 'sansPrenom', 'monPrenom', 'incompris', 'vide']) listeDe(ecoute.autres?.[quoi], `ecoute.json › autres › ${quoi}`);
+listeDe(ecoute.invites, 'ecoute.json › invites', 3);
+uniques('ecoute.json › evenements', ecoute.evenements);
+for (const quoi of ['jour', 'jourEpreuve']) listeDe(ecoute.rappels?.[quoi], `ecoute.json › rappels › ${quoi}`);
+for (const quoi of ['apres', 'apresEpreuve']) {
+  listeDe(ecoute.rappels?.[quoi]?.question, `ecoute.json › rappels › ${quoi}`);
+  choixDe(ecoute.rappels?.[quoi]?.choix, `ecoute.json › rappels › ${quoi}`);
+}
+for (const quoi of ['facons', 'danger', 'violence', 'fond']) if (!ecoute.alertes?.[quoi]?.length) err('ecoute.json › alertes', `il manque « ${quoi} »`);
+for (const quoi of ['danger', 'violence']) verifierLigne(ecoute.alertes?.reponses?.[quoi], `ecoute.json › alertes › ${quoi}`);
+listeDe(ecoute.alertes?.reponses?.apres, 'ecoute.json › alertes › apres');
+
+const mots2 = remplir(lire('data/echanges.json') ?? {}, ['nom']);
+listeDe(mots2.transitions, 'echanges.json › transitions', 10);
+listeDe(mots2.assez, 'echanges.json › assez', 3);
+for (const quoi of ['pareil', 'change', 'pari', 'gagne', 'perdu']) listeDe(mots2.questions?.[quoi], `echanges.json › questions › ${quoi}`, 2);
+for (const quoi of ['ouvre', 'dit', 'vrai', 'avis', 'oubli']) listeDe(mots2.souvenirs?.reponse?.[quoi], `echanges.json › reponse › ${quoi}`, 2);
+for (const quoi of ['gout', 'degout']) {
+  listeDe(mots2.souvenirs?.ecrit?.[quoi]?.dit, `echanges.json › ecrit › ${quoi}`);
+  choixDe(mots2.souvenirs?.ecrit?.[quoi]?.choix, `echanges.json › ecrit › ${quoi}`);
+}
+listeDe(mots2.souvenirs?.vecu?.ouvre, 'echanges.json › vecu');
+choixDe(mots2.souvenirs?.vecu?.choix, 'echanges.json › vecu');
+for (const [quoi, m] of Object.entries(mots2.souvenirs?.vecu?.moments ?? {})) {
+  if (!journal?.sujets?.[quoi]) err(`echanges.json › vecu › ${quoi}`, 'son journal ne note rien de ce nom');
+  listeDe(m.un ?? m.plusieurs, `echanges.json › vecu › ${quoi}`);
+  if (m.plusieurs) listeDe(m.plusieurs, `echanges.json › vecu › ${quoi}`);
+}
+if (Object.keys(mots2.reactions ?? {}).length < 4) err('echanges.json › reactions', 'au moins quatre façons de réagir');
+for (const [quoi, l] of Object.entries(mots2.reactions ?? {})) {
+  if (quoi.length > REPONSE_MAX) err('echanges.json › reactions', `réponse trop longue « ${quoi} »`);
+  listeDe(l, `echanges.json › reactions › ${quoi}`, 3);
+}
+
+const lubies = lire('data/lubies.json') ?? [];
+uniques('lubies.json', lubies);
+for (const x of lubies) {
+  const ou = `lubies.json › ${x.id}`;
+  listeDe(x.accueil, ou, 2);
+  listeDe(x.pensees, ou, 2);
+  if (!Array.isArray(x.debut)) err(ou, 'il manque « debut »');
+  x.debut?.forEach((p) => verifierPas(p, ou));
+}
+const absences = lire('data/absences.json') ?? [];
+uniques('absences.json', absences);
+for (const x of absences) {
+  const ou = `absences.json › ${x.id}`;
+  if (!x.type?.length || x.type.some((t) => !['court', 'jour', 'long'].includes(t))) err(ou, '« type » : court, jour ou long');
+  if (!['cote', 'haut', 'loin', 'pres', 'dort', 'danse'].includes(x.pose)) err(ou, `pose inconnue « ${x.pose} »`);
+  if (x.lignes?.length !== 2) err(ou, 'deux phrases : avant et après t’avoir vu');
+  x.lignes?.forEach((t) => verifierLigne(t, ou));
+  verifierQuand(x.quand, ou);
+}
+for (const t of ['court', 'jour', 'long']) if (absences.filter((x) => x.type?.includes(t) && !x.quand).length < 5) err('absences.json', `au moins cinq scènes sans condition pour « ${t} »`);
+const surprises = lire('data/surprises.json') ?? [];
+uniques('surprises.json', surprises);
+const codeSurprises = readFileSync(`${RACINE}js/surprises.js`, 'utf8');
+for (const x of surprises) {
+  if (!codeSurprises.includes(`\n  ${x.id}(k, t, f`)) err(`surprises.json › ${x.id}`, 'aucun effet de ce nom dans js/surprises.js');
+  if (x.lignes?.length !== 2) err(`surprises.json › ${x.id}`, 'deux phrases attendues');
+  x.lignes?.forEach((t) => verifierLigne(t, `surprises.json › ${x.id}`));
+}
+const duels = remplir(lire('data/duels.json') ?? {});
+for (const [jeu, quoi] of [['morpion', ['debut', 'suite', 'coup', 'pare', 'toi', 'elle', 'nul']], ['mot', ['debut', 'bon', 'rate', 'indice', 'toi', 'elle']], ['devine', ['debut', 'propose', 'encore', 'elle', 'toi']]]) {
+  if (!duels.jeux?.some((j) => j.id === jeu)) err('duels.json', `« jeux » : il manque ${jeu}`);
+  quoi.forEach((q) => listeDe(duels[jeu]?.[q], `duels.json › ${jeu} › ${q}`));
+}
+for (const m of duels.mots ?? []) {
+  if (!/^[\p{L}-]{4,12}$/u.test(m.mot)) err(`duels.json › ${m.mot}`, 'un mot de 4 à 12 lettres, sans espace');
+  if (m.indice?.toLowerCase().includes(m.mot)) err(`duels.json › ${m.mot}`, 'l’indice contient le mot');
+  verifierLigne(m.indice, `duels.json › ${m.mot}`);
+}
+if (new Set(duels.mots?.map((m) => m.mot)).size !== duels.mots?.length) err('duels.json › mots', 'un mot en double');
+Object.values(duels.questions ?? {}).forEach((q) => verifierLigne(q, 'duels.json › questions'));
+uniques('duels.json › choses', duels.choses);
+for (const c of duels.choses ?? []) for (const q of c.oui) if (!duels.questions?.[q]) err(`duels.json › ${c.id}`, `question inconnue « ${q} »`);
 
 const entier = (n, min = 0) => Number.isInteger(n) && n >= min;
 const court = (texte, max, ou) => {
@@ -414,8 +531,10 @@ for (const o of objectifs) {
   court(o.texte, 42, ou);
   if (!entier(o.cible, 1)) err(ou, '« cible » doit être un nombre entier');
   const [genre, quoi] = String(o.compte).split(':');
-  if (!['jeux', 'differents', 'etoiles', 'jeu', 'score', 'discussions', 'douceurs', 'causeries'].includes(genre) && !(genre in temoin.soins)) err(ou, `compteur inconnu « ${o.compte} »`);
-  if (quoi && !(quoi in JEUX)) err(ou, `jeu inconnu « ${quoi} »`);
+  if (!['jeux', 'differents', 'etoiles', 'jeu', 'score', 'discussions', 'douceurs', 'causeries', 'moment', 'rires'].includes(genre) && !(genre in temoin.soins)) err(ou, `compteur inconnu « ${o.compte} »`);
+  if (genre === 'moment') {
+    if (!(quoi in REGLAGES.emotions.par)) err(ou, `moment inconnu « ${quoi} »`);
+  } else if (quoi && !(quoi in JEUX)) err(ou, `jeu inconnu « ${quoi} »`);
   if (!Number.isFinite(compteDuJour(temoin, o.compte))) err(ou, 'compteur illisible');
   verifierQuand(o.quand, ou);
 }
@@ -616,6 +735,8 @@ if (!erreurs.length) {
   discussions.forEach((d) => explorer(d));
   for (const lourds of [1, 4]) dialoguesPresence.forEach((d) => explorer(d, base, { arrive: 'lourd', lourds }));
   formes.filter((f) => f.naissance).forEach((f) => explorer({ id: `naissance-${f.id}`, fichier: 'formes.json', debut: f.naissance }));
+  lubies.forEach((x) => explorer({ ...x, id: `lubie-${x.id}`, fichier: 'lubies.json' }));
+  repliques.pensees.filter((p) => p.suite).forEach((p, i) => explorer({ id: `pensee-${i}`, fichier: 'repliques.json', debut: p.suite }));
   explorerHistoire();
 }
 

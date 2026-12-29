@@ -30,8 +30,17 @@ export async function jouerDiscussion(discussion, { enregistrer = true, vue = 'd
 
   const lecteur = V.creerLecteur(discussion, etat, partie.maintenant, contexteDuJour());
   let emotion = 'neutre';
+  let arretee = false;
+  let laisser = null;
+  // « Autre chose » ou « Assez causé » : la discussion s'arrête où elle en est.
+  const finir = () => {
+    arretee = true;
+    parole.interrompre();
+    laisser?.();
+  };
+  app.finirDiscussion = finir;
   let pas = lecteur.suivant();
-  while (pas.type !== 'fin') {
+  while (pas.type !== 'fin' && !arretee) {
     if (pas.type === 'dit') {
       emotion = pas.emotion ?? emotion;
       const suivant = lecteur.suivant();
@@ -41,7 +50,9 @@ export async function jouerDiscussion(discussion, { enregistrer = true, vue = 'd
       continue;
     }
     if (pas.type === 'choix') {
-      const i = await proposerReponses(pas.options, pas.grand);
+      const i = await proposerReponses(pas.options, pas.grand, (f) => { laisser = f; });
+      laisser = null;
+      if (i < 0) break;
       parole.rappeler(lecteur.repondre(i));
     } else if (pas.type === 'geste') {
       faireGeste(pas.geste);
@@ -73,11 +84,12 @@ export async function jouerDiscussion(discussion, { enregistrer = true, vue = 'd
     }
     pas = lecteur.suivant();
   }
+  if (app.finirDiscussion === finir) app.finirDiscussion = null;
   parole.effacer();
   capteur.remove();
   scene.ressentir(emotion, 1.2);
-  if (enregistrer) partie.agir((e, t) => V.terminerDiscussion(e, t, discussion, lecteur.bilan));
-  return lecteur.bilan;
+  if (enregistrer && !arretee) partie.agir((e, t) => V.terminerDiscussion(e, t, discussion, lecteur.bilan));
+  return Object.assign(lecteur.bilan, { arretee });
 }
 
 export function faireGeste(nom) {
@@ -96,7 +108,7 @@ export function faireGeste(nom) {
   app.scene.geste(nom);
 }
 
-function proposerReponses(options, grand = false) {
+function proposerReponses(options, grand = false, surArret = null) {
   return new Promise((resoudre) => {
     app.scene.fixer(0, -0.34);
     const retour = setTimeout(() => app.scene.fixer(0, 0), 1100);
@@ -114,6 +126,14 @@ function proposerReponses(options, grand = false) {
         resoudre(i);
       },
     }, typo(texte))));
+    surArret?.(() => {
+      if (zone.classList.contains('choisi')) return;
+      zone.classList.add('choisi');
+      clearTimeout(retour);
+      zone.remove();
+      app.scene.fixer(0, 0);
+      resoudre(-1);
+    });
     el.app.append(zone);
     ajusterParole();
   });

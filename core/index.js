@@ -19,7 +19,13 @@ export {
 } from './discussions.js';
 export { verifierProgres, objectifsDuJour, compteDuJour } from './progression.js';
 export { terminerJeu, etoilesPour, peutJouer } from './jeux.js';
-export { CATEGORIES, composer } from './causerie.js';
+export { CATEGORIES, composer, enchainer } from './causerie.js';
+export { comprendre, decouper, alerteDans, listeReponse } from './ecoute.js';
+export {
+  ditesDe, noterDite, ilYA, completer, retenirReponse, retenirGout, retenirRendezVous, rappelRendezVous, seSouvenir,
+} from './retenir.js';
+export { issueMorpion, coupMorpion, motVisible, etatMot, deviner, terminerDuel, ERREURS_MAX } from './duels.js';
+export { lubieDuJour, surpriseDuJour, noterSurprise } from './lubies.js';
 export { trouvailleEnVue, ramasser } from './trouvailles.js';
 export { saisonDe, feteDe, attraperVisiteur } from './monde.js';
 export {

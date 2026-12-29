@@ -204,6 +204,10 @@ function volume() {
   return h('label.reglage', {}, h('strong', {}, 'Volume'), curseur);
 }
 
+/** Rempli par ecrire.js : les phrases qu'elle n'a pas comprises, s'il y en a. */
+let ligneRatees = () => null;
+export const surRatees = (f) => { ligneRatees = f; };
+
 export function ouvrirReglages() {
   const { contenu } = ouvrirFeuille('Réglages', { grande: true });
   const r = app.reglages;
@@ -248,6 +252,7 @@ export function ouvrirReglages() {
     bascule('arrivee', 'Demander comment tu arrives', 'Une question par jour, un seul geste. Tes réponses restent sur ce téléphone, hors de la partie exportée.'),
     h('div.pile', {},
       h('button.verre', { onclick: () => import('./presence.js').then((m) => m.ouvrirQuelquun()) }, 'Quelqu’un à appeler'),
+      ligneRatees(),
       h('button.verre.discret', { onclick: () => import('./presence.js').then((m) => m.oublierArrivees()) }, 'Oublier mes réponses')),
     h('div.groupe.surtitre', {}, 'Son nom'),
     h('div.pile', {}, champNom),

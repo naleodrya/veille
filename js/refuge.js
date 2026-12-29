@@ -164,9 +164,38 @@ export function battementRefuge() {
   if (app.mode !== 'libre' || app.feuille || contact) return;
   if (performance.now() < prochainePensee) return;
   programmerPensee();
-  // Une fois sur quatre, une pensée que sa forme lui donne.
-  const forme = donnees.formes.find((f) => f.id === partie.etat.formes.actuelle);
-  dire(Math.random() < 0.25 && forme?.pensees?.length ? piocher(`forme.${forme.id}`, forme.pensees) : 'pensees');
+  penserToutHaut();
+}
+
+/** Rempli par principal.js : ce qui se passe quand on touche une pensée, et ce dont elle se souvient de vous deux. */
+let repondre = null;
+let souvenir = null;
+export const surPensee = (r, s) => { repondre = r; souvenir = s; };
+
+/** Exporté pour le parcours automatique. */
+export function penserToutHaut() {
+  const d = Math.random();
+  const grave = app.toi.arrive === 'fond';
+  // Une fois sur six, elle se rappelle quelque chose de vous deux ; il ne compte comme dit que si on répond.
+  const rappel = d < 0.16 && !grave ? souvenir?.() : null;
+  let r = null;
+  let suite = null;
+  if (rappel) {
+    r = V.lireLigne(rappel.discussion.debut[0]);
+    suite = () => {
+      partie.etat = rappel.etat;
+      partie.garder();
+      repondre(r, rappel.discussion);
+    };
+  } else {
+    const forme = donnees.formes.find((f) => f.id === partie.etat.formes.actuelle);
+    const lubie = V.lubieDuJour(partie.etat, donnees.lubies);
+    if (d < 0.4 && forme?.pensees?.length) r = piocher(`forme.${forme.id}`, forme.pensees);
+    else if (d < 0.65 && lubie && !grave) r = piocher(`lubie.${lubie.id}`, lubie.pensees);
+    r ??= piocher('pensees', donnees.repliques.pensees);
+    suite = () => repondre(r);
+  }
+  if (r) dire(r, { attendre: 3600 + r.texte.length * 45, repondre: suite });
 }
 
 /* ------------------------------ Le doigt ------------------------------ */

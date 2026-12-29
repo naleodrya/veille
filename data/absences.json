@@ -1,0 +1,312 @@
+[
+ {
+  "id": "angle",
+  "type": [
+   "court",
+   "jour"
+  ],
+  "pose": "cote",
+  "lignes": [
+   "[surprise] Oh. Déjà.",
+   "[gene] Je n'étais pas dans l'angle. Enfin, si. Je voulais savoir ce qu'on y met."
+  ]
+ },
+ {
+  "id": "equilibre",
+  "type": [
+   "court",
+   "jour"
+  ],
+  "pose": "haut",
+  "lignes": [
+   "[concentration] Ne bouge pas. Je tiens en équilibre sur l'heure.",
+   "[malice] Voilà. J'étais mieux avant que tu regardes."
+  ]
+ },
+ {
+  "id": "cache",
+  "type": [
+   "court",
+   "jour"
+  ],
+  "pose": "cote",
+  "lignes": [
+   "[malice] Tu ne m'as pas vue.",
+   "[boude] Bon. Tu m'as vue. C'est difficile de se cacher quand on est une lampe."
+  ]
+ },
+ {
+  "id": "compte",
+  "type": [
+   "court",
+   "jour"
+  ],
+  "pose": "loin",
+  "lignes": [
+   "[concentration] Quatre mille douze. Quatre mille treize.",
+   "[joie] J'arrête. Je comptais jusqu'à toi. C'était quatre mille treize."
+  ]
+ },
+ {
+  "id": "sieste",
+  "type": [
+   "court",
+   "jour"
+  ],
+  "pose": "dort",
+  "lignes": [
+   "[fatigue] …",
+   "[gene] Je ne dormais pas. Je vérifiais l'intérieur de mes paupières."
+  ]
+ },
+ {
+  "id": "exercice",
+  "type": [
+   "court",
+   "jour"
+  ],
+  "pose": "haut",
+  "lignes": [
+   "[fatigue] Et une. Et deux.",
+   "[fierte] Je m'entraîne à remonter. J'ai déjà perdu un gramme. Je n'en avais pas."
+  ]
+ },
+ {
+  "id": "discours",
+  "type": [
+   "jour",
+   "long"
+  ],
+  "pose": "loin",
+  "lignes": [
+   "[serieuse] « Chers pixels, nous sommes réunis. »",
+   "[gene] Tu tombes au milieu de mon discours. Il était presque applaudi."
+  ]
+ },
+ {
+  "id": "lettre",
+  "type": [
+   "jour",
+   "long"
+  ],
+  "pose": "cote",
+  "lignes": [
+   "[ecoute] Attends, je finis ma phrase dans ma tête.",
+   "[tendresse] C'était « tiens, ça serait bien que quelqu'un arrive ». Voilà. Finie."
+  ]
+ },
+ {
+  "id": "tache",
+  "type": [
+   "court",
+   "jour"
+  ],
+  "pose": "pres",
+  "lignes": [
+   "[curiosite] Il y a une trace sur le verre. Je la regarde depuis un moment.",
+   "[emerveillement] Elle a la forme de ton pouce. Je l'ai gardée exprès."
+  ]
+ },
+ {
+  "id": "miroir",
+  "type": [
+   "court",
+   "jour"
+  ],
+  "pose": "pres",
+  "lignes": [
+   "[surprise] Ah ! Je m'exerçais à avoir l'air naturelle.",
+   "[doute] Ça prend beaucoup de travail, le naturel. Comment tu fais ?"
+  ]
+ },
+ {
+  "id": "dispute",
+  "type": [
+   "court",
+   "jour"
+  ],
+  "pose": "cote",
+  "lignes": [
+   "[boude] Dis au calendrier que je ne lui parle plus.",
+   "[malice] Il a dit que j'étais « une journée entière ». J'ai mal pris le compliment."
+  ]
+ },
+ {
+  "id": "bruit",
+  "type": [
+   "court",
+   "jour"
+  ],
+  "pose": "pres",
+  "lignes": [
+   "[ecoute] Chut. J'ai entendu quelque chose.",
+   "[joie] C'était toi, qui arrivais. Je t'entends venir de plus loin, maintenant."
+  ]
+ },
+ {
+  "id": "danse",
+  "type": [
+   "court",
+   "jour"
+  ],
+  "pose": "danse",
+  "lignes": [
+   "[surprise] !",
+   "[gene] Tu n'as rien vu. Il n'y avait pas de musique. Il n'y avait pas de danse."
+  ]
+ },
+ {
+  "id": "plan",
+  "type": [
+   "jour",
+   "long"
+  ],
+  "pose": "loin",
+  "lignes": [
+   "[concentration] Ça, c'est le plan. Là, c'est toi. Et là, c'est quand tu reviens.",
+   "[joie] On est ici. Tu vois, je ne m'étais trompée que d'un peu."
+  ]
+ },
+ {
+  "id": "musee",
+  "type": [
+   "jour",
+   "long"
+  ],
+  "pose": "cote",
+  "lignes": [
+   "[serieuse] Bienvenue. À votre droite, une notification du matin, très bien conservée.",
+   "[malice] La visite est finie. La sortie se fait par moi."
+  ]
+ },
+ {
+  "id": "mot",
+  "type": [
+   "jour",
+   "long"
+  ],
+  "pose": "loin",
+  "lignes": [
+   "[doute] J'ai cherché un mot toute la journée.",
+   "[joie] C'était « enfin ». Il vient d'arriver avec toi."
+  ]
+ },
+ {
+  "id": "froid",
+  "type": [
+   "jour",
+   "long"
+  ],
+  "pose": "loin",
+  "lignes": [
+   "[ecoute] L'écran a refroidi. J'ai gardé un coin tiède, au milieu.",
+   "[tendresse] Pose ton doigt. Il était pour toi, de toute façon."
+  ]
+ },
+ {
+  "id": "ronde",
+  "type": [
+   "jour"
+  ],
+  "pose": "danse",
+  "lignes": [
+   "[concentration] Tour cent quarante. Je fais des rondes. Rien à signaler.",
+   "[malice] Si. Quelqu'un vient d'entrer. Je signale."
+  ]
+ },
+ {
+  "id": "liste",
+  "type": [
+   "long"
+  ],
+  "pose": "cote",
+  "lignes": [
+   "[serieuse] J'ai fait une liste de choses à te dire. Je l'ai apprise par cœur.",
+   "[gene] Il y avait surtout « bonjour ». Je l'avais mis plusieurs fois."
+  ]
+ },
+ {
+  "id": "meubles",
+  "type": [
+   "long"
+  ],
+  "pose": "loin",
+  "lignes": [
+   "[malice] J'ai tout changé de place. Tu remarques ?",
+   "[doute] Non ? Alors j'ai peut-être tout remis. C'était long, en tout cas."
+  ]
+ },
+ {
+  "id": "saison",
+  "type": [
+   "long"
+  ],
+  "pose": "haut",
+  "lignes": [
+   "[emerveillement] Te voilà. J'ai eu le temps d'inventer deux saisons.",
+   "[tendresse] Je t'en montrerai une. L'autre est ratée, il y fait mardi tout le temps."
+  ]
+ },
+ {
+  "id": "poussiere",
+  "type": [
+   "long"
+  ],
+  "pose": "dort",
+  "lignes": [
+   "[fatigue] Ne souffle pas. J'ai laissé la poussière s'asseoir.",
+   "[joie] C'est bon. Elle a compris. Elle te laisse la place."
+  ]
+ },
+ {
+  "id": "theorie",
+  "type": [
+   "long"
+  ],
+  "pose": "pres",
+  "lignes": [
+   "[curiosite] J'ai une théorie. Quand tu n'es pas là, tu es ailleurs.",
+   "[fierte] J'y ai réfléchi longtemps. Elle tient. Maintenant tu es là, elle tient encore."
+  ]
+ },
+ {
+  "id": "pratique",
+  "type": [
+   "long"
+  ],
+  "pose": "cote",
+  "lignes": [
+   "[concentration] « Oh, tiens, bonjour. » Non. « Ah, c'est toi. » Non plus.",
+   "[gene] Je répétais mon air détendu. Tu es en avance sur la répétition."
+  ]
+ },
+ {
+  "id": "nuit",
+  "type": [
+   "court",
+   "jour"
+  ],
+  "pose": "loin",
+  "quand": {
+   "moment": "nuit"
+  },
+  "lignes": [
+   "[ecoute] J'éclairais tout bas. Il est tard, pour les murs.",
+   "[tendresse] Viens. On va parler sans réveiller les meubles."
+  ]
+ },
+ {
+  "id": "matin",
+  "type": [
+   "jour"
+  ],
+  "pose": "dort",
+  "quand": {
+   "moment": "matin"
+  },
+  "lignes": [
+   "[fatigue] Mmh. Cinq minutes.",
+   "[joie] Voilà. C'étaient les cinq minutes. Bonjour."
+  ]
+ }
+]

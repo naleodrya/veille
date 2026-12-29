@@ -1,0 +1,224 @@
+// Jouer contre elle : morpion, mot caché, « je devine ». Rien à gagner, à part le droit d'en parler.
+import * as V from '../core/index.js';
+import { app, piocher } from './app.js';
+import { partie } from './partie.js';
+import { donnees } from './donnees.js';
+import { son } from './son.js';
+import { parole, ajusterParole } from './parole.js';
+import { el, montrer, disposer } from './ecran.js';
+import { h, typo, attendre } from './outils.js';
+import { entrerRefuge } from './refuge.js';
+import { verifierProgres } from './progres.js';
+
+let table = null;
+let fini = true; // on a quitté la partie : tout ce qui attendait s'arrête
+
+const dit = (jeu, quoi, valeurs = {}) => {
+  const r = piocher(`duels.${jeu}.${quoi}`, donnees.duels[jeu][quoi]);
+  return parole.dire(V.completer(r.texte, valeurs), { emotion: r.emotion, dialogue: true, garder: true });
+};
+
+export function jouerDuel(jeu) {
+  app.mode = 'duel';
+  app.gestes = null;
+  parole.interrompre();
+  montrer({});
+  Object.assign(app.scene, { anneauCible: 0, modeChargeCible: 0 });
+  app.scene.lacher();
+  disposer(app.scene, 'duel');
+  app.scene.fixer(0, 0.5);
+  const score = h('span.score-duel');
+  const barre = h('div.fil', {}, score, h('button.fil-bouton', { 'data-cle': 'assez', onclick: quitter }, 'Assez joué'));
+  table = h(`div.duel.${jeu}`);
+  el.app.append(barre, table);
+  fini = false;
+
+  function quitter() {
+    if (fini) return;
+    fini = true;
+    son.fermer();
+    barre.remove();
+    table.remove();
+    parole.effacer();
+    entrerRefuge();
+    verifierProgres();
+  }
+  const compter = () => {
+    const d = partie.etat.duels[jeu] ?? { toi: 0, elle: 0 };
+    score.textContent = typo(`Toi ${d.toi} · Elle ${d.elle}`);
+  };
+  compter();
+  const nouvelle = () => ({ morpion, mot, devine })[jeu]({
+    /** La partie est finie : elle commente, et on peut recommencer. */
+    async finir(issue, valeurs) {
+      partie.agir((e) => V.terminerDuel(e, jeu, issue));
+      compter();
+      if (issue === 'toi') { son.valider(); app.scene.sursaut(0.6); } else if (issue === 'elle') { son.bonus(); app.scene.geste('ondes'); }
+      dit(jeu, issue, valeurs);
+      await attendre(700);
+      if (fini) return;
+      table.append(h('button.verre.plein.encore', { onclick: () => { son.touche(); nouvelle(); } }, 'Encore'));
+      ajusterParole();
+    },
+  });
+  nouvelle();
+}
+
+/* --------------------------------- Morpion -------------------------------- */
+
+const CROIX = '<svg viewBox="0 0 48 48"><path d="M13 13 35 35M35 13 13 35"/></svg>';
+const ROND = '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="12.500"/></svg>';
+let quiCommence = 'toi';
+
+async function morpion({ finir }) {
+  const cases = Array(9).fill(null);
+  let tour = quiCommence;
+  quiCommence = quiCommence === 'toi' ? 'elle' : 'toi';
+  const boutons = cases.map((_, i) => h('button.case', { 'aria-label': `Case ${i + 1}, vide`, onclick: () => poser(i) }));
+  const moi = h('div.grille', {}, boutons);
+  table.replaceChildren(moi);
+  const ici = () => !fini && moi.isConnected;
+
+  function marquer(i, qui) {
+    cases[i] = qui;
+    boutons[i].innerHTML = qui === 'toi' ? CROIX : ROND;
+    boutons[i].classList.add(qui);
+    boutons[i].setAttribute('aria-label', `Case ${i + 1}, ${qui === 'toi' ? 'à toi' : 'à elle'}`);
+    const issue = V.issueMorpion(cases);
+    if (!issue) return false;
+    tour = null;
+    for (const k of issue.ligne ?? []) boutons[k].classList.add('gagne');
+    finir(issue.qui);
+    return true;
+  }
+  function poser(i) {
+    if (tour !== 'toi' || cases[i]) return;
+    son.poc();
+    tour = 'elle';
+    if (!marquer(i, 'toi')) elleJoue();
+  }
+  async function elleJoue() {
+    app.scene.ressentir('concentration', 1.4);
+    await attendre(650 + Math.random() * 700);
+    if (!ici()) return;
+    const avant = [...cases];
+    const i = V.coupMorpion(cases, Math.random);
+    son.noeud(4);
+    if (marquer(i, 'elle')) return;
+    tour = 'toi';
+    // Elle parle surtout quand elle vient de te bloquer.
+    const pare = V.issueMorpion(avant.map((c, k) => (k === i ? 'toi' : c)))?.qui === 'toi';
+    if (pare || Math.random() < 0.3) dit('morpion', pare ? 'pare' : 'coup');
+  }
+  if (tour === 'elle') {
+    dit('morpion', 'suite');
+    await attendre(900);
+    if (ici()) elleJoue();
+  } else dit('morpion', 'debut');
+}
+
+/* -------------------------------- Mot caché ------------------------------- */
+
+async function mot({ finir }) {
+  const { mots } = donnees.duels;
+  // Le mot est mémorisé comme une réplique : il ne revient pas avant longtemps.
+  const r = piocher('duels.mots', mots.map((m) => m.mot));
+  const { mot: cache, indice } = mots.find((m) => m.mot === r.texte);
+  const essais = [];
+  let indiceDit = false;
+  const place = h('div.lettres', { 'aria-live': 'polite' });
+  const vies = h('div.vies', { 'aria-hidden': 'true' });
+  const aide = h('p.indice');
+  const clavier = h('div.touches', {}, [...'abcdefghijklmnopqrstuvwxyz'].map((l) => h('button.touche', { 'data-lettre': l, onclick: (ev) => essayer(l, ev.currentTarget) }, l.toUpperCase())));
+  table.replaceChildren(place, vies, aide, clavier);
+  montrerMot();
+  dit('mot', 'debut');
+
+  function montrerMot() {
+    const { erreurs, fini: bout } = V.etatMot(cache, essais);
+    place.style.setProperty('--n', [...cache].length);
+    place.replaceChildren(...V.motVisible(cache, essais).map((c, i) => h(`span${c ? '.vue' : bout ? '.ratee' : ''}`, {}, c ?? (bout ? [...cache][i] : ''))));
+    vies.replaceChildren(...Array.from({ length: V.ERREURS_MAX }, (_, i) => h(`i${i < V.ERREURS_MAX - erreurs ? '' : '.perdue'}`)));
+  }
+  function essayer(l, bouton) {
+    if (essais.includes(l) || V.etatMot(cache, essais).fini) return;
+    const avant = V.etatMot(cache, essais).erreurs;
+    essais.push(l);
+    const e = V.etatMot(cache, essais);
+    const juste = e.erreurs === avant;
+    bouton.classList.add(juste ? 'juste' : 'faux');
+    bouton.disabled = true;
+    montrerMot();
+    if (juste) son.noeud(essais.length % 8);
+    else son.refuser();
+    if (e.fini) {
+      clavier.remove();
+      if (!e.gagne) aide.textContent = '';
+      finir(e.gagne ? 'toi' : 'elle', { mot: cache });
+      return;
+    }
+    if (e.erreurs >= 3 && !indiceDit) {
+      indiceDit = true;
+      aide.textContent = typo(`Indice : ${indice}`);
+      dit('mot', 'indice');
+      ajusterParole();
+    } else if (Math.random() < (juste ? 0.3 : 0.45)) dit('mot', juste ? 'bon' : 'rate');
+  }
+}
+
+/* -------------------------------- Je devine ------------------------------- */
+
+async function devine({ finir }) {
+  const { choses, questions } = donnees.duels;
+  const reponses = {};
+  const refusees = [];
+  let n = 0;
+  dit('devine', 'debut');
+  let r = await demander(['C’est bon, j’y pense.']);
+  while (r !== null) {
+    const suite = V.deviner(choses, questions, reponses, refusees);
+    if (suite.question) {
+      n += 1;
+      app.scene.ressentir('concentration', 2);
+      parole.dire(questions[suite.question], { emotion: 'curiosite', dialogue: true, garder: true });
+      r = await demander(['Oui.', 'Non.', 'Je ne sais pas.'], n);
+      if (r === null) return;
+      reponses[suite.question] = [true, false, null][r];
+      continue;
+    }
+    if (!suite.propose || refusees.length >= 3) {
+      finir('toi');
+      return;
+    }
+    dit('devine', 'propose', { nom: suite.propose.nom });
+    r = await demander(['Oui, c’est ça.', 'Non.'], n);
+    if (r === null) return;
+    if (r === 0) {
+      table.replaceChildren();
+      finir('elle');
+      return;
+    }
+    refusees.push(suite.propose.id);
+    if (refusees.length === 1) {
+      dit('devine', 'encore');
+      await attendre(2200);
+      if (fini) return;
+    }
+  }
+}
+
+/** Des boutons, et l'indice de celui qu'on touche. null si on a quitté la partie. */
+function demander(textes, n = 0) {
+  if (fini) return Promise.resolve(null);
+  return new Promise((resoudre) => {
+    const boutons = textes.map((t, i) => h('button.verre', {
+      onclick: () => {
+        son.touche();
+        table.replaceChildren();
+        resoudre(fini ? null : i);
+      },
+    }, typo(t)));
+    table.replaceChildren(h('div.surtitre', {}, n ? `Question ${n}` : ''), ...boutons);
+    ajusterParole();
+  });
+}

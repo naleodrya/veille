@@ -80,6 +80,7 @@ export function mesurerClavier() {
   mesures.decal = saisie && vv ? Math.max(0, vv.offsetTop) : 0;
   mesures.clavier = saisie && vv ? Math.max(0, mesures.visible - vv.height - mesures.decal) : 0;
   document.documentElement.style.setProperty('--clavier', `${mesures.clavier}px`);
+  document.documentElement.style.setProperty('--decal', `${mesures.decal}px`);
   return mesures.clavier + mesures.decal > 80;
 }
 
@@ -133,6 +134,16 @@ function placeSaisie(R) {
   return { cy, R: r, solForce: 0, parole: cy + r * 1.45 + 14 };
 }
 
+/** Pendant qu'on lui écrit : comme pour le nom, mais ses réponses ont besoin de trois ou quatre lignes. */
+function placeEcrire(R) {
+  const ouvert = mesures.clavier > 0;
+  const debut = mesures.haut + mesures.decal + (ouvert ? 0 : 58);
+  const place = mesures.h - Math.max(mesures.clavier, mesures.bas) - 130 - debut;
+  const r = Math.max(32, Math.min(ouvert ? R : R * 1.15, (place - 118) / 2.9));
+  const cy = debut + r * 1.45 + 2;
+  return { cy, R: r, solForce: ouvert ? 0 : 0.18, parole: cy + r * 1.45 + 12 };
+}
+
 /** Calcule la place de chaque chose pour une vue. Tout découle de la taille réelle de l'écran. */
 export function disposer(scene, vue, net = false) {
   mesures.vue = vue;
@@ -152,6 +163,8 @@ export function disposer(scene, vue, net = false) {
     veille: { cy: haut + utile * 0.42, R: R * 1.06, solForce: 0.7, parole: haut + utile * 0.42 + R * 1.06 * 1.5 + 36 },
     arrivee: { cy: haut + utile * 0.43, R: R * 1.12, solForce: 0.55 },
     saisie: placeSaisie(R),
+    ecrire: placeEcrire(R),
+    duel: { cy: haut + 58 + R * 0.66 * 1.4, R: R * 0.66, solForce: 0.1, parole: haut + 58 + R * 0.66 * 2.8 + 6 },
     resultat: { cy: haut + 58 + R * 1.42, R: R * 0.94, solForce: 0.15, parole: haut + 58 + R * 2.95 },
   };
   // Boutique : de la place au-dessus d'elle (parapluie, couronne) et le comptoir dessous.
@@ -168,6 +181,7 @@ export function disposer(scene, vue, net = false) {
   mesures.parole = Math.round(v.parole);
   document.documentElement.style.setProperty('--parole-haut', `${mesures.parole}px`);
   document.documentElement.style.setProperty('--sol', `${Math.round(v.sol)}px`);
+  if (vue === 'duel') document.documentElement.style.setProperty('--duel-haut', `${mesures.parole + 96}px`);
   if (v.texte) document.documentElement.style.setProperty('--memoire-haut', `${v.texte}px`);
 
   if (vue === 'refuge' || vue === 'choix') {

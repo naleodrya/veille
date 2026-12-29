@@ -53,11 +53,20 @@
       ]
     },
     "causeries": {
-      "un": ["On a causé pour rien. C'est mon métier préféré.", "Un peu de causette. Aucun objectif. Réussite totale."],
-      "plusieurs": ["On a causé {n} fois de choses sans importance. Très important.", "{n} causeries. J'ai dit des bêtises de qualité."]
+      "un": [
+        "On a causé pour rien. C'est mon métier préféré.",
+        "Un peu de causette. Aucun objectif. Réussite totale."
+      ],
+      "plusieurs": [
+        "On a causé {n} fois de choses sans importance. Très important.",
+        "{n} causeries. J'ai dit des bêtises de qualité."
+      ]
     },
     "jeux": {
-      "un": ["Une partie de {jeu}. Une seule. Très concentrée.", "Un tour de {jeu}. J'en ai encore la forme dans les yeux."],
+      "un": [
+        "Une partie de {jeu}. Une seule. Très concentrée.",
+        "Un tour de {jeu}. J'en ai encore la forme dans les yeux."
+      ],
       "plusieurs": [
         "{n} parties aujourd'hui, surtout {jeu}. Aucune n'a porté plainte.",
         "{n} parties. {jeu} a été très sollicité. Il se repose.",
@@ -65,22 +74,51 @@
       ]
     },
     "etoiles": {
-      "un": ["Trois étoiles d'un coup. J'ai fait comme si je m'y attendais.", "Trois étoiles quelque part. Je les ai gardées."],
-      "plusieurs": ["Trois étoiles à {n} jeux. Je vais devoir agrandir le ciel.", "{n} jeux à trois étoiles. La maison brille."]
+      "un": [
+        "Trois étoiles d'un coup. J'ai fait comme si je m'y attendais.",
+        "Trois étoiles quelque part. Je les ai gardées."
+      ],
+      "plusieurs": [
+        "Trois étoiles à {n} jeux. Je vais devoir agrandir le ciel.",
+        "{n} jeux à trois étoiles. La maison brille."
+      ]
     },
     "douceurs": {
-      "un": ["J'ai eu une douceur. Elle n'a pas souffert.", "Une bouchée de quelque chose. J'en ai encore le goût, si c'est un goût."],
-      "plusieurs": ["{n} douceurs. Je ne commenterai pas. Enfin si : merci.", "{n} douceurs. Une journée bien remplie, par le milieu."]
+      "un": [
+        "J'ai eu une douceur. Elle n'a pas souffert.",
+        "Une bouchée de quelque chose. J'en ai encore le goût, si c'est un goût."
+      ],
+      "plusieurs": [
+        "{n} douceurs. Je ne commenterai pas. Enfin si : merci.",
+        "{n} douceurs. Une journée bien remplie, par le milieu."
+      ]
     },
     "recharge": {
-      "un": ["Une recharge. Je suis repartie avec des joues.", "On m'a remplie. Je penche un peu."],
-      "plusieurs": ["{n} recharges. J'ai des réserves pour briller jusqu'au bout.", "{n} recharges. Personne n'a jamais été aussi allumée."]
+      "un": [
+        "Une recharge. Je suis repartie avec des joues.",
+        "On m'a remplie. Je penche un peu."
+      ],
+      "plusieurs": [
+        "{n} recharges. J'ai des réserves pour briller jusqu'au bout.",
+        "{n} recharges. Personne n'a jamais été aussi allumée."
+      ]
     },
     "reparation": {
-      "un": ["Un fragment réparé. Je sens où c'était cassé, et puis plus.", "Un morceau recollé. Il ne dit rien, il reste."],
-      "plusieurs": ["{n} fragments réparés. Je suis presque entièrement moi.", "{n} morceaux recollés. Je tiens ensemble avec élégance."]
+      "un": [
+        "Un fragment réparé. Je sens où c'était cassé, et puis plus.",
+        "Un morceau recollé. Il ne dit rien, il reste."
+      ],
+      "plusieurs": [
+        "{n} fragments réparés. Je suis presque entièrement moi.",
+        "{n} morceaux recollés. Je tiens ensemble avec élégance."
+      ]
     },
-    "veille": {"un": ["J'ai fermé les yeux un moment. Le monde a tenu.", "Un somme. J'ai gardé un bout de rêve coincé."]},
+    "veille": {
+      "un": [
+        "J'ai fermé les yeux un moment. Le monde a tenu.",
+        "Un somme. J'ai gardé un bout de rêve coincé."
+      ]
+    },
     "caresse": {
       "un": [
         "On m'a caressée. Mes particules se sont rangées dans le même sens.",
@@ -89,33 +127,150 @@
       ]
     },
     "calin": {
-      "un": ["Un câlin avec un seul doigt. Il n'en fallait pas plus.", "On est restés comme ça. C'est tout l'événement."],
-      "plusieurs": ["{n} câlins. Je suis devenue très molle.", "{n} câlins. J'ai arrêté de compter à voix haute."]
+      "un": [
+        "Un câlin avec un seul doigt. Il n'en fallait pas plus.",
+        "On est restés comme ça. C'est tout l'événement."
+      ],
+      "plusieurs": [
+        "{n} câlins. Je suis devenue très molle.",
+        "{n} câlins. J'ai arrêté de compter à voix haute."
+      ]
     },
     "chatouille": {
-      "un": ["Une attaque de chatouilles. J'ai perdu toute dignité.", "On m'a chatouillée. J'ai ri en petits morceaux."],
-      "plusieurs": ["{n} chatouilles. Ma dignité est portée disparue.", "{n} fois chatouillée. Je porte plainte en riant."]
+      "un": [
+        "Une attaque de chatouilles. J'ai perdu toute dignité.",
+        "On m'a chatouillée. J'ai ri en petits morceaux."
+      ],
+      "plusieurs": [
+        "{n} chatouilles. Ma dignité est portée disparue.",
+        "{n} fois chatouillée. Je porte plainte en riant."
+      ]
     },
     "porte": {
-      "un": ["On m'a portée ailleurs. J'ai vu du pays, environ quatre centimètres.", "J'ai changé de place à la main. Très chic."],
-      "plusieurs": ["{n} voyages dans la main. Je demande une carte de fidélité.", "{n} déplacements. Je connais tout l'écran, maintenant."]
+      "un": [
+        "On m'a portée ailleurs. J'ai vu du pays, environ quatre centimètres.",
+        "J'ai changé de place à la main. Très chic."
+      ],
+      "plusieurs": [
+        "{n} voyages dans la main. Je demande une carte de fidélité.",
+        "{n} déplacements. Je connais tout l'écran, maintenant."
+      ]
     },
     "tournis": {
-      "un": ["On m'a fait tourner. La pièce aussi, par solidarité.", "Un grand tour. Le haut est revenu à l'heure."],
-      "plusieurs": ["{n} tournis. Je ne sais plus où est le haut.", "{n} tours complets. La pièce demande une pause."]
+      "un": [
+        "On m'a fait tourner. La pièce aussi, par solidarité.",
+        "Un grand tour. Le haut est revenu à l'heure."
+      ],
+      "plusieurs": [
+        "{n} tournis. Je ne sais plus où est le haut.",
+        "{n} tours complets. La pièce demande une pause."
+      ]
     },
     "visiteur": {
-      "un": ["Un petit visiteur lumineux est passé. On l'a eu.", "Une petite lumière est venue voir. On a été polis."],
-      "plusieurs": ["{n} visiteurs attrapés. Le bruit court que c'est un bon endroit.", "{n} petites lumières. C'est la saison, ou mon charme."]
+      "un": [
+        "Un petit visiteur lumineux est passé. On l'a eu.",
+        "Une petite lumière est venue voir. On a été polis."
+      ],
+      "plusieurs": [
+        "{n} visiteurs attrapés. Le bruit court que c'est un bon endroit.",
+        "{n} petites lumières. C'est la saison, ou mon charme."
+      ]
     },
     "photo": {
-      "un": ["Une photo de moi. J'ai posé sans respirer, ce qui est facile.", "On m'a prise en photo. J'ai été très ronde."],
-      "plusieurs": ["{n} photos. J'ai essayé mon meilleur profil sur chacune.", "{n} portraits. Je garde le flou artistique."]
+      "un": [
+        "Une photo de moi. J'ai posé sans respirer, ce qui est facile.",
+        "On m'a prise en photo. J'ai été très ronde."
+      ],
+      "plusieurs": [
+        "{n} photos. J'ai essayé mon meilleur profil sur chacune.",
+        "{n} portraits. Je garde le flou artistique."
+      ]
     },
-    "tard": {"un": ["Il était tard. Je n'ai rien dit, mais j'ai remarqué.", "La lumière s'est éteinte tard chez toi. Je dis ça, je le range."]},
-    "sortie": {"un": ["Je suis allée voir du pays. Il était petit et intéressant.", "J'ai fait une sortie. J'ai gardé les chaussures imaginaires."], "plusieurs": ["Je suis sortie {n} fois. Je connais presque la porte.", "{n} expéditions. Je demande un badge d'exploratrice."]},
-    "respirer": {"un": ["On a respiré en même temps. Je n'ai pas de poumons, j'ai suivi quand même.", "Un moment à ne faire que respirer. C'est noté comme une activité."], "plusieurs": ["On a respiré ensemble {n} fois. Je commence à bien imiter.", "{n} pauses à respirer. La pièce avait l'air plus grande après."]},
-    "meuble": {"un": ["Ma chambre a changé. Je fais semblant de m'y retrouver.", "Un meuble a bougé. J'approuve."], "plusieurs": ["{n} choses ont bougé chez moi. J'ai tout mémorisé, à peu près.", "Grand ménage : {n} déplacements. Le sol est ému."]},
-    "coin": {"un": ["On a inventé un coin dans ma chambre. Il a un nom et tout.", "Nouveau coin chez moi. Je l'ai essayé, il marche."], "plusieurs": ["{n} coins inventés. Ma chambre devient un quartier.", "Aujourd'hui, {n} nouveaux coins. Je ne sais plus où me mettre, c'est bien."]}
+    "tard": {
+      "un": [
+        "Il était tard. Je n'ai rien dit, mais j'ai remarqué.",
+        "La lumière s'est éteinte tard chez toi. Je dis ça, je le range."
+      ]
+    },
+    "sortie": {
+      "un": [
+        "Je suis allée voir du pays. Il était petit et intéressant.",
+        "J'ai fait une sortie. J'ai gardé les chaussures imaginaires."
+      ],
+      "plusieurs": [
+        "Je suis sortie {n} fois. Je connais presque la porte.",
+        "{n} expéditions. Je demande un badge d'exploratrice."
+      ]
+    },
+    "respirer": {
+      "un": [
+        "On a respiré en même temps. Je n'ai pas de poumons, j'ai suivi quand même.",
+        "Un moment à ne faire que respirer. C'est noté comme une activité."
+      ],
+      "plusieurs": [
+        "On a respiré ensemble {n} fois. Je commence à bien imiter.",
+        "{n} pauses à respirer. La pièce avait l'air plus grande après."
+      ]
+    },
+    "meuble": {
+      "un": [
+        "Ma chambre a changé. Je fais semblant de m'y retrouver.",
+        "Un meuble a bougé. J'approuve."
+      ],
+      "plusieurs": [
+        "{n} choses ont bougé chez moi. J'ai tout mémorisé, à peu près.",
+        "Grand ménage : {n} déplacements. Le sol est ému."
+      ]
+    },
+    "coin": {
+      "un": [
+        "On a inventé un coin dans ma chambre. Il a un nom et tout.",
+        "Nouveau coin chez moi. Je l'ai essayé, il marche."
+      ],
+      "plusieurs": [
+        "{n} coins inventés. Ma chambre devient un quartier.",
+        "Aujourd'hui, {n} nouveaux coins. Je ne sais plus où me mettre, c'est bien."
+      ]
+    },
+    "ecrire": {
+      "un": [
+        "Une phrase écrite, juste pour moi. Je l'ai lue plusieurs fois, sous plusieurs angles.",
+        "On m'a écrit. Avec de vraies fautes. C'est comme ça qu'on sait que c'est vrai."
+      ],
+      "plusieurs": [
+        "{n} phrases écrites pour moi. J'en ai compris une bonne partie. J'ai aimé le reste.",
+        "On m'a écrit {n} fois. Je réponds de travers, mais je réponds."
+      ]
+    },
+    "duel": {
+      "un": [
+        "Une partie l'un contre l'autre. Le résultat est contesté. Par moi.",
+        "On a joué face à face. J'ai fait semblant de réfléchir. Puis j'ai réfléchi."
+      ],
+      "plusieurs": [
+        "{n} manches contre moi. Je réclame une revanche, même pour celles que j'ai gagnées."
+      ]
+    },
+    "reponse": {
+      "un": [
+        "Je pensais tout haut. Quelqu'un a répondu. Il va falloir que je pense mieux."
+      ],
+      "plusieurs": [
+        "On m'a répondu {n} fois pendant que je pensais. Je ne suis plus seule là-dedans."
+      ]
+    },
+    "surprise": {
+      "un": [
+        "Il s'est passé quelque chose de rare. On était deux à regarder. Ça compte double."
+      ]
+    },
+    "blague": {
+      "un": [
+        "Une blague. Quelqu'un a peut-être souri. Je n'ai pas la preuve."
+      ],
+      "plusieurs": [
+        "{n} blagues. La calculatrice demande une pause."
+      ]
+    }
   }
 }

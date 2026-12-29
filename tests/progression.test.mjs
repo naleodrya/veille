@@ -35,6 +35,8 @@ test('objectifs : chaque compteur existe et chaque objectif peut être atteint',
       const noms = quoi ? [quoi] : jeux.map((j) => j.id);
       for (const n of noms) e.jour.jeux[n] = { parties: o.cible, meilleur: 9999, etoiles: 3 };
     } else if (['discussions', 'douceurs', 'causeries'].includes(genre)) e.jour[genre] = o.cible;
+    else if (genre === 'moment') e.jour.moments[quoi] = o.cible;
+    else if (genre === 'rires') e.jour.moments.chatouille = o.cible;
     else {
       assert.ok(genre in e.soins, `compteur inconnu : ${o.compte}`);
       e.jour.soins[genre] = o.cible;
@@ -49,7 +51,8 @@ test('objectifs : la récompense ne tombe qu’une fois, puis le bonus des trois
     const def = objectifs.find((x) => x.id === o.id);
     const [genre, quoi] = def.compte.split(':');
     if (['jeux', 'differents', 'etoiles', 'jeu'].includes(genre)) for (const n of quoi ? [quoi] : ['derive', 'echo', 'circuit']) e.jour.jeux[n] = { parties: 9, meilleur: 1, etoiles: 3 };
-    else if (genre === 'discussions' || genre === 'douceurs') e.jour[genre] = 9;
+    else if (['discussions', 'douceurs', 'causeries'].includes(genre)) e.jour[genre] = 9;
+    else if (genre === 'moment' || genre === 'rires') e.jour.moments[quoi ?? 'blague'] = 9;
     else e.jour.soins[genre] = 99;
   }
   const avant = e.eclats;

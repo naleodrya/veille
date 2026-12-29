@@ -31,7 +31,13 @@ function garder(suivant) {
 }
 
 const jour = () => V.numeroJour(partie.maintenant, partie.etat.decalage);
-const majToi = () => { app.toi = { arrive: V.arriveeDuJour(memo, jour()), lourds: V.joursLourds(memo, jour()) }; };
+// Quelqu'un a écrit que ça n'allait pas : elle garde ce ton jusqu'à la fermeture de l'app. Rien n'en est écrit nulle part.
+let grave = false;
+const majToi = () => { app.toi = { arrive: grave ? 'fond' : V.arriveeDuJour(memo, jour()), lourds: V.joursLourds(memo, jour()) }; };
+export function prendreAuSerieux() {
+  grave = true;
+  majToi();
+}
 ajouterSuivi(() => { if (partie.etat) majToi(); });
 
 const LUMIERES = [
@@ -94,6 +100,9 @@ function discussionPour(etat) {
   return liste[jour() % liste.length];
 }
 
+/** Le même échange que « Au fond », pour quelqu'un qui l'a écrit avec ses mots. */
+export const direAuFond = () => jouerDiscussion(discussionPour('fond'), { enregistrer: false, demande: agir });
+
 /** Ce qu'une réponse peut déclencher pendant la discussion. */
 const agir = (quoi) => ({ respirer, quelquun: () => ouvrirQuelquun(), danger: () => ouvrirQuelquun({ danger: true }) })[quoi]?.();
 
@@ -102,7 +111,7 @@ const agir = (quoi) => ({ respirer, quelquun: () => ouvrirQuelquun(), danger: ()
 const lien = (href, nom, detail, classe = '') => h(`a.appeler${classe}`, { href }, h('span.rond', { html: ICONES.telephone }), h('span.mots', {}, h('strong', {}, typo(nom)), h('small', {}, typo(detail))));
 
 /** Des vrais gens. Ici, elle se tait : on parle clairement. Renvoie une promesse tenue à la fermeture. */
-export function ouvrirQuelquun({ danger = false } = {}) {
+export function ouvrirQuelquun({ danger = false, violence = false } = {}) {
   return new Promise((ferme) => {
     const { contenu } = ouvrirFeuille(danger ? 'Maintenant' : 'Quelqu’un', { grande: true, fermeture: ferme });
     const dessiner = () => {
@@ -115,13 +124,16 @@ export function ouvrirQuelquun({ danger = false } = {}) {
         lien('tel:112', '112, ou 15', 'Danger immédiat, blessure, ou peur de ce qui va se passer.', danger ? '.urgent' : ''),
         lien('tel:3114', '3114', 'Idées suicidaires, ou envie de te faire du mal. Gratuit, jour et nuit, des soignants répondent.', danger ? '.urgent' : ''),
       ];
+      const maltraitance = lien('tel:119', '119', 'Tu as moins de 21 ans, et quelqu’un te fait du mal, chez toi ou ailleurs. Gratuit, jour et nuit.', violence ? '.urgent' : '');
       contenu.replaceChildren(
         h('p.franc', {}, typo(danger
           ? 'Appelle maintenant. Tu n’as pas besoin de savoir quoi dire : « ça ne va pas » suffit. Si tu peux, ne reste pas là où tu es sans personne, et éloigne ce qui pourrait te blesser.'
+          : violence ? 'Ce n’est pas ta faute. Tu peux raconter un petit bout seulement, la personne au téléphone fera le reste. Si tu es en danger là, maintenant, appelle le 112.'
           : 'Dire que ça ne va pas à une personne, c’est déjà beaucoup. Pas besoin d’expliquer bien.')),
+        ...(violence ? [maltraitance] : []),
         ...(danger ? [...urgences, ...proche] : [...proche, ...(c ? [] : [formulaire(dessiner)]), ...urgences]),
         lien('tel:0800235236', '0 800 235 236', 'Fil santé jeunes, de 12 à 25 ans. Anonyme et gratuit, tous les jours de 9 h à 23 h.'),
-        lien('tel:119', '119', 'Tu as moins de 21 ans, et quelqu’un te fait du mal, chez toi ou ailleurs. Gratuit, jour et nuit.'),
+        ...(violence ? [] : [maltraitance]),
         h('p.pied-note', {}, typo('Ces numéros sont ceux de la France. Ailleurs, appelle les urgences de ton pays.')),
         ...(c ? [h('button.verre.discret.large', { onclick: () => { garder({ ...memo, contact: undefined }); dessiner(); } }, 'Changer de personne')] : []),
       );

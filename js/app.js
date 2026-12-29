@@ -17,8 +17,6 @@ export const app = {
 /** Ce que les textes peuvent savoir du moment, en plus de la partie. « toi » : voir presence.js. */
 export const contexteDuJour = () => ({ absence: partie.retour?.heures, ...app.toi });
 
-const recentes = new Map();
-
 /** Pioche une réplique dans data/repliques.json. Chemin : "soins.recharge.parfait". */
 export function replique(chemin) {
   let liste = donnees.repliques;
@@ -26,12 +24,12 @@ export function replique(chemin) {
   return Array.isArray(liste) ? piocher(chemin, liste) : null;
 }
 
-/** Pioche dans une liste, en évitant ce qui vient d'être dit. */
+/** Pioche dans une liste, en évitant ce qui a été dit dernièrement, même il y a plusieurs jours. */
 export function piocher(chemin, liste) {
   const c = V.contexte(partie.etat, partie.maintenant, contexteDuJour());
-  const deja = recentes.get(chemin) ?? [];
-  const r = V.piocherReplique(liste, c, Math.random(), deja);
-  if (r) recentes.set(chemin, [...deja, r.emotion ? `[${r.emotion}] ${r.texte}` : r.texte].slice(-Math.ceil(liste.length * 0.6)));
+  const r = V.piocherReplique(liste, c, Math.random(), V.ditesDe(partie.etat, chemin));
+  // Rangé dans la partie sans rien déclencher : la prochaine sauvegarde l'emporte.
+  if (r) V.noterDite(partie.etat, chemin, r.texte, liste.length);
   return r;
 }
 
