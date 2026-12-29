@@ -41,6 +41,7 @@ npm run essai        http://localhost:5173 ; DOSSIER=site npm run essai pour tes
 ## iPhone
 
 - `viewport-fit=cover` et barre d'état transparente. Les marges sont mesurées dans `mesurer()` (`js/ecran.js`), avec une table de secours. Aucune hauteur en `vh` : utiliser `--ecran`, `--haut`, `--bas`, `--clavier`.
+- Le clavier d'iOS porte une barre (flèches et coche) que `visualViewport` peut oublier : `mesurerClavier` garde au moins la place d'un clavier complet sur iPhone, et remesure tant qu'on écrit.
 - Le haut de l'écran reste d'une couleur unie sur toute la hauteur de `--haut` : iOS peut flouter cette zone.
 - Pas de vibration, pas de notification programmée, 60 images par seconde.
 - Mode silencieux : `navigator.audioSession.type` (`choisirSession`, `js/son.js`), `playback` par défaut, `ambient` si le réglage est coupé (la musique d'une autre app continue alors).

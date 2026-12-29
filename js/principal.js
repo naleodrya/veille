@@ -239,6 +239,20 @@ function brancher() {
     const ouvert = mesurerClavier();
     app.surClavier?.(ouvert);
   };
+  // iOS ne prévient pas toujours quand le clavier a fini de monter : on regarde de nous-mêmes tant qu'on écrit.
+  let veilleur = 0;
+  const surveiller = () => {
+    clearInterval(veilleur);
+    if (!document.activeElement?.matches?.('input, textarea')) return;
+    clavier();
+    veilleur = setInterval(() => {
+      const avant = `${mesures.clavier} ${mesures.decal}`;
+      const ouvert = mesurerClavier();
+      if (`${mesures.clavier} ${mesures.decal}` !== avant) app.surClavier?.(ouvert);
+      if (!document.activeElement?.matches?.('input, textarea')) clearInterval(veilleur);
+    }, 300);
+  };
+  addEventListener('focusin', surveiller);
   for (const type of ['resize', 'scroll']) globalThis.visualViewport?.addEventListener(type, clavier);
   addEventListener('focusout', () => setTimeout(() => {
     if (document.activeElement?.matches?.('input, textarea')) return;

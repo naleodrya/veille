@@ -242,6 +242,7 @@ function diagnostic() {
     `écran ${screen.width}x${screen.height}  densité ${devicePixelRatio}`,
     `fenêtre ${innerWidth}x${innerHeight}  visible ${vv ? `${Math.round(vv.width)}x${Math.round(vv.height)} décalage ${Math.round(vv.offsetTop)}` : '?'}`,
     `marges iOS haut ${mesures.envHaut} bas ${mesures.envBas}  utilisées ${mesures.haut} et ${mesures.bas}`,
+    `clavier ${mesures.clavier} (au dernier passage)`,
     `racine ${Math.round(document.documentElement.getBoundingClientRect().height)}  installée ${mesures.installee ? 'oui' : 'non'}`,
     `lumière étendue ${app.scene.format.riche ? 'oui' : 'non'}`,
     navigator.userAgent,

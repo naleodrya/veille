@@ -34,7 +34,7 @@ export const MENUS = [
   { cle: 'monde', nom: 'Son monde' },
 ];
 
-export const mesures = { l: 0, h: 0, haut: 0, bas: 0, installee: false, visible: 0, clavier: 0, decal: 0 };
+export const mesures = { l: 0, h: 0, haut: 0, bas: 0, installee: false, clavier: 0, decal: 0 };
 
 let sonde;
 
@@ -69,16 +69,21 @@ export function mesurer() {
   racine.setProperty('--haut', `${mesures.haut}px`);
   racine.setProperty('--bas', `${mesures.bas}px`);
   racine.setProperty('--ecran', `${mesures.h}px`);
-  mesures.visible = globalThis.visualViewport?.height ?? mesures.h;
   return mesures;
 }
 
-/** Hauteur du clavier, et décalage que l'iPhone ajoute parfois pour montrer le champ. */
+/**
+ * Hauteur du clavier, et décalage que l'iPhone ajoute parfois pour montrer le champ.
+ * iOS oublie parfois la barre posée sur le clavier (flèches et coche), ou donne une hauteur prise en plein mouvement :
+ * sur iPhone, on garde toujours au moins la place d'un clavier complet. Trop haut se voit, trop bas cache le champ.
+ */
 export function mesurerClavier() {
   const vv = globalThis.visualViewport;
   const saisie = Boolean(document.activeElement?.matches?.('input, textarea'));
   mesures.decal = saisie && vv ? Math.max(0, vv.offsetTop) : 0;
-  mesures.clavier = saisie && vv ? Math.max(0, mesures.visible - vv.height - mesures.decal) : 0;
+  const mesure = saisie && vv ? Math.max(0, mesures.h - vv.height - mesures.decal) : 0;
+  const complet = saisie && estIPhone() && mesures.h > mesures.l ? Math.min(mesures.h * 0.46, 400) - mesures.decal : 0;
+  mesures.clavier = Math.round(Math.max(mesure, complet));
   document.documentElement.style.setProperty('--clavier', `${mesures.clavier}px`);
   document.documentElement.style.setProperty('--decal', `${mesures.decal}px`);
   return mesures.clavier + mesures.decal > 80;

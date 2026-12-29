@@ -105,6 +105,11 @@ try {
     await page.tap('.parler [data-cle=ecrire]');
     await page.waitForSelector('.ecrire input');
     verifier('écrire : le clavier est prêt', await page.evaluate(() => document.activeElement?.matches('.ecrire input')));
+    // Un iPhone qui ne dit rien de son clavier : le champ reste quand même au-dessus.
+    await page.evaluate(() => Object.defineProperty(navigator, 'userAgent', { value: 'iPhone', configurable: true }));
+    await page.waitForTimeout(900);
+    verifier('écrire : le champ ne passe jamais sous le clavier', await page.evaluate(() => document.querySelector('.saisir').getBoundingClientRect().bottom <= innerHeight * 0.56));
+    await page.evaluate(() => { delete navigator.userAgent; });
     await ecrire('jsuis creve');
     verifier('écrire : elle comprend une phrase mal écrite', await page.evaluate(() => veille.partie.etat.dites['ecoute.fatigue']?.length === 1) && await page.locator('.parole .toi').textContent() === 'jsuis creve');
     await ecrire('controle de maths demain');
