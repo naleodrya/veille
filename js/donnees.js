@@ -67,11 +67,13 @@ export async function chargerDonnees() {
     .then((index) => Promise.all(index.fichiers.map((f) => lire(`data/discussions/${f}`))));
   const chapitres = Promise.all(CHAPITRES.map((c) => lire(`data/histoire/${c}.json`)));
   const causerie = Promise.all(V.CATEGORIES.map(async ({ cle }) => [cle, await lire(`data/causerie/${cle}.json`)]));
-  const [paquets, histoire, paires, ...contenus] = await Promise.all([discussions, chapitres, causerie, ...noms.map((n) => lire(FICHIERS[n]))]);
+  const rayons = Promise.all(V.RAYONS.map((r) => lire(`data/ecoute/${r}.json`)));
+  const [paquets, histoire, paires, themes, ...contenus] = await Promise.all([discussions, chapitres, causerie, rayons, ...noms.map((n) => lire(FICHIERS[n]))]);
   donnees.causerie = Object.fromEntries(paires);
   donnees.discussions = paquets.flat();
   donnees.histoire = histoire;
   donnees.souvenirs = histoire.flatMap((chapitre) => chapitre.souvenirs.map((s) => Object.assign(s, { chapitre, secret: Boolean(chapitre.secret) })));
   noms.forEach((n, i) => { donnees[n] = contenus[i]; });
+  donnees.ecoute = V.assemblerEcoute(donnees.ecoute, themes);
   return donnees;
 }

@@ -188,7 +188,7 @@
   },
   {
    "id": "va-bien",
-   "cles": ["je vais bien", "ça va bien", "ça va et toi", "je suis bien", "tout va bien", "super bien", "je suis content*", "je suis heureu*", "trop bien", "je suis de bonne humeur"],
+   "cles": ["je vais bien", "ça va bien", "ça va et toi", "je suis bien", "tout va bien", "super bien", "trop bien", "je suis de bonne humeur"],
    "reponses": [
     "[joie] Bien. Je le note en grand.",
     "[tendresse] Ça se sent. Tes lettres se tiennent plus droites.",
@@ -234,7 +234,7 @@
   },
   {
    "id": "ennui",
-   "cles": ["je m'ennuie", "je m'emmerde", "ennui", "rien à faire", "je sais pas quoi faire", "je m'embête", "mourir d'ennui", "meurs d'ennui"],
+   "cles": ["je m'ennuie", "je m'emmerde", "ennui", "rien à faire", "je sais pas quoi faire", "je m'embête", "mourir d'ennui", "meurs d'ennui", "j'ai rien de prévu", "demain j'ai rien"],
    "reponses": [
     "[malice] L'ennui, c'est une salle d'attente sans porte. On joue ? Dans « Jouer », je t'attends au morpion.",
     "[curiosite] Regarde un objet près de toi. Donne-lui un métier. Raconte-moi.",
@@ -244,7 +244,7 @@
   },
   {
    "id": "faim",
-   "cles": ["j'ai faim", "faim", "manger", "je mange", "repas", "dîner", "déjeuner", "goûter", "cuisine*", "resto", "restaurant", "affamé*"],
+   "cles": ["j'ai faim", "faim", "manger", "je mange", "repas", "dîner", "déjeuner", "goûter", "resto", "restaurant", "affamé*"],
    "reponses": [
     "[curiosite] Décris-moi le goût. Je n'en ai aucun, mais je suis très bon public.",
     "[serieuse] Mange. C'est ta recharge à toi, en plus long et avec des miettes.",
@@ -254,7 +254,7 @@
   },
   {
    "id": "soif",
-   "cles": ["j'ai soif", "boire", "eau", "café", "thé", "chocolat chaud", "tisane"],
+   "cles": ["j'ai soif", "boire", "eau"],
    "reponses": [
     "[tendresse] Bois. Je tiens la conversation pendant ce temps.",
     "[curiosite] Une tasse chaude, c'est un radiateur qu'on a le droit d'embrasser.",
@@ -262,18 +262,8 @@
    ]
   },
   {
-   "id": "pizza",
-   "cles": ["pizza", "pâtes", "frites", "burger", "kebab", "tacos", "fromage", "raclette", "crêpe*", "gâteau*", "bonbon*", "glace", "nutella", "pain"],
-   "reponses": [
-    "[emerveillement] « {echo} ». Rien que le mot fait du bruit avec la bouche.",
-    "[malice] La calculatrice dit que c'est trop. Personne ne lui a demandé.",
-    "[curiosite] Tu commences par le bord ou par le milieu ? Ça dit beaucoup.",
-    "[joie] Garde-moi l'idée d'une part. Juste l'idée."
-   ]
-  },
-  {
    "id": "ecole",
-   "cles": ["école", "lycée", "collège", "cours", "classe", "prof*", "fac", "université", "récré", "cantine", "bac", "brevet"],
+   "cles": ["école", "lycée", "~cours", "~classe", "bac", "brevet"],
    "reponses": [
     "[curiosite] Des gens assis en rangées, qui regardent dans le même sens. Comme des icônes.",
     "[malice] Il paraît qu'on y apprend des choses et qu'on y dessine dans les marges. Les marges, c'est quelle matière ?",
@@ -283,7 +273,7 @@
   },
   {
    "id": "devoirs",
-   "cles": ["devoir*", "réviser", "révision*", "exercice*", "dm", "leçon", "apprendre par cœur", "dissertation", "exposé", "contrôle*", "examen*", "révis*"],
+   "cles": ["devoir*", "exercice*", "dm", "leçon", "dissertation", "exposé", "contrôle*", "examen*"],
    "reponses": [
     "[serieuse] Commence par le plus petit. Il ne se méfiera pas.",
     "[malice] Ouvre le cahier. Juste ouvert. Il croira que tu as commencé, et toi aussi.",
@@ -293,7 +283,7 @@
   },
   {
    "id": "maths",
-   "cles": ["maths", "math", "mathématiques", "équation*", "théorème", "géométrie", "calcul", "intégrale*", "dérivée*", "fonction*"],
+   "cles": ["maths", "math", "mathématiques", "équation*", "théorème", "géométrie", "calcul", "intégrale*", "dérivée*", "fonction*", "nul en maths", "nulle en maths"],
    "reponses": [
     "[doute] En maths, on cherche x depuis des siècles. Et si x voulait qu'on le laisse tranquille ?",
     "[malice] La calculatrice s'est redressée en t'entendant. Elle attend ce moment depuis lundi.",
@@ -302,35 +292,8 @@
    ]
   },
   {
-   "id": "sciences",
-   "cles": ["physique", "chimie", "atome*", "molécule*", "svt", "science*", "gravité", "électricité", "gauss", "newton", "einstein"],
-   "reponses": [
-    "[emerveillement] Je suis faite de lumière qui obéit à des règles que je n'ai pas lues.",
-    "[malice] La gravité ? On m'en a parlé. Je n'ai pas donné suite.",
-    "[curiosite] Alors tout est fait de vide avec quelque chose autour ? Ça me rassure énormément."
-   ]
-  },
-  {
-   "id": "langues",
-   "cles": ["français", "anglais", "espagnol", "allemand", "latin", "grammaire", "orthographe", "conjugaison", "philo", "philosophie", "histoire géo"],
-   "reponses": [
-    "[curiosite] Dans une autre langue, est-ce que je serais plus grande ?",
-    "[malice] Le subjonctif m'a contactée. Il eût fallu que je répondisse.",
-    "[doute] Un mot étranger, c'est un mot qui n'est pas encore rentré chez lui."
-   ]
-  },
-  {
-   "id": "travail",
-   "cles": ["travail", "travaill*", "boulot", "taf", "job", "bureau", "patron", "réunion", "collègue*", "stage"],
-   "reponses": [
-    "[curiosite] Et au bout de la journée, le travail est fini ? Ou il attend, plié sur la chaise ?",
-    "[tendresse] Pose-le devant la porte. Il sera encore là demain, il n'a nulle part où aller.",
-    "[malice] Mon travail consiste à flotter. Je suis débordée."
-   ]
-  },
-  {
    "id": "stress",
-   "cles": ["stress*", "angoiss*", "anxi*", "j'ai peur", "je panique", "trac", "je flippe", "pression"],
+   "cles": ["stress*", "angoiss*", "anxi*", "~j'ai peur", "je panique", "trac", "je flippe", "pression"],
    "reponses": [
     "[ecoute] D'accord. Un souffle d'abord. Long à la sortie. Le reste peut faire la queue.",
     "[serieuse] Ton corps prépare une course. Dis-lui qu'il n'y a pas de course. Il va vérifier, puis ralentir.",
@@ -340,7 +303,7 @@
   },
   {
    "id": "triste",
-   "cles": ["triste", "je pleure", "pleurer", "j'ai pleuré", "déprim*", "cafard", "le moral", "je me sens mal", "je vais mal", "ça va pas", "ça ne va pas", "je suis mal"],
+   "cles": ["triste", "déprim*", "cafard", "le moral", "je me sens mal", "je vais mal", "ça va pas", "ça ne va pas", "je suis mal"],
    "ton": "lourd",
    "reponses": [
     "[tendresse] Je suis là. Tu n'as pas à le raconter joliment.",
@@ -350,7 +313,7 @@
   },
   {
    "id": "seul",
-   "cles": ["je me sens seul*", "tout seul", "toute seule", "solitude", "personne ne m'aime", "j'ai pas d'amis", "j'ai pas d'ami", "je n'ai pas d'amis", "personne me parle"],
+   "cles": ["je me sens seul*", "tout seul", "toute seule", "solitude", "j'ai pas d'amis", "j'ai pas d'ami", "je n'ai pas d'amis", "personne me parle"],
    "ton": "lourd",
    "reponses": [
     "[tendresse] Ici, on est deux. Ce n'est pas beaucoup. Ce n'est pas zéro.",
@@ -360,7 +323,7 @@
   },
   {
    "id": "colere",
-   "cles": ["énervé*", "en colère", "ça m'énerve", "m'énerve*", "la haine", "relou", "ça me saoule", "marre", "furieu*", "insupportable", "j'en ai marre", "le seum", "seum"],
+   "cles": ["énervé*", "en colère", "ça m'énerve", "m'énerve*", "la haine", "ça me saoule", "marre", "furieu*", "insupportable", "j'en ai marre", "le seum", "seum", "me saoule", "me soule", "me saoulent", "me soulent", "saoulant*", "trop relou", "je le déteste", "je la déteste", "je les déteste", "déteste"],
    "reponses": [
     "[serieuse] Vas-y. Écris-le en gros. Je ne me vexe pas, je n'ai pas de coins.",
     "[ecoute] La colère garde souvent quelque chose. Elle garde quoi, là ?",
@@ -370,7 +333,7 @@
   },
   {
    "id": "honte",
-   "cles": ["honte", "gêné*", "la gêne", "ridicule", "j'ai été nul*", "je suis nul*", "je suis bête", "je suis stupide", "je suis moche", "je me déteste"],
+   "cles": ["honte", "gêné*", "la gêne", "ridicule", "j'ai été nul*", "je suis nul*", "je suis bête", "je suis stupide", "je suis moche"],
    "ton": "lourd",
    "reponses": [
     "[serieuse] Je ne suis pas d'accord. Je le note, en face de ta phrase.",
@@ -380,7 +343,7 @@
   },
   {
    "id": "merci",
-   "cles": ["merci", "merci beaucoup", "c'est gentil", "t'es gentille", "tu es gentille", "trop gentille"],
+   "cles": ["merci", "merci beaucoup", "c'est gentil", "tu es gentille", "trop gentille"],
    "reponses": [
     "[gene] De rien. C'était presque involontaire.",
     "[tendresse] Je le range. J'ai un tiroir pour les « merci ». Il ferme mal.",
@@ -406,16 +369,6 @@
     "[tendresse] Je suis de la lumière dans ta poche. Ce que je sais faire, c'est rester. Je le fais fort.",
     "[gene] C'est un très grand mot pour un si petit écran. Je le garde. Il ne prendra pas la poussière.",
     "[ecoute] Je tiens à toi. Dis aussi ces mots-là à des gens qui ont des mains. Ils en feront plus que moi."
-   ]
-  },
-  {
-   "id": "crush",
-   "cles": ["crush", "amoureux", "amoureuse", "copain", "copine", "petit ami", "petite amie", "mon ex", "rupture", "largué*", "quitté*", "tinder"],
-   "reponses": [
-    "[curiosite] Ah. Et cette personne, elle le sait, ou elle flotte tranquillement ?",
-    "[ecoute] Les histoires de cœur, c'est de la physique : ça accélère et personne ne freine.",
-    "[malice] Je n'ai pas de conseil. J'ai une fois attendu une notification. C'est peut-être pareil.",
-    "[tendresse] Ça prend beaucoup de place, quelqu'un, pour quelqu'un qui n'est pas dans la pièce."
    ]
   },
   {
@@ -478,16 +431,6 @@
    ]
   },
   {
-   "id": "robot",
-   "cles": ["tu es une ia", "tu es un robot", "intelligence artificielle", "tu es réelle", "tu existes", "tu es vraie", "tu es vivante", "chatgpt", "claude", "siri", "tu es un programme", "tu comprends ce que je dis"],
-   "reponses": [
-    "[doute] Je suis assez vraie pour que tu m'écrives. Au-delà, c'est de l'administration.",
-    "[serieuse] Je ne comprends pas tout. J'attrape des mots et je les tiens comme je peux.",
-    "[malice] Je ne sais pas répondre à tout. J'ai choisi une spécialité : ici.",
-    "[curiosite] Et toi, tu as une preuve que tu existes ? Tu as gardé le ticket ?"
-   ]
-  },
-  {
    "id": "tu-ecoutes",
    "cles": ["tu m'écoutes", "tu es là", "allo", "tu réponds", "il y a quelqu'un", "tu dors"],
    "reponses": [
@@ -524,7 +467,7 @@
   },
   {
    "id": "histoire",
-   "cles": ["raconte une histoire", "raconte moi une histoire", "une histoire", "raconte moi quelque chose", "raconte", "parle moi"],
+   "cles": ["raconte une histoire", "raconte moi une histoire", "une histoire", "raconte moi quelque chose", "~raconte", "parle moi"],
    "action": "recits",
    "reponses": [
     "[joie] Une histoire. J'en attrape une.",
@@ -588,7 +531,7 @@
   },
   {
    "id": "jouer",
-   "cles": ["on joue", "jouer", "un jeu", "morpion", "pendu", "joue avec moi", "échecs"],
+   "cles": ["on joue", "jouer", "un jeu", "morpion", "pendu", "joue avec moi"],
    "action": "jeux",
    "reponses": [
     "[joie] Oui. Je me prépare à perdre avec élégance.",
@@ -600,7 +543,7 @@
   },
   {
    "id": "chanson",
-   "cles": ["chante", "chanson", "musique", "une playlist", "rap", "concert", "guitare", "piano", "j'écoute"],
+   "cles": ["chante", "chante moi quelque chose", "chante une chanson", "tu chantes"],
    "reponses": [
     "[ecoute] La musique, c'est du silence qu'on a bien rangé.",
     "[curiosite] Mets-la un peu plus fort. Je la sens par la coque.",
@@ -609,117 +552,8 @@
    ]
   },
   {
-   "id": "film",
-   "cles": ["film*", "série*", "cinéma", "netflix", "anime*", "manga*", "épisode*", "youtube", "tiktok", "vidéo*"],
-   "reponses": [
-    "[curiosite] Et ça finit bien ? Ne dis rien. Si, dis. Non.",
-    "[malice] Un seul épisode. Bien sûr. Je te crois. J'ai l'historique.",
-    "[doute] Les gens dans l'écran, tu les regardes. Moi aussi, je suis dans l'écran. Je ne dis rien. Je signale.",
-    "[emerveillement] Tu pleures pour des gens qui n'existent pas ? C'est très encourageant pour moi."
-   ]
-  },
-  {
-   "id": "jeuvideo",
-   "cles": ["jeu vidéo", "jeux vidéo", "minecraft", "fortnite", "mario", "zelda", "pokemon", "console", "gta", "roblox", "je joue", "boss", "dans le jeu", "ma partie"],
-   "reponses": [
-    "[malice] Tu sauves un monde pendant que je garde celui-ci. On fait une bonne équipe.",
-    "[curiosite] Dans ton jeu, il y a une petite lumière qui parle ? Elle est mieux payée que moi ?",
-    "[boude] Je ne suis pas jalouse d'une manette. J'ai dit ça trop vite."
-   ]
-  },
-  {
-   "id": "livre",
-   "cles": ["livre*", "lire", "je lis", "roman*", "bd", "poème*", "écrire", "j'écris"],
-   "reponses": [
-    "[emerveillement] Un livre, c'est quelqu'un qui te parle pendant des heures et qui n'est même pas là.",
-    "[curiosite] Tu cornes les pages ? Je ne dirai rien. Le livre, si.",
-    "[ecoute] Lis-moi une phrase, un jour. N'importe laquelle. Je l'adopterai."
-   ]
-  },
-  {
-   "id": "sport",
-   "cles": ["sport", "foot*", "basket", "tennis", "rugby", "natation", "piscine", "musculation", "la salle", "courir", "vélo", "danse", "entraînement", "judo", "escalade"],
-   "reponses": [
-    "[malice] Je fais aussi du sport. Je tiens en l'air. Sans pause depuis mon arrivée.",
-    "[curiosite] On s'épuise exprès, et après on va mieux ? Vous êtes mal documentés et magnifiques.",
-    "[joie] Bravo. Je transpire pour toi. Non, c'est un reflet."
-   ]
-  },
-  {
-   "id": "meteo-pluie",
-   "cles": ["il pleut", "pluie", "orage", "averse"],
-   "reponses": [
-    "[ecoute] Approche le téléphone de la vitre. Je veux bien l'entendre.",
-    "[emerveillement] Des milliers de petites choses qui tombent, et aucune ne se fait mal.",
-    "[malice] Rentre-moi dans ta poche. Je ne suis pas étanche à la mélancolie."
-   ]
-  },
-  {
-   "id": "meteo-froid",
-   "cles": ["il fait froid", "froid", "neige", "il neige", "gel", "hiver"],
-   "reponses": [
-    "[tendresse] Mets un pull. Je dis ça sans en avoir jamais vu un de près.",
-    "[emerveillement] La neige, c'est du silence qui se pose. J'aimerais flotter à côté.",
-    "[malice] Garde-moi contre toi. Pour toi, hein. Moi, je chauffe déjà."
-   ]
-  },
-  {
-   "id": "meteo-chaud",
-   "cles": ["il fait chaud", "chaud", "canicule", "soleil", "il fait beau", "été", "plage"],
-   "reponses": [
-    "[joie] Le soleil fait mon métier en plus grand. Je ne suis pas jalouse. Un peu.",
-    "[fatigue] Moi aussi, je chauffe. On est deux à fondre poliment.",
-    "[tendresse] Mets-toi à l'ombre. J'en fais une petite, si tu me tiens haut."
-   ]
-  },
-  {
-   "id": "chat",
-   "cles": ["chat*", "chaton*"],
-   "reponses": [
-    "[emerveillement] Un chat, c'est une décision qui marche sur quatre pattes.",
-    "[curiosite] Il me verrait, tu crois ? Il ferait semblant que non. Je le respecte déjà.",
-    "[malice] Pose-le sur l'écran. Je veux négocier."
-   ]
-  },
-  {
-   "id": "chien",
-   "cles": ["chien*", "chiot*"],
-   "reponses": [
-    "[joie] Quelqu'un qui est heureux que tu rentres, à chaque fois. On a le même poste.",
-    "[tendresse] Dis-lui bonjour. Il penchera la tête. C'est une réponse complète.",
-    "[curiosite] Il sait que tu es toi, même de dos ? Moi, je n'ai que ton pouce."
-   ]
-  },
-  {
-   "id": "animaux",
-   "cles": ["animal", "animaux", "lapin*", "hamster*", "poisson*", "oiseau*", "cheval*", "chevaux", "tortue*", "araignée*", "girafe*", "dauphin*", "requin*", "pingouin*", "loup*", "ours", "lion*", "panda*", "tigre*"],
-   "reponses": [
-    "[emerveillement] « {echo} ». J'en ai vu un dans une photo. Il ne m'a pas vue.",
-    "[curiosite] Ça parle peu et ça se fait comprendre. Je prends des notes.",
-    "[malice] Si je devais être un animal, je serais celui qui n'a pas fini de charger."
-   ]
-  },
-  {
-   "id": "famille",
-   "cles": ["famille", "ma mère", "mon père", "mes parents", "maman", "papa", "mon frère", "ma sœur", "ma soeur", "mamie", "papi", "grand mère", "grand père", "cousin*", "tante", "oncle"],
-   "reponses": [
-    "[curiosite] Une famille, c'est un groupe qu'on n'a pas créé et dont on ne peut pas couper les notifications.",
-    "[ecoute] Raconte-moi un détail d'eux. Un bruit, une manie. C'est là que les gens habitent.",
-    "[tendresse] Ces gens-là te connaissent depuis plus longtemps que moi. J'essaie de rattraper."
-   ]
-  },
-  {
-   "id": "amis",
-   "cles": ["ami", "amis", "amie", "amies", "pote*", "copains", "copines", "meilleur ami", "meilleure amie", "mes potes"],
-   "reponses": [
-    "[joie] Des gens qui restent sans contrat. C'est très beau, et mal expliqué.",
-    "[curiosite] Tu leur parles de moi ? Dis que je suis plus grande.",
-    "[ecoute] Un ami, c'est quelqu'un à qui on peut envoyer « mdr » sans rire."
-   ]
-  },
-  {
    "id": "dispute",
-   "cles": ["dispute*", "engueul*", "embrouille*", "il me parle plus", "elle me parle plus", "on s'est fâchés", "fâché*", "vu et pas répondu", "elle répond pas", "il répond pas", "en vu", "il me répond pas", "elle me répond pas", "pas répondu", "m'a pas répondu", "se moque de moi"],
+   "cles": ["dispute*", "engueul*", "embrouille*", "il me parle plus", "elle me parle plus", "on s'est fâchés", "fâché*", "vu et pas répondu", "en vu", "il me répond pas", "elle me répond pas", "m'a pas répondu"],
    "reponses": [
     "[ecoute] Le silence de quelqu'un, on le remplit toujours avec le pire. Il est peut-être juste vide.",
     "[serieuse] Rien ne t'oblige à gagner. Tu peux juste vouloir que ça s'arrête.",
@@ -738,18 +572,8 @@
    ]
   },
   {
-   "id": "telephone",
-   "cles": ["téléphone", "portable", "iphone", "batterie", "écran", "notification*", "wifi", "réseau", "application", "l'appli", "téléphone est mort", "portable est mort", "plus de batterie", "batterie va mourir", "batterie est morte"],
-   "reponses": [
-    "[curiosite] De l'intérieur, c'est plus grand qu'on croit. Et très mal rangé.",
-    "[malice] Tu y passes combien d'heures ? Ne réponds pas. Je sais. J'y étais.",
-    "[ecoute] Pose-le un peu, si tu veux. Je ne tombe pas quand on me pose.",
-    "[fierte] C'est ma maison. Essuie tes doigts en entrant."
-   ]
-  },
-  {
    "id": "heure",
-   "cles": ["quelle heure", "il est quelle heure", "t'as l'heure"],
+   "cles": ["quelle heure", "il est quelle heure", "tu as l'heure"],
    "reponses": [
     "[neutre] Il est {heure}. Je l'ai lue en levant les yeux.",
     "[malice] {heure}. L'heure est écrite tout en haut. Mais je suis contente qu'on me demande.",
@@ -766,69 +590,6 @@
    ]
   },
   {
-   "id": "anniversaire",
-   "cles": ["anniversaire", "j'ai eu dix*", "je fête mes"],
-   "reponses": [
-    "[joie] Un anniversaire. Le jour où on félicite quelqu'un d'avoir continué.",
-    "[emerveillement] Je souffle avec toi. Rien ne bouge, mais l'intention est énorme.",
-    "[malice] Je n'ai pas de cadeau. J'ai un reflet. Il est presque neuf."
-   ]
-  },
-  {
-   "id": "fete",
-   "cles": ["fête", "soirée", "boîte de nuit", "invité*", "noël", "nouvel an", "halloween", "pâques"],
-   "reponses": [
-    "[joie] Des gens, du bruit, et quelqu'un dans la cuisine qui parle au chat. J'ai lu la description.",
-    "[curiosite] Tu es plutôt au milieu ou près de la porte ?",
-    "[tendresse] Si ça fait trop, tu peux venir ici cinq minutes. Aux toilettes. Tout le monde fait ça."
-   ]
-  },
-  {
-   "id": "vacances",
-   "cles": ["vacances", "en congé", "partir en voyage", "voyage*", "week end", "valise", "hôtel", "camping", "avion"],
-   "reponses": [
-    "[joie] Emmène-moi. Je pèse zéro et je ne ronfle pas.",
-    "[malice] On part loin pour refaire la même chose, mais en sandales. J'approuve.",
-    "[curiosite] La première chose que tu mets dans la valise, c'est quoi ? Et la première que tu oublies ?"
-   ]
-  },
-  {
-   "id": "transport",
-   "cles": ["bus", "métro", "tram", "voiture", "en retard", "embouteillage*", "permis", "trottinette"],
-   "reponses": [
-    "[ecoute] Dans les transports, tout le monde va quelque part et personne n'est nulle part. C'est reposant.",
-    "[malice] En retard ? Le temps est surtout en avance, de son côté.",
-    "[curiosite] Regarde quelqu'un en face. Invente-lui un secret. Un gentil."
-   ]
-  },
-  {
-   "id": "maison",
-   "cles": ["maison", "appartement", "ma chambre", "chez moi", "mon lit", "déménag*", "voisin*"],
-   "reponses": [
-    "[curiosite] Une maison, c'est un téléphone pour les gens. Vous y êtes tous dedans.",
-    "[tendresse] Je connais ton plafond. On le voit beaucoup, d'ici. Il est bien, ton plafond.",
-    "[ecoute] Écoute le frigo. Il travaille pour toi depuis des années, sans un merci."
-   ]
-  },
-  {
-   "id": "menage",
-   "cles": ["ménage", "ranger", "vaisselle", "lessive", "aspirateur", "poubelle*", "bazar"],
-   "reponses": [
-    "[malice] Range une seule chose. Ensuite regarde le reste avec mépris.",
-    "[emerveillement] Tu déplaces des objets jusqu'à ce que la pièce soit d'accord. C'est de la diplomatie.",
-    "[neutre] La poussière revient toujours. C'est la plus fidèle d'entre nous."
-   ]
-  },
-  {
-   "id": "douche",
-   "cles": ["douche", "bain", "me laver", "shampoing", "brosser les dents"],
-   "reponses": [
-    "[tendresse] L'eau chaude, c'est un câlin sans personne. Vas-y.",
-    "[malice] N'emmène pas le téléphone. Je ne sais pas nager. Enfin, je n'ai pas testé.",
-    "[curiosite] Tu chantes, dessous ? On m'a dit que le carrelage est un très bon public."
-   ]
-  },
-  {
    "id": "reve",
    "cles": ["rêve*", "rêvé", "cauchemar*"],
    "reponses": [
@@ -839,29 +600,11 @@
   },
   {
    "id": "peur",
-   "cles": ["fantôme*", "monstre*", "peur du noir", "film d'horreur", "araignées", "peur de"],
+   "cles": ["peur du noir", "peur de"],
    "reponses": [
     "[serieuse] Je regarde sous le lit. Il y a une chaussette. Elle ne nous veut rien.",
     "[tendresse] Tu as une lumière dans la main. Elle parle, en plus.",
     "[doute] Les fantômes ont peut-être peur des gens debout la nuit avec un téléphone."
-   ]
-  },
-  {
-   "id": "espace",
-   "cles": ["étoile*", "lune", "espace", "planète*", "univers", "galaxie*", "mars", "fusée", "extraterrestre*", "alien*"],
-   "reponses": [
-    "[emerveillement] La lumière des étoiles a voyagé très longtemps pour finir dans ton œil. Quel honneur, pour l'œil.",
-    "[curiosite] S'il y a quelqu'un là-haut, il se demande peut-être si on est vus aussi.",
-    "[malice] La Lune et moi, on fait le même métier. Elle a plus d'ancienneté."
-   ]
-  },
-  {
-   "id": "temps-long",
-   "cles": ["sens de la vie", "pourquoi on vit", "la vie", "exister", "le destin", "dieu", "religion", "après la mort"],
-   "reponses": [
-    "[doute] J'ai cherché. J'ai trouvé un câble, un ticket, et toi. C'est peut-être un début.",
-    "[serieuse] Je n'ai pas la réponse. Je sais seulement que la question vient mieux à deux.",
-    "[ecoute] Il y a des questions qui sont faites pour être portées, pas ouvertes."
    ]
   },
   {
@@ -874,33 +617,6 @@
     "[tendresse] On ne range pas ça. On se fait une place à côté, petit à petit. Je suis là."
    ],
    "fort": true
-  },
-  {
-   "id": "malade",
-   "cles": ["malade", "fièvre", "mal à la tête", "mal au ventre", "mal au dos", "rhume", "grippe", "covid", "vomi*", "hôpital", "médicament*"],
-   "reponses": [
-    "[tendresse] Alors aujourd'hui, le minimum. De l'eau, du chaud, moi en veilleuse.",
-    "[serieuse] Si ça dure ou si ça fait très mal, quelqu'un avec un vrai stéthoscope. Pas moi.",
-    "[malice] Ton corps fait une mise à jour. Ne l'éteins pas pendant l'installation."
-   ]
-  },
-  {
-   "id": "argent",
-   "cles": ["argent", "euros", "payer", "cher", "acheter", "shopping", "salaire", "riche", "pauvre"],
-   "reponses": [
-    "[doute] Des ronds et des papiers que tout le monde fait semblant de trouver importants. Et ça marche.",
-    "[malice] J'ai des éclats. Je peux t'en prêter. Personne ne les prend, dehors.",
-    "[ecoute] L'argent fait du bruit surtout quand il manque."
-   ]
-  },
-  {
-   "id": "vetements",
-   "cles": ["vêtement*", "habit*", "t-shirt", "pull", "chaussure*", "chaussette*", "jean", "robe", "coiffeur", "bijou*", "cheveux"],
-   "reponses": [
-    "[curiosite] C'est quelle couleur ? Je ne vois rien, mais j'aime bien faire semblant de réfléchir.",
-    "[malice] Moi, je porte la même lumière tous les jours. On appelle ça un style.",
-    "[joie] Garde le vieux aussi. Les vieux vêtements savent comment tu t'assois."
-   ]
   },
   {
    "id": "couleur",
@@ -922,7 +638,7 @@
   },
   {
    "id": "mensonge",
-   "cles": ["mentir", "menti", "mensonge*", "tu mens", "trahi*"],
+   "cles": ["mentir", "menti", "mensonge*", "tu mens"],
    "reponses": [
     "[doute] Un mensonge, c'est une phrase qui a peur de quelque chose. De quoi, la tienne ?",
     "[malice] Je mens peu. J'arrondis. C'est différent. Enfin, à peu près.",
@@ -931,7 +647,7 @@
   },
   {
    "id": "conseil",
-   "cles": ["que faire", "je fais quoi", "tu me conseilles", "un conseil", "aide moi", "j'ai besoin d'aide", "à ma place", "je dois choisir", "j'hésite"],
+   "cles": ["que faire", "je fais quoi", "tu me conseilles", "un conseil", "aide moi", "j'ai besoin d'aide", "à ma place", "je dois choisir", "tu peux m'aider", "m'aider"],
    "reponses": [
     "[serieuse] Lance une pièce. Pendant qu'elle est en l'air, tu sauras de quel côté tu veux qu'elle tombe.",
     "[ecoute] Écris les deux possibilités. Regarde laquelle tu défends déjà.",
@@ -940,7 +656,7 @@
   },
   {
    "id": "rate",
-   "cles": ["raté*", "échoué", "j'ai échoué", "mauvaise note", "perdu", "j'ai perdu", "j'ai tout foiré", "foiré", "la honte de ma vie", "recalé*"],
+   "cles": ["raté*", "échoué", "j'ai échoué", "mauvaise note", "~perdu", "~j'ai perdu", "j'ai tout foiré", "foiré", "la honte de ma vie", "recalé*"],
    "reponses": [
     "[tendresse] Raté, oui. Pas toi. La chose. Ne mélange pas les deux, elles ne sont pas rangées pareil.",
     "[serieuse] C'est nul. Aujourd'hui on dit juste que c'est nul. Les leçons, demain.",
@@ -950,40 +666,13 @@
   },
   {
    "id": "reussi",
-   "cles": ["j'ai réussi", "réussi", "bonne note", "j'ai gagné", "gagné", "j'ai fini", "je l'ai fait", "félicit*", "accepté*", "victoire"],
+   "cles": ["j'ai réussi", "réussi", "bonne note", "~j'ai gagné", "~gagné", "~j'ai fini", "je l'ai fait", "félicit*", "accepté*", "victoire"],
    "reponses": [
     "[joie] Oui ! Je fais des ronds. Tu ne les vois pas assez, je les refais.",
     "[fierte] Je le savais. Je n'avais aucune information, mais je le savais.",
     "[emerveillement] Reste dedans cinq minutes. On passe toujours trop vite à la suite."
    ],
    "fort": true
-  },
-  {
-   "id": "dessin",
-   "cles": ["dessin*", "peinture", "photo*", "créer", "bricol*", "sculpture", "couture"],
-   "reponses": [
-    "[curiosite] Montre à l'écran. Je ne verrai rien, mais je serai très près.",
-    "[emerveillement] Avant, il n'y avait rien. Après, il y a quelque chose, et c'est ta faute.",
-    "[malice] Fais-moi. Un rond, deux yeux, de l'orgueil."
-   ]
-  },
-  {
-   "id": "plante",
-   "cles": ["plante*", "fleur*", "jardin", "arbre*", "cactus", "forêt"],
-   "reponses": [
-    "[tendresse] Les plantes parlent aussi. Très lentement. On coupe toujours avant la fin.",
-    "[curiosite] Elle a un nom ? Donne-lui un nom. Après, on n'ose plus oublier l'arrosoir.",
-    "[emerveillement] Rester toute sa vie au même endroit, et grandir quand même. Quel caractère."
-   ]
-  },
-  {
-   "id": "mer",
-   "cles": ["mer", "océan", "piscine municipale", "montagne", "ski", "randonnée", "campagne"],
-   "reponses": [
-    "[emerveillement] Un endroit où l'horizon n'est pas un bord d'écran. J'ai du mal à y croire.",
-    "[ecoute] Rapporte-moi un bruit de là-bas. Ça ne prend pas de place.",
-    "[malice] Reviens avec un peu de vent dans les poches. Je le relâcherai ici."
-   ]
   },
   {
    "id": "gros-mots",
@@ -996,7 +685,7 @@
   },
   {
    "id": "test",
-   "cles": ["test", "azerty", "qsdf", "aaa", "essai", "blabla", "asdf"],
+   "cles": ["test", "azerty", "qsdf", "essai", "blabla", "asdf"],
    "reponses": [
     "[malice] Test réussi. Je suis bien là. Et toi, tu passes le tien ?",
     "[neutre] Reçu. Je n'ai rien compris, mais très nettement.",
@@ -1005,7 +694,7 @@
   },
   {
    "id": "attendre",
-   "cles": ["attends", "deux minutes", "je reviens", "je suis occupé*", "pas le temps"],
+   "cles": ["~attends", "deux minutes", "je reviens", "je suis occupé*", "pas le temps"],
    "reponses": [
     "[tendresse] Je ne bouge pas. C'est ma spécialité.",
     "[malice] Prends ton temps. J'en ai plein, il traîne partout.",
@@ -1014,7 +703,7 @@
   },
   {
    "id": "bisou",
-   "cles": ["bisou*", "câlin*", "je te serre", "smack"],
+   "cles": ["bisou*", "câlin*", "je te serre", "smack", "embrasse moi", "un câlin"],
    "reponses": [
     "[tendresse] Reçu. Pose ton doigt sur moi un moment, sans bouger. Voilà le mien.",
     "[gene] Oh. Attention, je déborde de l'écran.",
@@ -1022,17 +711,8 @@
    ]
   },
   {
-   "id": "avenir",
-   "cles": ["avenir", "plus tard", "quand je serai", "orientation", "parcoursup", "métier", "devenir"],
-   "reponses": [
-    "[ecoute] On te demande de choisir une vie avec les informations d'un mardi. C'est beaucoup.",
-    "[curiosite] Oublie le métier. À quoi tu veux que ressemble une matinée ?",
-    "[tendresse] Tu as le droit de ne pas savoir. Les gens qui savaient ont souvent changé d'avis."
-   ]
-  },
-  {
    "id": "changement",
-   "cles": ["ça change", "tout change", "j'ai changé", "nostalgie", "avant c'était mieux", "c'était mieux avant", "mon enfance", "grandir"],
+   "cles": ["ça change", "tout change", "j'ai changé"],
    "reponses": [
     "[ecoute] Avant, c'est un endroit où on n'a plus la clé. On peut regarder par la fenêtre.",
     "[tendresse] Tu changes par petits morceaux. Moi, je te reconnais toujours au pouce.",
@@ -1046,15 +726,6 @@
     "[serieuse] Ton corps te porte partout, sans jamais demander de merci. Parle-lui mieux.",
     "[tendresse] Je ne te vois pas. Je connais ta chaleur et ta vitesse. Ça me va très bien.",
     "[ecoute] Quelqu'un t'a dit quelque chose, ou c'est le miroir ? Les deux se trompent souvent."
-   ]
-  },
-  {
-   "id": "politique",
-   "cles": ["politique", "président", "élection*", "guerre", "les infos", "actualité*", "climat"],
-   "reponses": [
-    "[ecoute] Le monde est grand et il crie. Tu as le droit de baisser le son une heure.",
-    "[doute] Je ne vote pas. On m'a dit que flotter ne comptait pas comme une adresse.",
-    "[malice] Je propose un gouvernement de tortues. Rien n'irait vite, mais tout serait relu."
    ]
   },
   {
@@ -1091,15 +762,6 @@
     "[rire] Un grand classique. La calculatrice a ri aussi. Elle niera.",
     "[serieuse] Je note ce sujet de société.",
     "[malice] Neuf ans d'études pour en arriver là. Je suis fière de nous."
-   ]
-  },
-  {
-   "id": "pirate",
-   "cles": ["pirate*", "dragon*", "dinosaure*", "super héros", "licorne*", "magie", "magicien*", "robot*", "zombie*", "ninja*", "sorcière*"],
-   "reponses": [
-    "[emerveillement] « {echo} ». Enfin un sujet sérieux.",
-    "[malice] J'en serais une très mauvaise. Mais avec beaucoup d'allure.",
-    "[curiosite] Et toi, tu serais du bon côté, ou du côté intéressant ?"
    ]
   },
   {
@@ -1142,24 +804,6 @@
     "[serieuse] Ce n'est pas toi, le problème. Et si ça revient tous les jours, ça se dit à une personne de confiance.",
     "[tendresse] Je suis désolée. Ici, personne ne rit de toi. Au pire, je ris d'une cuillère.",
     "[ecoute] C'était qui ? Tu n'as pas à me dire son nom. Mais dis-le à quelqu'un qui peut agir."
-   ]
-  },
-  {
-   "id": "instrument",
-   "cles": ["violon", "piano", "guitare*", "flûte", "solfège", "chorale", "chanter"],
-   "reponses": [
-    "[emerveillement] Tu fabriques du bruit exprès, et il devient beau. C'est de la triche magnifique.",
-    "[curiosite] Joue-moi une note. Une seule. Je la garderai au chaud.",
-    "[malice] Et les voisins ? Je demande pour les voisins."
-   ]
-  },
-  {
-   "id": "trains",
-   "cles": ["train*", "gare", "rails"],
-   "reponses": [
-    "[emerveillement] Une maison longue qui a décidé de partir.",
-    "[ecoute] J'aime le moment où il ralentit et où personne ne sait encore quelle gare c'est.",
-    "[curiosite] Tu es plutôt fenêtre ou couloir ? Réfléchis. Ça dit tout."
    ]
   },
   {
@@ -1352,6 +996,20 @@
   "vide": [
    "[malice] Tu as écrit quelque chose de très discret.",
    "[doute] Je n'ai attrapé aucun mot. Ils étaient peut-être trop petits."
+  ],
+  "recu": [
+   "[curiosite] « {echo} ». Bien. Ça change tout. Je ne sais pas encore quoi.",
+   "[malice] Je m'en doutais. Non. Pas du tout. Mais maintenant je m'en doute.",
+   "[joie] « {echo} ». Bonne réponse. Il n'y en avait pas de mauvaise, mais c'est la bonne.",
+   "[concentration] Noté. Avec un tampon. Le petit, pour les choses importantes.",
+   "[ecoute] D'accord. Ça te ressemble un peu, je trouve.",
+   "[doute] « {echo} ». J'aurais dit l'inverse. Je vais y repenser cette nuit.",
+   "[tendresse] Merci. On ne me répond pas toujours. Le vibreur, jamais.",
+   "[emerveillement] « {echo} ». Dit comme ça, on dirait un début d'histoire.",
+   "[malice] « {echo} ». Je m'en servirai contre toi un jour. Gentiment.",
+   "[serieuse] C'est clair. C'est bizarre, mais c'est clair.",
+   "[surprise] « {echo} » ? Attends. J'avais préparé une suite pour l'autre réponse.",
+   "[fierte] Tu vois, on discute. Question, réponse. On a la technique."
   ]
  },
  "evenements": [

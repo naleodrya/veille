@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import * as V from '../core/index.js';
 
 const lire = (f) => JSON.parse(readFileSync(new URL(`../data/${f}`, import.meta.url), 'utf8'));
-const ecoute = lire('ecoute.json');
+const ecoute = V.assemblerEcoute(lire('ecoute.json'), V.RAYONS.map((r) => lire(`ecoute/${r}.json`)));
 const echanges = lire('echanges.json');
 const demandes = lire('causerie/demandes.json');
 const questions = [...lire('causerie/questions.json'), ...lire('causerie/preferes.json')];
@@ -47,8 +47,8 @@ test('écrire : une façon de parler n’ouvre pas la page d’urgence', () => {
 
 test('écrire : fautes, abréviations et langage de tous les jours', () => {
   const sujets = {
-    'jsuis creve': 'fatigue', 'cest quoi ton nom': 'nom', "j'ai trop faim": 'faim', 'kestufai': 'tu-fais-quoi', "t'es qui": 'tu-es-qui', jtm: 'amour', 'raconte moi une histoire': 'histoire', 'une blague': 'blague', mdr: 'rire', 'il pleut': 'meteo-pluie',
-    'mon chat est mort': 'deuil', "j'ai raté mon permis": 'rate', 'salut, je suis crevé': 'fatigue', "j'ai rompu avec mon copain": 'rupture', 'bonne nuit': 'bonne-nuit', 'je suis stressé': 'stress', 'mon téléphone est mort': 'telephone',
+    'jsuis creve': 'fatigue', 'cest quoi ton nom': 'nom', "j'ai trop faim": 'faim', 'kestufai': 'tu-fais-quoi', "t'es qui": 'tu-es-qui', jtm: 'amour', 'raconte moi une histoire': 'histoire', 'une blague': 'blague', mdr: 'rire', 'il pleut': 'pluie',
+    'mon chat est mort': 'deuil-animal', 'mon oncle est mort': 'deuil', "j'ai raté mon permis": 'rate', 'salut, je suis crevé': 'fatigue', "j'ai rompu avec mon copain": 'rupture', 'bonne nuit': 'bonne-nuit', 'je suis stressé': 'stress', 'mon téléphone est mort': 'batterie',
   };
   for (const [phrase, id] of Object.entries(sujets)) assert.equal(lis(phrase).sujet?.id, id, phrase);
   assert.equal(lis('ok').type, 'court');
@@ -290,4 +290,37 @@ test('surprises : environ une par semaine, toutes différentes d’abord', () =>
   assert.ok(vues.length >= 9 && vues.length <= 10, `${vues.length} en dix semaines`);
   assert.ok(vues[0][0] >= 2);
   assert.equal(new Set(vues.slice(0, surprises.length).map((v) => v[1])).size, vues.length);
+});
+
+test('écrire : des centaines de thèmes, et chacun trouve le bon', () => {
+  const attendu = {
+    'je suis en train de réviser': 'reviser', 'il me saoule ce mec': 'colere', "j'ai loupé mon bus": 'trajet', "j'ai mangé des lasagnes ce midi": 'aliments',
+    "y'a une araignée dans ma chambre": 'insectes', "j'ai fait du judo": 'arts-martiaux', 'mes parents divorcent': 'divorce', "ma prof de physique est nulle": 'prof',
+    'je me suis disputé avec ma mère': 'dispute', 'mon copain me manque': 'me-manque', "j'ai pas confiance en moi": 'confiance-soi', 'je pars en espagne cet été': 'pays',
+    'tu connais lyon ?': 'villes', "j'ai perdu mes clés": 'cles', 'mon ordi est mort': 'ordinateur', 'je joue du violon': 'instrument', 'je bois pour oublier': 'alcool',
+    "mes parents me comprennent pas": 'pense-a-toi-moi', "c'est trop bien": 'cest-bien', "c'est nul": 'cest-nul', "mon chien est mort": 'deuil-animal', 'je suis gay': 'identite',
+    'rassure moi': 'reconforte', "t'es un garçon ou une fille": 'genre-elle', 'me revoilà': 'me-revoila', 'je sais pas quoi dire': 'sais-pas-dire', 'joyeux noël': 'noel',
+    "j'ai vu un accident": 'accident', 'il fait nuit': 'nuit', "j'ai trop mangé": 'trop-mange', "t'inquiète": 'pas-grave', "j'ai peur du dentiste": 'medecin',
+  };
+  for (const [phrase, sujet] of Object.entries(attendu)) assert.equal(lis(phrase).sujet?.id, sujet, phrase);
+  assert.equal(lis("j'arrive pas à me concentrer").negation, false);
+  assert.equal(lis('je suis pas jaloux').negation, true);
+  assert.ok(ecoute.sujets.length > 300);
+});
+
+test('écrire : chaque mot connu mène à son thème, jamais à une alerte', () => {
+  for (const s of ecoute.sujets) {
+    for (const cle of s.cles) {
+      const c = lis(cle.replace(/[*~]/g, ''));
+      assert.ok(!c.alerte, `« ${cle} » (${s.id}) déclenche une alerte`);
+      if (!cle.startsWith('~') && c.type === 'sujet') assert.equal(c.sujet.id, s.id, `« ${cle} »`);
+    }
+  }
+});
+
+test('écrire : un mot inconnu, juste après une question, est une réponse', () => {
+  const c = lis('schmilblick');
+  assert.equal(c.type, 'incompris');
+  assert.equal(V.listeReponse(c, ecoute)[0], 'ecoute.incompris');
+  assert.equal(V.listeReponse(c, ecoute, { attendue: true })[0], 'ecoute.recu');
 });

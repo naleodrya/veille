@@ -7,11 +7,16 @@ const lettres = (t) => sansAccents(t).replace(/[^a-z0-9*]+/g, ' ').trim();
 /** « saluuuut » devient « salut » ; « coool », « col » : l'à-peu-près rattrape le reste. */
 const calmer = (mot) => mot.replace(/([a-z])\1{2,}/g, '$1');
 
+/** Les rayons de `data/ecoute/` : des thèmes en plus, rangés par famille. */
+export const RAYONS = ['manger', 'ecole', 'loisirs', 'nature', 'quotidien', 'gens', 'coeur', 'monde', 'elle', 'bavardage'];
+/** Tout ce qu'elle reconnaît : la base d'abord, puis les rayons. */
+export const assemblerEcoute = (base, rayons) => ({ ...base, sujets: [...base.sujets, ...rayons.flat()] });
+
 const VOYELLE = /^[aeiouyh]/;
 /** Mots qui décident si « tes » veut dire « tu es », et « tas » « tu as ». */
 const APRES_TU_ES = new Set('trop qui belle la ou nulle mignonne drole gentille bete moche vraiment tellement geniale cool pas une un reelle vivante vraie'.split(' '));
 const APRES_TU_AS = new Set('un une faim peur quoi pas des deja quel quelle froid raison'.split(' '));
-const VIDES = new Set(('a ai ait au aussi aux avec bien c ca ce cela ces cet cette comme d dans de des donc du elle elles en encore enfin est et etait ete etre eu fait faire faut ici il ils j jai je juste l la le les leur lui m ma mais me meme mes moi mon n ne nos notre nous on ont ou oui non par pas peu peut plus pour quand que quel quelle quelqu quelque qu qui quoi s sa sais sans se ses si son sont suis sur t ta te tes toi ton tout toute tous tres trop tu un une va vais vas veux voila votre vous y pourquoi comment combien est ce aujourd hui hier demain soir matin chose truc voir dit dire vraiment tellement').split(' '));
+const VIDES = new Set(('a ai ait au aussi aux avec bien c ca ce cela ces cet cette comme d dans de des donc du elle elles en encore enfin est et etait ete etre eu fait faire faut ici il ils j jai je juste l la le les leur lui m ma mais me meme mes moi mon n ne nos notre nous on ont ou oui non par pas peu peut plus pour quand que quel quelle quelqu quelque qu qui quoi s sa sais sans se ses si son sont suis sur t ta te tes toi ton tout toute tous tres trop tu un une va vais vas veux voila votre vous y pourquoi comment combien est ce aujourd hui hier demain soir matin chose truc voir dit dire vraiment tellement manque manques manquer').split(' '));
 
 /** Découpe en mots simples. Chaque mot se souvient du mot écrit : [{ n: 'fatigue', o: 'Fatiguée' }]. */
 export function decouper(texte, abreviations = {}) {
@@ -89,7 +94,9 @@ function sujetDans(mots, sujets) {
   let mieux = null;
   const retenir = (sujet, i, n, force) => {
     if (mieux && mieux.force >= force) return;
-    const negation = n < 3 && mots.slice(Math.max(0, i - 2), i).some((m) => ['pas', 'jamais', 'aucun', 'aucune'].includes(m.n));
+    // « J'arrive pas à me concentrer » parle bien de concentration.
+    const bloque = mots.slice(Math.max(0, i - 5), i).some((m) => ['arrive', 'arrives', 'peux', 'reussis'].includes(m.n));
+    const negation = n < 3 && !bloque && mots.slice(Math.max(0, i - 2), i).some((m) => ['pas', 'jamais', 'aucun', 'aucune'].includes(m.n));
     mieux = { sujet, force, negation, echo: mots[i].o === mots[i + n - 1].o ? mots[i].o : mots.slice(i, i + n).map((m) => m.o).filter((o, k, t) => o !== t[k - 1]).join(' ') };
   };
   for (const sujet of sujets) {
@@ -98,7 +105,8 @@ function sujetDans(mots, sujets) {
       const i = trouver(mots, cle);
       if (i >= 0) {
         // « salut » compte moins que ce qui le suit : « salut, je suis crevé » parle de fatigue.
-        retenir(sujet, i, cles.length, (cle.replace(/[^\p{L}]/gu, '').length + cles.length * 2) * (sujet.leger ? 0.3 : sujet.fort ? 1.7 : 1));
+        // « ~ma mère » : une simple mention. « Je me dispute avec ma mère » parle de dispute.
+        retenir(sujet, i, cles.length, (cle.startsWith('~') ? 0.3 : 1) * (cle.replace(/[^\p{L}]/gu, '').length + cles.length * 2) * (sujet.leger ? 0.3 : sujet.fort ? 1.7 : 1));
       } else if (cles.length === 1 && cles[0].length >= 6) {
         const nu = cles[0].replace('*', '');
         const k = mots.findIndex((m) => m.n.length >= 6 && !VIDES.has(m.n) && presque(m.n, nu));
@@ -167,7 +175,7 @@ function goutDans(mots) {
     while (['bien', 'trop', 'beaucoup', 'vraiment', 'surtout', 'du', 'tout'].includes(suite[0]?.n)) suite = suite.slice(1);
     const fin = suite.findIndex((m) => COUPE.has(m.n));
     if (fin >= 0) suite = suite.slice(0, fin);
-    if (!suite.length || suite.length > 5 || ['pas', 'ca', 'toi', 'te', 't', 'l', 'etre', 'ta', 'ton', 'tes', 'me', 'm', 'se'].includes(suite[0].n) || !suite.some((m) => !VIDES.has(m.n) && m.n.length > 2)) return null;
+    if (!suite.length || suite.length > 5 || ['pas', 'ca', 'toi', 'te', 't', 'l', 'personne', 'etre', 'ta', 'ton', 'tes', 'me', 'm', 'se'].includes(suite[0].n) || !suite.some((m) => !VIDES.has(m.n) && m.n.length > 2)) return null;
     const quoi = suite.map((m) => m.o).filter((o, k, t) => o !== t[k - 1]).join(' ').slice(0, 32);
     return { quoi, sens };
   }
@@ -196,9 +204,12 @@ const SONDES = [['aime', ['tu aimes', 'tu adores', 'tu preferes', 'tu detestes',
  *   type    : 'rendezvous' | 'prenom' | 'demande' | 'sujet' | 'gout' | 'question' | 'court' | 'confie' | 'incompris'
  */
 export function comprendre(texte, { ecoute, demandes = [], semaine = 'lundi' }) {
-  const mots = decouper(texte, ecoute.abreviations);
+  let mots = decouper(texte, ecoute.abreviations);
   const alerte = alerteDans(mots, ecoute.alertes);
   if (alerte) return { alerte, type: 'alerte' };
+  // « En train de » n'est pas un voyage.
+  const i = trouver(mots, 'en train de');
+  if (i >= 0) mots = [...mots.slice(0, i), ...mots.slice(i + 3)];
   const question = /\?/.test(texte) || /^(pourquoi|comment|combien|quand|quel|est ce|qui|c est quoi|tu (aimes|sais|as|es|connais|veux|peux|preferes))/.test(mots.map((m) => m.n).join(' '));
   const echo = [...mots].filter((m) => !VIDES.has(m.n) && m.n.length > 2).sort((a, b) => b.n.length - a.n.length)[0]?.o ?? null;
   const base = { alerte: null, question, echo };
@@ -224,9 +235,13 @@ export function comprendre(texte, { ecoute, demandes = [], semaine = 'lundi' }) 
   return { ...base, type: 'incompris' };
 }
 
-/** Une réponse à ce qui a été compris : la liste où piocher, son nom pour ne pas se répéter, et ce qu'il y a à faire. */
-export function listeReponse(c, ecoute) {
+/**
+ * Une réponse à ce qui a été compris : la liste où piocher, et son nom pour ne pas se répéter.
+ * « attendue » : elle vient de poser une question. Un mot inconnu est alors une réponse, pas un mystère.
+ */
+export function listeReponse(c, ecoute, { attendue = false } = {}) {
   const autres = ecoute.autres;
+  if (attendue && c.type === 'incompris' && c.echo) return ['ecoute.recu', autres.recu];
   switch (c.type) {
     case 'sujet': return c.negation ? ['ecoute.negation', autres.negation] : [`ecoute.${c.sujet.id}`, c.sujet.reponses];
     case 'demande': return [`demande.${c.demande.id}`, c.demande.reponses];

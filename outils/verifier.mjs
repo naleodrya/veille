@@ -4,7 +4,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import {
-  creerEtat, creerLecteur, terminerDiscussion, proposer, journeeVide, compteDuJour,
+  creerEtat, RAYONS, assemblerEcoute, decouper, creerLecteur, terminerDiscussion, proposer, journeeVide, compteDuJour,
   CATEGORIES, CONDITIONS, NOMBRES, JALONS, PENCHANTS, HEURE, JOUR, JAUGES, EMOTIONS, ARRIVEES, NOMS_HUMEUR, REGLAGES, restaurer, motJuste,
 } from '../core/index.js';
 import { EXPRESSIONS, GESTES } from '../js/rendu/expressions.js';
@@ -314,6 +314,8 @@ for (const s of lire('data/aide.json') ?? []) {
 
 /* ---------------- Lui écrire, causer sans fin, jouer contre elle ---------------- */
 
+// Une fois les accents retirés, « dés » devient « des ».
+const PIEGES = 'a ai as au ce de des du en es est et ete ou on la le les ma me mes mon ne ni pas par plus pour que qui sa se ses si son sur ta te tes ton tu un une va vu y tout tour porte marche'.split(' ');
 // Ce qui est rempli au moment de le dire, avec une valeur d'une longueur ordinaire.
 const REMPLIS = {
   echo: 'pamplemousse', quoi: 'ton contrôle de maths', quand: 'il y a 12 jours', reponse: 'Ça dépend du fromage', avant: 'Ça dépend.', pari: 'Ça dépend.', n: '12', jeu: 'Lucioles', prenom: 'Camille', mot: 'pamplemousse', nom: 'un pamplemousse',
@@ -337,8 +339,18 @@ const choixDe = (choix, ou) => {
   reponses.forEach((r) => { if (r.length > REPONSE_MAX) err(ou, `réponse trop longue « ${r} »`); listeDe(choix[r], `${ou} › ${r}`); });
 };
 
-const ecoute = remplir(lire('data/ecoute.json') ?? {}, ['nom']);
-uniques('ecoute.json › sujets', ecoute.sujets);
+const ecoute = remplir(assemblerEcoute(lire('data/ecoute.json') ?? { sujets: [] }, RAYONS.map((r) => lire(`data/ecoute/${r}.json`) ?? [])), ['nom']);
+uniques('data/ecoute', ecoute.sujets);
+const clesVues = new Map();
+for (const s of ecoute.sujets) {
+  for (const c of s.cles ?? []) {
+    const nue = decouper(c.replaceAll('*', 'zz')).map((m) => m.n).join(' ');
+    if (clesVues.has(nue)) err(`ecoute › ${s.id}`, `« ${c} » est déjà dans « ${clesVues.get(nue)} »`);
+    clesVues.set(nue, s.id);
+    if (nue.replaceAll('zz', '').length < 2) err(`ecoute › ${s.id}`, `« ${c} » est trop court`);
+    if (PIEGES.includes(nue)) err(`ecoute › ${s.id}`, `« ${c} » se confond avec un petit mot courant`);
+  }
+}
 for (const s of ecoute.sujets ?? []) {
   const ou = `ecoute.json › ${s.id}`;
   if (!s.cles?.length) err(ou, 'il manque « cles »');
@@ -348,7 +360,7 @@ for (const s of ecoute.sujets ?? []) {
 (ecoute.courts ?? []).forEach((c) => listeDe(c.reponses, `ecoute.json › courts › ${c.id}`, 2));
 for (const id of ['nombre']) if (!ecoute.courts?.some((c) => c.id === id)) err('ecoute.json › courts', `il manque « ${id} »`);
 for (const sorte of ['aime', 'pourquoi', 'comment', 'combien', 'ou', 'quand', 'qui', 'quoi', 'oui-non']) listeDe(ecoute.questions?.[sorte], `ecoute.json › questions › ${sorte}`, 2);
-for (const quoi of ['negation', 'gout', 'degout', 'changeGout', 'rendezvous', 'prenom', 'sansPrenom', 'monPrenom', 'incompris', 'vide']) listeDe(ecoute.autres?.[quoi], `ecoute.json › autres › ${quoi}`);
+for (const quoi of ['negation', 'gout', 'degout', 'changeGout', 'rendezvous', 'prenom', 'sansPrenom', 'monPrenom', 'incompris', 'vide', 'recu']) listeDe(ecoute.autres?.[quoi], `ecoute.json › autres › ${quoi}`);
 listeDe(ecoute.invites, 'ecoute.json › invites', 3);
 uniques('ecoute.json › evenements', ecoute.evenements);
 for (const quoi of ['jour', 'jourEpreuve']) listeDe(ecoute.rappels?.[quoi], `ecoute.json › rappels › ${quoi}`);

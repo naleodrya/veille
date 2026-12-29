@@ -10,6 +10,7 @@ Tout ce qu'elle dit est dans ce dossier. Pas besoin de toucher au code.
 | `loisirs.json` | Ses sorties, sa plante (`fleurs`, `traces`, `plante`), sa chambre |
 | `causerie/*.json` | Causer, dans le menu Parler : récits, questions, devinettes… Elle retient la réponse aux questions, rien d'autre |
 | `ecoute.json` | « Écris-lui » : les mots qu'elle reconnaît (`cles`) et ce qu'elle répond. `alertes` ouvre les numéros d'aide : à modifier avec beaucoup de soin |
+| `ecoute/*.json` | Les autres thèmes d'« Écris-lui », rangés par famille : manger, école, loisirs, nature, quotidien, gens, cœur, monde, elle, bavardage |
 | `echanges.json` | Comment elle change de sujet, reparle d'une ancienne réponse, parie, réagit à ce qu'on dit de ses pensées |
 | `duels.json` | Contre elle : morpion, mot caché (`mots`), « Je devine » (`questions`, `choses`) |
 | `lubies.json` | Son idée fixe du jour |
@@ -158,7 +159,7 @@ Les chapitres sont dans `histoire/chapitre-1.json` à `chapitre-5.json`, les sou
 
 ## Lui apprendre des mots
 
-Dans l'app, Réglages montre ce qu'elle n'a pas compris (la ligne n'apparaît que s'il y a quelque chose). Ces phrases restent sur le téléphone. Pour qu'elle les comprenne, ajoute un sujet dans `ecoute.json` :
+Dans l'app, Réglages montre ce qu'elle n'a pas compris (la ligne n'apparaît que s'il y a quelque chose). Ces phrases restent sur le téléphone. Pour qu'elle les comprenne, ajoute un sujet dans `ecoute.json`, ou dans le fichier de `ecoute/` qui lui va (`~` devant une clé en fait une simple mention : « ~ma mère » laisse passer « dispute ») :
 
 ```json
 { "id": "tapir", "cles": ["tapir*", "un tapir"], "reponses": ["[curiosite] « {echo} ». Je le note sous « nez ».", "[malice] Encore un animal dessiné un vendredi."] }

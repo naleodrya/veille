@@ -76,6 +76,7 @@ function ouvrirRatees() {
 
 let zone = null;
 let tour = 0;
+let questionPosee = false; // sa dernière phrase attend une réponse
 
 export function ouvrirEcrire({ accueil = true } = {}) {
   app.mode = 'ecrire';
@@ -114,6 +115,7 @@ function ranger() {
   zone.barre.remove();
   zone = null;
   tour += 1;
+  questionPosee = false;
   app.surClavier = null;
   parole.effacer();
 }
@@ -170,7 +172,9 @@ async function envoyer(brut) {
   app.scene.onde();
   partie.modifier((e) => V.noterMoment(e, 'ecrire'));
 
-  let liste = V.listeReponse(c, ecoute);
+  const attendue = questionPosee;
+  questionPosee = false;
+  let liste = V.listeReponse(c, ecoute, { attendue });
   const valeurs = { echo: raccourcir(c.echo ?? texte) };
   if (c.type === 'gout') {
     const { change } = partie.agir((e) => V.retenirGout(e, c.gout));
@@ -183,10 +187,11 @@ async function envoyer(brut) {
     if (c.prenom) partie.modifier((e) => { e.retenu.prenom = c.prenom; });
     else if (partie.etat.retenu.prenom) liste = ['ecoute.monPrenom', ecoute.autres.monPrenom];
     valeurs.prenom = partie.etat.retenu.prenom;
-  } else if (['incompris', 'question'].includes(c.type)) noterRatee(texte);
+  } else if (c.type === 'question' || (c.type === 'incompris' && !attendue)) noterRatee(texte);
 
   const r = piocher(liste[0], liste[1]);
   if (!r) return;
+  questionPosee = /\?$/.test(r.texte.trim());
   parole.rappeler(texte);
   proposer(c.negation ? null : c.sujet?.action);
   await repondre({ emotion: r.emotion, texte: V.completer(r.texte, valeurs) });
