@@ -115,17 +115,26 @@ export const RECHARGES = {
         y: haut + (v.h - v.bas - 110 - haut) * ((i + 0.5) / total), p: Math.random() * 6 }));
     };
     semer();
+    // Vu à chaque mouvement, et sur tout le trajet : un doigt rapide ne passe à travers rien.
+    const ramasser = (x, y) => {
+      const [ax, ay] = doigt ?? [x, y];
+      const l2 = (x - ax) ** 2 + (y - ay) ** 2 || 1;
+      for (const g of gouttes) {
+        const k = borner(((g.x - ax) * (x - ax) + (g.y - ay) * (y - ay)) / l2, 0, 1);
+        if (!g.prise && Math.hypot(g.x - ax - (x - ax) * k, g.y - ay - (y - ay) * k) < 38) { g.prise = true; son.poc(); }
+      }
+      doigt = [x, y];
+    };
     return {
       aide: 'Ramasse les gouttes et rapporte-les-lui.',
-      bas(x, y) { doigt = [x, y]; },
-      bouge(x, y) { if (doigt) doigt = [x, y]; },
+      bas(x, y) { doigt = null; ramasser(x, y); },
+      bouge(x, y) { if (doigt) ramasser(x, y); },
       haut() { doigt = null; },
       image(dt) {
         t += dt;
         const { cx, cy, R } = scene.place;
         let n = 0;
         gouttes = gouttes.filter((g) => {
-          if (doigt && !g.prise && Math.hypot(g.x - doigt[0], g.y - doigt[1]) < 38) { g.prise = true; son.poc(); }
           if (!doigt) g.prise = false;
           if (g.prise) {
             n += 1;
@@ -312,10 +321,13 @@ export const REPARATIONS = {
         bouge(x, y) {
           if (!tenu) return;
           const a = Math.atan2(y - c, x - c);
+          const reste = () => ((((tenu.a % TOUR) + TOUR * 1.5) % TOUR) - Math.PI);
+          const depuis = reste();
           tenu.a += ((((a - avant) % TOUR) + TOUR * 1.5) % TOUR) - Math.PI;
           avant = a;
-          const ecart = Math.abs((((tenu.a % TOUR) + TOUR * 1.5) % TOUR) - Math.PI);
-          if (ecart < 0.075) {
+          const ecart = reste();
+          // Tout près, ou dépassé d'un coup de doigt rapide : il se cale.
+          if (Math.abs(ecart) < 0.075 || (ecart * depuis < 0 && Math.abs(ecart - depuis) < 1)) {
             tenu.a = 0;
             tenu.cale = true;
             tenu.g.classList.add('cale');

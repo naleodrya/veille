@@ -10,6 +10,10 @@ const svg = readFileSync(ici('icone.svg'), 'utf8');
 const police = readFileSync(ici('../../polices/jura.woff2')).toString('base64');
 // Pour l'icône découpée par Android : le sujet, plus petit, au milieu du même ciel.
 const masque = svg.replace('<g id="sujet">', '<g id="sujet" transform="translate(133 133) scale(.74)">');
+// Et pour l'écran titre : le sujet seul, sans son ciel.
+const defs = svg.slice(svg.indexOf('<defs>'), svg.indexOf('</defs>') + 7).replace(/<radialGradient id="fond"[\s\S]*?<\/radialGradient>/, '');
+const sujet = svg.slice(svg.indexOf('<g id="sujet">'), svg.lastIndexOf('</g>') + 4);
+writeFileSync(ici('../../icones/logo.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -60 1100 1100">${defs}${sujet}</svg>\n`.replace(/>\s+</g, '><'));
 const DEMARRAGES = [[1206, 2622], [1320, 2868], [1260, 2736], [1179, 2556], [1290, 2796], [1170, 2532], [1284, 2778], [1125, 2436], [1242, 2688]];
 
 const nav = await chromium.launch();

@@ -20,7 +20,12 @@ Installe avant de commencer : Safari et l'app installée ne partagent pas la mê
 - Une question par jour, « Tu arrives comment ? », à laquelle on répond d'un geste. La réponse ne quitte pas le téléphone.
 - Respirer ensemble, une minute, le pouce sur elle.
 - Une plante qui pousse avec ce que vous vivez : chaque fleur garde la trace de quelques jours.
-- Neuf mini-jeux d’une à deux minutes, de réflexe, de mémoire et de réflexion. Ils rapportent des éclats.
+- Un temps différent chaque jour, chez elle : pluie, bulles, lanternes, aquarium… Il y en a dix-neuf, et ils réagissent au doigt.
+- Des imprévus : vingt-trois petites scènes à jouer à deux, qui arrivent d’elles-mêmes ou quand on dit « Surprends-moi ». Toutes passent avant qu’une seule revienne.
+- Un chantier : une chose à construire ensemble, un peu chaque jour, qui reste chez elle.
+- Cinq façons de la recharger, cinq de la réparer. Jamais deux fois la même de suite.
+- Douze mini-jeux d’une à deux minutes, de réflexe, de rythme, de mémoire et de réflexion. Ils rapportent des éclats.
+- Les mêmes jeux, autrement : de nuit, à l’envers, en verre… Près de cent façons de jouer, et trois défis nouveaux par jour.
 - Une idée fixe par jour, des scènes quand tu reviens, et de temps en temps quelque chose de rare.
 - « Causer » : de la conversation sans limite, qui ne pèse pas sur l’histoire. Elle mène, change de sujet, et reparle de ce que tu as répondu.
 - « Écris-lui » : tes propres mots. Elle reconnaît plus de 330 thèmes et 3 500 mots ou expressions, retient un contrôle ou un anniversaire, et avoue quand elle ne comprend pas. Tout se passe sur le téléphone.

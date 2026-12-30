@@ -21,7 +21,7 @@ export function ecranTitre({ premiere }) {
     // Une étoile filante passe derrière le nom, jamais deux fois au même endroit.
     const ciel = h('div.ciel', { 'aria-hidden': 'true' }, [0, 1, 2].map((i) => h(`i${i ? '' : '.grande'}`, { style: `--x:${8 + Math.random() * 55}%;--y:${6 + ((i * 37 + Math.random() * 25) % 76)}%;--d:${0.5 + i * 2.7 + Math.random()}s;--v:${6.5 + i * 1.9}s` })));
     const mots = donnees.repliques.titre;
-    const titre = h('div.titre', {}, ciel, h('h1', {}, 'FILANTE'), premiere ? null : h('p.devise', {}, typo(mots[Math.floor(Math.random() * mots.length)])), invite);
+    const titre = h('div.titre', {}, ciel, h('img.logo', { src: 'icones/logo.svg', alt: '', width: 172, height: 172 }), h('h1', {}, 'FILANTE'), premiere ? null : h('p.devise', {}, typo(mots[Math.floor(Math.random() * mots.length)])), invite);
     const aInstaller = premiere && !mesures.installee && estIPhone();
     if (aInstaller) {
       invite.remove();

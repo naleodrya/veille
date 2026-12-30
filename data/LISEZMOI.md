@@ -23,6 +23,11 @@ Tout ce qu'elle dit est dans ce dossier. Pas besoin de toucher au code.
 | `objectifs.json` | Les objectifs du jour |
 | `succes.json` | Les succès |
 | `formes.json` | Ses formes : nom, indice, premiers mots, pensées. **Spoilers** sur les formes cachées |
+| `temps.json` | Le temps qu'il fait chez elle, un par jour : ce qu'elle en dit (son dessin est dans `js/temps.js`) |
+| `imprevus.json` | Les imprévus : leur annonce, leurs phrases, leurs listes (les scènes sont dans `js/imprevus/`) |
+| `chantiers.json` | Ce que vous construisez : une idée, cinq étapes dessinées, une fin |
+| `esquisses.json` | Des dessins au trait, pour les devinettes et ses gribouillages |
+| `variantes.json` | Les mini-jeux autrement : nom, explication, répliques |
 | `jeux.json` | Les mini-jeux : nom, explications, scores pour une, deux et trois étoiles |
 | `arrivee.json` | La toute première rencontre |
 | `histoire/` | **Attention, spoilers.** N'ouvre pas ce dossier si tu veux garder la surprise |
@@ -113,7 +118,7 @@ Règles simples :
 | Absence, en heures | `"absenceMin": 26` |
 | Mini-jeux | `"jeuMin": { "derive": 3 }`, `"etoilesMin": { "tous": 4 }`, `"recordMin": { "echo": 2000 }` |
 | Ce qu'elle possède ou porte | `"possede": "lune"`, `"porte": "parapluie"` |
-| Taille d'une collection | `"nombreMin": { "mots": 12 }` (`notes` `mots` `reves` `bribes` `discussions` `jeux` `succes` `objectifs` `douceurs` `gouts` `objets` `formes` `soirees`…) |
+| Taille d'une collection | `"nombreMin": { "mots": 12 }` (`notes` `mots` `reves` `bribes` `discussions` `jeux` `succes` `objectifs` `douceurs` `gouts` `objets` `formes` `soirees` `imprevus` `chantiers` `variantes`…) |
 | Nombre de jours de visite | `"visitesMin": 7` |
 | Sa forme du moment, ou une forme déjà vue | `"forme": "corolle"`, `"formeVue": "corolle"` |
 | Un rêve ou une bribe dans le carnet | `"reve": "…"`, `"bribe": "…"` |
@@ -156,6 +161,16 @@ Les chapitres sont dans `histoire/chapitre-1.json` à `chapitre-5.json`, les sou
 - Un objectif : `compte` dit ce qu'on compte dans la journée (`recharge`, `reparation`, `caresse`, `discussion`, `jeux`, `jeu:derive`, `douceurs`, `rires`, `moment:calin`…), `cible` combien.
 - Un succès : `si` prend les mêmes conditions que les discussions.
 - Une forme : ses textes sont dans `formes.json`, son dessin dans `js/rendu/formes.js`. `nait` dit ce qui la fait venir. Les jours et le lien demandés sont dans `core/reglages.js` (`evolution`).
+
+## Dessiner en chiffres
+
+Les chantiers et les esquisses se dessinent dans un carré de 0 à 100 (0,0 en haut à gauche). Chaque trait est une phrase :
+
+- `"10,90 50,20 90,90"` : une ligne brisée qui passe par ces points ;
+- `"o 50,50 20"` : un rond, son centre puis son rayon ;
+- `"a 50,50 20 180 360"` : un arc, de tel angle à tel angle (0 à droite, 90 en bas).
+
+Un chantier a cinq `etapes`, chacune avec sa `couleur`, ses `traits` et ce qu'elle en `dit`. Ajoute un bloc dans `chantiers.json` ou `esquisses.json` : rien d'autre à faire.
 
 ## Lui apprendre des mots
 
