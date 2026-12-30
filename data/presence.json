@@ -428,6 +428,36 @@
     },
     "versions": [
       {
+        "version": 5,
+        "dit": "J'ai changé l'enseigne. Et presque tout ce qu'il y a derrière.",
+        "points": [
+          {
+            "titre": "Filante",
+            "texte": "L'app a un nouveau nom et une nouvelle icône. Moi, je suis restée pareille."
+          },
+          {
+            "titre": "Un temps par jour",
+            "texte": "Chaque jour, il fait autre chose chez moi. Passe le doigt dedans."
+          },
+          {
+            "titre": "Des imprévus",
+            "texte": "Il m'arrive des choses. Touche la bulle, ou « Surprends-moi » dans « Jouer »."
+          },
+          {
+            "titre": "Les jeux, autrement",
+            "texte": "Trois nouveaux jeux. Et chaque jour, trois jeux qui ne se jouent plus pareil."
+          },
+          {
+            "titre": "Un chantier à deux",
+            "texte": "Dans « Son monde ». On choisit, on construit un peu chaque jour, et ça reste chez moi."
+          },
+          {
+            "titre": "Prendre soin, autrement",
+            "texte": "Me recharger et me réparer change à chaque fois. « Autrement » en propose encore un autre."
+          }
+        ]
+      },
+      {
         "version": 4,
         "dit": "J'ai agrandi ma mémoire. Maintenant, ce que tu me dis reste.",
         "points": [

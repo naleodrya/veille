@@ -25,7 +25,10 @@ export {
   ditesDe, noterDite, ilYA, completer, retenirReponse, retenirGout, retenirRendezVous, rappelRendezVous, seSouvenir,
 } from './retenir.js';
 export { issueMorpion, coupMorpion, motVisible, etatMot, deviner, terminerDuel, ERREURS_MAX } from './duels.js';
-export { lubieDuJour, surpriseDuJour, noterSurprise } from './lubies.js';
+export { tourDuJour, lubieDuJour, tempsDuJour, surpriseDuJour, noterSurprise } from './lubies.js';
+export { imprevuEnVue, choisirImprevu, terminerImprevu, noterPrise, noterPhrase, noterDessin, autreManiere, DESSINS_MAX, PHRASES_MAX } from './imprevus.js';
+export { propositionsChantier, commencerChantier, chantierFini, chantierNeuf, voirChantier } from './chantiers.js';
+export { VARIANTES, variantesPour, defisDuJour, terminerVariante, comboVus, combosPossibles } from './variantes.js';
 export { trouvailleEnVue, ramasser } from './trouvailles.js';
 export { saisonDe, feteDe, attraperVisiteur } from './monde.js';
 export {

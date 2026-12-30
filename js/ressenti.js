@@ -7,6 +7,7 @@ import { h, typo } from './outils.js';
 import { ouvrirFeuille } from './feuilles.js';
 import { ouvrirFormes, portrait, formeActuelle, formesVues, mueEnVue } from './formes.js';
 import { donnees } from './donnees.js';
+import { tempsLa } from './temps.js';
 
 const majuscule = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -15,11 +16,13 @@ export function ouvrirRessenti() {
   const forte = V.dominante(e).cle;
   const dit = replique(`ressenti.${forte}`);
   const forme = formeActuelle();
+  const temps = tempsLa();
   const { contenu } = ouvrirFeuille(e.nom, { grande: true });
   contenu.append(
     h('div.ressenti-tete', { style: `--teinte:${TEINTES_HUMEUR[V.humeur(e)]}` },
       h('strong', {}, typo(majuscule(V.motHumeur(e)))),
-      dit ? h('p', {}, typo(dit.texte)) : null),
+      dit ? h('p', {}, typo(dit.texte)) : null,
+      temps ? h('small.temps-du-jour', {}, typo(`Aujourd’hui, chez elle : ${temps.nom.charAt(0).toLowerCase()}${temps.nom.slice(1)}.`)) : null),
     h('button.sa-forme.verre', { onclick: ouvrirFormes },
       portrait(forme.id, { taille: 64 }),
       h('span', {}, h('strong', {}, forme.nom), h('small', {}, typo(mueEnVue() ? 'Elle est prête à changer.' : `Sa forme. ${formesVues()} sur ${donnees.formes.length} découvertes.`)))),

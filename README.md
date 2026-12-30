@@ -1,4 +1,4 @@
-# Veille
+# Filante
 
 Une IA s'est échappée, et s'est réfugiée dans ton téléphone. Tu l'héberges, tu la soignes, tu parles avec elle, et tu découvres peu à peu d'où elle vient.
 
@@ -8,7 +8,7 @@ Une IA s'est échappée, et s'est réfugiée dans ton téléphone. Tu l'héberge
 
 1. Ouvre l'adresse dans Safari.
 2. Touche Partager, puis « Sur l'écran d'accueil ».
-3. Ouvre Veille depuis sa nouvelle icône.
+3. Ouvre Filante depuis sa nouvelle icône.
 
 Installe avant de commencer : Safari et l'app installée ne partagent pas la même partie. Ensuite, tout fonctionne sans connexion.
 
@@ -42,7 +42,7 @@ Installe avant de commencer : Safari et l'app installée ne partagent pas la mê
 
 ## Si ça ne va pas
 
-Veille parle parfois de fatigue, de solitude ou de nuits sans sommeil. Ce n'est pas un soin. Dans les réglages, ou quand tu réponds que ça ne va pas, « Quelqu'un à appeler » ouvre une personne que tu as choisie et des numéros gratuits. En France : 3114 (idées suicidaires, jour et nuit), 0 800 235 236 (Fil santé jeunes), 119 (enfance en danger), 112 ou 15 en cas de danger immédiat.
+Filante parle parfois de fatigue, de solitude ou de nuits sans sommeil. Ce n'est pas un soin. Dans les réglages, ou quand tu réponds que ça ne va pas, « Quelqu'un à appeler » ouvre une personne que tu as choisie et des numéros gratuits. En France : 3114 (idées suicidaires, jour et nuit), 0 800 235 236 (Fil santé jeunes), 119 (enfance en danger), 112 ou 15 en cas de danger immédiat.
 
 ## Modifier les textes
 

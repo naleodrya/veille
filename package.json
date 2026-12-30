@@ -1,9 +1,9 @@
 {
   "name": "veille",
-  "version": "0.15.1",
+  "version": "0.16.0",
   "private": true,
   "type": "module",
-  "description": "Veille : une créature virtuelle à héberger dans son téléphone.",
+  "description": "Filante : une créature virtuelle à héberger dans son téléphone.",
   "scripts": {
     "parcours": "node outils/parcours.mjs",
     "essai": "node outils/serveur.mjs",

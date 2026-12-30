@@ -16,6 +16,11 @@ import { ICONES, OBJETS } from '../js/icones.js';
 import { MEUBLES } from '../js/dessins.js';
 import { MEUBLES_3D } from '../js/rendu/meubles3d.js';
 import { JEUX } from './robots.mjs';
+import { VARIANTES } from '../core/variantes.js';
+import { points } from '../js/esquisses.js';
+import { SCENES as lumiere } from '../js/imprevus/lumiere.js';
+import { SCENES as adresse } from '../js/imprevus/adresse.js';
+import { SCENES as papier } from '../js/imprevus/papier.js';
 
 const RACINE = fileURLToPath(new URL('..', import.meta.url));
 const LIGNE_MAX = 128;
@@ -228,7 +233,7 @@ for (const f of readdirSync(`${RACINE}data/discussions`)) {
 
 const repliques = lire('data/repliques.json') ?? {};
 const ATTENDUES = [
-  'accueil.court', 'accueil.jour', 'accueil.long', 'pensees', 'toucher.simple', 'toucher.oeil', 'toucher.trop', 'toucher.caresse', 'toucher.calin', 'toucher.porte', 'toucher.lache', 'toucher.chatouille', 'toucher.tournis', 'vie.bailler', 'vie.eternuer', 'visiteur.attrape', 'respirer.apres', 'respirer.court', 'respirer.minute', ...EMOTIONS.map((x) => `ressenti.${x}`),
+  'accueil.court', 'accueil.jour', 'accueil.long', 'pensees', 'toucher.simple', 'toucher.oeil', 'toucher.trop', 'toucher.caresse', 'toucher.calin', 'toucher.porte', 'toucher.lache', 'toucher.chatouille', 'toucher.tournis', 'vie.bailler', 'vie.eternuer', 'vie.griffonner', 'vie.jongler', 'vie.disparaitre', 'vie.mouche', 'visiteur.attrape', 'respirer.apres', 'respirer.court', 'respirer.minute', ...EMOTIONS.map((x) => `ressenti.${x}`),
   'recharge.parfait', 'recharge.bien', 'recharge.court', 'recharge.deborde', 'recharge.pleine', 'recharge.finie',
   'reparation.rien', 'reparation.un', 'reparation.finie',
   'jeux.fatigue', 'jeux.abandon', 'jeux.record', 'jeux.etoiles0', 'jeux.etoiles1', 'jeux.etoiles2', 'jeux.etoiles3', ...Object.keys(JEUX).map((j) => `jeux.${j}`),
@@ -533,6 +538,81 @@ for (const j of jeux) {
   j.notice?.forEach((l) => verifierLigne(l, ou));
 }
 for (const nom of Object.keys(JEUX)) if (!jeux.some((j) => j.id === nom)) err('jeux.json', `le jeu « ${nom} » n'y est pas`);
+
+const variantes = lire('data/variantes.json') ?? [];
+uniques('variantes.json', variantes);
+for (const v of variantes) {
+  const ou = `variantes.json › ${v.id}`;
+  if (!VARIANTES.some((x) => x.id === v.id)) err(ou, 'inconnue dans core/variantes.js');
+  court(v.nom, 18, ou);
+  court(v.texte, 52, ou);
+  if (!(v.dit?.length >= 3)) err(ou, '« dit » : trois répliques au moins');
+  v.dit?.forEach((l) => verifierLigne(l, ou));
+}
+for (const v of VARIANTES) {
+  if (!variantes.some((x) => x.id === v.id)) err('variantes.json', `il manque « ${v.id} »`);
+  v.sauf.filter((j) => !(j in JEUX)).forEach((j) => err('core/variantes.js', `jeu inconnu « ${j} »`));
+}
+
+/* ------------- Ce qui change : temps, imprévus, dessins, chantiers ------------- */
+
+/** Toutes les phrases rangées quelque part, à n'importe quelle profondeur. */
+const phrases = (x) => (typeof x === 'string' ? [x] : x && typeof x === 'object' ? Object.values(x).flatMap(phrases) : []);
+const dessinables = (traits, ou) => {
+  if (!traits?.length) err(ou, 'il manque « traits »');
+  for (const t of traits ?? []) if (!points(t).length || points(t).flat().some((v) => !Number.isFinite(v) || v < -6 || v > 106)) err(ou, `trait illisible ou hors du cadre : « ${t} »`);
+};
+
+(repliques.titre ?? []).forEach((l) => court(l, 48, 'repliques.json › titre'));
+if (!(repliques.titre?.length > 5)) err('repliques.json', 'il manque « titre » : les phrases de l’écran titre');
+
+const temps = lire('data/temps.json') ?? [];
+const codeTemps = readFileSync(`${RACINE}js/temps.js`, 'utf8');
+uniques('temps.json', temps);
+for (const t of temps) {
+  const ou = `temps.json › ${t.id}`;
+  if (!new RegExp(`^  ${t.id}: \\{`, 'm').test(codeTemps)) err(ou, 'ce temps n’est pas dessiné dans js/temps.js');
+  court(t.nom, 34, ou);
+  for (const cle of ['accueil', 'pensees', 'toucher']) {
+    if (!(t[cle]?.length >= 3)) err(ou, `« ${cle} » : trois phrases au moins`);
+    t[cle]?.forEach((l) => verifierLigne(l, `${ou} › ${cle}`));
+  }
+}
+
+const SCENES = { ...lumiere, ...adresse, ...papier };
+const imprevus = lire('data/imprevus.json') ?? [];
+uniques('imprevus.json', imprevus);
+for (const x of imprevus) {
+  const ou = `imprevus.json › ${x.id}`;
+  if (!SCENES[x.id]) err(ou, 'aucune scène de ce nom dans js/imprevus/');
+  court(x.nom, 30, ou);
+  court(x.appel, 34, ou);
+  if (!x.dit?.length || !x.lignes?.debut) err(ou, 'il manque « dit » ou « lignes.debut »');
+  phrases(x).forEach((l) => verifierLigne(l, ou));
+  for (const l of x.lettres ?? []) for (const r of l.reponses) if (r.texte.length > REPONSE_MAX) avertir(ou, `réponse longue : « ${r.texte} »`);
+  for (const moule of x.moules ?? []) for (const trou of moule) for (const [qui, quoi] of Object.entries(trou)) if (!(x[qui]?.[quoi]?.length > 3)) err(ou, `pas assez de « ${qui}.${quoi} »`);
+}
+for (const id of Object.keys(SCENES)) if (!imprevus.some((x) => x.id === id)) err('imprevus.json', `la scène « ${id} » n'y est pas`);
+
+const esquisses = lire('data/esquisses.json') ?? [];
+uniques('esquisses.json', esquisses);
+for (const d of esquisses) {
+  court(d.nom, 24, `esquisses.json › ${d.id}`);
+  dessinables(d.traits, `esquisses.json › ${d.id}`);
+}
+
+const chantiers = lire('data/chantiers.json') ?? [];
+uniques('chantiers.json', chantiers);
+for (const c of chantiers) {
+  const ou = `chantiers.json › ${c.id}`;
+  court(c.nom, 30, ou);
+  verifierLigne(c.idee, ou);
+  verifierLigne(c.fin, ou);
+  if (c.etapes?.length !== 5) err(ou, 'cinq étapes attendues');
+  c.etapes?.forEach((e, i) => { dessinables(e.traits, `${ou} › étape ${i + 1}`); verifierLigne(e.dit, `${ou} › étape ${i + 1}`); });
+  if (!(c.pensees?.length >= 2)) err(ou, 'il manque « pensees »');
+  c.pensees?.forEach((l) => verifierLigne(l, ou));
+}
 
 const objectifs = lire('data/objectifs.json') ?? [];
 uniques('objectifs.json', objectifs);

@@ -18,7 +18,8 @@ import { ouvrirParler } from './parler.js';
 import { ouvrirRessenti } from './ressenti.js';
 import { peutDemander, demanderArrivee } from './presence.js';
 import { dessinerMonde } from './monde.js';
-import { vivre } from './vie.js';
+import { dessinerTemps, annoncerTemps } from './temps.js';
+import { vivre, dessinerVie } from './vie.js';
 import { surprendre, dessinerSurprise } from './surprises.js';
 import { accueillirRetour } from './absences.js';
 import { rappeler, repondrePensee, chercherSouvenir } from './parler.js';
@@ -33,6 +34,8 @@ import './souvenirs.js';
 import { attendreRetour } from './fins.js';
 import './trouvailles.js';
 import { ouvrirSoins, ouvrirMonde } from './menus.js';
+import { dessinerChantier } from './chantiers.js';
+import './imprevus.js';
 import './journal-elle.js'; // les autres pages du carnet
 import './album.js';
 import './succes.js';
@@ -147,6 +150,9 @@ function image(t) {
   derniere = t;
   app.surImage?.(Math.min(dt, 0.05));
   dessinerMonde(Math.min(dt, 0.05));
+  dessinerTemps(Math.min(dt, 0.05));
+  dessinerChantier(Math.min(dt, 0.05));
+  dessinerVie(Math.min(dt, 0.05));
   dessinerSurprise(Math.min(dt, 0.05));
   app.scene.dessiner(dt);
 }
@@ -159,6 +165,7 @@ function battre() {
     battementRefuge();
     vivre();
     surprendre();
+    annoncerTemps();
     conseiller();
     verifierProgres();
     app.surBattement?.();
@@ -196,9 +203,11 @@ function brancher() {
     doigt = ev.pointerId;
     app.doigtPose = true;
     try { c.setPointerCapture(ev.pointerId); } catch { /* sans importance */ }
+    app.doigtLieu = { x: ev.clientX, y: ev.clientY };
     app.gestes?.bas?.(ev.clientX, ev.clientY);
   });
   c.addEventListener('pointermove', (ev) => {
+    if (ev.pointerId === doigt) app.doigtLieu = { x: ev.clientX, y: ev.clientY };
     if (ev.pointerId === doigt) app.gestes?.bouge?.(ev.clientX, ev.clientY);
   });
   for (const type of ['pointerup', 'pointercancel']) {
@@ -206,6 +215,7 @@ function brancher() {
       if (ev.pointerId !== doigt) return;
       doigt = null;
       app.doigtPose = false;
+      app.doigtLieu = null;
       son.reveiller();
       app.gestes?.haut?.(ev.clientX, ev.clientY);
     });
@@ -263,6 +273,7 @@ function brancher() {
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
       app.doigtPose = false;
+      app.doigtLieu = null;
       app.pause?.();
       partie.quitter();
       son.suspendre();
@@ -289,7 +300,7 @@ function redimensionner(force) {
     return;
   }
   // Une scène de l'histoire change de vue en route : on garde celle du moment.
-  const vue = app.mode === 'souvenir' ? mesures.vue : { libre: 'refuge', choix: 'choix', discussion: 'discussion', arrivee: 'arrivee', mue: 'arrivee', recharge: 'recharge', sommeil: 'veille', hibernation: 'veille', bascule: 'veille', respirer: 'veille', reparation: 'reparation', boutique: 'boutique', resultat: 'resultat', ecrire: 'ecrire', duel: 'duel' }[app.mode] ?? 'refuge';
+  const vue = ['souvenir', 'imprevu'].includes(app.mode) ? mesures.vue : { libre: 'refuge', choix: 'choix', discussion: 'discussion', arrivee: 'arrivee', mue: 'arrivee', recharge: 'recharge', sommeil: 'veille', hibernation: 'veille', bascule: 'veille', respirer: 'veille', reparation: 'reparation', boutique: 'boutique', resultat: 'resultat', ecrire: 'ecrire', duel: 'duel' }[app.mode] ?? 'refuge';
   disposer(app.scene, vue, true);
   app.surTaille?.();
 }
@@ -328,7 +339,7 @@ demarrer().catch((erreur) => {
   const e = h('div.titre', { style: 'padding:30px' },
     h('h2', { style: 'font:400 26px Jura' }, 'Quelque chose bloque'),
     h('p', { style: 'max-width:320px;font-size:17px' }, typo(erreur.message === 'WebGL2 indisponible'
-      ? 'Cet appareil ne permet pas l’affichage 3D dont Veille a besoin.'
+      ? 'Cet appareil ne permet pas l’affichage 3D dont Filante a besoin.'
       : erreur.message)),
     h('p', { style: 'max-width:320px;font-size:15px;color:var(--doux)' }, 'Ta partie n’est pas touchée.'),
     h('button.verre', { onclick: () => location.reload() }, 'Réessayer'),

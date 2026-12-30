@@ -5,6 +5,7 @@ import { partie } from './partie.js';
 import { son } from './son.js';
 import { mesures, message } from './ecran.js';
 import { NEON } from './rendu/scene.js';
+import { tempsLa } from './temps.js';
 
 const AIRS = {
   hiver: { n: 26, v: 20, l: 1, couleurs: [[0.75, 0.88, 1], [1, 1, 1]] },
@@ -138,7 +139,8 @@ export function dessinerMonde(dt) {
     aRevoir = performance.now() + 15000;
   }
   const force = app.mode === 'sommeil' ? 0.45 : 1;
-  pluie(AIRS[saison], force);
+  // Quand il fait quelque chose de particulier chez elle, la saison se fait discrète.
+  if (!tempsLa()) pluie(AIRS[saison], force);
   if (fete === 'anniversaire') pluie(AIRS.anniversaire, force);
   if (fete === 'lumieres') guirlande(force);
   if (fete === 'citrouilles') citrouilles(force);

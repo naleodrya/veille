@@ -14,8 +14,12 @@ import ricochet from '../js/jeux/ricochet.js';
 import lucioles from '../js/jeux/lucioles.js';
 import paires from '../js/jeux/paires.js';
 import tour from '../js/jeux/tour.js';
+import fusion from '../js/jeux/fusion.js';
+import cadence from '../js/jeux/cadence.js';
+import rebond from '../js/jeux/rebond.js';
+import { habiller } from '../js/jeux/variantes.js';
 
-export const JEUX = { derive, orbites, circuit, echo, douane, ricochet, lucioles, paires, tour };
+export const JEUX = { derive, orbites, circuit, echo, douane, ricochet, lucioles, paires, tour, fusion, cadence, rebond };
 
 /** Une fausse scène et de faux sons : ils acceptent tout. */
 const muet = () => new Proxy({}, { get: (o, k) => (k in o ? o[k] : () => {}), set: (o, k, v) => { o[k] = v; return true; } });
@@ -238,6 +242,62 @@ const ROBOTS = {
     };
   },
 
+  /** Il lâche au-dessus d'une pareille, sinon à côté d'une à peine plus grande, sinon là où c'est bas. */
+  fusion(jeu, adresse, hasard) {
+    let attente = 0.5;
+    return (dt) => {
+      const v = jeu.voir();
+      attente -= dt;
+      if (attente > 0 || v.recharge > 0) return;
+      attente = 0.75 - adresse * 0.25;
+      let mieux = -Infinity;
+      let ou = (v.g + v.d) / 2;
+      for (let i = 0; i <= 24; i++) {
+        const x = v.g + ((v.d - v.g) * i) / 24;
+        const r = v.rayon(v.tenue);
+        const dessous = v.billes.filter((b) => Math.abs(b.x - x) < b.r + r * 0.6).sort((a, b) => (a.y - a.r) - (b.y - b.r))[0];
+        const haut = dessous ? dessous.y - dessous.r : v.sol;
+        let note = (haut - v.ligne) / 90 + (hasard() - 0.5) * 7 * (1.05 - adresse);
+        if (dessous?.n === v.tenue) note += 6;
+        else if (dessous && dessous.n === v.tenue + 1) note += 1.4;
+        if (note > mieux) { mieux = note; ou = x; }
+      }
+      jeu.bas(ou, 0);
+      jeu.haut(ou, 0);
+    };
+  },
+
+  cadence(jeu, adresse, hasard) {
+    const vues = new Map();
+    return () => {
+      const v = jeu.voir();
+      for (const n of v.notes) {
+        if (n.fait || n.rate) continue;
+        if (!vues.has(n)) vues.set(n, hasard() < 0.09 * (1.02 - adresse) ? null : (hasard() - 0.5) * 0.36 * (1.1 - adresse));
+        const ecart = vues.get(n);
+        if (ecart !== null && v.t >= n.quand + ecart && !n.essaye) { n.essaye = true; jeu.bas(v.xDe(n.k), v.but); }
+      }
+    };
+  },
+
+  /** Il vise le palier le plus haut qu'il peut atteindre, en évitant ce qui est rose. */
+  rebond(jeu, adresse, hasard) {
+    let but = null;
+    let revoir = 0;
+    return (dt) => {
+      const v = jeu.voir();
+      revoir -= dt;
+      if (revoir <= 0 || !but || but.casse) {
+        revoir = 0.28 - adresse * 0.16;
+        const possibles = v.paliers.filter((p) => !p.casse && p.alt > v.vue + 6 && p.alt < v.elle.y + (v.elle.vy > 0 ? (v.elle.vy ** 2) / (2 * v.G) - 14 : -4));
+        const note = (p) => p.alt - Math.abs(p.x - v.elle.x) * 0.3 - (p.genre === 'fragile' ? 30 : 0) - (v.choses.some((c) => c.genre === 'danger' && Math.hypot(c.x - p.x, c.alt - p.alt) < 90) ? 160 : 0) + (hasard() - 0.5) * 190 * (1.05 - adresse);
+        but = possibles.sort((a, b) => note(b) - note(a))[0] ?? but;
+        if (but) but.erreur = (hasard() - 0.5) * 84 * (1.05 - adresse);
+      }
+      if (but) jeu[but.tenu ? 'bouge' : 'bas'](but.x + (but.erreur ?? 0), 0);
+    };
+  },
+
   ricochet(jeu, adresse, hasard) {
     let attente = 0;
     return (dt) => {
@@ -264,7 +324,7 @@ const ROBOTS = {
 };
 
 /** Joue une partie entière. Renvoie { score, duree, fini }. robot = null : personne ne touche l'écran. */
-export function jouerPartie(nom, { graine = 1, adresse = 0.5, robot = true, zone, limite = 900, pas = 1 / 60, surImage } = {}) {
+export function jouerPartie(nom, { graine = 1, adresse = 0.5, robot = true, variante = null, zone, limite = 900, pas = 1 / 60, surImage } = {}) {
   let g = graine * 7919 + 13;
   const hasard = () => melanger((g = (g + 0x6d2b79f5) | 0));
   zone ??= { x: 0, y: 126, l: 402, h: 708 };
@@ -290,11 +350,13 @@ export function jouerPartie(nom, { graine = 1, adresse = 0.5, robot = true, zone
     gagnerTemps(s) { p.temps = Math.min(p.temps + s, 99); },
     terminer() { p.fini = true; },
   };
-  const jeu = JEUX[nom](ctx);
+  const jeu = variante ? habiller(variante, JEUX[nom], ctx) : JEUX[nom](ctx);
   p.vies = jeu.vies ?? 0;
   p.temps = jeu.duree ?? 0;
   jeu.demarrer();
-  const agir = typeof robot === 'function' ? robot(jeu, adresse, hasard) : robot ? ROBOTS[nom](jeu, adresse, hasard) : () => {};
+  // Le robot vise dans le jeu ; un doigt, lui, toucherait l'écran transformé.
+  const main = variante ? { ...jeu, bas: (x, y) => jeu.bas(...jeu.toucher(x, y)), bouge: (x, y) => jeu.bouge(...jeu.toucher(x, y)), haut: (x, y) => jeu.haut(x, y) } : jeu;
+  const agir = typeof robot === 'function' ? robot(main, adresse, hasard) : robot ? ROBOTS[nom](main, adresse, hasard) : () => {};
   while (!p.fini && p.duree < limite) {
     p.duree += pas;
     if (jeu.duree) {

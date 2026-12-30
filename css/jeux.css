@@ -99,3 +99,27 @@
 .calme .decompte { transform: none; }
 .calme .jeu.choc { animation: none !important; }
 @keyframes fondu { from, to { opacity: 0; } 15%, 75% { opacity: 1; } }
+
+/* ------------------- Les défis du jour, et les jeux autrement ------------------- */
+.defis { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 6px; }
+.defi {
+  display: flex; align-items: center; gap: 9px; min-height: 60px; padding: 9px 11px; border-radius: 18px; text-align: left; position: relative;
+  background: linear-gradient(160deg, rgba(255, 210, 122, .15), rgba(255, 120, 190, .07)), rgba(6, 13, 32, .5); box-shadow: inset 0 0 0 1px rgba(255, 214, 140, .3);
+  animation: monte .4s var(--douceur) backwards; transition: transform .22s var(--elan);
+}
+.defi:active { transform: scale(.965); }
+.defi:disabled { opacity: .45; }
+.defi .icone-jeu { flex: none; width: 25px; height: 25px; color: #ffd98f; }
+.defi strong { display: block; font: 500 15px/1.15 Jura, sans-serif; color: var(--vif); }
+.defi small { display: block; font-size: 12.5px; line-height: 1.25; color: var(--doux); }
+.defi em { position: absolute; bottom: 8px; right: 10px; font: 600 10px/1 Jura, sans-serif; font-style: normal; letter-spacing: .04em; color: #ffd98f; }
+.defi .etoiles { position: absolute; top: 5px; right: 8px; }
+.defi .etoiles i { width: 11px; height: 11px; }
+.defi.hasard { background: linear-gradient(160deg, rgba(120, 130, 255, .24), rgba(91, 227, 255, .1)), rgba(6, 13, 32, .5); box-shadow: inset 0 0 0 1px rgba(150, 170, 255, .4); }
+.defi.hasard .icone-jeu { color: #b9c4ff; }
+.decouvertes { margin: 0 0 10px; font-size: 13px; color: var(--efface); }
+.annonce-variante { position: absolute; left: 24px; right: 24px; top: 58%; display: grid; gap: 5px; text-align: center; animation: monte .4s var(--douceur); text-shadow: 0 0 10px #03050b, 0 0 4px #03050b; }
+.annonce-variante small { font: 500 13px/1.2 Jura, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--doux); }
+.annonce-variante strong { font: 400 34px/1.1 Jura, sans-serif; color: #ffe3a6; text-wrap: balance; }
+.annonce-variante span { font-size: 17px; color: var(--vif); text-wrap: balance; }
+.pied .et-si { background: linear-gradient(160deg, #ffd98f, #ff9fc4); color: #2a1030; box-shadow: 0 0 22px rgba(255, 180, 130, .4); }

@@ -1,6 +1,6 @@
 # STOP
 
-Si tu joues à Veille, ferme ce fichier. Il raconte toute l'histoire, fin comprise.
+Si tu joues à Filante, ferme ce fichier. Il raconte toute l'histoire, fin comprise.
 
 &nbsp;
 

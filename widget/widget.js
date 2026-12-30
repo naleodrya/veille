@@ -1,4 +1,4 @@
-// Le widget de Veille. Il ne lit pas la partie : le réglage « Texte » reçoit le code copié depuis l'app.
+// Le widget de Filante. Il ne lit pas la partie : le réglage « Texte » reçoit le code copié depuis l'app.
 const IMAGES = "https://naleodrya.github.io/veille/widget/images/";
 const DAY = 86400000, HOUR = 3600000, FULL = { maxWidth: "infinity", maxHeight: "infinity" }, LEFT = { maxWidth: "infinity", frameAlign: "leading" };
 const GROUND = "#040814", INK = "#EAF6FF", GRAY = "#EAF6FFB3", LIGHT = "#7FD8FF";
@@ -58,7 +58,7 @@ widget = {
   layout: 2,
   initialState: { jours: {}, le: 0 },
   refreshMinutes: 360,
-  settings: { text: { title: "Code de Veille", type: "text", default: "" } },
+  settings: { text: { title: "Code de Filante", type: "text", default: "" } },
   timeline(ctx) {
     const d = new Date(ctx.now), a = (n, h) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n, h).getTime() + 1000;
     const quand = [ctx.state.le + 10 * 60000 + 1000, ...[0, 1].flatMap(n => [4, 7, 11, 14, 18, 23].map(h => a(n, h)))];

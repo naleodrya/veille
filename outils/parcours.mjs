@@ -1,13 +1,14 @@
 // Joue à l'app dans un vrai navigateur : les endroits que les tests sans écran ne voient pas.
 //   npm run parcours     (demande Playwright et Chromium, qui ne sont pas des dépendances du projet)
-//   npm run parcours -- causer | ecrire | duels | ecrans | monde | formes | partie     une seule étape, pour aller plus vite
+//   npm run parcours -- causer | ecrire | duels | ecrans | monde | formes | partie | soins | jeux | temps | imprevus-…     une seule étape, pour aller plus vite
 import { spawn } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { LOTS, jouerScene } from './joueur.mjs';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
-const ETAPES = ['causer', 'ecrire', 'duels', 'ecrans', 'monde', 'formes', 'partie'];
+const ETAPES = ['causer', 'ecrire', 'duels', 'ecrans', 'monde', 'formes', 'partie', 'soins', 'jeux', 'temps', ...Object.keys(LOTS)];
 const demandee = process.argv[2];
 if (demandee && !ETAPES.includes(demandee)) throw new Error(`Étape inconnue « ${demandee} ». Possibles : ${ETAPES.join(', ')}`);
 const etape = (nom) => !demandee || demandee === nom;
@@ -292,7 +293,7 @@ try {
     // Son monde : une sortie et sa carte, sa plante, un meuble et la plante glissés au doigt.
     await page.evaluate(() => { veille.partie.modifier((e) => { e.eclats = 500; }); });
     await menu('monde');
-    verifier('son monde : six lieux', await page.locator('.choix-menu').count() === 6);
+    verifier('son monde : huit lieux', await page.locator('.choix-menu').count() === 8);
     await choisir('Sorties');
     await page.locator('.lieu').first().tap();
     await page.waitForTimeout(500);
@@ -370,6 +371,151 @@ try {
     await page.tap('.forme[data-id=etincelle]');
     await attendreMode('libre');
     verifier('formes : elle reprend une forme déjà vécue', await page.evaluate(() => veille.partie.etat.formes.actuelle === 'etincelle' && Boolean(veille.partie.etat.formes.vues.chardon)));
+  }
+
+  // Les soins : cinq façons de recharger, cinq de réparer. Toutes doivent aboutir.
+  if (etape('soins')) {
+    await page.evaluate(() => { veille.partie.modifier((e) => { e.jauges.energie = 15; e.fragments = [1, 2, 3, 4, 5].map((i) => ({ id: `f${i}`, graine: i * 77, poids: 3 + i * 2, le: veille.partie.maintenant })); }); });
+    for (const nom of ['doigt', 'dynamo', 'pompe', 'gouttes', 'suivre']) {
+      const gagne = await page.evaluate(async (m) => {
+        const { app, partie } = veille;
+        const attendre = (ms) => new Promise((r) => { setTimeout(r, ms); });
+        partie.etat.jauges.energie = 15;
+        partie.etat.manieres.recharge = ['doigt', 'dynamo', 'pompe', 'gouttes', 'suivre'].filter((x) => x !== m).slice(-3);
+        (await import('/js/soins.js')).modeRecharge();
+        for (let i = 0; i < 80 && veille.maniere !== m; i++) document.querySelector('[data-cle=autrement]').click();
+        const { cx, cy, R } = app.scene.place;
+        const g = app.gestes;
+        const fini = () => partie.etat.jauges.energie > 16;
+        if (m === 'doigt') { g.bas(cx, cy); await attendre(2100); g.haut(); }
+        if (m === 'dynamo') { g.bas(cx + R * 1.6, cy); for (let a = 0; a < 60 && !fini(); a += 0.35) { g.bouge(cx + Math.cos(a) * R * 1.6, cy + Math.sin(a) * R * 1.6); await attendre(20); } g.haut(); }
+        if (m === 'pompe') for (let i = 0; i < 160 && !fini(); i++) { g.bas(cx, cy); g.haut(); await attendre(60); }
+        if (m === 'gouttes') for (let tour = 0; tour < 4 && !fini(); tour++) {
+          g.bas(30, innerHeight - 60);
+          for (let y = innerHeight - 60; y > cy + R; y -= 26) for (let x = 20; x < innerWidth; x += 32) { g.bouge(x, y); if (x % 3 === 0) await attendre(17); }
+          for (let i = 0; i < 40 && !fini(); i++) { g.bouge(cx, cy); await attendre(25); }
+          g.haut();
+        }
+        if (m === 'suivre') {
+          const { neon } = app.scene;
+          let la = null;
+          app.scene.neon = (genre, x, y, r, ...z) => { if (r === 46) la = [x, y]; neon.call(app.scene, genre, x, y, r, ...z); };
+          for (let i = 0; i < 60 && !la; i++) await attendre(20);
+          g.bas(...la);
+          for (let i = 0; i < 700 && !fini(); i++) { g.bouge(...la); await attendre(16); }
+          g.haut();
+          delete app.scene.neon;
+        }
+        const ok = fini();
+        document.querySelector('.info .verre').click();
+        await attendre(500);
+        return ok && app.mode === 'libre';
+      }, nom);
+      verifier(`recharger : ${nom}`, gagne);
+    }
+    await page.evaluate(async () => { (await import('/js/soins.js')).modeReparation(); });
+    for (let i = 0; i < 5; i++) {
+      await page.waitForFunction((n) => veille.partie.etat.fragments.length === n && document.querySelector('.glyphe:not(.fini)'), 5 - i, { timeout: 15000 });
+      await page.waitForTimeout(500);
+      const m = await page.evaluate(() => veille.maniere);
+      const cadre = await page.locator('.glyphe:not(.fini)').boundingBox();
+      const k = cadre.width / 310;
+      const tracer = async (points, pas = 1) => {
+        const p = points.map(([x, y]) => [cadre.x + x * k, cadre.y + y * k]);
+        await page.mouse.move(...p[0]);
+        await page.mouse.down();
+        for (const q of p.slice(1)) await page.mouse.move(...q, { steps: pas });
+      };
+      const lignes = (sel) => page.$$eval(sel, (l) => l.map((c) => [Number(c.getAttribute('cx')), Number(c.getAttribute('cy'))]));
+      if (m === 'tracer') await tracer(await lignes('.glyphe .noeud'), 6);
+      if (m === 'frotter') await tracer([0, 1].flatMap(() => Array.from({ length: 12 }, (_, n) => [n % 2 ? 292 : 18, 20 + n * 24.5])), 16);
+      if (m === 'anneaux') for (const [n, r] of [52, 92, 132].entries()) {
+        const a = await page.$$eval('.glyphe g', (l, j) => Number(l[j].getAttribute('transform').match(/rotate\((.*)\)/)[1]) * Math.PI / 180, n);
+        await tracer(Array.from({ length: 70 }, (_, j) => { const u = Math.PI / 2 + a + ((Math.PI * 2 + 0.05 - a) * j) / 69; return [155 + Math.cos(u) * r, 155 + Math.sin(u) * r]; }));
+        await page.mouse.up();
+      }
+      if (m === 'onde') {
+        const [dx, dy] = await page.evaluate(() => { const { but, moi } = document.querySelector('.glyphe').essai; return [(but.f - moi.f) * 300, (moi.a - but.a) * 260]; });
+        await tracer([[150, 150], [150 + dx, 150 + dy]], 12);
+        await page.waitForTimeout(1300);
+      }
+      if (m === 'eclats') for (let j = 0; j < 7; j++) {
+        const e = await page.evaluate(() => {
+          const p = document.querySelector('.glyphe:not(.fini) .eclat:not(.mis)');
+          if (!p) return null;
+          const c = p.getAttribute('points').split(' ').map((q) => q.split(',').map(Number)).reduce((s, q) => [s[0] + q[0] / 4, s[1] + q[1] / 4], [0, 0]);
+          const [dx, dy] = p.getAttribute('transform').match(/-?[\d.]+/g).map(Number);
+          return [[c[0] + dx, c[1] + dy], c];
+        });
+        if (!e) break;
+        await tracer(e, 10);
+        await page.mouse.up();
+        await page.waitForTimeout(80);
+      }
+      await page.mouse.up();
+      verifier(`réparer : ${m}`, await page.waitForFunction((n) => veille.partie.etat.fragments.length === n, 4 - i, { timeout: 6000 }).then(() => true, () => false));
+    }
+    await attendreMode('libre');
+  }
+
+  // Les jeux autrement : chacun, avec une façon différente, jusqu'au résultat.
+  if (etape('jeux')) {
+    await menu('jouer');
+    verifier('jouer : trois défis et une surprise', await page.locator('.defi').count() === 4 && await page.locator('.carte-jeu').count() === 12);
+    await fermer();
+    const parties = await page.evaluate(() => veille.donnees.jeux.map((j, i) => { const l = veille.V.variantesPour(j.id); return [j.id, l[(i * 5) % l.length].id]; }));
+    for (const [jeu, variante] of parties) {
+      await page.evaluate(async ([j, v]) => {
+        veille.partie.modifier((e) => { e.jauges.energie = 90; e.jeux[j] ??= { parties: 1, record: 0, etoiles: 0 }; });
+        (await import('/js/jeux/moteur.js')).jouer(veille.donnees.jeux.find((x) => x.id === j), v);
+      }, [jeu, variante]);
+      await page.waitForFunction((j) => veille.jeu?.id === j && veille.jeu.etat() === 'joue', jeu, { timeout: 12000 });
+      for (let i = 0; i < 6; i++) await page.touchscreen.tap(60 + ((i * 97) % 260), 260 + ((i * 131) % 300));
+      await page.evaluate(() => veille.jeu.etat() === 'joue' && veille.jeu.finir());
+      await page.waitForFunction(() => veille.app.mode === 'resultat', null, { timeout: 9000 });
+      await page.waitForTimeout(500);
+      verifier(`jeu : ${jeu}, ${variante}`, await page.evaluate((c) => c in veille.partie.etat.variantes, `${jeu}:${variante}`) && await page.locator('.et-si').count() === 1);
+      await page.evaluate(() => [...document.querySelectorAll('.pied button')].at(-1).click());
+      await attendreMode('libre');
+    }
+  }
+
+  // Le temps du jour, ses gestes, et un chantier du début à la fin.
+  if (etape('temps')) {
+    const noms = await page.evaluate(() => veille.donnees.temps.map((t) => t.id));
+    for (const id of noms) {
+      await page.evaluate(async (t) => (await import('/js/temps.js')).essayerTemps(t), id);
+      await page.waitForTimeout(350);
+      await doigt('touchStart', 40, 330);
+      for (let i = 1; i < 6; i++) await doigt('touchMove', 40 + i * 55, 330 + i * 12);
+      await doigt('touchEnd');
+      await page.waitForTimeout(250);
+    }
+    verifier(`temps : les ${noms.length} se dessinent et se touchent`, noms.length > 15 && !erreurs.length);
+    for (const g of await page.evaluate(async () => (await import('/js/vie.js')).GESTES_VIE)) {
+      await page.evaluate(async (nom) => { (await import('/js/vie.js')).essayerGeste(nom); }, g);
+      await page.waitForTimeout(900);
+    }
+    verifier('gestes : aucun ne casse rien', !erreurs.length && await mode() === 'libre');
+    await menu('monde');
+    await choisir('Chantier');
+    await page.locator('.idees button').first().tap();
+    await page.waitForTimeout(600);
+    await fermer();
+    const etapes = await page.evaluate(() => { for (let j = 0; j < 12 && veille.partie.etat.chantier.actuel; j++) veille.partie.modifier((e) => { e.jour.numero += 1; for (let i = 0; i < 14; i++) veille.V.vivre(e, 'jeu'); }); return veille.partie.etat.chantier; });
+    verifier('chantier : il se construit en vivant, jusqu’au bout', etapes.etape === 5 || Object.keys(etapes.finis).length === 1);
+    await menu('monde');
+    await choisir('Chantier');
+    verifier('chantier : le panneau s’ouvre', await page.locator('.feuille .esquisse').count() > 0);
+    await fermer();
+  }
+
+  for (const [lot, scenes] of Object.entries(LOTS)) {
+    if (!etape(lot)) continue;
+    for (const id of scenes) {
+      const r = await page.evaluate(jouerScene, id);
+      verifier(`imprévu : ${id} (${r.secondes ?? '…'} s)`, r.compte === 1 && r.restes === 0 && r.mode === 'libre');
+    }
   }
 
   if (etape('partie')) {

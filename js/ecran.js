@@ -170,6 +170,8 @@ export function disposer(scene, vue, net = false) {
     saisie: placeSaisie(R),
     ecrire: placeEcrire(R),
     duel: { cy: haut + 58 + R * 0.66 * 1.4, R: R * 0.66, solForce: 0.1, parole: haut + 58 + R * 0.66 * 2.8 + 6 },
+    // Un imprévu : elle en haut, sa parole dessous, et tout le reste pour jouer.
+    imprevu: { cy: haut + 26 + R * 0.74 * 1.4, R: R * 0.74, solForce: 0.1, parole: haut + 26 + R * 0.74 * 2.8 + 4 },
     resultat: { cy: haut + 58 + R * 1.42, R: R * 0.94, solForce: 0.15, parole: haut + 58 + R * 2.95 },
   };
   // Boutique : de la place au-dessus d'elle (parapluie, couronne) et le comptoir dessous.

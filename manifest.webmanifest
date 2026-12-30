@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Veille",
-  "short_name": "Veille",
+  "name": "Filante",
+  "short_name": "Filante",
   "description": "Une IA s'est réfugiée dans ton téléphone. Héberge-la.",
   "lang": "fr",
   "start_url": "./",

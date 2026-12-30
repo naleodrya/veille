@@ -4,7 +4,7 @@ import { ressentir } from './emotions.js';
 import { numeroJour } from './temps.js';
 import { empreinte } from './hasard.js';
 
-export const VERSION = 4;
+export const VERSION = 5;
 
 export function creerEtat({ maintenant, decalage = 0, graine }) {
   const e = squelette();
@@ -94,6 +94,18 @@ function squelette() {
     retenu: { reponses: {}, gouts: [], rdv: [], prenom: '', rappels: [], lubie: 0 },
     duels: {},          // { morpion: { toi, elle, nul } }
     rares: { jour: 0, vus: {} },
+    // Le temps qu'il fait chez elle : le dernier jour où elle l'a dit, et ceux avec lesquels on a joué { id: fois }.
+    temps: { dit: 0, joues: {} },
+    // Imprévus : ceux du jour, l'heure du dernier, et combien de fois chacun a été vécu.
+    imprevus: { jour: 0, nombre: 0, le: 0, dernier: '', vus: {} },
+    // Ce qui reste des imprévus : la pêche { id: nombre }, les phrases écrites à deux, tes dessins, ses records.
+    bazar: { prises: {}, phrases: [], dessins: [], records: {} },
+    // Les dernières façons de la recharger et de la réparer, pour ne pas refaire la même.
+    manieres: { recharge: [], reparation: [] },
+    // Mini-jeux autrement : { "derive:nuit": étoiles }.
+    variantes: {},
+    // Ce que vous construisez : la chose en cours, son étape (0 à 5), et celles déjà finies { id: date }.
+    chantier: { actuel: '', etape: 0, points: 0, jour: 0, nombre: 0, vue: 0, finis: {} },
     journal: [],      // une page de faits par journée passée
     visiteurs: { jour: 0, nombre: 0, total: 0 },
     aides: [],          // indications déjà montrées
@@ -178,6 +190,10 @@ const MIGRATIONS = {
   // 0.14 : elle retient ce qu'on lui dit. Tout est nouveau : rien à convertir, une chose à annoncer.
   3(e) {
     if (e.arriveeFinie) e.nouveautes ??= { version: 4 };
+  },
+  // 0.16 : un nouveau nom, et chaque jour devient différent. Rien à convertir, une chose à annoncer.
+  4(e) {
+    if (e.arriveeFinie) e.nouveautes ??= { version: 5 };
   },
 };
 

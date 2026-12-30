@@ -39,5 +39,10 @@
   {"id": "duel-3", "famille": "jeu", "texte": "Trois manches contre elle", "compte": "moment:duel", "cible": 3, "eclats": 14},
   {"id": "reponse-2", "famille": "lien", "texte": "Réponds à deux de ses pensées", "compte": "moment:reponse", "cible": 2, "eclats": 12, "quand": {"jourMin": 2}},
   {"id": "visiteur-1", "famille": "lien", "texte": "Attrape la petite lumière qui passe", "compte": "moment:visiteur", "cible": 1, "quand": {"jourMin": 2}},
-  {"id": "photo-1", "famille": "lien", "texte": "Trouve son bon profil : une photo", "compte": "moment:photo", "cible": 1}
+  {"id": "photo-1", "famille": "lien", "texte": "Trouve son bon profil : une photo", "compte": "moment:photo", "cible": 1},
+  {"id": "imprevu-1", "famille": "lien", "texte": "Vivez un imprévu ensemble", "compte": "moment:imprevu", "cible": 1},
+  {"id": "chantier-1", "famille": "lien", "texte": "Avancez votre chantier", "compte": "moment:chantier", "cible": 1, "quand": {"nombreMin": {"imprevus": 2}}},
+  {"id": "fusion-1", "famille": "jeu", "texte": "Une partie de Fusion", "compte": "jeu:fusion", "cible": 1, "quand": {"nombreMin": {"jeux": 2}}},
+  {"id": "cadence-1", "famille": "jeu", "texte": "Jouez un air dans Cadence", "compte": "jeu:cadence", "cible": 1, "quand": {"nombreMin": {"jeux": 2}}},
+  {"id": "rebond-1", "famille": "jeu", "texte": "Fais-la sauter dans Rebond", "compte": "jeu:rebond", "cible": 1, "quand": {"nombreMin": {"jeux": 2}}}
 ]

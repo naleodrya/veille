@@ -49,6 +49,9 @@ export const REGLAGES = {
       reponse: { tendresse: 4, malice: 4 },
       duel: { malice: 9, joie: 6 },
       surprise: { curiosite: 10, joie: 8 },
+      temps: { curiosite: 6, calme: 4 },
+      imprevu: { malice: 7, joie: 7, curiosite: 5 },
+      chantier: { joie: 6, tendresse: 3 },
       jeu: { joie: 7, malice: 4, curiosite: 2 },
       etoile: { joie: 5 },
       douceur: { joie: 7 },
@@ -82,9 +85,9 @@ export const REGLAGES = {
       discussion: ['parler', 3], petite: ['parler', 1], confidence: ['parler', 2], legerete: ['parler', 1],
       causerie: ['causer', 1], ecrire: ['causer', 1], reponse: ['causer', 1],
       recharge: ['soigner', 1], reparation: ['soigner', 1], douceur: ['soigner', 1],
-      jeu: ['jouer', 2], duel: ['jouer', 1],
+      jeu: ['jouer', 2], duel: ['jouer', 1], imprevu: ['jouer', 1],
       veille: ['calme', 2], respirer: ['calme', 3], soiree: ['calme', 2],
-      carte: ['explorer', 2], trouvaille: ['explorer', 2], visiteur: ['explorer', 1], coin: ['explorer', 1], surprise: ['explorer', 1],
+      carte: ['explorer', 2], trouvaille: ['explorer', 2], visiteur: ['explorer', 1], coin: ['explorer', 1], surprise: ['explorer', 1], chantier: ['explorer', 1], temps: ['explorer', 1],
       souvenir: ['souvenir', 5],
     },
   },
@@ -171,6 +174,16 @@ export const REGLAGES = {
   sorties: { parJour: 4, eclats: 2, parHeure: 2 },
   // Chambre : deux meubles « ensemble » s'ils sont assez près ; récompense d'un coin découvert.
   chambre: { pres: { x: 0.27, y: 0.17 }, eclats: 15 },
+
+  // Imprévus : combien peuvent venir d'eux-mêmes dans la journée, et l'attente entre deux, en heures. Éclats selon la réussite (0 à 3).
+  imprevus: { parJour: 5, attente: 0.6, eclats: [4, 6, 8, 12], payes: 8 },
+  // Chantiers : points par étape, étapes par jour au plus, et ce que rapporte chaque moment.
+  chantier: {
+    points: 5, parJour: 2, etapes: 5, eclats: 40,
+    par: { visite: 1, discussion: 2, petite: 1, confidence: 1, causerie: 1, ecrire: 1, reponse: 1, recharge: 1, reparation: 1, respirer: 1, jeu: 2, duel: 1, imprevu: 2, temps: 1, carte: 1, trouvaille: 1, visiteur: 1, douceur: 1, veille: 1, souvenir: 2 },
+  },
+  // Une partie avec une variante du jour : éclats en plus la première fois, puis à chaque nouvelle étoile.
+  variantes: { parJour: 3, decouverte: 6, etoile: 3 },
 
   objectifs: { parJour: 3, eclats: 10, bonus: 15 },
 

@@ -1,5 +1,6 @@
 // Les menus de l'écran principal : « Prendre soin » et « Son monde ». Chaque tuile dit où ça en est.
 import * as V from '../core/index.js';
+import { app } from './app.js';
 import { partie } from './partie.js';
 import { donnees } from './donnees.js';
 import { son } from './son.js';
@@ -15,6 +16,8 @@ import { ouvrirPlante } from './plante.js';
 import { ouvrirSorties } from './sorties.js';
 import { ouvrirBoutique } from './boutique.js';
 import { ouvrirStudio } from './studio.js';
+import { ouvrirChantier, choisirChantier, detailChantier } from './chantiers.js';
+import { ouvrirBazar, tailleBazar } from './bazar.js';
 import { ouvrirFormes, portrait, formesVues, mueEnVue } from './formes.js';
 
 /** Des tuiles : { icone ou image, nom, detail, besoin, voyant, action }. Le détail tient en trois ou quatre mots. */
@@ -72,13 +75,15 @@ export function ouvrirMonde() {
       detail: neuves ? 'Une fleur s’est ouverte' : fleurs ? pluriel(fleurs, 'fleur') : 'Elle pousse avec vous' },
     { icone: 'monde', nom: 'Sorties', voyant: Boolean(carteLa()), action: () => ouvrirSorties(), detail: detailSortie(e, partie.maintenant) },
     { icone: 'eclat', nom: 'Boutique', action: () => ouvrirBoutique(), detail: `${nombre(e.eclats)} éclats` },
+    { icone: 'chantier', nom: 'Chantier', voyant: V.chantierNeuf(e), action: ouvrirChantier, detail: detailChantier(e) },
+    { icone: 'bazar', nom: 'Bazar', action: ouvrirBazar, detail: tailleBazar(e) ? pluriel(tailleBazar(e), 'chose') : 'Encore vide' },
     { icone: 'photo', nom: 'Photo', action: ouvrirStudio, detail: 'Un portrait d’elle' },
   ]);
 }
 
 ajouterSuivi(() => {
   if (!partie.etat?.arriveeFinie) return;
-  pastille(el.menu.monde.firstChild, carteLa() || V.fleursNeuves(partie.etat) || mueEnVue() ? '' : null, 'point');
+  pastille(el.menu.monde.firstChild, carteLa() || V.fleursNeuves(partie.etat) || V.chantierNeuf(partie.etat) || mueEnVue() ? '' : null, 'point');
 });
 
 /* --------------------- Ce qui l'attend, au pied de la lumière -------------------- */
@@ -94,6 +99,22 @@ ajouterAppel(() => {
   const { sorte } = partie.etat.plante.fleurs.at(-1);
   return { cle: `fleur-${partie.etat.plante.fleurs.length}`, texte: 'Sa plante a fleuri', icone: ICONES.plante, action: () => ouvrirPlante(),
     teinte: donnees.loisirs.fleurs.find((f) => f.sorte === sorte)?.couleur ?? '#6fe3a0' };
+});
+
+// Leur chantier : une étape posée qu'on n'a pas vue, ou une idée à choisir.
+ajouterAppel(() => {
+  const e = partie.etat;
+  if (!V.chantierNeuf(e)) return null;
+  const fini = V.chantierFini(e);
+  return { cle: `chantier-${e.chantier.actuel}-${e.chantier.etape}`, texte: fini ? 'Votre chantier est fini' : 'Votre chantier avance', icone: ICONES.chantier, teinte: '#ffc36b', action: ouvrirChantier };
+});
+ajouterAppel(() => {
+  const e = partie.etat;
+  // La première idée vient au deuxième jour ; ensuite, quand quelque chose est fini depuis la veille.
+  if (['fond', 'lourd'].includes(app.toi.arrive) || e.jour.numero <= e.jours.premier) return null;
+  if (e.chantier.actuel && !(V.chantierFini(e) && e.chantier.jour < e.jour.numero)) return null;
+  return { cle: `chantier-idee-${Object.keys(e.chantier.finis).length}`, texte: 'Elle a une idée', icone: ICONES.chantier, teinte: '#ffc36b',
+    dit: V.lireLigne('[malice] J’ai eu une idée. Elle est trop grande pour moi toute seule.'), action: choisirChantier };
 });
 
 /** Quand son corps réclame, le bon geste est à portée, sans passer par le menu. */

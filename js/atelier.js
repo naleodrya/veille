@@ -18,8 +18,14 @@ import { verifierProgres } from './progres.js';
 import { jouerMue } from './mue.js';
 import { vivreSouvenir } from './souvenirs.js';
 import { jouerFin } from './fins.js';
+import { essayerTemps } from './temps.js';
+import { jouerImprevu } from './imprevus.js';
+import { GESTES_VIE, essayerGeste } from './vie.js';
 
 let temoin = null;
+let tempsRang = -1;
+let imprevuRang = -1;
+let gesteRang = -1;
 
 /** Rappelle à l'écran que ce n'est pas la vraie partie, ou pas l'heure réelle. */
 export function montrerTemoin() {
@@ -152,6 +158,12 @@ export function ouvrirAtelier() {
 
   contenu.append(
     abri,
+    h('div.surtitre', {}, 'Ce qui change'),
+    h('div.rangee', {},
+      apercu('Temps suivant', () => { tempsRang = (tempsRang + 1) % donnees.temps.length; essayerTemps(donnees.temps[tempsRang].id); message(donnees.temps[tempsRang].nom); }),
+      apercu('Geste suivant', () => { gesteRang = (gesteRang + 1) % GESTES_VIE.length; app.feuille.fermer(); essayerGeste(GESTES_VIE[gesteRang]); }),
+      puce('Imprévu suivant', () => { imprevuRang = (imprevuRang + 1) % donnees.imprevus.length; app.feuille.fermer(); jouerImprevu(donnees.imprevus[imprevuRang]); }),
+      puce('Étape de chantier', () => { partie.modifier((e) => { e.chantier.points = 99; e.chantier.jour = 0; V.vivre(e, 'jeu'); }); maj(); })),
     h('div.surtitre', {}, 'Vitesse du temps'),
     h('div.rangee', {}, [[1, 'x1'], [60, 'x60'], [600, 'x600'], [3600, 'x3600']].map(([v, t]) => puce(t, (choisie) => {
       horloge.accelerer(v);

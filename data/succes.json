@@ -80,5 +80,16 @@
   {"id": "respirer-10", "groupe": "soins", "nom": "Même rythme", "texte": "Respire 10 fois avec elle.", "si": {"soinMin": {"respirer": 10}}, "eclats": 25},
   {"id": "photo-1", "groupe": "chambre", "nom": "Souriez", "texte": "Prends une photo d'elle.", "si": {"nombreMin": {"photos": 1}}, "eclats": 10},
   {"id": "visiteur-1", "groupe": "chambre", "nom": "Entrez donc", "texte": "Attrape un visiteur lumineux.", "si": {"nombreMin": {"visiteurs": 1}}, "eclats": 10},
-  {"id": "visiteur-30", "groupe": "chambre", "nom": "Table ouverte", "texte": "Attrape 30 visiteurs.", "si": {"nombreMin": {"visiteurs": 30}}, "eclats": 40}
+  {"id": "visiteur-30", "groupe": "chambre", "nom": "Table ouverte", "texte": "Attrape 30 visiteurs.", "si": {"nombreMin": {"visiteurs": 30}}, "eclats": 40},
+  {"id": "imprevu-1", "groupe": "chambre", "nom": "Pris au dépourvu", "texte": "Vis un imprévu avec elle.", "si": {"nombreMin": {"imprevus": 1}}, "eclats": 10},
+  {"id": "imprevu-10", "groupe": "chambre", "nom": "Rien n'était prévu", "texte": "Vis 10 imprévus différents.", "si": {"nombreMin": {"imprevus": 10}}, "eclats": 30},
+  {"id": "imprevu-23", "groupe": "chambre", "nom": "Tout peut arriver", "texte": "Vis 23 imprévus différents.", "si": {"nombreMin": {"imprevus": 23}}, "eclats": 80},
+  {"id": "chantier-1", "groupe": "chambre", "nom": "Ça tient debout", "texte": "Finissez un chantier ensemble.", "si": {"nombreMin": {"chantiers": 1}}, "eclats": 25},
+  {"id": "chantier-6", "groupe": "chambre", "nom": "Quartier entier", "texte": "Finissez 6 chantiers.", "si": {"nombreMin": {"chantiers": 6}}, "eclats": 70},
+  {"id": "temps-5", "groupe": "temps", "nom": "Parapluie facultatif", "texte": "Joue avec 5 temps différents.", "si": {"nombreMin": {"temps": 5}}, "eclats": 15},
+  {"id": "temps-15", "groupe": "temps", "nom": "Météo complète", "texte": "Joue avec 15 temps différents.", "si": {"nombreMin": {"temps": 15}}, "eclats": 50},
+  {"id": "variante-5", "groupe": "jeux", "nom": "Autrement", "texte": "Découvre 5 façons de jouer.", "si": {"nombreMin": {"variantes": 5}}, "eclats": 15},
+  {"id": "variante-25", "groupe": "jeux", "nom": "Encore autrement", "texte": "Découvre 25 façons de jouer.", "si": {"nombreMin": {"variantes": 25}}, "eclats": 50},
+  {"id": "variante-60", "groupe": "jeux", "nom": "Jamais deux fois", "texte": "Découvre 60 façons de jouer.", "si": {"nombreMin": {"variantes": 60}}, "eclats": 100},
+  {"id": "prises-6", "groupe": "chambre", "nom": "Le bon coin", "texte": "Pêche 6 choses différentes.", "si": {"nombreMin": {"prises": 6}}, "eclats": 25}
 ]

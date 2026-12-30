@@ -18,7 +18,10 @@ const CYAN = [0.5, 0.88, 1];
 export function ecranTitre({ premiere }) {
   return new Promise((resoudre) => {
     const invite = h('div.invite', {}, 'Touche l’écran');
-    const titre = h('div.titre', {}, h('h1', {}, 'VEILLE'), invite);
+    // Une étoile filante passe derrière le nom, jamais deux fois au même endroit.
+    const ciel = h('div.ciel', { 'aria-hidden': 'true' }, [0, 1, 2].map((i) => h(`i${i ? '' : '.grande'}`, { style: `--x:${8 + Math.random() * 55}%;--y:${6 + ((i * 37 + Math.random() * 25) % 76)}%;--d:${0.5 + i * 2.7 + Math.random()}s;--v:${6.5 + i * 1.9}s` })));
+    const mots = donnees.repliques.titre;
+    const titre = h('div.titre', {}, ciel, h('h1', {}, 'FILANTE'), premiere ? null : h('p.devise', {}, typo(mots[Math.floor(Math.random() * mots.length)])), invite);
     const aInstaller = premiere && !mesures.installee && estIPhone();
     if (aInstaller) {
       invite.remove();
@@ -27,7 +30,7 @@ export function ecranTitre({ premiere }) {
         h('ol', {},
           h('li', { html: `Touche Partager ${ICONES.partager}` }),
           h('li', { html: typo(`Choisis « Sur l'écran d'accueil » ${ICONES.ajouter}`) }),
-          h('li', {}, 'Ouvre Veille depuis sa nouvelle icône')),
+          h('li', {}, 'Ouvre Filante depuis sa nouvelle icône')),
         h('p', {}, 'L’app installée et Safari ne partagent pas la même partie : autant naître au bon endroit.'),
         h('button.verre.discret', { style: 'width:100%', onclick: (ev) => { ev.stopPropagation(); partir(); } }, 'Continuer quand même ici')));
     } else if (premiere) {

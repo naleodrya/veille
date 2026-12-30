@@ -33,7 +33,7 @@ export function decoder(texte) {
     throw new Error('Ce texte n’est pas une sauvegarde lisible.');
   }
   if (boite?.app !== 'veille' || typeof boite.etat !== 'string') {
-    throw new Error('Ce n’est pas une sauvegarde de Veille.');
+    throw new Error('Ce n’est pas une sauvegarde de Filante.');
   }
   if (somme(boite.etat) !== boite.somme) throw new Error('Sauvegarde abîmée ou incomplète.');
   return { etat: mettreANiveau(JSON.parse(boite.etat)), numero: boite.numero || 0, le: boite.le || 0 };
@@ -64,7 +64,7 @@ export function depuisCode(saisie) {
   const texte = String(saisie).trim();
   if (texte.startsWith('{')) return decoder(texte);
   const propre = texte.replace(/\s+/g, '');
-  if (!propre.startsWith(PREFIXE)) throw new Error('Un code Veille commence par « VEILLE1. »');
+  if (!propre.startsWith(PREFIXE)) throw new Error('Un code Filante commence par « VEILLE1. »');
   const corps = propre.slice(PREFIXE.length);
   let brut = '';
   for (let i = 0; i < corps.length; i += 4) {

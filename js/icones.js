@@ -1,4 +1,4 @@
-// Icônes dessinées pour Veille : traits fins, arrondis, 24 x 24.
+// Icônes dessinées pour Filante : traits fins, arrondis, 24 x 24.
 const svg = (contenu) =>
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${contenu}</svg>`;
 
@@ -40,7 +40,13 @@ export const ICONES = {
   note: svg('<circle cx="8.600" cy="17.200" r="2.900"/><path d="M11.500 17.200V4.600c.5 2.600 4.900 3 4.900 6.800"/>'),
   mue: svg('<path d="M12 20.400c-3.600-2.600-3.600-7.400 0-10 3.600 2.600 3.600 7.400 0 10z"/><path d="M12 20.400c-4.400.300-7.800-2.600-8.400-7.200 2.500-.100 4.700.700 6.300 2.200M12 20.400c4.400.300 7.800-2.600 8.400-7.200-2.500-.100-4.700.700-6.300 2.200"/><path d="M12 3.400v3M7.700 5l1.100 2.200M16.300 5l-1.100 2.200"/>'),
   souvenir: svg('<path d="M12 3.400 18.700 9.300 12 20.600 5.300 9.300z"/><path d="M5.300 9.300h4.200M14.500 9.300h4.200M12 3.400 9.500 9.300l1.300 4.400M14.500 9.300l-1.200 5.800" /><path d="M3.600 4.400h.01M20.400 5.200h.01M19.600 17.200h.01" stroke-width="2.200"/>'),
+  imprevu: svg('<path d="M12 3.200v3.600M12 17.200v3.600M3.200 12h3.600M17.200 12h3.600M6 6l2.300 2.300M15.700 15.700 18 18M18 6l-2.300 2.300M8.300 15.700 6 18"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/>'),
+  chantier: svg('<path d="M4 20.200h16M6.500 20.200V9.500M6.500 9.500 17.800 6.200M6.500 9.500 4.200 5.800M15.800 6.800v5.400"/><rect x="13.600" y="12.200" width="4.400" height="4" rx=".8"/>'),
+  bazar: svg('<path d="M3.800 9.200h16.400l-1.300 10.200a1.400 1.400 0 0 1-1.400 1.200h-11a1.400 1.400 0 0 1-1.400-1.200z"/><path d="M7.400 9.200 9 4.200l3 3M12.600 9.200l2.400-4.600 2.600 1.800-.9 2.800M9.600 14h4.800"/>'),
   // Mini-jeux
+  jeu_fusion: svg('<circle cx="8.400" cy="15.200" r="5"/><circle cx="16.800" cy="16.700" r="3.500"/><circle cx="14.800" cy="8.400" r="2.300"/><path d="M12 2.800v2.400"/>'),
+  jeu_cadence: svg('<path d="M4 18.600h16M7 18.600v-5M12 18.600V5M17 18.600V9.500"/><circle cx="7" cy="11.700" r="1.700" fill="currentColor" stroke="none"/><circle cx="17" cy="7.500" r="1.700" fill="currentColor" stroke="none"/>'),
+  jeu_rebond: svg('<path d="M4 20h6M14.500 14.500h5.500M5 9h5.500"/><circle cx="16.800" cy="6.400" r="2.400" fill="currentColor" stroke="none"/><path d="M8 17c1-4.500 3.500-6.500 5.500-3.500M12 6.400c1-1.700 1.700-2.200 2.300-2.400" stroke-dasharray="1.500 2.200"/>'),
   jeu_derive: svg('<path d="M12 7.200 15.600 13a4.200 4.200 0 1 1-7.200 0z"/><path d="M4.500 3.500v4.200M19.500 3.500v4.200M4.500 11.500v2M19.500 11.500v2M12 2.600v1.600"/>'),
   jeu_circuit: svg('<path d="M4 18h4.500V9.500H15V4"/><path d="M12 20v-4.500h8"/><circle cx="15" cy="4" r="1.500"/><circle cx="4" cy="18" r="1.500"/><circle cx="20" cy="15.500" r="1.500"/>'),
   jeu_orbites: svg('<circle cx="12" cy="12" r="8.600"/><circle cx="12" cy="12" r="4.600"/><circle cx="18.100" cy="5.900" r="2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.200" fill="currentColor" stroke="none"/>'),

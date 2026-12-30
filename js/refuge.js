@@ -9,6 +9,8 @@ import { el, montrer, disposer, consigne, JAUGES_ANNEAU, TEINTES_HUMEUR, EMOTION
 import { h, typo, sortir, borner } from './outils.js';
 import { occupee } from './vie.js';
 import { toucherVisiteur } from './monde.js';
+import { toucherTemps, tempsLa } from './temps.js';
+import { toucherChantier, dansChantier } from './chantiers.js';
 
 let prochainePensee = Infinity;
 
@@ -190,8 +192,16 @@ export function penserToutHaut() {
   } else {
     const forme = donnees.formes.find((f) => f.id === partie.etat.formes.actuelle);
     const lubie = V.lubieDuJour(partie.etat, donnees.lubies);
-    if (d < 0.4 && forme?.pensees?.length) r = piocher(`forme.${forme.id}`, forme.pensees);
-    else if (d < 0.65 && lubie && !grave) r = piocher(`lubie.${lubie.id}`, lubie.pensees);
+    const temps = tempsLa();
+    const phrases = partie.etat.bazar.phrases;
+    const { chantier } = partie.etat;
+    const construit = V.chantierFini(partie.etat) && donnees.chantiers.find((c) => c.id === chantier.actuel);
+    if (d < 0.32 && forme?.pensees?.length) r = piocher(`forme.${forme.id}`, forme.pensees);
+    else if (d < 0.5 && lubie && !grave) r = piocher(`lubie.${lubie.id}`, lubie.pensees);
+    else if (d < 0.7 && temps) r = piocher(`temps.${temps.id}`, temps.pensees);
+    else if (d < 0.73 && construit) r = piocher(`chantier.${construit.id}`, construit.pensees);
+    // Une phrase que vous avez écrite à deux lui revient, telle quelle.
+    else if (d < 0.78 && phrases.length && !grave) r = V.lireLigne(`[rire] ${phrases[Math.floor(Math.random() * phrases.length)].texte}`);
     r ??= piocher('pensees', donnees.repliques.pensees);
     suite = () => repondre(r);
   }
@@ -207,8 +217,9 @@ const gestes = {
     occupee();
     if (toucherVisiteur(x, y)) return;
     contact = { angle: null, tour: 0, x, y, x0: x, y0: y, debut: performance.now(), parcours: 0, reste: 0, sur: d < 1.3, caresse: false };
+    contact.chantier = !contact.sur && dansChantier(x, y);
     if (contact.sur) app.scene.toucher(x, y, 0.75);
-    else app.scene.gerbe(x, y, 5, [0.5, 0.8, 1], 0.35);
+    else if (!toucherTemps(x, y)) app.scene.gerbe(x, y, 5, [0.5, 0.8, 1], 0.35);
     // Un doigt qui reste posé sur elle, sans bouger : un câlin.
     clearTimeout(calin);
     const c = contact;
@@ -280,7 +291,8 @@ const gestes = {
       app.scene.ressentir('tendresse', 1.6);
       return;
     }
-    if (c.sur && performance.now() - c.debut < 420) tapoter(x, y);
+    if (c.chantier && Math.hypot(x - c.x0, y - c.y0) < 14) toucherChantier(x, y);
+    else if (c.sur && performance.now() - c.debut < 420) tapoter(x, y);
   },
 };
 

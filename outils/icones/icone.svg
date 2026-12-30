@@ -1,45 +1,48 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Filante : une étoile filante qui a deux yeux. Trois traînes, une par couleur de sa fuite. -->
   <defs>
-    <radialGradient id="fond" cx="50%" cy="47%" r="72%">
-      <stop offset="0" stop-color="#12337f"/><stop offset=".42" stop-color="#081a48"/><stop offset="1" stop-color="#02040c"/>
+    <radialGradient id="fond" cx="62%" cy="38%" r="88%">
+      <stop offset="0" stop-color="#2a3fb8"/><stop offset=".36" stop-color="#151b63"/><stop offset=".72" stop-color="#0a0b30"/><stop offset="1" stop-color="#040414"/>
     </radialGradient>
-    <radialGradient id="corps" cx="50%" cy="50%" r="50%">
-      <stop offset="0" stop-color="#2f7dff" stop-opacity=".62"/><stop offset=".62" stop-color="#1d56e0" stop-opacity=".42"/>
-      <stop offset=".88" stop-color="#49b9ff" stop-opacity=".62"/><stop offset="1" stop-color="#a9efff" stop-opacity=".95"/>
+    <linearGradient id="t1" gradientUnits="userSpaceOnUse" x1="560" y1="330" x2="96" y2="640">
+      <stop offset="0" stop-color="#8ef0ff"/><stop offset=".5" stop-color="#4f9bff"/><stop offset="1" stop-color="#4f6bff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="t2" gradientUnits="userSpaceOnUse" x1="600" y1="440" x2="120" y2="930">
+      <stop offset="0" stop-color="#b9a6ff"/><stop offset=".45" stop-color="#b25cff"/><stop offset="1" stop-color="#ff5fc4" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="t3" gradientUnits="userSpaceOnUse" x1="700" y1="560" x2="400" y2="960">
+      <stop offset="0" stop-color="#ff9ad2"/><stop offset=".5" stop-color="#ff7a8f"/><stop offset="1" stop-color="#ffc06a" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="tete" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#1a2f9e"/><stop offset=".55" stop-color="#2146d2"/><stop offset=".84" stop-color="#3f8dff"/><stop offset="1" stop-color="#9df3ff"/>
     </radialGradient>
-    <linearGradient id="reflet" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#d9f8ff" stop-opacity=".55"/><stop offset="1" stop-color="#d9f8ff" stop-opacity="0"/>
+    <linearGradient id="reflet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="orbite" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#8ce6ff"/><stop offset=".5" stop-color="#4d8dff"/><stop offset="1" stop-color="#c39bff"/>
-    </linearGradient>
-    <filter id="halo" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="46"/></filter>
-    <filter id="doux" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="20"/></filter>
-    <filter id="fin" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
-    <linearGradient id="devant" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#8ce6ff" stop-opacity="0"/><stop offset=".09" stop-color="#8ce6ff"/><stop offset=".5" stop-color="#4d8dff"/>
-      <stop offset=".93" stop-color="#c39bff"/><stop offset="1" stop-color="#c39bff" stop-opacity="0"/>
-    </linearGradient>
+    <filter id="lueur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="17"/></filter>
+    <filter id="halo" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="58"/></filter>
+    <filter id="doux" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="22"/></filter>
   </defs>
   <rect width="1024" height="1024" fill="url(#fond)"/>
+  <g fill="#cfe2ff">
+    <circle cx="196" cy="210" r="7" opacity=".7"/><circle cx="338" cy="120" r="5" opacity=".45"/><circle cx="866" cy="742" r="7" opacity=".6"/>
+    <circle cx="742" cy="878" r="5" opacity=".4"/><circle cx="916" cy="214" r="6" opacity=".55"/>
+  </g>
   <g id="sujet">
-  <circle cx="512" cy="505" r="300" fill="#2b78ff" opacity=".55" filter="url(#halo)"/>
-  <ellipse cx="512" cy="505" rx="420" ry="118" transform="rotate(17 512 505)" fill="none" stroke="url(#orbite)" stroke-width="10" opacity=".55"/>
-  <circle cx="512" cy="505" r="276" fill="#071538"/>
-  <circle cx="512" cy="505" r="276" fill="url(#corps)"/>
-  <circle cx="512" cy="505" r="274" fill="none" stroke="#c4f5ff" stroke-width="7" opacity=".9"/>
-  <circle cx="512" cy="505" r="274" fill="none" stroke="#5be3ff" stroke-width="20" opacity=".5" filter="url(#fin)"/>
-  <ellipse cx="512" cy="336" rx="168" ry="70" fill="url(#reflet)"/>
-  <g fill="#7fdcff" filter="url(#doux)" opacity=".95">
-    <rect x="366" y="408" width="104" height="190" rx="50"/><rect x="554" y="408" width="104" height="190" rx="50"/>
-  </g>
-  <g fill="#f4fdff">
-    <rect x="376" y="418" width="84" height="170" rx="42"/><rect x="564" y="418" width="84" height="170" rx="42"/>
-  </g>
-  <g transform="translate(512 505) rotate(17)">
-    <path d="M-420 0A420 118 0 0 0 420 0" fill="none" stroke="url(#devant)" stroke-width="26" opacity=".45" filter="url(#fin)"/>
-    <path d="M-420 0A420 118 0 0 0 420 0" fill="none" stroke="url(#devant)" stroke-width="11"/>
-    <circle cx="352" cy="64" r="19" fill="#f4fdff"/><circle cx="352" cy="64" r="34" fill="#8ce6ff" opacity=".55" filter="url(#fin)"/>
-  </g>
+    <circle cx="630" cy="410" r="262" fill="#49a8ff" opacity=".62" filter="url(#halo)"/>
+    <g filter="url(#doux)" opacity=".55">
+      <path d="M548 196C388 262 236 420 92 660C262 556 420 520 520 560Z" fill="url(#t1)"/>
+      <path d="M452 380C392 560 268 760 112 936C330 840 540 700 690 560Z" fill="url(#t2)"/>
+    </g>
+    <path d="M548 196C388 262 236 420 92 660C262 556 420 520 520 560Z" fill="url(#t1)"/>
+    <path d="M846 470C780 640 620 820 392 962C480 820 520 700 520 560Z" fill="url(#t3)"/>
+    <path d="M452 380C392 560 268 760 112 936C330 840 540 700 690 560Z" fill="url(#t2)"/>
+    <circle cx="630" cy="410" r="228" fill="url(#tete)"/>
+    <circle cx="630" cy="410" r="225" fill="none" stroke="#d9fbff" stroke-width="7" opacity=".85"/>
+    <path d="M690 226a196 196 0 0 1 126 138" fill="none" stroke="url(#reflet)" stroke-width="17" stroke-linecap="round"/>
+    <g transform="rotate(8 650 400)">
+      <g fill="#8ef0ff" filter="url(#lueur)"><rect x="558" y="310" width="82" height="164" rx="41"/><rect x="704" y="310" width="82" height="164" rx="41"/></g>
+      <g fill="#fbffff"><rect x="565" y="317" width="68" height="150" rx="34"/><rect x="711" y="317" width="68" height="150" rx="34"/></g>
+    </g>
   </g>
 </svg>

@@ -38,7 +38,7 @@ async function conclure(fin) {
   // L'enseigne reste allumée derrière sa carte. Les autres fins s'effacent.
   if (fin.id !== 'ligne') app.scene.sombreCible = Math.max(app.scene.sombreCible, 0.86);
   await montrerCarte(h(`button.fin.fin-${fin.id}`, {},
-    h('span.surtitre', {}, 'Veille'),
+    h('span.surtitre', {}, 'Filante'),
     h('span.nom-chapitre', {}, typo(fin.titre)),
     h('span.trait'),
     h('span.origine', {}, typo(V.remplir(fin.texte, partie.etat, partie.maintenant))),

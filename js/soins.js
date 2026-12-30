@@ -9,6 +9,8 @@ import { el, montrer, disposer, consigne, mesures, message } from './ecran.js';
 import { h, typo, attendre, borner, dureeTexte, sortir } from './outils.js';
 import { entrerRefuge, rafraichir } from './refuge.js';
 import { jouerDiscussion } from './discussion.js';
+import { RECHARGES, REPARATIONS } from './manieres.js';
+
 
 const CYAN = [0.45, 0.88, 1];
 const BLANC = [0.8, 0.96, 1];
@@ -37,15 +39,16 @@ export function modeRecharge() {
   const afficher = () => { compteur.textContent = typo(`${Math.round(partie.etat.jauges.energie)} %`); };
   afficher();
   const sousTitre = h('div.surtitre', { style: `position:absolute;left:0;right:0;top:${v.haut + 72}px;text-align:center` }, 'Énergie');
-  const bas = boutonBas('Terminer', () => finir());
+  const bas = h('div.info.cote-a-cote', {},
+    h('button.verre.discret', { onclick: () => finir() }, 'Terminer'),
+    h('button.verre.discret', { 'data-cle': 'autrement', onclick: () => { son.poc(); choisirManiere(); } }, 'Autrement'));
   el.app.append(compteur, sousTitre, bas);
-  const aide = () => consigne('Garde le doigt sur elle, puis relâche dans la zone claire.', `top:${v.parole}px`);
-  aide();
 
   let doigt = null;
   let fini = false;
 
-  app.gestes = {
+  // Le premier geste, celui de toujours : garder le doigt, relâcher au bon moment.
+  const gestesDoigt = {
     bas(x, y) {
       if (fini || distance(x, y) > 1.75) return;
       doigt = { x, y, debut: performance.now(), prochain: 0 };
@@ -64,7 +67,7 @@ export function modeRecharge() {
     haut: () => relacher(),
   };
 
-  app.surImage = () => {
+  const imageDoigt = () => {
     if (!doigt) {
       scene.charge *= 0.86;
       return;
@@ -82,6 +85,31 @@ export function modeRecharge() {
     if (duree > 1.24) relacher();
   };
 
+  /* Et les autres, dans js/manieres.js. Elle en propose une différente à chaque fois. */
+  let aide = () => {};
+  function choisirManiere() {
+    if (fini) return;
+    doigt = null;
+    scene.lacher();
+    scene.charge = 0;
+    scene.lumiereCible = 1;
+    son.finCharge();
+    const nom = V.autreManiere(partie.etat, 'recharge', ['doigt', ...Object.keys(RECHARGES)], Math.random());
+    const m = RECHARGES[nom]?.({ scene, son, v,
+      crediter: (k) => { if (!fini) crediter(k); },
+      monter(k) { scene.charge = Math.min(0.83, k); scene.lumiereCible = 1 + k * 0.35; } });
+    aide = () => consigne(m ? m.aide : 'Garde le doigt sur elle, puis relâche dans la zone claire.', `top:${v.parole}px`);
+    aide();
+    globalThis.veille.maniere = nom;
+    app.gestes = m ? {
+      bas(x, y) { if (fini) return; parole.interrompre(); consigne(null); scene.regarder(x, y); scene.ressentir('concentration', Infinity); m.bas(x, y); },
+      bouge(x, y) { if (fini) return; scene.regarder(x, y); m.bouge?.(x, y); },
+      haut() { m.haut?.(); },
+    } : gestesDoigt;
+    app.surImage = m ? (dt) => { if (!fini) m.image(dt); } : imageDoigt;
+  }
+  choisirManiere();
+
   async function relacher() {
     if (!doigt || fini) return;
     const duree = (performance.now() - doigt.debut) / 2300;
@@ -95,6 +123,10 @@ export function modeRecharge() {
       aide();
       return;
     }
+    await crediter(duree);
+  }
+
+  async function crediter(duree) {
     const r = partie.agir((e, t) => V.recharger(e, t, duree));
     afficher();
     const { cx, cy } = scene.place;
@@ -131,6 +163,7 @@ export function modeRecharge() {
       parole.effacer();
     }
     son.finCharge();
+    app.surImage = null;
     [compteur, sousTitre, bas].forEach((x) => x.remove());
     scene.charge = 0;
     scene.ressentir(null);
@@ -224,15 +257,17 @@ export async function modeReparation() {
   const abandon = new Promise((r) => { quitter = () => r('quitter'); });
   const bas = boutonBas('Plus tard', () => quitter());
   el.app.append(compte, bas);
-  if (partie.etat.soins.reparation === 0) {
-    consigne('Relie les points dans l’ordre où la lumière passe. Évite les points roses.', `top:${haut + taille + 14}px`);
-  }
 
   let n = 0;
   let sorti = false;
   for (const fragment of [...partie.etat.fragments]) {
     scene.ressentir('concentration', Infinity);
-    const issue = await jouerGlyphe(fragment, haut, taille, abandon);
+    // Chaque fragment se répare d'une autre façon que le précédent.
+    const nom = V.autreManiere(partie.etat, 'reparation', ['tracer', ...Object.keys(REPARATIONS)], Math.random());
+    const m = REPARATIONS[nom];
+    globalThis.veille.maniere = nom;
+    if (m || partie.etat.soins.reparation < 2) consigne(m ? m.aide : 'Relie les points dans l’ordre où la lumière passe. Évite les points roses.', `top:${haut + taille + 14}px`);
+    const issue = await (m ? m.jouer : jouerGlyphe)(fragment, haut, taille, abandon);
     if (issue === 'quitter') {
       sorti = true;
       break;

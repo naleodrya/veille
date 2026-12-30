@@ -4,7 +4,7 @@
 // Il dessine avec ctx.scene.neon(…) et raconte ce qui se passe avec ctx.marquer, ctx.blesser…
 // Il ne touche ni à la page ni à la sauvegarde : les tests peuvent donc y jouer tout seuls.
 import * as V from '../../core/index.js';
-import { app, dire, replique } from '../app.js';
+import { app, dire, piocher, replique } from '../app.js';
 import { partie } from '../partie.js';
 import { donnees } from '../donnees.js';
 import { son } from '../son.js';
@@ -16,6 +16,8 @@ import { ouvrirFeuille } from '../feuilles.js';
 import { entrerRefuge } from '../refuge.js';
 import { verifierProgres } from '../progres.js';
 import { jouerDuel } from '../duels.js';
+import { habiller } from './variantes.js';
+import { surprendsMoi } from '../imprevus.js';
 import derive from './derive.js';
 import orbites from './orbites.js';
 import circuit from './circuit.js';
@@ -25,21 +27,43 @@ import ricochet from './ricochet.js';
 import lucioles from './lucioles.js';
 import paires from './paires.js';
 import tour from './tour.js';
+import fusion from './fusion.js';
+import cadence from './cadence.js';
+import rebond from './rebond.js';
 
-export const JEUX = { derive, orbites, circuit, echo, douane, ricochet, lucioles, paires, tour };
+export const JEUX = { derive, orbites, circuit, echo, douane, ricochet, lucioles, paires, tour, fusion, cadence, rebond };
 
 /* ============================== Choisir un jeu ============================== */
 
 export const etoilesHtml = (n) =>
   h('span.etoiles', { 'aria-label': `${n} étoile${n > 1 ? 's' : ''} sur 3` }, [0, 1, 2].map((i) => h(`i${i < n ? '.pleine' : ''}`, { html: ICONES.etoile })));
 
+const varianteLa = (id) => donnees.variantes.find((v) => v.id === id);
+
 export function ouvrirJeux() {
   const e = partie.etat;
   const { contenu, fermer } = ouvrirFeuille('Jouer', { classe: '.jeux' });
-  contenu.append(
+  const peut = V.peutJouer(e);
+  const defi = ({ jeu, variante }) => {
+    const j = donnees.jeux.find((x) => x.id === jeu);
+    const v = varianteLa(variante);
+    const vu = e.variantes[`${jeu}:${variante}`];
+    return h('button.defi', { disabled: !peut, 'data-defi': `${jeu}:${variante}`, onclick: () => { fermer(); jouer(j, variante); } },
+      h('span.icone-jeu', { html: ICONES[`jeu_${jeu}`] }),
+      h('span', {}, h('strong', {}, typo(v.nom)), h('small', {}, j.nom)),
+      vu === undefined ? h('em', {}, 'Inédit') : etoilesHtml(vu));
+  };
+  const vues = V.comboVus(e);
+  contenu.append(...[
+    h('div.surtitre.groupe', {}, 'Aujourd’hui seulement'),
+    h('div.defis', {}, V.defisDuJour(e, donnees.jeux).map(defi),
+      h('button.defi.hasard', { onclick: () => { fermer(); surprendsMoi(); } },
+        h('span.icone-jeu', { html: ICONES.imprevu }),
+        h('span', {}, h('strong', {}, 'Surprends-moi'), h('small', {}, typo('Elle a toujours une idée'))))),
+    vues ? h('p.decouvertes', {}, typo(`${vues} façon${vues > 1 ? 's' : ''} de jouer découverte${vues > 1 ? 's' : ''} sur ${V.combosPossibles(donnees.jeux)}`)) : null,
     h('div.surtitre.groupe', {}, 'Contre elle'),
     h('div.contre', {}, donnees.duels.jeux.map((d) => h('button.verre', { 'data-duel': d.id, onclick: () => { fermer(); jouerDuel(d.id); } }, typo(d.nom)))),
-    h('div.surtitre.groupe', {}, 'Avec elle'));
+    h('div.surtitre.groupe', {}, 'Avec elle')].filter(Boolean));
   if (!V.peutJouer(e)) contenu.append(h('p.sans-energie', {}, typo('Elle n’a plus assez d’énergie pour jouer. Recharge-la d’abord.')));
   contenu.append(h('div.cartes-jeux', {}, donnees.jeux.map((jeu, i) => {
     const fiche = e.jeux[jeu.id];
@@ -68,7 +92,7 @@ function zoneDeJeu() {
   return { x: (mesures.l - l) / 2, y, l, h: hauteur, cx: mesures.l / 2, cy: y + hauteur / 2 };
 }
 
-export async function jouer(jeu) {
+export async function jouer(jeu, variante = null) {
   const { scene } = app;
   app.mode = 'jeu';
   app.gestes = null;
@@ -160,7 +184,8 @@ export async function jouer(jeu) {
     terminer: () => finir(),
   };
 
-  const regles = JEUX[jeu.id](ctx);
+  ctx.valeurOr = Math.max(1, Math.round(jeu.paliers[0] * 0.05));
+  const regles = variante ? habiller(variante, JEUX[jeu.id], ctx) : JEUX[jeu.id](ctx);
   vies = total = regles.vies ?? 0;
   temps = regles.duree ?? 0;
   if (total) montrerVies(vies);
@@ -205,7 +230,7 @@ export async function jouer(jeu) {
     panneau = h('div.jeu-pause', {},
       h('h2', {}, 'En pause'),
       h('button.verre.plein', { onclick: reprendre }, 'Reprendre'),
-      h('button.verre', { onclick: () => { quitter(); jouer(jeu); } }, 'Recommencer'),
+      h('button.verre', { onclick: () => { quitter(); jouer(jeu, variante); } }, 'Recommencer'),
       h('button.verre.discret', { onclick: () => { quitter(); entrerRefuge(); dire('jeux.abandon'); } }, 'Quitter la partie'));
     el.app.append(panneau);
   }
@@ -215,7 +240,7 @@ export async function jouer(jeu) {
     // L'écran a changé de taille pendant la pause : la partie n'est plus à la bonne échelle.
     if (taille !== `${mesures.l}x${mesures.h}`) {
       quitter();
-      jouer(jeu);
+      jouer(jeu, variante);
       return;
     }
     app.gestes = attente;
@@ -283,7 +308,13 @@ export async function jouer(jeu) {
     if (etat === 'fini') return;
   }
   app.gestes = attente;
+  if (variante) {
+    const v = varianteLa(variante);
+    cadre.append(h('div.annonce-variante', {}, h('small', {}, jeu.nom), h('strong', {}, typo(v.nom)), h('span', {}, typo(v.texte))));
+    await attendre(1500);
+  }
   await decompter(3);
+  cadre.querySelector('.annonce-variante')?.remove();
   if (etat !== 'avant' || app.mode !== 'jeu') return;
   lancer();
   if (document.hidden) mettreEnPause();
@@ -300,7 +331,7 @@ export async function jouer(jeu) {
     app.surImage = null;
     cadre.remove();
     remettre();
-    montrerResultat(jeu, score);
+    montrerResultat(jeu, score, variante);
   }
 }
 
@@ -317,9 +348,9 @@ const rejouerAnimation = (x) => {
 
 /* ================================== Résultat ================================= */
 
-async function montrerResultat(jeu, score) {
+async function montrerResultat(jeu, score, variante) {
   const { scene } = app;
-  const r = partie.agir((e, t) => V.terminerJeu(e, t, jeu, score));
+  const r = partie.agir((e, t) => (variante ? V.terminerVariante(e, t, jeu, variante, score) : V.terminerJeu(e, t, jeu, score)));
   partie.garderMaintenant();
   app.mode = 'resultat';
   app.gestes = {
@@ -335,8 +366,8 @@ async function montrerResultat(jeu, score) {
   const etoiles = etoilesHtml(0);
   const gain = h('div.gain', {}, h('span', { html: ICONES.eclat }), h('b', {}, `+${r.eclats}`));
   const bloc = h('div.resultat', { style: `top:${v.parole + 74}px` },
-    h('div.surtitre', {}, jeu.nom), etoiles, nombreEl,
-    h('div.ligne-record', {}, r.record ? 'Nouveau record' : r.premiere ? 'Première partie' : typo(`Record : ${nombre(Math.max(r.ancien, score))}`)),
+    h('div.surtitre', {}, variante ? typo(`${jeu.nom} · ${varianteLa(variante).nom}`) : jeu.nom), etoiles, nombreEl,
+    h('div.ligne-record', {}, variante ? (r.premiere ? 'Nouvelle façon de jouer' : typo('Une partie pas comme les autres')) : r.record ? 'Nouveau record' : r.premiere ? 'Première partie' : typo(`Record : ${nombre(Math.max(r.ancien, score))}`)),
     gain);
   const fin = (action) => () => {
     if (app.mode !== 'resultat') return;
@@ -347,8 +378,17 @@ async function montrerResultat(jeu, score) {
     scene.ressentir(null);
     action();
   };
+  // Le même jeu, autrement : d'abord une façon jamais essayée.
+  const peut = V.peutJouer(partie.etat);
+  const possibles = V.variantesPour(jeu.id).map((x) => x.id).filter((x) => x !== variante);
+  const neuves = possibles.filter((x) => !(`${jeu.id}:${x}` in partie.etat.variantes));
+  const autre = (neuves.length ? neuves : possibles)[Math.floor(Math.random() * (neuves.length || possibles.length))];
   const bas = h('div.pied', {},
-    h('button.verre.plein', { onclick: fin(() => (V.peutJouer(partie.etat) ? jouer(jeu) : entrerRefuge())) }, V.peutJouer(partie.etat) ? 'Rejouer' : 'La recharger'),
+    peut
+      ? h('div.deux', {},
+        h('button.verre.plein', { onclick: fin(() => jouer(jeu, variante)) }, 'Rejouer'),
+        h('button.verre.plein.et-si', { 'aria-label': typo(`Et si… ${varianteLa(autre).nom}`), onclick: fin(() => jouer(jeu, autre)) }, typo(`${varianteLa(autre).nom} ?`)))
+      : h('button.verre.plein', { onclick: fin(() => entrerRefuge()) }, 'La recharger'),
     h('div.deux', {},
       h('button.verre', { onclick: fin(() => { entrerRefuge(); ouvrirJeux(); }) }, 'Autres jeux'),
       h('button.verre', { onclick: fin(() => entrerRefuge()) }, 'Terminer')));
@@ -356,7 +396,8 @@ async function montrerResultat(jeu, score) {
 
   // Sa réaction : souvent propre au jeu, sinon selon le résultat.
   const chemin = r.record ? 'jeux.record' : `jeux.etoiles${r.etoiles}`;
-  const mot = (!r.record && Math.random() < 0.5 && replique(`jeux.${jeu.id}`)) || replique(chemin);
+  const special = variante && Math.random() < 0.7 && piocher(`variantes.${variante}`, varianteLa(variante).dit);
+  const mot = special || (!r.record && Math.random() < 0.5 && replique(`jeux.${jeu.id}`)) || replique(chemin);
   if (mot) parole.dire(mot.texte, { emotion: mot.emotion, attendre: false });
 
   const debut = performance.now();

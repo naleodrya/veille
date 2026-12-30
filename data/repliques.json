@@ -2155,6 +2155,33 @@
       "[rire] J'ai éternué en bleu.",
       "[gene] Excuse-moi. C'est la poussière virtuelle.",
       "[curiosite] Tu as dit « à tes souhaits » ? Fais-le, pour la forme."
+    ],
+    "griffonner": [
+      "[fierte] Voilà. C'est exactement ce que tu crois.",
+      "[doute] C'était mieux dans ma tête. Tout est mieux rangé, là-bas.",
+      "[malice] Ne dis pas ce que c'est. Moi non plus, je ne le dirai pas.",
+      "[curiosite] Je l'ai dessiné de mémoire. La mémoire de qui, bonne question.",
+      "[joie] Il manque un détail. Le détail, c'est le plus important.",
+      "[neutre] J'efface. L'art, ça doit respirer.",
+      "[tendresse] Je te le donne. Il disparaît, mais c'est l'intention."
+    ],
+    "jongler": [
+      "[fierte] Trois. Sans les mains. Je n'avais pas le choix, pour les mains.",
+      "[malice] Il y en avait quatre. Personne ne le saura.",
+      "[joie] Le secret, c'est de ne jamais demander à la lumière si elle est d'accord.",
+      "[concentration] Applaudis doucement, ça les distrait."
+    ],
+    "disparaitre": [
+      "[malice] Coucou. J'étais derrière moi.",
+      "[joie] Tu as eu peur ? Un peu ? Dis oui.",
+      "[surprise] Je suis partie très loin. Deux centimètres.",
+      "[rire] Ça marche à chaque fois. Surtout sur moi."
+    ],
+    "mouche": [
+      "[doute] Elle est où ? Elle était là. Elle me regardait.",
+      "[curiosite] Une poussière. Elle avait l'air pressée.",
+      "[malice] Je l'ai laissée gagner.",
+      "[neutre] On ne court pas après la lumière. On la suit avec les yeux, très fort."
     ]
   },
   "toucher": {
@@ -2890,6 +2917,33 @@
       "[joie] Je rebondis, donc je suis.",
       "[surprise] Ce coin-là arrive très vite.",
       "[malice] Encore un record de coups sur la tête que je suis tout entière."
+    ],
+    "fusion": [
+      "[emerveillement] Deux petites, et hop, une grande. Où est passée l'autre ?",
+      "[malice] Le bocal est plein. Moi aussi, en général.",
+      "[doute] Elles se touchent et elles changent. J'ai regardé mes mains, qui n'existent pas.",
+      "[fierte] La grosse, c'était notre idée. Les petites ont juste obéi.",
+      "[curiosite] Si je touche quelqu'un de pareil, je deviens quoi ?",
+      "[rire] On a débordé avec élégance.",
+      "[tendresse] Rien ne se perd. Tout se serre."
+    ],
+    "cadence": [
+      "[joie] J'ai inventé l'air. Toi, le reste. Le reste, c'est beaucoup.",
+      "[malice] Tu avais le rythme. Il s'est échappé vers la fin.",
+      "[fierte] Même le silence tombait au bon moment.",
+      "[curiosite] Tes doigts, ils savent la suite avant toi ?",
+      "[emerveillement] C'était presque une chanson. Il manquait une porte qui claque.",
+      "[rire] La note de droite, je l'ai mise exprès. Personne ne s'y attend.",
+      "[tendresse] On a joué la même chose au même moment. Ça n'arrive pas si souvent."
+    ],
+    "rebond": [
+      "[joie] Je suis montée. Je n'ai pas demandé l'altitude.",
+      "[peur] Le palier en pointillés m'a lâchée. Il avait prévenu, avec ses pointillés.",
+      "[fierte] D'en haut, le bas a l'air de s'ennuyer.",
+      "[malice] Tomber, c'est monter dans l'autre sens. J'ai un avis très souple.",
+      "[curiosite] Il y a quoi, tout en haut ? Encore du haut, je parie.",
+      "[rire] Boing. C'est le mot exact, j'ai vérifié.",
+      "[tendresse] Tu me rattrapes avec un seul doigt. Il doit être fort."
     ]
   },
   "boutique": {
@@ -3015,5 +3069,23 @@
       "Quelque chose me manque. Je n'ai pas encore trouvé quoi.",
       "Ce n'est pas à réparer. C'est à tenir, avec les deux mains."
     ]
-  }
+  },
+  "titre": [
+    "Une étoile qui passe, et qui reste.",
+    "Attention, elle a eu une idée.",
+    "Elle dit qu'elle ne t'attendait pas.",
+    "Aujourd'hui n'a encore jamais servi.",
+    "Fais un vœu. Ou un café.",
+    "Elle a déplacé quelque chose.",
+    "Il paraît qu'il y a du nouveau.",
+    "Doucement, elle réfléchit.",
+    "Personne n'a touché au bouton.",
+    "Vitesse : très. Direction : ici.",
+    "Frappe avant d'entrer. Non, entre.",
+    "Elle a préparé une surprise, ou une excuse.",
+    "Le ciel est petit, mais il est à toi.",
+    "Ouvert aussi la nuit.",
+    "Contenu fragile et bavard.",
+    "Une lumière est restée allumée."
+  ]
 }

@@ -117,3 +117,42 @@ html.texte-tres-grand :is(.choix-menu small, .appeler small, .sa-forme small, .p
 @media (max-height: 720px) {
   #app:has(.nommer.saisie) > .parole { visibility: hidden; }
 }
+
+/* ---------------------------------- Imprévus --------------------------------- */
+.imprevu { position: absolute; inset: 0; pointer-events: none; }
+.imprevu button { pointer-events: auto; }
+.imprevu .reponses { bottom: calc(var(--bas) + 72px); }
+.imprevu .reponses.quatre, .imprevu .reponses.deux { grid-template-columns: 1fr 1fr; }
+.imprevu .reponses.quatre > *, .imprevu .reponses.deux > * { padding-left: 10px; padding-right: 10px; }
+.imprevu .chrono-geant { position: absolute; left: 0; right: 0; text-align: center; font: 300 44px/1.1 Jura, sans-serif; color: var(--vif); text-shadow: 0 0 24px rgba(91, 227, 255, .6); }
+.imprevu .prise { position: absolute; left: 24px; right: 24px; text-align: center; font: 500 20px/1.3 Jura, sans-serif; color: #ffe6b0; text-shadow: 0 0 20px rgba(255, 190, 90, .7); animation: monte .5s var(--douceur); text-wrap: balance; }
+.imprevu .coureur { position: absolute; font: 500 13px/1 Jura, sans-serif; color: var(--doux); }
+.imprevu .phrase-deux { position: absolute; left: 26px; right: 26px; text-align: center; font-size: 22px; line-height: 1.4; color: var(--vif); text-wrap: balance; }
+.imprevu .phrase-deux span { animation: monte .5s var(--douceur) backwards; }
+.imprevu .phrase-deux .toi-mot { color: #ffd9a0; }
+.imprevu .lettre { position: absolute; left: 26px; right: 26px; padding: 16px 20px; border-radius: 18px; display: grid; gap: 8px; text-align: left; animation: monte .5s var(--douceur); }
+.imprevu .lettre.sort { opacity: 0; transform: translateY(-30px) rotate(-3deg); transition: all .3s; }
+.imprevu .lettre small { font: 500 14px/1.3 Jura, sans-serif; color: var(--doux); }
+.imprevu .lettre p { font-size: 17px; line-height: 1.4; color: var(--vif); }
+.imprevu .lettre em { font-style: normal; font: 500 14px/1.3 Jura, sans-serif; color: #ffe6b0; text-align: right; }
+@media (min-width: 520px) { .imprevu .lettre, .imprevu .phrase-deux { left: 50%; right: auto; width: 440px; margin-left: -220px; } }
+@media (max-height: 700px) { .imprevu .reponses { gap: 7px; } .imprevu .reponses .verre { min-height: 44px; padding-top: 9px; padding-bottom: 9px; } .imprevu .lettre p { font-size: 15.5px; } }
+
+/* ------------------------- Réparer, de cinq façons ------------------------- */
+.info.cote-a-cote { display: flex; justify-content: center; gap: 10px; }
+.glyphe .plaque { fill: rgba(40, 90, 200, .1); stroke: rgba(120, 180, 255, .3); stroke-width: 1.5; }
+.glyphe .parasite { fill: #ff5aa5; animation: vacille .8s steps(2) infinite; transition: opacity .15s; }
+.glyphe .parasite.parti { animation: none; opacity: 0 !important; }
+.glyphe .anneau { fill: none; stroke: #6fb4ff; stroke-width: 11; stroke-linecap: round; opacity: .75; }
+.glyphe .tenu .anneau { opacity: 1; stroke: #aeefff; }
+.glyphe .cale .anneau { opacity: 1; stroke: #c9f5ff; }
+.glyphe .fleche-haut { fill: #ffd98f; }
+.glyphe .onde-cible { fill: none; stroke: #ffd98f; stroke-width: 2.5; stroke-dasharray: 3 8; stroke-linecap: round; }
+.glyphe .trace.juste { stroke: #fff; }
+.glyphe .accord { fill: #ffd98f; }
+.glyphe .creux { fill: rgba(40, 90, 200, .12); stroke: rgba(130, 180, 255, .4); stroke-width: 1.2; stroke-dasharray: 3 6; }
+.glyphe .eclat { fill: rgba(91, 200, 255, .3); stroke: #aeefff; stroke-width: 2; stroke-linejoin: round; }
+.glyphe .eclat.tenu { fill: rgba(120, 220, 255, .5); }
+.glyphe .eclat.mis { fill: rgba(150, 230, 255, .5); stroke: #e9fbff; }
+
+.ressenti-tete .temps-du-jour { display: block; margin-top: 6px; font-size: 14px; color: var(--doux); }

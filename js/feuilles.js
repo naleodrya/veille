@@ -233,7 +233,7 @@ export function ouvrirReglages() {
         import('./atelier.js').then((m) => m.ouvrirAtelier());
       } else if (touches >= 4) message(`Encore ${7 - touches}…`, 700);
     },
-  }, `Veille ${VERSION_APP}`);
+  }, `Filante ${VERSION_APP}`);
 
   contenu.append(
     h('div.deux', {},
@@ -283,6 +283,9 @@ function ouvrirPartie() {
     ...(!mesures.installee ? [h('div.groupe.surtitre', {}, 'Installer'), h('p', { style: 'color:var(--texte);font-size:16px' }, typo(estIPhone()
       ? 'Dans Safari : touche Partager, puis « Sur l’écran d’accueil ». Exporte ta partie avant : l’app installée démarre avec une mémoire vide.'
       : 'Sur iPhone, ouvre cette adresse dans Safari, puis Partager et « Sur l’écran d’accueil ».'))] : []),
+    ...(mesures.installee && estIPhone() ? [h('details.pli', {},
+      h('summary', {}, h('strong', {}, 'L’ancienne icône est restée ?')),
+      h('p', { style: 'color:var(--texte);font-size:16px;margin:8px 0 14px' }, typo('iOS garde l’icône et le nom du jour de l’installation. Pour les changer sans rien perdre : exporte ta partie ici, ajoute l’app une deuxième fois depuis Safari, importe ta partie dedans, vérifie que tout y est. Et seulement après, supprime l’ancienne. Les photos de l’album ne suivent pas.')))] : []),
     h('div.groupe.surtitre', {}, 'Zone sensible'),
     h('div.pile', {}, h('button.verre.danger', { onclick: confirmerEffacement }, 'Effacer la partie')),
   );
@@ -295,7 +298,7 @@ export function nettoyerNom(texte) {
 const nomFichier = () => {
   const d = new Date(partie.maintenant);
   const base = partie.etat.nom.normalize('NFD').replace(/[^\w-]+/g, '').toLowerCase() || 'partie';
-  return `veille-${base}-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}.json`;
+  return `filante-${base}-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}.json`;
 };
 
 async function exporterFichier() {
@@ -303,7 +306,7 @@ async function exporterFichier() {
   const fichier = new File([texte], nomFichier(), { type: 'application/json' });
   if (navigator.canShare?.({ files: [fichier] }) && estIPhone()) {
     try {
-      await navigator.share({ files: [fichier], title: 'Ma partie de Veille' });
+      await navigator.share({ files: [fichier], title: 'Ma partie de Filante' });
       message('Partie exportée.');
       return;
     } catch (erreur) {

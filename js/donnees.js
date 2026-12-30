@@ -24,6 +24,7 @@ export const donnees = {
   bribes: [],
   arrivee: null,
   jeux: [],
+  variantes: [],
   objectifs: [],
   succes: [],
   boutique: null,
@@ -58,6 +59,12 @@ const FICHIERS = {
   absences: 'data/absences.json',
   surprises: 'data/surprises.json',
   duels: 'data/duels.json',
+  temps: 'data/temps.json',
+  imprevus: 'data/imprevus.json',
+  esquisses: 'data/esquisses.json',
+  variantes: [],
+  chantiers: 'data/chantiers.json',
+  variantes: 'data/variantes.json',
 };
 const CHAPITRES = ['chapitre-1', 'chapitre-2', 'chapitre-3', 'chapitre-4', 'chapitre-5', 'secrets'];
 

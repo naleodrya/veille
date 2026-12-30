@@ -80,6 +80,13 @@ export const NOMBRES = {
   photos: (e) => e.photos,
   visiteurs: (e) => e.visiteurs.total,
   fleurs: (e) => e.plante.fleurs.length,
+  imprevus: (e) => Object.keys(e.imprevus.vus).length,
+  chantiers: (e) => Object.keys(e.chantier.finis).length,
+  variantes: (e) => Object.keys(e.variantes).length,
+  phrases: (e) => e.bazar.phrases.length,
+  dessins: (e) => e.bazar.dessins.length,
+  prises: (e) => Object.keys(e.bazar.prises).length,
+  temps: (e) => Object.keys(e.temps.joues).length,
 };
 
 /** Combien de mots, dans ses souvenirs, ne sont pas les bons. */

@@ -115,5 +115,44 @@
     ],
     "paliers": [250, 800, 2500],
     "penchant": "tendresse"
+  },
+  {
+    "id": "fusion",
+    "nom": "Fusion",
+    "genre": "Réflexion",
+    "texte": "Deux pareilles n'en font plus qu'une.",
+    "notice": [
+      "Glisse pour viser, lève le doigt pour lâcher.",
+      "Deux lumières pareilles qui se touchent fusionnent.",
+      "Le bocal ne doit pas déborder."
+    ],
+    "paliers": [3000, 8000, 14000],
+    "penchant": "calme"
+  },
+  {
+    "id": "cadence",
+    "nom": "Cadence",
+    "genre": "Rythme",
+    "texte": "Elle invente un air, tu le joues.",
+    "notice": [
+      "Les notes descendent sur quatre fils.",
+      "Touche le rond quand la note y arrive.",
+      "Plus tu enchaînes, plus ça compte."
+    ],
+    "paliers": [600, 2000, 5000],
+    "penchant": "tendresse"
+  },
+  {
+    "id": "rebond",
+    "nom": "Rebond",
+    "genre": "Adresse",
+    "texte": "Elle saute. Tu la guides.",
+    "notice": [
+      "Elle rebondit toute seule.",
+      "Garde le doigt posé : elle va vers lui.",
+      "Les paliers en pointillés ne servent qu'une fois."
+    ],
+    "paliers": [300, 1000, 2500],
+    "penchant": "eveil"
   }
 ]

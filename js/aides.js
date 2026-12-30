@@ -15,6 +15,9 @@ const AIDES = [
   ['causer', '**Parler**, puis **Causer** : sans limite, pour le plaisir.'],
   ['ecrire', '**Parler** : tu peux lui **écrire** ce que tu veux.'],
   ['contre', '**Jouer** : elle accepte aussi de jouer **contre toi**.'],
+  ['temps', 'Chaque jour, il fait **un autre temps** chez elle. Passe le doigt dedans.'],
+  ['surprends', '**Jouer**, puis **Surprends-moi** : elle a toujours une idée.'],
+  ['chantier', '**Son monde** : vous pouvez **construire** quelque chose à deux.'],
   ['visiteur', 'Une petite lumière passe parfois. **Touche-la.**'],
 ];
 
