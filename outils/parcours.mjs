@@ -105,6 +105,7 @@ try {
     await page.waitForTimeout(600);
     await page.tap('.parler [data-cle=ecrire]');
     await page.waitForSelector('.ecrire input');
+    verifier('écrire : ses suggestions tiennent sur une ligne', await page.evaluate(() => { const b = [...document.querySelectorAll('.ecrire .idees .idee')].map((x) => Math.round(x.getBoundingClientRect().top)); return b.length === 3 && new Set(b).size === 1; }));
     verifier('écrire : le clavier est prêt', await page.evaluate(() => document.activeElement?.matches('.ecrire input')));
     // Un iPhone qui ne dit rien de son clavier : le champ reste quand même au-dessus.
     await page.evaluate(() => Object.defineProperty(navigator, 'userAgent', { value: 'iPhone', configurable: true }));
@@ -499,7 +500,7 @@ try {
     verifier('gestes : aucun ne casse rien', !erreurs.length && await mode() === 'libre');
     await menu('monde');
     await choisir('Chantier');
-    await page.locator('.idees button').first().tap();
+    await page.locator('.projets button').first().tap();
     await page.waitForTimeout(600);
     await fermer();
     const etapes = await page.evaluate(() => { for (let j = 0; j < 12 && veille.partie.etat.chantier.actuel; j++) veille.partie.modifier((e) => { e.jour.numero += 1; for (let i = 0; i < 14; i++) veille.V.vivre(e, 'jeu'); }); return veille.partie.etat.chantier; });

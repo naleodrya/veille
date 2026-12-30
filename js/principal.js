@@ -81,6 +81,7 @@ async function demarrer() {
   }
   requestAnimationFrame(image);
   document.getElementById('attente')?.remove();
+  son.jour(partie.etat.jour.numero);
   await ecranTitre({ premiere });
   appliquerReglages();
   app.pret = true;

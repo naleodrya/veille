@@ -115,9 +115,23 @@ function montrerHausse(e) {
 }
 
 /** L'invitation lumineuse au pied de la lumière. Elle disparaît dès qu'on quitte le refuge. */
+/**
+ * La première de la liste d'abord. Mais une invitation qu'on laisse de côté finit par céder sa place :
+ * sinon, celles qui viennent après ne se verraient jamais.
+ */
+const passages = new Map();
+function choisirAppel(tous) {
+  const fois = (a) => passages.get(a.cle) ?? 0;
+  if (appel && performance.now() - appel.le > 60000 && tous.length > 1) {
+    passages.set(appel.cle, Math.min(...tous.filter((a) => a.cle !== appel.cle).map(fois)) + 1);
+    appel.le = performance.now();
+  }
+  const moins = Math.min(...tous.map(fois));
+  return tous.find((a) => fois(a) === moins) ?? null;
+}
+
 function montrerAppel() {
-  let a = null;
-  for (const s of sources) if ((a = s())) break;
+  const a = choisirAppel(sources.map((s) => s()).filter(Boolean));
   if (a?.cle === appel?.cle && (!a || appel.bouton.isConnected)) return;
   retirerAppel();
   if (!a) return;
@@ -131,13 +145,13 @@ function montrerAppel() {
     },
   }, h('span', { html: a.icone }), typo(a.texte));
   el.app.insertBefore(bouton, el.parole);
-  appel = { cle: a.cle, bouton };
+  appel = { cle: a.cle, bouton, le: performance.now() };
   if (a.dit && !annonces.has(a.cle)) {
     annonces.add(a.cle);
     setTimeout(() => {
       if (app.mode !== 'libre' || app.feuille || !bouton.isConnected) return;
       programmerPensee();
-      dire(a.dit);
+      dire(typeof a.dit === 'function' ? a.dit() : a.dit);
     }, 2600);
   }
 }

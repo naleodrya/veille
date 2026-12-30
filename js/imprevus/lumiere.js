@@ -195,16 +195,16 @@ async function soleil(ctx) {
       scene.yeuxOuvertsCible = ouvert ? 1 : 0;
       if (ouvert) son.cran(12); else son.decompte(0);
     }
-    if (tenu && ouvert && phase < duree - 0.16) {
+    if (tenu && ouvert && phase < duree - 0.28) { // le temps de réagir
       tenu = false;
       pris += 1;
-      y = Math.min(depart, y + zone.h * 0.4);
+      y = Math.min(depart, y + zone.h * Math.max(0.1, 0.36 - pris * 0.06)); // de moins en moins loin : ça finit toujours
       scene.ressentir('malice', 1.2);
       scene.geste('trembler');
       son.refuser();
       ctx.dis('pris');
     }
-    if (tenu) y -= dt * (zone.h / 7.5);
+    if (tenu) y -= dt * (zone.h / 6);
     for (let i = 0; i < 12; i++) {
       const ly = depart - ((depart - but) * i) / 11;
       scene.neon(NEON.boite, m.l / 2, ly, 26 - i, 1, CYAN, ly < y ? 0.22 : 0.6);

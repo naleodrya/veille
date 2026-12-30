@@ -26,6 +26,13 @@ let toneCaresse = null;
 let toneFriture = null;
 let dernierBlip = 0;
 
+// Le fond sonore change d'un jour à l'autre : trois accords qui se relaient, et un petit air de quatre à six notes.
+// Tous viennent de la même gamme : rien ne sonne faux avec le reste.
+const ACCORDS = [[-12, -5, 2, 3], [-9, -2, 3, 7], [-7, 0, 5, 10], [-5, -2, 5, 10], [-14, -7, 0, 3], [-12, 0, 7, 10]];
+let suiteAccords = [0, 1, 4];
+let air = [10, 12, 14, 13];
+let minuterieAccord = 0;
+
 export const son = {
   actif: true,
   ambiance: true,
@@ -317,6 +324,15 @@ export const son = {
     note(degre(15 + n), 0.4, 0.02 * force, 'triangle', 0.7);
   },
 
+  /** Choisit la musique du jour. n : le numéro du jour. */
+  jour(n) {
+    let g = n * 7919 + 17;
+    const tirer = (m) => { g = (g * 1103515245 + 12345) % 2147483648; return Math.floor((g / 2147483648) * m); };
+    const depart = tirer(ACCORDS.length);
+    suiteAccords = [depart, (depart + 1 + tirer(2)) % ACCORDS.length, (depart + 3 + tirer(2)) % ACCORDS.length];
+    let k = 10 + tirer(5);
+    air = Array.from({ length: 4 + tirer(3) }, () => { const ici = k; k = Math.max(8, Math.min(19, k + [-2, -1, 1, 1, 2, 3][tirer(6)])); return ici; });
+  },
   /* ---------------- Ambiance ---------------- */
   lancerAmbiance() {
     if (!pret() || ambianceNoeuds) return;
@@ -330,7 +346,8 @@ export const son = {
     const filtre = ctx.createBiquadFilter();
     filtre.type = 'lowpass';
     filtre.frequency.value = 420;
-    const oscs = [[-12, 0.5], [-5, 0.36], [2, 0.2], [3, 0.12]].map(([n, vol], i) => {
+    const oscs = [0.5, 0.36, 0.2, 0.12].map((vol, i) => {
+      const n = ACCORDS[suiteAccords[0]][i];
       const o = ctx.createOscillator();
       const v = ctx.createGain();
       const lfo = ctx.createOscillator();
@@ -352,11 +369,13 @@ export const son = {
     filtre.connect(g);
     g.connect(sortie);
     g.connect(espace);
-    ambianceNoeuds = { g, oscs: oscs.flat(), cloches: true };
+    ambianceNoeuds = { g, oscs: oscs.flat(), voix: oscs.map(([o]) => o), cloches: true };
     cloches();
+    changerAccord(0);
   },
   taire() {
     clearTimeout(minuterieCloches);
+    clearTimeout(minuterieAccord);
     if (!ambianceNoeuds) return;
     const { g, oscs } = ambianceNoeuds;
     ambianceNoeuds = null;
@@ -557,10 +576,27 @@ function souffle(duree, volume, frequence) {
   s.stop(t + duree * 1.3);
 }
 
+/** L'accord suivant de la journée, en glissant très lentement. */
+function changerAccord(i) {
+  clearTimeout(minuterieAccord);
+  minuterieAccord = setTimeout(() => {
+    if (!ambianceNoeuds?.voix) return;
+    const rang = (i + 1) % suiteAccords.length;
+    if (pret()) ambianceNoeuds.voix.forEach((o, k) => o.frequency.setTargetAtTime(demiTons(ACCORDS[suiteAccords[rang]][k]), ctx.currentTime + k * 0.7, 2.2));
+    changerAccord(rang);
+  }, 26000 + Math.random() * 12000);
+}
+
 function cloches() {
   clearTimeout(minuterieCloches);
   minuterieCloches = setTimeout(() => {
     if (ambianceNoeuds && pret()) {
+      // De temps en temps, l'air du jour ; sinon, une cloche au hasard.
+      if (Math.random() < 0.3) {
+        air.forEach((n, i) => note(degre(n), 2.2, 0.011, 'sine', 1.6, i * 0.62));
+        cloches();
+        return;
+      }
       note(degre(10 + Math.floor(Math.random() * 11)), 2.6, 0.012, 'sine', 1.6);
       if (Math.random() < 0.4) note(degre(10 + Math.floor(Math.random() * 8)), 2.6, 0.009, 'sine', 1.6, 0.5);
     }

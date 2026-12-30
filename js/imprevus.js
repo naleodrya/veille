@@ -30,7 +30,7 @@ ajouterAppel(() => {
   if (!x) return null;
   const n = partie.etat.imprevus.vus[x.id] || 0;
   return { cle: `imprevu-${x.id}-${n}`, texte: x.appel, icone: ICONES[x.icone] ?? ICONES.imprevu, teinte: x.teinte ?? '#ffd27a',
-    dit: piocher(`imprevus.${x.id}.dit`, x.dit), action: () => jouerImprevu(x) };
+    dit: () => piocher(`imprevus.${x.id}.dit`, x.dit), action: () => jouerImprevu(x) };
 });
 
 /** « Surprends-moi » : le moins vu, sans attendre. */

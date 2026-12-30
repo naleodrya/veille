@@ -105,7 +105,7 @@ export function choisirChantier() {
   const { contenu, fermer } = ouvrirFeuille('On construit quoi ?', { classe: '.chantier' });
   contenu.append(
     h('p.elle-dit', {}, typo(Object.keys(e.chantier.finis).length ? 'J’ai encore des idées. Elles prennent de la place.' : 'J’ai trois idées. Tu en choisis une, et on la fait à deux, un peu chaque jour.')),
-    h('div.idees', {}, idees.map((c, i) => h('button.idee.verre', {
+    h('div.projets', {}, idees.map((c, i) => h('button.projet.verre', {
       style: `animation-delay:${i * 70}ms`,
       onclick: () => {
         partie.agir((x) => V.commencerChantier(x, c.id));
