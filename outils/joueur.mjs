@@ -8,6 +8,37 @@ export const LOTS = {
   'imprevus-6': ['dessin', 'buee', 'phrase', 'courrier', 'curseur'],
 };
 
+/**
+ * Exécutée dans la page : pose veille.doigt, un doigt qui passe par l'écran, comme un vrai.
+ * Appeler app.gestes directement cacherait un calque invisible posé devant la lumière (c'est arrivé en 0.16.0).
+ * Ce qui arrête le doigt est noté dans veille.doigt.arrets.
+ */
+export function poserDoigt() {
+  const { canvas } = veille.app.scene;
+  let pose = false;
+  const lancer = (cible, type, x, y) => cible.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, pointerId: 77, pointerType: 'touch', isPrimary: true, clientX: x, clientY: y }));
+  const doigt = {
+    arrets: [],
+    bas(x, y) {
+      x = Math.max(1, Math.min(innerWidth - 2, x)); // jamais au bord exact : ce n'est déjà plus l'écran
+      const e = document.elementFromPoint(x, y);
+      if (e !== canvas) { doigt.arrets.push(`${Math.round(x)},${Math.round(y)} ${e?.className || e?.id || 'dehors'}`); return; }
+      pose = true;
+      lancer(canvas, 'pointerdown', x, y);
+    },
+    // Une fois posé, le doigt reste attaché à la lumière, où qu'il aille.
+    bouge(x, y) { if (pose) lancer(canvas, 'pointermove', x, y); else doigt.bas(x, y); },
+    haut(x = 0, y = 0) { if (pose) lancer(canvas, 'pointerup', x, y); pose = false; },
+    /** Touche un bouton, s'il est vraiment à portée. */
+    bouton(b) {
+      const r = b.getBoundingClientRect();
+      const e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      if (b.contains(e)) b.click(); else doigt.arrets.push(`bouton « ${b.textContent} » sous ${e?.className || e?.id || 'dehors'}`);
+    },
+  };
+  veille.doigt = doigt;
+}
+
 /** Exécutée dans la page : joue une scène jusqu'au bout. Renvoie ce qui en reste, ou « trop long ». */
 export async function jouerScene(id) {
   const { app, partie, donnees } = veille;
@@ -16,7 +47,11 @@ export async function jouerScene(id) {
   const avant = partie.etat.imprevus.vus[id] || 0;
   jouerImprevu(donnees.imprevus.find((x) => x.id === id));
   const debut = performance.now();
-  const g = () => app.gestes ?? { bas() {}, bouge() {}, haut() {} };
+  const { doigt } = veille;
+  doigt.arrets.length = 0;
+  // Entre deux gestes, ou une fois la scène finie, le doigt ne touche plus rien.
+  const libre = { bas() {}, bouge() {}, haut: (x, y) => doigt.haut(x, y) };
+  const g = () => (app.mode === 'imprevu' && app.gestes ? doigt : libre);
   const toucher = async (x, y) => { g().bas(x, y); await attendre(25); g().haut(x, y); };
   const glisser = async (points, ms = 20) => {
     g().bas(...points[0]);
@@ -78,13 +113,14 @@ export async function jouerScene(id) {
     const b = [...document.querySelectorAll('.imprevu .reponses:not(.sort) button')];
     boutons += b.length ? 1 : 0;
     // Les scènes libres (dessin, rythme) se finissent au bouton : on joue un peu avant.
-    const libre = ['dessin', 'rythme'].includes(id);
-    if (b.length && (!libre || boutons > 8)) b[libre ? b.length - 1 : boutons % b.length].click();
+    const sansFin = ['dessin', 'rythme'].includes(id);
+    if (b.length && (!sansFin || boutons > 8)) doigt.bouton(b[sansFin ? b.length - 1 : boutons % b.length]);
     else if (zone()) await GESTES[id]?.();
     await attendre(id === 'equilibre' || id === 'curseur' ? 16 : 60);
   }
   delete app.doigtEssai;
+  doigt.haut();
   await attendre(300);
   // Une phrase, un dessin ou un record peuvent rester : ils sont vérifiés à part.
-  return { compte: (partie.etat.imprevus.vus[id] || 0) - avant, secondes: Math.round((performance.now() - debut) / 1000), mode: app.mode, restes: document.querySelectorAll('.imprevu, .imprevu-bas').length };
+  return { compte: (partie.etat.imprevus.vus[id] || 0) - avant, secondes: Math.round((performance.now() - debut) / 1000), mode: app.mode, arrets: doigt.arrets.length, arret: doigt.arrets[0], restes: document.querySelectorAll('.imprevu, .imprevu-bas').length };
 }

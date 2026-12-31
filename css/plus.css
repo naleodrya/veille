@@ -119,8 +119,9 @@ html.texte-tres-grand :is(.choix-menu small, .appeler small, .sa-forme small, .p
 }
 
 /* ---------------------------------- Imprévus --------------------------------- */
-.imprevu { position: absolute; inset: 0; pointer-events: none; }
+.imprevu { position: absolute; inset: 0; pointer-events: none !important; } /* sans quoi « #app > * » l'emporte, et le doigt n'atteint plus la lumière */
 .imprevu button { pointer-events: auto; }
+#app:has(> .imprevu) div.message, #app:has(> .imprevu) > .gagne-bandeau, #app:has(> .jeu) div.message { pointer-events: none; } /* elle est juste dessous : le doigt est pour elle */
 .imprevu .reponses { bottom: calc(var(--bas) + 72px); }
 .imprevu .reponses.quatre, .imprevu .reponses.deux { grid-template-columns: 1fr 1fr; }
 .imprevu .reponses.quatre > *, .imprevu .reponses.deux > * { padding-left: 10px; padding-right: 10px; }

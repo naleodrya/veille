@@ -5,7 +5,7 @@ import { spawn } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
-import { LOTS, jouerScene } from './joueur.mjs';
+import { LOTS, jouerScene, poserDoigt } from './joueur.mjs';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const ETAPES = ['causer', 'ecrire', 'duels', 'ecrans', 'monde', 'formes', 'partie', 'soins', 'jeux', 'temps', ...Object.keys(LOTS)];
@@ -376,6 +376,7 @@ try {
 
   // Les soins : cinq façons de recharger, cinq de réparer. Toutes doivent aboutir.
   if (etape('soins')) {
+    await page.evaluate(poserDoigt);
     await page.evaluate(() => { veille.partie.modifier((e) => { e.jauges.energie = 15; e.fragments = [1, 2, 3, 4, 5].map((i) => ({ id: `f${i}`, graine: i * 77, poids: 3 + i * 2, le: veille.partie.maintenant })); }); });
     for (const nom of ['doigt', 'dynamo', 'pompe', 'gouttes', 'suivre']) {
       const gagne = await page.evaluate(async (m) => {
@@ -386,7 +387,7 @@ try {
         (await import('/js/soins.js')).modeRecharge();
         for (let i = 0; i < 80 && veille.maniere !== m; i++) document.querySelector('[data-cle=autrement]').click();
         const { cx, cy, R } = app.scene.place;
-        const g = app.gestes;
+        const g = veille.doigt;
         const fini = () => partie.etat.jauges.energie > 16;
         if (m === 'doigt') { g.bas(cx, cy); await attendre(2100); g.haut(); }
         if (m === 'dynamo') { g.bas(cx + R * 1.6, cy); for (let a = 0; a < 60 && !fini(); a += 0.35) { g.bouge(cx + Math.cos(a) * R * 1.6, cy + Math.sin(a) * R * 1.6); await attendre(20); } g.haut(); }
@@ -471,6 +472,7 @@ try {
         (await import('/js/jeux/moteur.js')).jouer(veille.donnees.jeux.find((x) => x.id === j), v);
       }, [jeu, variante]);
       await page.waitForFunction((j) => veille.jeu?.id === j && veille.jeu.etat() === 'joue', jeu, { timeout: 12000 });
+      verifier(`jeu : ${jeu}, le doigt atteint le jeu`, await page.evaluate(() => [0.3, 0.45, 0.6, 0.75].every((k) => document.elementFromPoint(innerWidth / 2, innerHeight * k) === veille.app.scene.canvas)));
       for (let i = 0; i < 6; i++) await page.touchscreen.tap(60 + ((i * 97) % 260), 260 + ((i * 131) % 300));
       await page.evaluate(() => veille.jeu.etat() === 'joue' && veille.jeu.finir());
       await page.waitForFunction(() => veille.app.mode === 'resultat', null, { timeout: 9000 });
@@ -513,9 +515,10 @@ try {
 
   for (const [lot, scenes] of Object.entries(LOTS)) {
     if (!etape(lot)) continue;
+    await page.evaluate(poserDoigt);
     for (const id of scenes) {
       const r = await page.evaluate(jouerScene, id);
-      verifier(`imprévu : ${id} (${r.secondes ?? '…'} s)`, r.compte === 1 && r.restes === 0 && r.mode === 'libre');
+      verifier(`imprévu : ${id} (${r.secondes ?? '…'} s)${r.arrets ? ` ${r.arrets} arrêts, ${r.arret}` : ''}`, r.compte === 1 && r.restes === 0 && r.mode === 'libre' && !r.arrets);
     }
   }
 

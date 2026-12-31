@@ -26,6 +26,7 @@ Créature virtuelle en PWA, pour iPhone (cible : 402×874, iOS 27). Aucun outil 
 - Une réplique se prend avec `piocher(chemin, liste)` : c'est ce qui l'empêche de revenir trop tôt.
 - **Rien ne doit se répéter de la même façon.** Ce qui revient souvent a plusieurs formes, et on n'en ressert aucune trop tôt : `tourDuJour` (`core/lubies.js`) pour un par jour, `autreManiere` (`core/imprevus.js`) pour un geste, `choisirImprevu` pour une scène. Une nouveauté s'ajoute à ces listes plutôt qu'à côté.
 - Un imprévu (`js/imprevus/`, textes dans `data/imprevus.json`) est une fonction `(ctx)`, comme un mini-jeu : tout attend à travers `ctx`, et le quitter ne compte rien. `outils/joueur.mjs` y joue pendant le parcours.
+- Un calque posé dans `#app` prend le doigt, sauf `pointer-events: none !important` (`#app > *` l'emporte sinon). Un essai automatique passe donc par l'écran (`poserDoigt`, `outils/joueur.mjs`), jamais par `app.gestes` directement.
 - Une variante (`js/jeux/variantes.js`, `core/variantes.js`) se place entre un jeu et l'écran : le jeu n'en sait rien. Un nouveau jeu dit dans `sauf` celles qui n'ont pas de sens pour lui.
 - Un module que `js/refuge.js` importe n'appelle jamais `ajouterAppel` à son chargement : les imports tournent en rond et l'écran reste noir. Le faire dans `js/menus.js`.
 - Rien de tout ça ne se présente quand la personne a répondu « au fond » ; un jour lourd, seulement les imprévus `doux`.
