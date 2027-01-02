@@ -1,11 +1,11 @@
 // Annonce ce qui vient d'être accompli : objectifs du jour, succès.
 import * as V from '../core/index.js';
-import { app, replique } from './app.js';
+import { app, confier } from './app.js';
 import { partie } from './partie.js';
 import { donnees } from './donnees.js';
 import { son } from './son.js';
-import { parole } from './parole.js';
 import { el } from './ecran.js';
+import { auCalme, occuper, SILENCES } from './regie.js';
 import { h, typo, attendre, sortir } from './outils.js';
 import { ICONES } from './icones.js';
 
@@ -29,7 +29,8 @@ export function verifierProgres() {
   defiler();
 }
 
-const libre = () => (app.mode === 'libre' || app.mode === 'resultat') && !app.feuille && !document.hidden;
+// Au refuge, il attend qu'elle ait fini sa phrase ; verifierProgres repasse à chaque battement.
+const libre = () => (app.mode === 'resultat' || (app.mode === 'libre' && auCalme(SILENCES.bandeau))) && !app.feuille && !document.hidden;
 
 async function defiler() {
   if (occupe) return;
@@ -54,16 +55,10 @@ async function montrerBandeau(ev) {
     h('span.mots', {}, h('small', {}, titre), h('strong', {}, typo(texte))),
     ev.eclats ? h('span.plus', {}, h('span', { html: ICONES.eclat }), `+${ev.eclats}`) : null);
   el.app.append(b);
+  occuper(2940);
   son.piece();
   if (ev.type !== 'objectif') son.etoile(2);
-  if (ev.type === 'journee' && app.mode === 'libre') direDoucement('progres.journee');
   await Promise.race([touche, attendre(2700)]);
   await sortir(b, 'sort', 240);
-}
-
-/** Elle commente, seulement si elle n'est pas déjà en train de parler. */
-function direDoucement(chemin) {
-  if (el.texte.querySelector('p')) return;
-  const r = replique(chemin);
-  if (r) parole.dire(r.texte, { emotion: r.emotion, attendre: 1700 + r.texte.length * 42 });
+  if (ev.type === 'journee' && app.mode === 'libre') confier('progres.journee', 0);
 }

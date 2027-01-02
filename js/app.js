@@ -3,6 +3,7 @@ import * as V from '../core/index.js';
 import { donnees } from './donnees.js';
 import { partie } from './partie.js';
 import { parole } from './parole.js';
+import { resteALire, auCalme, enAccueil } from './regie.js';
 
 export const app = {
   scene: null,
@@ -33,11 +34,38 @@ export function piocher(chemin, liste) {
   return r;
 }
 
-/** Dit une réplique, puis la laisse s'effacer. Chemin, ou réplique déjà piochée. */
-export function dire(chemin, options = {}) {
-  const r = typeof chemin === 'string' ? replique(chemin) : chemin;
-  if (!r) return Promise.resolve(true);
+let attente = 0;
+/**
+ * Dit une réplique, puis la laisse s'effacer. Chemin, réplique déjà piochée, ou fonction qui la donne au dernier moment.
+ * Une phrase encore en train d'être lue n'est jamais coupée : celle-ci attend son tour, et la dernière demandée l'emporte.
+ *   patience : combien de ms attendre au plus ; au-delà, elle se tait. 0 pour les petites réactions au doigt.
+ * Renvoie faux si elle n'a pas pu la dire jusqu'au bout.
+ */
+export async function dire(chemin, { patience = Infinity, ...options } = {}) {
+  let reste = resteALire();
+  if (reste > patience) return false;
+  const ici = ++attente;
+  if (reste > 0) {
+    const { mode } = app;
+    const { prise } = parole;
+    while (reste > 0) {
+      await new Promise((r) => { setTimeout(r, reste); });
+      reste = resteALire();
+    }
+    // Entre les deux, un battement de vide : on voit que c'est une autre phrase.
+    parole.effacer();
+    await new Promise((r) => { setTimeout(r, 420); });
+    if (ici !== attente || app.mode !== mode || app.feuille || parole.prise !== prise) return false;
+  }
+  const r = typeof chemin === 'function' ? chemin() : typeof chemin === 'string' ? replique(chemin) : chemin;
+  if (!r) return true;
   return parole.dire(r.texte, { emotion: r.emotion, attendre: 1700 + r.texte.length * 42, ...options });
+}
+
+/** Ce qui vient d'elle-même : seulement après un vrai silence. Sinon, elle garde ça pour elle, et renvoie faux. */
+export function confier(chemin, silence, options = {}) {
+  if (enAccueil() || !auCalme(silence)) return Promise.resolve(false);
+  return dire(chemin, options);
 }
 
 export const distance = (x, y) => {

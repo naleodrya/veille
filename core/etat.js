@@ -45,6 +45,7 @@ export const journeeVide = (numero = 0) => ({
   tard: false,         // passée avec elle après 22 h
   causeries: 0,
   moments: {},         // { calin: 2, visiteur: 1 } : pour son journal
+  annonces: [],        // les invitations dont elle a déjà dit un mot
 });
 
 function squelette() {

@@ -1,6 +1,7 @@
 // La structure de l'écran : éléments permanents, mesures, disposition selon la vue.
 import { h, typo, sortir, attendre } from './outils.js';
 import { ICONES } from './icones.js';
+import { occuper } from './regie.js';
 
 export const el = {};
 
@@ -205,16 +206,27 @@ export function disposer(scene, vue, net = false) {
   return { ...v, cx, l, h: hauteur, haut, bas };
 }
 
-/** Petit message en haut de l'écran. Accepte **gras**. */
+let messageLisible = 0;
+/** Petit message en haut de l'écran. Accepte **gras**. Un seul à la fois, et chacun reste le temps d'être lu. */
 export function message(texte, duree = 2800) {
+  const devant = Boolean(document.querySelector('.feuille:not(.sort)'));
+  const t = performance.now();
+  // Devant un panneau, il répond à une touche : il vient tout de suite.
+  const attente = devant ? 0 : Math.max(0, messageLisible - t);
+  messageLisible = t + attente + Math.min(duree, 1900);
+  occuper(attente + duree);
+  if (attente) attendre(attente).then(() => poserMessage(texte, duree));
+  else poserMessage(texte, duree);
+}
+
+function poserMessage(texte, duree) {
   const propre = typo(texte).replace(/[<&]/g, (c) => (c === '<' ? '&lt;' : '&amp;')).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
   const m = h('div.message', { html: propre });
   // Devant un panneau ouvert : un seul message à la fois, en bas, pour ne rien cacher.
   const devant = Boolean(document.querySelector('.feuille:not(.sort)'));
   el.messages.classList.toggle('bas', devant);
   // Le bouton de mise à jour est aussi un « message » : lui reste.
-  const anciens = [...el.messages.querySelectorAll('div.message')];
-  anciens.slice(0, Math.max(0, anciens.length - (devant ? 0 : 1))).forEach((x) => x.remove());
+  el.messages.querySelectorAll('div.message').forEach((x) => x.remove());
   el.messages.append(m);
   attendre(duree).then(() => sortir(m));
 }

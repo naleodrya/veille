@@ -161,7 +161,7 @@ export function ouvrirChambre() {
 
   function commenter(c) {
     const ligne = c.id === PLANTE ? choisir(donnees.loisirs.plante.touche) : c.m.image ? choisir(motsObjets) : choisir([c.m.texte, ...c.m.encore]);
-    dire(V.lireLigne(ligne));
+    dire(V.lireLigne(ligne), { patience: 0 });
   }
 
   /* ------------------------------- Actions -------------------------------- */
@@ -331,7 +331,7 @@ export function ouvrirChambre() {
       if (d.elle) {
         scene.sursaut(0.4);
         son.poc();
-        dire(d.bouge ? 'toucher.lache' : 'toucher.simple');
+        dire(d.bouge ? 'toucher.lache' : 'toucher.simple', { patience: 0 });
       } else if (d.id && d.bouge) {
         // Après un glissé, la place est gardée, elle vient voir.
         poser(d.c.m, d.place);
@@ -345,7 +345,7 @@ export function ouvrirChambre() {
         son.frole();
         scene.gerbe(x, y, 10, [0.5, 0.85, 1], 0.35);
         aller((x - piece.gauche) / piece.l, (y - piece.mur - 18) / (piece.bas - piece.mur - 26));
-        if (Math.random() < 0.3) dire(V.lireLigne(choisir(mots.ici)));
+        if (Math.random() < 0.3) dire(V.lireLigne(choisir(mots.ici)), { patience: 0 });
       }
     },
   };
@@ -434,7 +434,7 @@ export function ouvrirChambre() {
       else aller(0.18 + Math.random() * 0.64, Math.random());
       if (Math.random() < 0.5) {
         if (c && Math.random() < 0.6) commenter(c);
-        else dire(V.lireLigne(choisir(mots.promenade)));
+        else dire(V.lireLigne(choisir(mots.promenade)), { patience: 0 });
       }
     }
   };

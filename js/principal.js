@@ -7,6 +7,7 @@ import { chargerDonnees, donnees } from './donnees.js';
 import { charger, proteger, reconnaitreEssai } from './stockage.js';
 import { son } from './son.js';
 import { parole } from './parole.js';
+import * as regie from './regie.js';
 import { Scene } from './rendu/scene.js';
 import { el, construireEcran, mesurer, mesurerClavier, disposer, message, mesures, JAUGES_ANNEAU } from './ecran.js';
 import { h, typo, attendre } from './outils.js';
@@ -110,6 +111,16 @@ async function accueillir(retour) {
     modeSommeil();
     return;
   }
+  // Tant qu'elle accueille, rien d'autre ne parle ni ne s'affiche ; le reste vient ensuite, une chose à la fois.
+  regie.accueillir(true);
+  try {
+    await direBonjour(retour);
+  } finally {
+    regie.accueillir(false);
+  }
+}
+
+async function direBonjour(retour) {
   entrerRefuge();
   if (partie.etat.nouveautes) {
     await attendre(700);
@@ -163,12 +174,13 @@ function battre() {
   partie.battre();
   if (partie.etat.arriveeFinie) {
     rafraichir();
-    battementRefuge();
-    vivre();
+    // Dans cet ordre : le premier qui parle fait taire les suivants jusqu'au prochain silence.
+    verifierProgres();
     surprendre();
     annoncerTemps();
+    battementRefuge();
     conseiller();
-    verifierProgres();
+    vivre();
     app.surBattement?.();
     const lu = !carnetNonLu(partie.etat);
     const p = el.carnet.querySelector('.pastille');
@@ -349,4 +361,4 @@ demarrer().catch((erreur) => {
 });
 
 // Accès pour les tests automatiques et la console.
-globalThis.veille = { app, partie, donnees, horloge, parole, son, V, mesures };
+globalThis.veille = { app, partie, donnees, horloge, parole, son, V, mesures, regie };

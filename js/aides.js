@@ -2,6 +2,7 @@
 import { app } from './app.js';
 import { partie } from './partie.js';
 import { message } from './ecran.js';
+import { auCalme, SILENCES } from './regie.js';
 
 const AIDES = [
   ['ressenti', 'Touche **son nom** pour voir ce qu’elle ressent.'],
@@ -21,7 +22,7 @@ const AIDES = [
   ['visiteur', 'Une petite lumière passe parfois. **Touche-la.**'],
 ];
 
-let prochaine = 0;
+let prochaine = 30000; // rien pendant les premières secondes : elle vient d'arriver
 
 /** À appeler à chaque battement : n'affiche quelque chose que de loin en loin, au refuge. */
 export function conseiller() {
@@ -31,10 +32,10 @@ export function conseiller() {
     prochaine = Math.max(prochaine, t + 5000);
     return;
   }
-  if (t < prochaine) return;
+  if (t < prochaine || !auCalme(SILENCES.aide)) return;
   const aide = AIDES.find(([cle]) => !partie.etat.aides.includes(cle));
   if (!aide) return;
-  prochaine = t + 45000;
+  prochaine = t + 90000;
   partie.modifier((e) => { e.aides.push(aide[0]); });
   message(aide[1], 4600);
 }

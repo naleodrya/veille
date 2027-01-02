@@ -1,15 +1,18 @@
 // Ce qu'elle fait d'elle-même quand on la laisse tranquille.
 import * as V from '../core/index.js';
-import { app, dire } from './app.js';
+import { app, confier } from './app.js';
+import { auCalme, SILENCES } from './regie.js';
 import { partie } from './partie.js';
 import { son } from './son.js';
-import { el, disposer } from './ecran.js';
+import { disposer } from './ecran.js';
 import { attendre, borner } from './outils.js';
 import { donnees } from './donnees.js';
 import { tracer } from './esquisses.js';
 import { NEON } from './rendu/scene.js';
 
 let prochain = 0;
+/** Un mot sur ce qu'elle vient de faire, si rien d'autre ne s'est dit depuis un moment. */
+const commenter = (chemin, chance = 0.55, options) => { if (Math.random() < chance) confier(chemin, SILENCES.geste, options); };
 const entre = (a, b) => a + Math.random() * (b - a);
 // Jamais pendant qu'on la tient : elle partirait de sous le doigt.
 const libre = () => app.mode === 'libre' && !app.feuille && !app.doigtPose && !document.hidden;
@@ -43,7 +46,7 @@ const GESTES = {
     app.scene.geste('gonfler');
     await attendre(700);
     if (libre()) app.scene.geste('retrecir');
-    if (libre() && Math.random() < 0.5) dire('vie.bailler', { emotion: 'fatigue' });
+    if (libre()) commenter('vie.bailler', 0.5, { emotion: 'fatigue' });
   },
   async eternuer() {
     app.scene.ressentir('gene', 1);
@@ -56,7 +59,7 @@ const GESTES = {
     app.scene.gerbe(cx, cy, 36, [0.7, 0.92, 1], 1);
     son.petitCri('surprise');
     await attendre(500);
-    if (libre()) dire('vie.eternuer', { emotion: 'gene' });
+    if (libre()) commenter('vie.eternuer', 0.7, { emotion: 'gene' });
   },
   async bondir() {
     app.scene.ressentir('joie', 1.8);
@@ -122,7 +125,7 @@ const GESTES = {
     }, 5.2);
     if (!libre()) return;
     app.scene.regarder(null);
-    dire('vie.griffonner');
+    commenter('vie.griffonner', 0.7);
   },
   // Trois lumières au-dessus de la tête, et beaucoup d'assurance.
   async jongler() {
@@ -142,7 +145,7 @@ const GESTES = {
     if (!libre()) return;
     app.scene.regarder(null);
     app.scene.sursaut(0.4);
-    if (Math.random() < 0.6) dire('vie.jongler');
+    commenter('vie.jongler');
   },
   // Elle s'éteint, et revient ailleurs que prévu.
   async disparaitre() {
@@ -156,7 +159,7 @@ const GESTES = {
     son.petitCri('joie');
     app.scene.sursaut(0.9);
     app.scene.geste('ondes');
-    dire('vie.disparaitre');
+    commenter('vie.disparaitre', 0.7);
   },
   // Une poussière de lumière lui tourne autour, et elle ne la quitte pas des yeux.
   async mouche() {
@@ -173,7 +176,7 @@ const GESTES = {
     }, 5);
     if (!libre()) return;
     app.scene.regarder(null);
-    if (Math.random() < 0.6) dire('vie.mouche');
+    commenter('vie.mouche');
   },
   async etirer() {
     app.scene.geste('gonfler');
@@ -195,7 +198,7 @@ let faits = [];
 
 export function vivre() {
   const t = performance.now();
-  if (!libre() || el.texte.querySelector('p')) {
+  if (!libre() || !auCalme(1500)) {
     prochain = Math.max(prochain, t + 4000);
     return;
   }

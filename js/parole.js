@@ -5,9 +5,13 @@ import { remplir } from '../core/index.js';
 import { partie } from './partie.js';
 import { el, mesures } from './ecran.js';
 import { ICONES } from './icones.js';
+import * as regie from './regie.js';
 
 const PAR_LETTRE = 27;
 const PAUSES = { ',': 130, ';': 170, ':': 170, '.': 250, '?': 250, '!': 230, '…': 380 };
+/** Le temps qu'une phrase met à s'écrire, puis celui qu'il faut au moins pour la lire. */
+const dureeEcriture = (texte) => 60 + [...texte].reduce((s, c, i, t) => s + PAR_LETTRE + (i === t.length - 1 ? 0 : PAUSES[c] ?? 0), 0);
+const dureeLecture = (texte) => 500 + texte.length * 20;
 
 /** Sur un petit écran ou en gros caractères, ses mots remontent au lieu de passer sous les boutons. */
 export function ajusterParole() {
@@ -19,6 +23,8 @@ export function ajusterParole() {
 
 class Parole {
   jeton = 0;
+  /** Change à chaque nouvelle phrase, et quand on l'interrompt : qui attendait son tour sait que le moment est passé. */
+  prise = 0;
   scene = null;
   #presser = null;
   #passer = null;
@@ -33,8 +39,11 @@ class Parole {
    */
   async dire(texte, { emotion = null, attendre = false, dialogue = false, garder = false, repondre = null, etat = partie.etat } = {}) {
     const jeton = ++this.jeton;
+    this.prise += 1;
     this.#passer?.(false);
     const propre = typo(remplir(texte, etat, partie.maintenant, { absence: partie.retour?.heures }));
+    // Dans une discussion, c'est le joueur qui donne le rythme.
+    regie.afficher(dialogue || attendre === true ? 0 : dureeEcriture(propre) + dureeLecture(propre));
     if (emotion) this.scene.ressentir(emotion, dialogue || attendre === true ? Infinity : 4 + propre.length * 0.05);
 
     const p = h('p', { 'aria-hidden': 'true' });
@@ -130,6 +139,7 @@ class Parole {
     if (this.jeton !== jeton) return;
     const p = el.texte.querySelector('p');
     this.jeton += 1;
+    regie.effacer();
     if (!p) {
       el.texte.replaceChildren();
       return;
@@ -139,8 +149,19 @@ class Parole {
     setTimeout(() => { if (p.isConnected) el.texte.replaceChildren(); }, 260);
   }
 
+  /** Montre une petite carte à la place de sa phrase, pour un moment. */
+  montrer(carte, duree) {
+    this.interrompre();
+    el.texte.replaceChildren(carte);
+    regie.afficher(duree);
+    ajusterParole();
+    setTimeout(() => { if (carte.isConnected) this.effacer(); }, duree);
+  }
+
   interrompre() {
     this.jeton += 1;
+    this.prise += 1;
+    regie.effacer();
     this.#passer?.(false);
     this.#passer = null;
     this.#presser = null;

@@ -48,6 +48,7 @@ export async function jouerScene(scene) {
   disposer(s, 'refuge');
   s.anneauCible = 1;
   el.jauges.classList.remove('retrait');
+  await attendre(450);
   if (estLa()) await dire(V.lireLigne(scene.lignes[1]));
 }
 

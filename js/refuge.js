@@ -4,10 +4,11 @@ import { app, dire, piocher, distance, contexteDuJour } from './app.js';
 import { partie } from './partie.js';
 import { donnees } from './donnees.js';
 import { son } from './son.js';
-import { parole, ajusterParole } from './parole.js';
+import { parole } from './parole.js';
 import { el, montrer, disposer, consigne, JAUGES_ANNEAU, TEINTES_HUMEUR, EMOTIONS_VUES, mesures } from './ecran.js';
 import { h, typo, sortir, borner } from './outils.js';
 import { occupee } from './vie.js';
+import { auCalme, enAccueil, SILENCES } from './regie.js';
 import { toucherVisiteur } from './monde.js';
 import { toucherTemps, tempsLa } from './temps.js';
 import { toucherChantier, dansChantier } from './chantiers.js';
@@ -24,7 +25,6 @@ export const ajouterAppel = (source) => { sources.push(source); };
 const suivis = [];
 export const ajouterSuivi = (suivi) => { suivis.push(suivi); };
 let appel = null;
-const annonces = new Set();
 let contact = null;
 let coups = [];
 let calin = 0;
@@ -131,6 +131,8 @@ function choisirAppel(tous) {
 }
 
 function montrerAppel() {
+  // Elle dit d'abord bonjour ; l'invitation vient après.
+  if (enAccueil()) return;
   const a = choisirAppel(sources.map((s) => s()).filter(Boolean));
   if (a?.cle === appel?.cle && (!a || appel.bouton.isConnected)) return;
   retirerAppel();
@@ -145,15 +147,19 @@ function montrerAppel() {
     },
   }, h('span', { html: a.icone }), typo(a.texte));
   el.app.insertBefore(bouton, el.parole);
-  appel = { cle: a.cle, bouton, le: performance.now() };
-  if (a.dit && !annonces.has(a.cle)) {
-    annonces.add(a.cle);
-    setTimeout(() => {
-      if (app.mode !== 'libre' || app.feuille || !bouton.isConnected) return;
-      programmerPensee();
-      dire(typeof a.dit === 'function' ? a.dit() : a.dit);
-    }, 2600);
-  }
+  appel = { cle: a.cle, bouton, le: performance.now(), dit: a.dit };
+}
+
+/** Elle dit un mot de ce qui l'attend, quand l'écran est tranquille, et une seule fois dans la journée. */
+function annoncerAppel() {
+  if (!appel?.dit || performance.now() - appel.le < 2500 || !auCalme(SILENCES.annonce)) return false;
+  const { cle, dit } = appel;
+  appel.dit = null;
+  if (partie.etat.jour.annonces.includes(cle)) return false;
+  partie.modifier((e) => { e.jour.annonces.push(cle); });
+  programmerPensee();
+  dire(dit);
+  return true;
 }
 
 export function retirerAppel() {
@@ -177,8 +183,8 @@ export function pastille(parent, texte, classe = '') {
 
 /** Une pensée de temps en temps, quand rien d'autre ne se passe. */
 export function battementRefuge() {
-  if (app.mode !== 'libre' || app.feuille || contact) return;
-  if (performance.now() < prochainePensee) return;
+  if (app.mode !== 'libre' || app.feuille || contact || annoncerAppel()) return;
+  if (performance.now() < prochainePensee || !auCalme(SILENCES.pensee)) return;
   programmerPensee();
   penserToutHaut();
 }
@@ -247,7 +253,7 @@ const gestes = {
       app.scene.ressentir('tendresse', Infinity);
       app.scene.geste('pulser');
       app.scene.gerbe(c.x, c.y, 14, [1, 0.55, 0.82], 0.5);
-      dire('toucher.calin', { emotion: 'tendresse' });
+      dire('toucher.calin', { emotion: 'tendresse', patience: 1500 });
     }, 1100);
   },
 
@@ -285,7 +291,7 @@ const gestes = {
       contact.nombre = (contact.nombre || 0) + 1;
       partie.agir(V.caresser);
       app.scene.gerbe(x, y, 3, [1, 0.55, 0.82], 0.3);
-      if (contact.nombre === 7) dire('toucher.caresse', { emotion: 'tendresse' });
+      if (contact.nombre === 7) dire('toucher.caresse', { emotion: 'tendresse', patience: 0 });
     }
   },
 
@@ -320,7 +326,7 @@ function prendre(c) {
   app.scene.ressentir('surprise', 0.7);
   son.petitCri('surprise');
   noter('porte');
-  dire('toucher.porte', { emotion: 'surprise' });
+  dire('toucher.porte', { emotion: 'surprise', patience: 0 });
 }
 
 function porter(x, y) {
@@ -336,7 +342,7 @@ function poser(c) {
   el.jauges.classList.remove('retrait');
   app.scene.ressentir('joie', 1.6);
   app.scene.sursaut(0.7);
-  dire('toucher.lache', { emotion: 'joie' });
+  dire('toucher.lache', { emotion: 'joie', patience: 900 });
 }
 
 /** Deux tours complets du doigt autour d'elle : elle a le tournis. */
@@ -360,7 +366,7 @@ function tourner(c, x, y) {
   app.scene.ressentir('surprise', 1.2);
   son.petitCri('surprise');
   noter('tournis');
-  dire('toucher.tournis', { emotion: 'rire' });
+  dire('toucher.tournis', { emotion: 'rire', patience: 1500 });
   return true;
 }
 
@@ -376,7 +382,7 @@ function tapoter(x, y) {
     partie.agir(V.agacer);
     scene.geste('trembler');
     son.petitCri('boude');
-    dire('toucher.trop', { emotion: 'boude' });
+    dire('toucher.trop', { emotion: 'boude', patience: 2000 });
     return;
   }
   const double = maintenant - dernierCoup < 330;
@@ -388,20 +394,20 @@ function tapoter(x, y) {
     scene.ressentir('rire', 1.8);
     son.petitCri('joie');
     noter('chatouille');
-    dire('toucher.chatouille', { emotion: 'rire' });
+    dire('toucher.chatouille', { emotion: 'rire', patience: 900 });
     return;
   }
   if (scene.oeilTouche(x, y) >= 0) {
     scene.cligner(2);
     scene.sursaut(0.5);
     son.petitCri('surprise');
-    if (coups.length === 1 || Math.random() < 0.3) dire('toucher.oeil');
+    if (coups.length === 1 || Math.random() < 0.3) dire('toucher.oeil', { patience: 0 });
     else scene.ressentir('doute', 1.2);
     return;
   }
   scene.sursaut(0.28);
   son.poc();
-  if (Math.random() < 0.34) dire('toucher.simple');
+  if (Math.random() < 0.34) dire('toucher.simple', { patience: 0 });
   else scene.ressentir(['joie', 'curiosite', 'surprise'][Math.floor(Math.random() * 3)], 1.3);
 }
 
@@ -411,13 +417,10 @@ export function expliquerJauge(cle) {
   const j = JAUGES_ANNEAU.find((x) => x.cle === cle);
   const v = Math.round(partie.etat.jauges[cle]);
   son.touche();
-  parole.interrompre();
   programmerPensee();
   const carte = h('p', { style: 'animation:monte .4s' },
     h('span', { style: `color:${j.teinte};font-family:Jura;font-size:18px` }, typo(`${j.nom} ${v} %`)),
     h('br'),
     h('span', { style: 'font-size:16.5px;color:var(--texte)' }, typo(j.aide)));
-  el.texte.replaceChildren(carte);
-  ajusterParole();
-  setTimeout(() => { if (carte.isConnected) parole.effacer(); }, 5200);
+  parole.montrer(carte, 5200);
 }

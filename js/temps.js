@@ -4,10 +4,11 @@
 // m : les mesures de l'écran et sa place ; f : la force de l'image (elle monte à l'arrivée, baisse derrière un autre écran).
 import * as V from '../core/index.js';
 import { app, dire, piocher } from './app.js';
+import { auCalme, SILENCES } from './regie.js';
 import { partie } from './partie.js';
 import { donnees } from './donnees.js';
 import { son } from './son.js';
-import { el, mesures } from './ecran.js';
+import { mesures } from './ecran.js';
 import { NEON } from './rendu/scene.js';
 import { borner } from './outils.js';
 
@@ -611,7 +612,7 @@ export function toucherTemps(x, y) {
   if (repondu === false) return false;
   touches += 1;
   const maintenant = performance.now();
-  if (touches >= 3 && maintenant - dernierMot > 40000 && !el.texte.querySelector('p')) {
+  if (touches >= 3 && maintenant - dernierMot > 40000 && auCalme(1500)) {
     dernierMot = maintenant;
     joue();
     dire(piocher(`temps.toucher.${temps.id}`, temps.toucher));
@@ -619,16 +620,11 @@ export function toucherTemps(x, y) {
   return true;
 }
 
-let libreDepuis = 0;
 /** Une fois par jour, elle dit le temps qu'il fait. */
 export function annoncerTemps() {
-  const maintenant = performance.now();
-  if (app.mode !== 'libre' || app.feuille || app.doigtPose || el.texte.querySelector('p')) {
-    libreDepuis = maintenant;
-    return;
-  }
+  if (app.mode !== 'libre' || app.feuille || app.doigtPose || !auCalme(SILENCES.annonce)) return;
   const temps = tempsLa();
-  if (!temps || partie.etat.temps.dit === partie.etat.jour.numero || maintenant - (libreDepuis ||= maintenant) < 5000) return;
+  if (!temps || partie.etat.temps.dit === partie.etat.jour.numero) return;
   partie.modifier((e) => { e.temps.dit = e.jour.numero; });
   if (app.toi.arrive !== 'fond') dire(piocher(`temps.accueil.${temps.id}`, temps.accueil));
 }

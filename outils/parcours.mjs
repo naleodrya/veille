@@ -1,6 +1,6 @@
 // Joue à l'app dans un vrai navigateur : les endroits que les tests sans écran ne voient pas.
 //   npm run parcours     (demande Playwright et Chromium, qui ne sont pas des dépendances du projet)
-//   npm run parcours -- causer | ecrire | duels | ecrans | monde | formes | partie | soins | jeux | temps | imprevus-…     une seule étape, pour aller plus vite
+//   npm run parcours -- accueil | causer | ecrire | duels | ecrans | monde | formes | partie | soins | jeux | temps | imprevus-…     une seule étape, pour aller plus vite
 import { spawn } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { LOTS, jouerScene, poserDoigt } from './joueur.mjs';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
-const ETAPES = ['causer', 'ecrire', 'duels', 'ecrans', 'monde', 'formes', 'partie', 'soins', 'jeux', 'temps', ...Object.keys(LOTS)];
+const ETAPES = ['accueil', 'causer', 'ecrire', 'duels', 'ecrans', 'monde', 'formes', 'partie', 'soins', 'jeux', 'temps', ...Object.keys(LOTS)];
 const demandee = process.argv[2];
 if (demandee && !ETAPES.includes(demandee)) throw new Error(`Étape inconnue « ${demandee} ». Possibles : ${ETAPES.join(', ')}`);
 const etape = (nom) => !demandee || demandee === nom;
@@ -66,6 +66,60 @@ try {
     }
     return false;
   };
+
+  if (etape('accueil')) {
+    // Un retour après quelques heures : elle a beaucoup à dire, mais une seule chose à la fois.
+    await page.evaluate(() => {
+      const { partie, V } = veille;
+      const t = Date.now();
+      let e = partie.etat;
+      e.jours.premier -= 9;
+      e.derniereVisite = e.dernierCalcul = t - 3 * 36e5;
+      e.nouveautes = null;
+      sessionStorage.setItem('graine', V.encoder(e, { numero: 999, le: t }));
+      localStorage.setItem('veille:reglages', JSON.stringify({ arrivee: false }));
+    });
+    await page.addInitScript(() => {
+      // Chaque texte du refuge, et combien de temps il est resté. « fini » : écrit jusqu'au bout.
+      const suivis = new Map();
+      globalThis.textes = [];
+      const noter = () => {
+        const t = performance.now();
+        const la = new Set(document.querySelectorAll('.parole p:not(.sort), .messages div.message:not(.sort), .gagne-bandeau:not(.sort)'));
+        for (const n of la) {
+          if (!suivis.has(n)) {
+            const o = { texte: n.textContent, elle: n.tagName === 'P', debut: t, fini: null, fin: null, seul: la.size === 1 };
+            suivis.set(n, o);
+            textes.push(o);
+          }
+          const o = suivis.get(n);
+          if (o.fini === null && !n.querySelector('.l:not(.vu)')) o.fini = t;
+        }
+        for (const [n, o] of suivis) if (!la.has(n)) { o.fin = t; suivis.delete(n); }
+        requestAnimationFrame(noter);
+      };
+      addEventListener('DOMContentLoaded', noter);
+    });
+    await page.reload();
+    await page.waitForSelector('.titre');
+    await page.waitForTimeout(500);
+    await page.tap('.titre');
+    await page.waitForTimeout(34000);
+    const vus = await page.evaluate(() => textes);
+    const partis = vus.filter((x) => x.elle && x.fin !== null);
+    verifier(`accueil : elle parle (${partis.length} phrases en 34 s)`, partis.length >= 1);
+    const coupees = partis.filter((x) => x.fini === null || x.fin - x.fini < 400 + x.texte.length * 20);
+    verifier(`accueil : aucune phrase n’est coupée${coupees.length ? ` (« ${coupees[0].texte} »)` : ''}`, !coupees.length);
+    verifier('accueil : jamais deux textes à la fois', vus.every((x) => x.seul));
+    const voix = vus.filter((x) => x.elle);
+    verifier('accueil : un silence entre deux phrases', voix.every((x, i) => !i || x.debut - voix[i - 1].fin > 250));
+    // Un doigt qui insiste ne coupe pas la phrase en cours.
+    await page.evaluate(() => { veille.parole.interrompre(); veille.parole.dire('Une phrase assez longue pour qu’on ait le temps de la couper avant la fin.', { attendre: 3000 }); });
+    const avant = await page.evaluate(() => document.querySelector('.parole p').textContent);
+    const ou = await page.evaluate(() => [veille.app.scene.place.cx, veille.app.scene.place.cy]);
+    for (let i = 0; i < 3; i++) { await page.touchscreen.tap(ou[0], ou[1] + 26); await page.waitForTimeout(450); }
+    verifier('accueil : la toucher ne coupe pas sa phrase', await page.evaluate(() => document.querySelector('.parole p')?.textContent) === avant);
+  }
 
   if (etape('causer')) {
     // Causer, depuis « Parler » : elle mène, et chaque rubrique peut se choisir.

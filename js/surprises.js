@@ -6,6 +6,7 @@ import { donnees } from './donnees.js';
 import { son } from './son.js';
 import { mesures } from './ecran.js';
 import { attendre } from './outils.js';
+import { auCalme, occuper, SILENCES } from './regie.js';
 import { NEON } from './rendu/scene.js';
 
 const BLEU = [0.55, 0.85, 1];
@@ -137,7 +138,7 @@ export function surprendre() {
     if (!encours) depuis = maintenant;
     return;
   }
-  if (maintenant - (depuis ||= maintenant) < 14000 || ['fond', 'lourd'].includes(app.toi.arrive)) return;
+  if (maintenant - (depuis ||= maintenant) < 14000 || !auCalme(SILENCES.annonce) || ['fond', 'lourd'].includes(app.toi.arrive)) return;
   const s = V.surpriseDuJour(partie.etat, donnees.surprises);
   if (s) lancerSurprise(s);
 }
@@ -146,6 +147,7 @@ export async function lancerSurprise(s) {
   if (!EFFETS[s.id]) return;
   partie.modifier((e) => { V.noterSurprise(e, s.id); V.noterMoment(e, 'surprise'); });
   encours = { id: s.id, t: 0, duree: 11 };
+  occuper(1400); // elle va en parler dans un instant : rien d'autre ne se glisse avant
   son.vague();
   if (s.id === 'artifice') for (let i = 0; i < 5; i++) setTimeout(() => { if (encours) son.poc(); }, 200 + i * 1900);
   await attendre(1100);

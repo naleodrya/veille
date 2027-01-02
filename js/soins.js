@@ -453,6 +453,7 @@ export function modeVeille() {
   const { scene } = app;
   app.mode = 'bascule';
   son.ouvrir();
+  parole.effacer();
   montrer({});
   const v = disposer(scene, 'veille');
   scene.anneauCible = 0;
@@ -566,8 +567,8 @@ export function modeSommeil() {
       touches += 1;
       if (touches % 3 === 0) {
         scene.ressentir('fatigue', 1.4);
-        dire('veille.presque', { emotion: 'fatigue' });
-      } else if (touches % 3 === 1) dire('veille.parle', { emotion: 'endormie' });
+        dire('veille.presque', { emotion: 'fatigue', patience: 0 });
+      } else if (touches % 3 === 1) dire('veille.parle', { emotion: 'endormie', patience: 0 });
     },
   };
 
