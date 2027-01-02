@@ -17,9 +17,11 @@ import tour from '../js/jeux/tour.js';
 import fusion from '../js/jeux/fusion.js';
 import cadence from '../js/jeux/cadence.js';
 import rebond from '../js/jeux/rebond.js';
+import mosaique from '../js/jeux/mosaique.js';
+import liaisons from '../js/jeux/liaisons.js';
 import { habiller } from '../js/jeux/variantes.js';
 
-export const JEUX = { derive, orbites, circuit, echo, douane, ricochet, lucioles, paires, tour, fusion, cadence, rebond };
+export const JEUX = { derive, orbites, circuit, echo, douane, ricochet, lucioles, paires, tour, fusion, cadence, rebond, mosaique, liaisons };
 
 /** Une fausse scène et de faux sons : ils acceptent tout. */
 const muet = () => new Proxy({}, { get: (o, k) => (k in o ? o[k] : () => {}), set: (o, k, v) => { o[k] = v; return true; } });
@@ -298,6 +300,49 @@ const ROBOTS = {
     };
   },
 
+  /** Il raisonne plus ou moins vite, et se trompe parfois de case. */
+  mosaique(jeu, adresse, hasard) {
+    let attente = 1.2;
+    return (dt) => {
+      const { g, prete } = jeu.voir();
+      attente -= dt;
+      if (attente > 0) return;
+      if (!prete) { attente = 1.2 - adresse * 0.6; return; }
+      attente = (1.9 - adresse * 1.35) * (0.6 + hasard() * 0.8);
+      const libres = [];
+      g.etat.forEach((l, y) => l.forEach((v, x) => { if (!v) libres.push([x, y, g.lignes[y][x]]); }));
+      const faux = hasard() < 0.13 * (1.02 - adresse);
+      const choix = libres.filter((c) => c[2] !== faux);
+      const [x, y] = (choix.length ? choix : libres)[Math.floor(hasard() * (choix.length || libres.length))];
+      jeu.bas(g.x0 + (x + 0.5) * g.cote, g.y0 + (y + 0.5) * g.cote);
+      jeu.haut();
+    };
+  },
+
+  /** Il tire les fils de la solution, case après case ; moins adroit, il en lâche en route et recommence. */
+  liaisons(jeu, adresse, hasard) {
+    let attente = 1;
+    let suite = null;
+    return (dt) => {
+      const { g, prete, centre } = jeu.voir();
+      attente -= dt;
+      if (attente > 0) return;
+      if (!prete) { suite = null; attente = 1 - adresse * 0.5; return; }
+      if (!suite?.reste.length) {
+        if (suite) jeu.haut();
+        const i = g.faits.findIndex((f) => !f);
+        if (i < 0) return;
+        suite = { i, reste: [...g.solution[i]], pose: false };
+        attente = (2.4 - adresse * 1.9) * (0.5 + hasard());
+        return;
+      }
+      if (suite.pose && hasard() < 0.035 * (1 - adresse)) { jeu.haut(); suite = null; attente = 0.8; return; }
+      jeu[suite.pose ? 'bouge' : 'bas'](...centre(suite.reste.shift()));
+      suite.pose = true;
+      attente = 0.16 - adresse * 0.11;
+    };
+  },
+
   ricochet(jeu, adresse, hasard) {
     let attente = 0;
     return (dt) => {
@@ -347,7 +392,7 @@ export function jouerPartie(nom, { graine = 1, adresse = 0.5, robot = true, vari
       if (p.vies <= 0) p.fini = true;
     },
     essais(n) { p.essais = n; },
-    gagnerTemps(s) { p.temps = Math.min(p.temps + s, 99); },
+    gagnerTemps(s) { p.temps = Math.max(0, Math.min(p.temps + s, 99)); },
     terminer() { p.fini = true; },
   };
   const jeu = variante ? habiller(variante, JEUX[nom], ctx) : JEUX[nom](ctx);

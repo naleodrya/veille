@@ -91,5 +91,9 @@
   {"id": "variante-5", "groupe": "jeux", "nom": "Autrement", "texte": "Découvre 5 façons de jouer.", "si": {"nombreMin": {"variantes": 5}}, "eclats": 15},
   {"id": "variante-25", "groupe": "jeux", "nom": "Encore autrement", "texte": "Découvre 25 façons de jouer.", "si": {"nombreMin": {"variantes": 25}}, "eclats": 50},
   {"id": "variante-60", "groupe": "jeux", "nom": "Jamais deux fois", "texte": "Découvre 60 façons de jouer.", "si": {"nombreMin": {"variantes": 60}}, "eclats": 100},
-  {"id": "prises-6", "groupe": "chambre", "nom": "Le bon coin", "texte": "Pêche 6 choses différentes.", "si": {"nombreMin": {"prises": 6}}, "eclats": 25}
+  {"id": "prises-6", "groupe": "chambre", "nom": "Le bon coin", "texte": "Pêche 6 choses différentes.", "si": {"nombreMin": {"prises": 6}}, "eclats": 25},
+  {"id": "mosaique-3", "groupe": "jeux", "nom": "L'image entière", "texte": "Gagne trois étoiles à Mosaïque.", "si": {"etoilesMin": {"mosaique": 3}}, "eclats": 30},
+  {"id": "liaisons-3", "groupe": "jeux", "nom": "Sans croiser", "texte": "Gagne trois étoiles à Liaisons.", "si": {"etoilesMin": {"liaisons": 3}}, "eclats": 30},
+  {"id": "duels-10", "groupe": "jeux", "nom": "Mauvaise perdante", "texte": "Gagne 10 manches contre elle.", "si": {"nombreMin": {"manches": 10}}, "eclats": 25},
+  {"id": "faits-5", "groupe": "lien", "nom": "Biographe", "texte": "Écris-lui 5 choses sur toi.", "si": {"nombreMin": {"faits": 5}}, "eclats": 20}
 ]

@@ -9,16 +9,16 @@ import { empreinte, melanger } from './hasard.js';
 
 /** « paliers » : ce que valent les étoiles, par rapport au jeu normal. « sauf » : là où elle n'aurait pas de sens. */
 export const VARIANTES = [
-  { id: 'nuit', paliers: 0.7, sauf: ['echo', 'douane', 'paires', 'circuit', 'cadence'] },
-  { id: 'envers', paliers: 0.7, sauf: ['douane', 'fusion'] },
-  { id: 'houle', paliers: 0.8, sauf: ['circuit', 'paires'] },
-  { id: 'fievre', paliers: 0.8, sauf: ['echo', 'circuit', 'douane', 'paires'] },
-  { id: 'crescendo', paliers: 0.75, sauf: ['echo', 'circuit', 'douane', 'paires'] },
-  { id: 'fragile', paliers: 0.9, sauf: ['circuit', 'douane', 'paires', 'echo', 'fusion', 'ricochet', 'cadence', 'tour'] },
-  { id: 'minuscule', paliers: 0.75, sauf: ['douane'] },
-  { id: 'fantome', paliers: 0.75, sauf: ['echo', 'paires', 'circuit', 'douane'] },
+  { id: 'nuit', paliers: 0.7, sauf: ['echo', 'douane', 'paires', 'circuit', 'cadence', 'mosaique', 'liaisons'] },
+  { id: 'envers', paliers: 0.7, sauf: ['douane', 'fusion', 'mosaique'] },
+  { id: 'houle', paliers: 0.8, sauf: ['circuit', 'paires', 'mosaique'] },
+  { id: 'fievre', paliers: 0.8, sauf: ['echo', 'circuit', 'douane', 'paires', 'mosaique', 'liaisons'] },
+  { id: 'crescendo', paliers: 0.75, sauf: ['echo', 'circuit', 'douane', 'paires', 'mosaique', 'liaisons'] },
+  { id: 'fragile', paliers: 0.9, sauf: ['circuit', 'douane', 'paires', 'echo', 'fusion', 'ricochet', 'cadence', 'tour', 'mosaique', 'liaisons'] },
+  { id: 'minuscule', paliers: 0.75, sauf: ['douane', 'mosaique'] },
+  { id: 'fantome', paliers: 0.75, sauf: ['echo', 'paires', 'circuit', 'douane', 'mosaique'] },
   { id: 'gris', paliers: 0.8, sauf: ['echo', 'douane', 'circuit', 'tour', 'fusion', 'cadence'] },
-  { id: 'miroir', paliers: 0.85, sauf: ['douane', 'fusion', 'paires', 'tour', 'orbites'] },
+  { id: 'miroir', paliers: 0.85, sauf: ['douane', 'fusion', 'paires', 'tour', 'orbites', 'mosaique'] },
   { id: 'pluie-dor', paliers: 1.3, sauf: [] },
   { id: 'eclair', paliers: 0.42, sauf: ['derive', 'orbites', 'lucioles', 'tour', 'echo', 'fusion', 'rebond', 'cadence', 'ricochet'] },
 ];

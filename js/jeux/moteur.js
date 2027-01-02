@@ -30,8 +30,10 @@ import tour from './tour.js';
 import fusion from './fusion.js';
 import cadence from './cadence.js';
 import rebond from './rebond.js';
+import mosaique from './mosaique.js';
+import liaisons from './liaisons.js';
 
-export const JEUX = { derive, orbites, circuit, echo, douane, ricochet, lucioles, paires, tour, fusion, cadence, rebond };
+export const JEUX = { derive, orbites, circuit, echo, douane, ricochet, lucioles, paires, tour, fusion, cadence, rebond, mosaique, liaisons };
 
 /* ============================== Choisir un jeu ============================== */
 
@@ -167,8 +169,8 @@ export async function jouer(jeu, variante = null) {
     },
     essais(n) { montrerVies(n); },
     gagnerTemps(s) {
-      temps = Math.min(temps + s, 99);
-      flotter(`+${s} s`, mesures.l - 46, mesures.haut + 96, '.temps');
+      temps = Math.max(0, Math.min(temps + s, 99));
+      flotter(`${s < 0 ? '−' : '+'}${Math.abs(s)} s`, mesures.l - 46, mesures.haut + 96, '.temps');
     },
     annoncer(texte) {
       flottants.querySelector('.annonce-jeu')?.remove();

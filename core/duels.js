@@ -34,6 +34,89 @@ export function coupMorpion(cases, hasard, sagesse = 0.75) {
   return vides[Math.floor(hasard() * vides.length)];
 }
 
+/* ------------------------------ Quatre d'affilée ------------------------------ */
+
+export const COLONNES = 7;
+export const RANGS = 6;
+// Tous les groupes de quatre cases ; la case 0 est en haut à gauche.
+const QUATRES = [];
+for (let y = 0; y < RANGS; y++) for (let x = 0; x < COLONNES; x++) for (const [dx, dy] of [[1, 0], [0, 1], [1, 1], [-1, 1]]) {
+  const bout = [x + dx * 3, y + dy * 3];
+  if (bout[0] >= 0 && bout[0] < COLONNES && bout[1] < RANGS) QUATRES.push([0, 1, 2, 3].map((k) => (y + dy * k) * COLONNES + x + dx * k));
+}
+const PAR_CASE = Array.from({ length: COLONNES * RANGS }, (_, i) => QUATRES.filter((q) => q.includes(i)));
+
+/** La case où tombe un jeton lâché dans cette colonne, ou -1 si elle est pleine. */
+export function chute(cases, x) {
+  for (let y = RANGS - 1; y >= 0; y--) if (!cases[y * COLONNES + x]) return y * COLONNES + x;
+  return -1;
+}
+
+/** Qui a gagné, comme au morpion. « derniere » : la case qui vient d'être jouée, pour ne regarder qu'autour. */
+export function issueQuatre(cases, derniere = null) {
+  for (const ligne of derniere === null ? QUATRES : PAR_CASE[derniere]) {
+    const qui = cases[ligne[0]];
+    if (qui && ligne.every((i) => cases[i] === qui)) return { qui, ligne };
+  }
+  return cases.every(Boolean) ? { qui: 'nul' } : null;
+}
+
+/** Ce que vaut la position pour elle : les groupes encore ouverts, et le milieu. */
+function valeur(cases) {
+  let v = 0;
+  for (const q of QUATRES) {
+    let elle = 0;
+    let toi = 0;
+    for (const i of q) { if (cases[i] === 'elle') elle += 1; else if (cases[i] === 'toi') toi += 1; }
+    if (elle && toi) continue;
+    v += [0, 1, 6, 30, 0][elle] - [0, 1, 6, 34, 0][toi];
+  }
+  for (let y = 0; y < RANGS; y++) { const c = cases[y * COLONNES + 3]; v += c === 'elle' ? 4 : c === 'toi' ? -4 : 0; }
+  return v;
+}
+
+const ORDRE = [3, 2, 4, 1, 5, 0, 6];
+function chercher(cases, profondeur, qui, a, b) {
+  let mieux = qui === 'elle' ? -Infinity : Infinity;
+  let joue = false;
+  for (const x of ORDRE) {
+    const i = chute(cases, x);
+    if (i < 0) continue;
+    joue = true;
+    cases[i] = qui;
+    const fin = issueQuatre(cases, i);
+    // Gagner tôt vaut mieux que gagner tard ; perdre tard, mieux que perdre tôt.
+    const v = fin ? (fin.qui === 'nul' ? 0 : (qui === 'elle' ? 1 : -1) * (10000 + profondeur)) : profondeur ? chercher(cases, profondeur - 1, qui === 'elle' ? 'toi' : 'elle', a, b) : valeur(cases);
+    cases[i] = null;
+    if (qui === 'elle') { mieux = Math.max(mieux, v); a = Math.max(a, v); } else { mieux = Math.min(mieux, v); b = Math.min(b, v); }
+    if (b <= a) break;
+  }
+  return joue ? mieux : 0;
+}
+
+/**
+ * La colonne où elle joue. « force » de 0 à 1 : combien de coups elle voit venir, et à quel point elle hésite.
+ * Une victoire à portée, elle la prend toujours ; la tienne, elle peut la manquer quand elle joue doucement.
+ */
+export function coupQuatre(depart, hasard, force = 0.5) {
+  const cases = [...depart];
+  const profondeur = Math.round(force * 5);
+  const notes = [];
+  for (const x of ORDRE) {
+    const i = chute(cases, x);
+    if (i < 0) continue;
+    cases[i] = 'elle';
+    const fin = issueQuatre(cases, i);
+    const v = fin ? (fin.qui === 'nul' ? 0 : 20000) : profondeur ? chercher(cases, profondeur - 1, 'toi', -Infinity, Infinity) : valeur(cases);
+    cases[i] = null;
+    notes.push({ x, v: v + (Math.abs(v) < 9000 ? (hasard() - 0.5) * 60 * (1.1 - force) : 0) });
+  }
+  return notes.reduce((m, n) => (n.v > m.v ? n : m)).x;
+}
+
+/** Elle s'adapte : plus tu gagnes, plus elle réfléchit. Jamais imbattable d'entrée, jamais en train de faire semblant. */
+export const forceDuel = (d = { toi: 0, elle: 0 }) => Math.min(1, Math.max(0.2, 0.42 + (d.toi - d.elle) * 0.13));
+
 /* ------------------------------- Le mot à trouver ------------------------------- */
 
 export const ERREURS_MAX = 7;

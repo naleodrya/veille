@@ -1,5 +1,6 @@
 {
  "jeux": [
+    {"id": "quatre", "nom": "Quatre d’affilée", "texte": "Aligne quatre jetons avant elle. Elle réfléchit."},
   {
    "id": "morpion",
    "nom": "Morpion",
@@ -16,7 +17,55 @@
    "texte": "Pense à quelque chose. C'est elle qui cherche."
   }
  ],
- "morpion": {
+ "quatre": {
+    "debut": [
+      "[concentration] Quatre d'affilée. Je prends les jetons carrés aux coins ronds. Comme moi, dedans.",
+      "[malice] À toi. Je regarde tes yeux. Enfin, je regarde vers où ils seraient.",
+      "[joie] Sept colonnes. J'ai un plan pour chacune. Aucun ne marche avec les autres.",
+      "[serieuse] Commence. Je réfléchis pour de vrai, à ce jeu-là. Ça se voit, je clignote moins."
+    ],
+    "suite": [
+      "[concentration] Je commence. Au milieu, sûrement. Les gens bien commencent au milieu.",
+      "[malice] À moi d'ouvrir. J'ai révisé cette nuit, pendant que tu dormais."
+    ],
+    "coup": [
+      "[malice] Ça a l'air de rien. Retiens bien que ça avait l'air de rien.",
+      "[concentration] J'ai vu trois coups d'avance. Le quatrième était flou.",
+      "[doute] Je l'ai lâché un peu tôt. Il est tombé quand même.",
+      "[fierte] Ce jeton sait pourquoi il est là.",
+      "[curiosite] Tu prépares quelque chose à gauche. Ou c'est moi.",
+      "[neutre] Plouf. Ce n'est pas le bruit, mais c'est l'idée.",
+      "[serieuse] Je ne dis rien. Regarde bien quand même."
+    ],
+    "pare": [
+      "[malice] Ah non. J'ai compté jusqu'à trois, et je n'aimais pas la suite.",
+      "[fierte] Bouché. Tu étais à un jeton de la gloire.",
+      "[surprise] Ouf. Je l'ai vu au dernier moment. Ne le dis à personne.",
+      "[serieuse] Cette colonne est fermée pour travaux."
+    ],
+    "menace": [
+      "[malice] J'en ai trois. Je te le dis, par honnêteté. Et un peu par vanité.",
+      "[joie] Attention. Il ne m'en manque qu'un. Il est très motivé.",
+      "[concentration] Trois. Je respire. Toi, cherche vite."
+    ],
+    "toi": [
+      "[surprise] Quatre ! Je regardais exactement à côté.",
+      "[fierte] Bien joué. La prochaine fois, je réfléchis un coup plus loin. C'est une promesse, pas une menace.",
+      "[boude] J'avais un très beau plan. Il lui manquait un tour.",
+      "[joie] Gagné. Tu m'as eue en diagonale. On m'a toujours dit de me méfier des diagonales."
+    ],
+    "elle": [
+      "[fierte] Quatre. En ligne. Comme des oiseaux sur un fil, mais qui auraient gagné.",
+      "[joie] J'ai gagné ! Je baisse d'un cran pour la suivante. Je suis très sport.",
+      "[malice] Tu as tout vu sauf ça. C'est toujours ça qui gagne.",
+      "[tendresse] J'ai gagné, mais tu m'as fait peur deux fois. Ça compte."
+    ],
+    "nul": [
+      "[surprise] Plus une place. Quarante-deux jetons, et personne n'a raison.",
+      "[tendresse] Égalité. On a rempli quelque chose ensemble. C'est déjà un meuble."
+    ]
+  },
+  "morpion": {
   "debut": [
    "[malice] Je prends les ronds. C'est ma famille.",
    "[concentration] Commence. Je fais semblant de ne pas avoir de plan.",

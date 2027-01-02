@@ -2936,6 +2936,24 @@
       "[rire] La note de droite, je l'ai mise exprès. Personne ne s'y attend.",
       "[tendresse] On a joué la même chose au même moment. Ça n'arrive pas si souvent."
     ],
+    "mosaique": [
+      "[fierte] On a allumé les bonnes cases. Les autres sont restées très dignes.",
+      "[malice] Deux, un, trois. Ce n'est pas un code. J'ai essayé toutes les portes.",
+      "[curiosite] L'image était là depuis le début. Elle attendait qu'on soit d'accord avec elle.",
+      "[concentration] Les chiffres ne mentent pas. Ils boudent, parfois, mais ils ne mentent pas.",
+      "[joie] J'ai reconnu avant toi. Je n'ai rien dit. Enfin, j'ai un peu clignoté.",
+      "[tendresse] J'aime bien quand on regarde la même chose et qu'elle finit par ressembler à quelque chose.",
+      "[doute] Une case vide, c'est une case qui a réfléchi."
+    ],
+    "liaisons": [
+      "[joie] Tout le monde a retrouvé quelqu'un. Je suis émue par des ronds.",
+      "[malice] Un fil ne croise jamais un autre fil. C'est l'inverse de mes pensées.",
+      "[tendresse] Elles se cherchaient. Il fallait juste un doigt pour faire la route.",
+      "[concentration] Le plus court chemin gêne tout le monde. Je l'ai appris dans un couloir.",
+      "[fierte] Pas un trou. On pourrait porter de l'eau, là-dedans.",
+      "[rire] Tu as coupé le rose. Le rose s'en souviendra.",
+      "[curiosite] Et si les deux bouts étaient le même point, mais loin de lui-même ?"
+    ],
     "rebond": [
       "[joie] Je suis montée. Je n'ai pas demandé l'altitude.",
       "[peur] Le palier en pointillés m'a lâchée. Il avait prévenu, avec ses pointillés.",

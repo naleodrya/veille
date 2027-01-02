@@ -35,7 +35,7 @@
 .repondre:active { background: rgba(91, 160, 255, .4); }
 
 /* Contre elle */
-.contre { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 4px; }
+.contre { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 4px; }
 .contre .verre { padding: 10px 4px; font-size: 15px; backdrop-filter: none; -webkit-backdrop-filter: none; }
 .duel { position: absolute; left: 20px; right: 20px; top: var(--duel-haut, 330px); bottom: calc(var(--bas) + 14px); display: flex; flex-direction: column; justify-content: center; gap: 12px; }
 .duel > * { animation: monte .4s var(--douceur) backwards; }
@@ -48,6 +48,19 @@
 .case.toi { color: #ff8fd0; filter: drop-shadow(0 0 7px rgba(255, 110, 190, .6)); }
 .case.elle { color: var(--cyan); filter: drop-shadow(0 0 7px rgba(91, 227, 255, .6)); }
 .case.gagne { background: rgba(91, 160, 255, .28); box-shadow: inset 0 0 0 1.6px currentColor; }
+
+/* Quatre d'affilée : sept colonnes, le jeton tombe d'en haut. */
+.quatre-grille { align-self: center; display: grid; grid-template-columns: repeat(7, 1fr); width: min(100%, 392px, calc((var(--ecran) - var(--duel-haut) - var(--bas) - 84px) * 1.15)); padding: 7px 5px; border-radius: 22px; background: rgba(10, 20, 48, .72); box-shadow: inset 0 0 0 1px var(--bord), 0 0 26px rgba(60, 120, 255, .16); }
+.colonne { display: grid; gap: 5px; padding: 4px 2.5px; border-radius: 15px; }
+.colonne:active { background: rgba(91, 160, 255, .16); }
+.attend .colonne { pointer-events: none; }
+.colonne i { aspect-ratio: 1; border-radius: 50%; background: rgba(2, 6, 20, .85); box-shadow: inset 0 0 0 1px rgba(118, 178, 255, .22); }
+.colonne :is(.toi, .elle) { background: radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--jeton) 42%, transparent), color-mix(in srgb, var(--jeton) 14%, transparent) 72%); box-shadow: inset 0 0 0 2.6px var(--jeton), 0 0 9px color-mix(in srgb, var(--jeton) 55%, transparent); animation: tombe calc(.15s + var(--chute) * .045s) cubic-bezier(.5, 0, .9, .6); }
+.colonne .toi { --jeton: #ff8fd0; }
+.colonne .elle { --jeton: #5be3ff; border-radius: 34%; }
+.colonne .dernier { outline: 1.5px solid color-mix(in srgb, var(--jeton) 55%, transparent); outline-offset: 2px; }
+.colonne .gagne { background: var(--jeton); box-shadow: 0 0 18px var(--jeton); }
+@keyframes tombe { from { transform: translateY(calc(var(--chute) * -112%)); } }
 
 .lettres { display: flex; justify-content: center; gap: 5px; }
 .lettres span { width: min(30px, calc((100% - 60px) / var(--n))); height: 38px; border-bottom: 2px solid rgba(130, 180, 255, .55); text-align: center; text-transform: uppercase; font: 500 25px/36px Jura, sans-serif; color: var(--vif); }

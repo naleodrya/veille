@@ -27,7 +27,7 @@ export { savoir, penseePersonnelle } from './savoir.js';
 export {
   ditesDe, noterDite, ilYA, completer, retenirReponse, retenirGout, retenirRendezVous, rappelRendezVous, seSouvenir,
 } from './retenir.js';
-export { issueMorpion, coupMorpion, motVisible, etatMot, deviner, terminerDuel, ERREURS_MAX } from './duels.js';
+export { issueMorpion, coupMorpion, COLONNES, RANGS, chute, issueQuatre, coupQuatre, forceDuel, motVisible, etatMot, deviner, terminerDuel, ERREURS_MAX } from './duels.js';
 export { tourDuJour, lubieDuJour, tempsDuJour, surpriseDuJour, noterSurprise } from './lubies.js';
 export { imprevuEnVue, choisirImprevu, terminerImprevu, noterPrise, noterPhrase, noterDessin, autreManiere, DESSINS_MAX, PHRASES_MAX } from './imprevus.js';
 export { propositionsChantier, commencerChantier, chantierFini, chantierNeuf, voirChantier } from './chantiers.js';

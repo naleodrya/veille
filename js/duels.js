@@ -1,4 +1,4 @@
-// Jouer contre elle : morpion, mot caché, « je devine ». Rien à gagner, à part le droit d'en parler.
+// Jouer contre elle : quatre d'affilée, morpion, mot caché, « je devine ». Rien à gagner, à part le droit d'en parler.
 import * as V from '../core/index.js';
 import { app, piocher } from './app.js';
 import { partie } from './partie.js';
@@ -48,7 +48,7 @@ export function jouerDuel(jeu) {
     score.textContent = typo(`Toi ${d.toi} · Elle ${d.elle}`);
   };
   compter();
-  const nouvelle = () => ({ morpion, mot, devine })[jeu]({
+  const nouvelle = () => ({ quatre, morpion, mot, devine })[jeu]({
     /** La partie est finie : elle commente, et on peut recommencer. */
     async finir(issue, valeurs) {
       partie.agir((e) => V.terminerDuel(e, jeu, issue));
@@ -115,6 +115,76 @@ async function morpion({ finir }) {
     await attendre(900);
     if (ici()) elleJoue();
   } else dit('morpion', 'debut');
+}
+
+/* ----------------------------- Quatre d'affilée ---------------------------- */
+
+async function quatre({ finir }) {
+  const { COLONNES, RANGS } = V;
+  const cases = Array(COLONNES * RANGS).fill(null);
+  const force = V.forceDuel(partie.etat.duels.quatre);
+  let tour = quiCommence;
+  quiCommence = quiCommence === 'toi' ? 'elle' : 'toi';
+  const trous = cases.map(() => h('i'));
+  const colonnes = Array.from({ length: COLONNES }, (_, x) => h('button.colonne', { 'aria-label': `Colonne ${x + 1}`, onclick: () => poser(x) },
+    Array.from({ length: RANGS }, (_, y) => trous[y * COLONNES + x])));
+  const moi = h('div.quatre-grille', {}, colonnes);
+  table.replaceChildren(moi);
+  const ici = () => !fini && moi.isConnected;
+  const tourDe = (qui) => { tour = qui; moi.classList.toggle('attend', qui !== 'toi'); };
+  tourDe(tour);
+
+  /** Vrai si la partie est finie. */
+  function lacher(x, qui) {
+    const i = V.chute(cases, x);
+    cases[i] = qui;
+    trous[i].className = qui;
+    trous[i].style.setProperty('--chute', Math.floor(i / COLONNES) + 1);
+    moi.querySelector('.dernier')?.classList.remove('dernier');
+    trous[i].classList.add('dernier');
+    if (V.chute(cases, x) < 0) colonnes[x].disabled = true;
+    son.lancer(0.1);
+    setTimeout(() => ici() && son.poc(), 240);
+    const issue = V.issueQuatre(cases, i);
+    if (!issue) return false;
+    tourDe(null);
+    for (const k of issue.ligne ?? []) trous[k].classList.add('gagne');
+    moi.querySelector('.dernier')?.classList.remove('dernier');
+    finir(issue.qui);
+    return true;
+  }
+  function poser(x) {
+    if (tour !== 'toi' || V.chute(cases, x) < 0) return;
+    tourDe('elle');
+    if (!lacher(x, 'toi')) elleJoue();
+  }
+  /** Gagnerait-on tout de suite en jouant là ? */
+  const gagneEn = (x, qui) => {
+    const i = V.chute(cases, x);
+    if (i < 0) return false;
+    const essai = [...cases];
+    essai[i] = qui;
+    return V.issueQuatre(essai, i)?.qui === qui;
+  };
+  async function elleJoue() {
+    app.scene.ressentir('concentration', 2);
+    app.scene.fixer((Math.random() - 0.5) * 0.8, 0.6);
+    await attendre(700 + Math.random() * 900);
+    if (!ici()) return;
+    const x = V.coupQuatre(cases, Math.random, force);
+    const pare = gagneEn(x, 'toi');
+    if (lacher(x, 'elle')) return;
+    tourDe('toi');
+    app.scene.fixer(0, 0.5);
+    // Elle annonce quand elle en a trois : ce n'est pas une embuscade.
+    const menace = [...Array(COLONNES).keys()].some((k) => gagneEn(k, 'elle'));
+    if (pare || menace || Math.random() < 0.16) dit('quatre', pare ? 'pare' : menace ? 'menace' : 'coup');
+  }
+  if (tour === 'elle') {
+    dit('quatre', 'suite');
+    await attendre(1100);
+    if (ici()) elleJoue();
+  } else dit('quatre', 'debut');
 }
 
 /* -------------------------------- Mot caché ------------------------------- */

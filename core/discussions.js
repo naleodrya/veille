@@ -87,6 +87,8 @@ export const NOMBRES = {
   dessins: (e) => e.bazar.dessins.length,
   prises: (e) => Object.keys(e.bazar.prises).length,
   temps: (e) => Object.keys(e.temps.joues).length,
+  faits: (e) => Object.keys(e.retenu.faits).length,
+  manches: (e) => Object.values(e.duels).reduce((s, d) => s + (d.toi || 0), 0),
 };
 
 /** Combien de mots, dans ses souvenirs, ne sont pas les bons. */

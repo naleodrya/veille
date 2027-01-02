@@ -1,6 +1,6 @@
 // Joue à l'app dans un vrai navigateur : les endroits que les tests sans écran ne voient pas.
 //   npm run parcours     (demande Playwright et Chromium, qui ne sont pas des dépendances du projet)
-//   npm run parcours -- accueil | causer | ecrire | duels | ecrans | monde | formes | partie | soins | jeux | temps | imprevus-…     une seule étape, pour aller plus vite
+//   npm run parcours -- accueil | causer | ecrire | duels | retours | ecrans | monde | formes | partie | soins | jeux | temps | imprevus-…     une seule étape, pour aller plus vite
 import { spawn } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { LOTS, jouerScene, poserDoigt } from './joueur.mjs';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
-const ETAPES = ['accueil', 'causer', 'ecrire', 'duels', 'ecrans', 'monde', 'formes', 'partie', 'soins', 'jeux', 'temps', ...Object.keys(LOTS)];
+const ETAPES = ['accueil', 'causer', 'ecrire', 'duels', 'retours', 'ecrans', 'monde', 'formes', 'partie', 'soins', 'jeux', 'temps', ...Object.keys(LOTS)];
 const demandee = process.argv[2];
 if (demandee && !ETAPES.includes(demandee)) throw new Error(`Étape inconnue « ${demandee} ». Possibles : ${ETAPES.join(', ')}`);
 const etape = (nom) => !demandee || demandee === nom;
@@ -219,7 +219,7 @@ try {
     const duel = async (nom) => { await menu('jouer'); await page.waitForTimeout(600); await page.tap(`[data-duel=${nom}]`); await attendreMode('duel'); await page.waitForTimeout(400); };
     const finDuel = async (nom, jouer) => {
       await duel(nom);
-      for (let i = 0; i < 60 && !await page.locator('.encore').count(); i++) { await jouer(i); await page.waitForTimeout(250); }
+      for (let i = 0; i < 180 && !await page.locator('.encore').count(); i++) { await jouer(i); await page.waitForTimeout(250); }
       const ok = await page.locator('.encore').count() === 1 && await page.evaluate((n) => Object.values(veille.partie.etat.duels[n] ?? {}).reduce((a, b) => a + b, 0) === 1, nom);
       await page.tap('.encore');
       await page.waitForTimeout(500);
@@ -227,10 +227,14 @@ try {
       await page.tap('.fil [data-cle=assez]');
       await attendreMode('libre');
     };
+    await finDuel('quatre', async (i) => { const c = page.locator('.quatre-grille:not(.attend) .colonne:not([disabled])'); const n = await c.count(); if (n) await c.nth((i * 3) % n).tap({ timeout: 1500 }).catch(() => {}); });
     await finDuel('morpion', async () => { const c = page.locator('.case:not(.toi):not(.elle)').first(); if (await c.count()) await c.tap({ timeout: 1500 }).catch(() => {}); });
     await finDuel('mot', async () => { const c = page.locator('.touche:not([disabled])').first(); if (await c.count()) await c.tap({ timeout: 1500 }).catch(() => {}); });
     await finDuel('devine', async (i) => { const c = page.locator('.duel.devine .verre:not(.encore)').nth(i ? 1 : 0); if (await c.count()) await c.tap({ timeout: 1500 }).catch(() => {}); });
 
+  }
+
+  if (etape('retours')) {
     // Chaque scène de retour et chaque surprise se joue sans erreur, et elle reprend sa place.
     const place = () => page.evaluate(() => Math.round(veille.app.scene.placeCible.cx + veille.app.scene.placeCible.R * 1000));
     await page.waitForTimeout(500);

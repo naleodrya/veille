@@ -44,5 +44,7 @@
   {"id": "chantier-1", "famille": "lien", "texte": "Avancez votre chantier", "compte": "moment:chantier", "cible": 1, "quand": {"nombreMin": {"imprevus": 2}}},
   {"id": "fusion-1", "famille": "jeu", "texte": "Une partie de Fusion", "compte": "jeu:fusion", "cible": 1, "quand": {"nombreMin": {"jeux": 2}}},
   {"id": "cadence-1", "famille": "jeu", "texte": "Jouez un air dans Cadence", "compte": "jeu:cadence", "cible": 1, "quand": {"nombreMin": {"jeux": 2}}},
-  {"id": "rebond-1", "famille": "jeu", "texte": "Fais-la sauter dans Rebond", "compte": "jeu:rebond", "cible": 1, "quand": {"nombreMin": {"jeux": 2}}}
+  {"id": "rebond-1", "famille": "jeu", "texte": "Fais-la sauter dans Rebond", "compte": "jeu:rebond", "cible": 1, "quand": {"nombreMin": {"jeux": 2}}},
+  {"id": "mosaique-1", "famille": "jeu", "texte": "Trouve une image dans Mosaïque", "compte": "jeu:mosaique", "cible": 1, "quand": {"nombreMin": {"jeux": 2}}},
+  {"id": "liaisons-1", "famille": "jeu", "texte": "Relie des jumelles dans Liaisons", "compte": "jeu:liaisons", "cible": 1, "quand": {"nombreMin": {"jeux": 2}}}
 ]

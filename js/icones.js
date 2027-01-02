@@ -46,6 +46,8 @@ export const ICONES = {
   // Mini-jeux
   jeu_fusion: svg('<circle cx="8.400" cy="15.200" r="5"/><circle cx="16.800" cy="16.700" r="3.500"/><circle cx="14.800" cy="8.400" r="2.300"/><path d="M12 2.800v2.400"/>'),
   jeu_cadence: svg('<path d="M4 18.600h16M7 18.600v-5M12 18.600V5M17 18.600V9.500"/><circle cx="7" cy="11.700" r="1.700" fill="currentColor" stroke="none"/><circle cx="17" cy="7.500" r="1.700" fill="currentColor" stroke="none"/>'),
+  jeu_mosaique: svg('<path d="M8 3.500v4M12 3.500v4M16 5.500v2M3.500 10h4M5.500 14h2M3.500 18h4"/><rect x="9.400" y="9.400" width="4.400" height="4.400" rx="1" fill="currentColor" stroke="none"/><rect x="15.400" y="9.400" width="4.400" height="4.400" rx="1"/><rect x="9.400" y="15.400" width="4.400" height="4.400" rx="1"/><rect x="15.400" y="15.400" width="4.400" height="4.400" rx="1" fill="currentColor" stroke="none"/>'),
+  jeu_liaisons: svg('<path d="M5 7.400V19h7.500M7.400 5H19v6.500M12.500 8.900v3.600H19V19"/><circle cx="5" cy="5" r="2.400"/><circle cx="12.500" cy="6.500" r="1.200" fill="currentColor" stroke="none"/><circle cx="14.800" cy="19" r="2.400"/>'),
   jeu_rebond: svg('<path d="M4 20h6M14.500 14.500h5.500M5 9h5.500"/><circle cx="16.800" cy="6.400" r="2.400" fill="currentColor" stroke="none"/><path d="M8 17c1-4.500 3.500-6.500 5.500-3.500M12 6.400c1-1.700 1.700-2.200 2.300-2.400" stroke-dasharray="1.500 2.200"/>'),
   jeu_derive: svg('<path d="M12 7.200 15.600 13a4.200 4.200 0 1 1-7.200 0z"/><path d="M4.500 3.500v4.200M19.500 3.500v4.200M4.500 11.500v2M19.500 11.500v2M12 2.600v1.600"/>'),
   jeu_circuit: svg('<path d="M4 18h4.500V9.500H15V4"/><path d="M12 20v-4.500h8"/><circle cx="15" cy="4" r="1.500"/><circle cx="4" cy="18" r="1.500"/><circle cx="20" cy="15.500" r="1.500"/>'),

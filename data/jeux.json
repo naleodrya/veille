@@ -154,5 +154,39 @@
     ],
     "paliers": [300, 1000, 2500],
     "penchant": "eveil"
+  },
+  {
+    "id": "mosaique",
+    "nom": "Mosaïque",
+    "genre": "Logique",
+    "texte": "Une image se cache sous des chiffres.",
+    "notice": [
+      "Les chiffres disent combien de cases s'allument à la suite.",
+      "« 2 1 » : deux d'affilée, un vide, puis une.",
+      "Pas besoin de deviner. Une erreur coûte quatre secondes."
+    ],
+    "paliers": [
+      500,
+      1800,
+      4000
+    ],
+    "penchant": "calme"
+  },
+  {
+    "id": "liaisons",
+    "nom": "Liaisons",
+    "genre": "Logique",
+    "texte": "Chaque lumière cherche sa jumelle.",
+    "notice": [
+      "Glisse d'une lumière à sa jumelle pour les relier.",
+      "Un fil qui en croise un autre le coupe.",
+      "Remplir toute la grille double les points."
+    ],
+    "paliers": [
+      700,
+      2000,
+      4500
+    ],
+    "penchant": "tendresse"
   }
 ]
