@@ -1,12 +1,12 @@
 // Prépare le dossier site/ : seulement ce que le téléphone doit recevoir, avec un sw.js qui connaît chaque fichier.
-//   node outils/assembler.mjs
+//   node outils/assembler.mjs            SITE=… pour le ranger ailleurs
 import { createHash } from 'node:crypto';
 import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const RACINE = fileURLToPath(new URL('..', import.meta.url));
-const SITE = join(RACINE, 'site');
+const SITE = process.env.SITE || join(RACINE, 'site');
 const CONTENU = ['index.html', 'manifest.webmanifest', 'css', 'js', 'core', 'data', 'polices', 'icones', 'widget/images'];
 // Utiles à l'installation seulement : l'iPhone les garde lui-même.
 const SANS_CACHE = /^(icones\/(demarrage-|icone-512|masque-512)|widget\/)/;
@@ -21,7 +21,19 @@ const modules = ['js', 'core'].flatMap((d) => readdirSync(join(SITE, d), { recur
   .filter((f) => f.endsWith('.js') && !f.endsWith('atelier.js')).sort();
 const texte = readFileSync(page, 'utf8');
 if (!texte.includes('</head>')) throw new Error('index.html : </head> introuvable');
-writeFileSync(page, texte.replace('</head>', () => `${modules.map((m) => `<link rel="modulepreload" href="${m}">`).join('\n')}\n</head>`));
+writeFileSync(page, texte.replace('</head>', () => `${modules.map((m) => `<link rel="modulepreload" href="${m}">`).join('\n')}\n<link rel="preload" href="data/tout.json" as="fetch" crossorigin>\n</head>`));
+
+// Tous les textes en un seul fichier, sans espaces : l'ouverture ne demande plus chaque fichier à part.
+const TOUT = 'data/tout.json';
+const textes = readdirSync(join(SITE, 'data'), { recursive: true }).map((f) => `data/${String(f).split(sep).join('/')}`).filter((f) => f.endsWith('.json')).sort();
+const ensemble = Object.fromEntries(textes.map((f) => [f, JSON.parse(readFileSync(join(SITE, f), 'utf8'))]));
+rmSync(join(SITE, 'data'), { recursive: true });
+mkdirSync(join(SITE, 'data'));
+writeFileSync(join(SITE, TOUT), JSON.stringify(ensemble));
+const lecteur = join(SITE, 'js/donnees.js');
+const source = readFileSync(lecteur, 'utf8');
+if (!source.includes('const ENSEMBLE = null;')) throw new Error('js/donnees.js a changé : « const ENSEMBLE = null; » introuvable');
+writeFileSync(lecteur, source.replace('const ENSEMBLE = null;', `const ENSEMBLE = '${TOUT}';`));
 
 const lister = (dossier) => readdirSync(dossier).flatMap((nom) => {
   const chemin = join(dossier, nom);

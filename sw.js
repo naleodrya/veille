@@ -5,12 +5,26 @@ const FICHIERS = {};
 
 const CACHE = `veille-${VERSION}`;
 
+/** Un fichier qui n'a pas changé se reprend dans la version d'avant, au lieu d'être retéléchargé. Son empreinte fait foi. */
+async function reprendre(chemin, empreinte, avant) {
+  try {
+    for (const ancien of avant) {
+      const reponse = await ancien.match(chemin);
+      if (!reponse) continue;
+      const somme = await crypto.subtle.digest('SHA-256', await reponse.clone().arrayBuffer());
+      if (`sha256-${btoa(String.fromCharCode(...new Uint8Array(somme)))}` === empreinte) return reponse;
+    }
+  } catch { /* on le retélécharge */ }
+  return null;
+}
+
 self.addEventListener('install', (ev) => {
   ev.waitUntil((async () => {
     const cache = await caches.open(CACHE);
+    const avant = await Promise.all((await caches.keys()).filter((c) => c.startsWith('veille-') && c !== CACHE).map((c) => caches.open(c)));
     // Tout ou rien : l'empreinte garantit qu'on ne mélange jamais deux versions.
     await Promise.all(Object.entries(FICHIERS).map(async ([chemin, empreinte]) => {
-      const reponse = await fetch(`${chemin}?v=${encodeURIComponent(empreinte.slice(-12))}`, { cache: 'reload', integrity: empreinte });
+      const reponse = await reprendre(chemin, empreinte, avant) ?? await fetch(`${chemin}?v=${encodeURIComponent(empreinte.slice(-12))}`, { cache: 'reload', integrity: empreinte });
       if (!reponse.ok) throw new Error(`${chemin} : ${reponse.status}`);
       await cache.put(chemin, reponse);
     }));

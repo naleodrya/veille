@@ -1,18 +1,22 @@
 // Petites fonctions WebGL2, sans bibliothèque.
 
-export function programme(gl, sommets, fragments) {
+/** Demande un programme sans attendre : la carte graphique en prépare plusieurs à la fois. Renvoie de quoi le récupérer. */
+function lancer(gl, sommets, fragments) {
   const p = gl.createProgram();
-  for (const [type, source] of [[gl.VERTEX_SHADER, sommets], [gl.FRAGMENT_SHADER, fragments]]) {
+  const nuanceurs = [[gl.VERTEX_SHADER, sommets], [gl.FRAGMENT_SHADER, fragments]].map(([type, source]) => {
     const s = gl.createShader(type);
     gl.shaderSource(s, source);
     gl.compileShader(s);
-    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS) && !gl.isContextLost()) {
-      throw new Error(`Nuanceur invalide : ${gl.getShaderInfoLog(s)}`);
-    }
     gl.attachShader(p, s);
-  }
+    return s;
+  });
   gl.linkProgram(p);
+  return () => finir(gl, p, nuanceurs);
+}
+
+function finir(gl, p, nuanceurs) {
   if (!gl.getProgramParameter(p, gl.LINK_STATUS) && !gl.isContextLost()) {
+    for (const s of nuanceurs) if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(`Nuanceur invalide : ${gl.getShaderInfoLog(s)}`);
     throw new Error(`Programme invalide : ${gl.getProgramInfoLog(p)}`);
   }
   const u = {};
@@ -22,6 +26,14 @@ export function programme(gl, sommets, fragments) {
     u[nom.replace('[0]', '')] = gl.getUniformLocation(p, nom);
   }
   return { p, u };
+}
+
+export const programme = (gl, sommets, fragments) => lancer(gl, sommets, fragments)();
+
+/** Tous d'un coup : { nom: [sommets, fragments] } → { nom: programme }. Interroger le premier avant d'avoir lancé le dernier les ferait attendre un par un. */
+export function programmes(gl, sources) {
+  const lances = Object.entries(sources).map(([nom, [s, f]]) => [nom, lancer(gl, s, f)]);
+  return Object.fromEntries(lances.map(([nom, recuperer]) => [nom, recuperer()]));
 }
 
 /** Le format le plus riche que l'appareil sait dessiner : lumière au-delà de 1 pour un vrai halo. */

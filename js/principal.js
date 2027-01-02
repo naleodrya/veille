@@ -52,15 +52,17 @@ async function demarrer() {
     app.reglages = { ...app.reglages, calme: matchMedia('(prefers-reduced-motion: reduce)').matches, ...JSON.parse(localStorage.getItem('veille:reglages') || '{}') };
   } catch { /* réglages par défaut */ }
 
-  const [sauvegarde] = await Promise.all([charger(), chargerDonnees()]);
-  if (horloge.truquee) await reconnaitreEssai();
-
+  // Les textes arrivent pendant que la carte graphique se prépare : l'un n'attend pas l'autre.
+  const lecture = Promise.all([charger(), chargerDonnees()]);
+  lecture.catch(() => {});
   app.scene = new Scene(document.getElementById('scene'), {
     qualite: Number(parametres.get('finesse')) || 1,
     adaptative: !parametres.has('finesse'),
     mouvementReduit: app.reglages.calme,
   });
   parole.scene = app.scene;
+  const [sauvegarde] = await lecture;
+  if (horloge.truquee) await reconnaitreEssai();
   app.scene.jauges([0, 0, 0], [0, 0, 0], JAUGES_ANNEAU.map((j) => j.couleur));
   redimensionner(true);
   brancher();

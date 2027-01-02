@@ -561,12 +561,17 @@ let t = 0;
 let force = 0;
 let encours = null; // { id, s, taille }
 let essaye = null;  // l'atelier peut en imposer un
+let calcule = {};
 
 /** Le temps d'aujourd'hui, ou null. */
 export function tempsLa() {
   if (!partie.etat?.arriveeFinie) return null;
   if (essaye) return donnees.temps.find((x) => x.id === essaye);
-  return V.tempsDuJour(partie.etat, donnees.temps);
+  // Demandé à chaque image : on ne refait le calcul que si le jour ou la partie change.
+  const { jour, jours, creeLe } = partie.etat;
+  const cle = `${jour.numero} ${jours.premier} ${creeLe}`;
+  if (cle !== calcule.cle) calcule = { cle, temps: V.tempsDuJour(partie.etat, donnees.temps) };
+  return calcule.temps;
 }
 export const essayerTemps = (id) => { essaye = id; };
 

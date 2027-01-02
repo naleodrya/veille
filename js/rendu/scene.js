@@ -1,6 +1,6 @@
 // La scène : la pièce, la créature, ses yeux, l'anneau vital, les étincelles.
 // Ne connaît ni la simulation ni l'interface : on lui dit quoi montrer.
-import { programme, formatLumiere, toile, liberer } from './gl.js';
+import { programme, programmes, formatLumiere, toile, liberer } from './gl.js';
 import * as N from './nuanceurs.js';
 import { forme, attributs, allureDe, TOTAL } from './formes.js';
 import { EXPRESSIONS, HUMEURS, PALETTES, decliner } from './expressions.js';
@@ -141,19 +141,21 @@ export class Scene {
     if (!gl) throw new Error('WebGL2 indisponible');
     this.gl = gl;
     this.format = formatLumiere(gl);
-    this.prog = {
-      corps: programme(gl, N.CORPS_V, N.POINT_F),
-      etincelles: programme(gl, N.ETINCELLE_V, N.POINT_F),
-      meuble: programme(gl, N.MEUBLE_V, N.POINT_F),
-      neon: programme(gl, N.NEON_V, N.NEON_F),
-      yeux: programme(gl, N.CARRE, N.YEUX_F),
-      anneau: programme(gl, N.CARRE, N.ANNEAU_F),
-      reduire: programme(gl, N.PLEIN, N.REDUIRE_F),
-      agrandir: programme(gl, N.PLEIN, N.AGRANDIR_F),
-      final: programme(gl, N.PLEIN, N.FINAL_F),
-    };
-    this.fonds = new Map();
-    this.#fond(this.nomDecor);
+    const decor = this.nomDecor;
+    const { fond, ...prog } = programmes(gl, {
+      fond: this.#sourcesFond(decor),
+      corps: [N.CORPS_V, N.POINT_F],
+      etincelles: [N.ETINCELLE_V, N.POINT_F],
+      meuble: [N.MEUBLE_V, N.POINT_F],
+      neon: [N.NEON_V, N.NEON_F],
+      yeux: [N.CARRE, N.YEUX_F],
+      anneau: [N.CARRE, N.ANNEAU_F],
+      reduire: [N.PLEIN, N.REDUIRE_F],
+      agrandir: [N.PLEIN, N.AGRANDIR_F],
+      final: [N.PLEIN, N.FINAL_F],
+    });
+    this.prog = prog;
+    this.fonds = new Map([[decor, fond]]);
     this.vide = gl.createVertexArray();
 
     this.vaoCorps = gl.createVertexArray();
@@ -201,9 +203,11 @@ export class Scene {
 
   /** Le programme d'un décor, préparé la première fois qu'on en a besoin. */
   #fond(nom) {
-    if (!this.fonds.has(nom)) this.fonds.set(nom, programme(this.gl, N.PLEIN, N.fondPour(DECORS[nom] ?? DECORS.refuge)));
+    if (!this.fonds.has(nom)) this.fonds.set(nom, programme(this.gl, ...this.#sourcesFond(nom)));
     return this.fonds.get(nom);
   }
+
+  #sourcesFond = (nom) => [N.PLEIN, N.fondPour(DECORS[nom] ?? DECORS.refuge)];
 
   /** l, h en points CSS ; haut : bande unie en haut de l'écran (barre d'état). */
   redimensionner(l, h, dpr, haut = 0) {

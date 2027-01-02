@@ -1,7 +1,17 @@
 // Charge les fichiers de textes. Un fichier mal écrit donne un message clair, pas un écran noir.
 import * as V from '../core/index.js';
 
+// À la publication, outils/assembler.mjs met ici le nom du fichier qui réunit tous les textes : un seul à ouvrir au lieu de soixante-dix.
+const ENSEMBLE = null;
+let ensemble = null;
+
 async function lire(chemin) {
+  if (ensemble) {
+    // « data/discussions/../histoire/x.json » est rangé à « data/histoire/x.json ».
+    const range = new URL(chemin, 'http://x/').pathname.slice(1);
+    if (!(range in ensemble)) throw new Error(`Le fichier ${range} est introuvable.`);
+    return ensemble[range];
+  }
   let reponse;
   try {
     reponse = await fetch(chemin);
@@ -69,6 +79,7 @@ const FICHIERS = {
 const CHAPITRES = ['chapitre-1', 'chapitre-2', 'chapitre-3', 'chapitre-4', 'chapitre-5', 'secrets'];
 
 export async function chargerDonnees() {
+  if (ENSEMBLE) ensemble = await lire(ENSEMBLE);
   const noms = Object.keys(FICHIERS);
   const discussions = lire('data/discussions/index.json')
     .then((index) => Promise.all(index.fichiers.map((f) => lire(`data/discussions/${f}`))));
@@ -82,5 +93,6 @@ export async function chargerDonnees() {
   donnees.souvenirs = histoire.flatMap((chapitre) => chapitre.souvenirs.map((s) => Object.assign(s, { chapitre, secret: Boolean(chapitre.secret) })));
   noms.forEach((n, i) => { donnees[n] = contenus[i]; });
   donnees.ecoute = V.assemblerEcoute(donnees.ecoute, themes, donnees.reflexion);
+  ensemble = null;
   return donnees;
 }
