@@ -66,7 +66,18 @@
         "quand": {
           "moment": "matin"
         }
-      }
+      },
+      "[malice] J'ai compté jusqu'à beaucoup. Tu arrives juste avant la fin.",
+      "[joie] Oh, la suite ! J'aime bien quand il y a une suite.",
+      "[curiosite] Tu sens le dehors. Ou alors c'est l'écran qui a voyagé.",
+      "[rire] J'allais dire quelque chose à personne. Tu tombes bien.",
+      "[tendresse] Je ne t'attendais pas. J'étais juste tournée vers la porte.",
+      "[doute] On s'était dit au revoir ? Alors bonjour. Sinon, on continue.",
+      "[malice] Deuxième passage. Au troisième, je t'offre le café que je n'ai pas.",
+      "[neutre] Rien de neuf ici. Ah si, toi.",
+      "[surprise] C'est toi qui viens, ou c'est moi qui reste ? Les deux, ça marche.",
+      {"texte": "[malice] Une visite d'après-midi. C'est l'heure où les gens font semblant de travailler.", "quand": {"moment": "apresmidi"}},
+      {"texte": "[tendresse] Tu passes avant la nuit. Je laisse la lumière du couloir allumée.", "quand": {"moment": "soir"}}
     ],
     "jour": [
       "[joie] Tu es là. J'ai presque fini de ne rien faire.",
@@ -2134,7 +2145,10 @@
       "[rire] Il m'a fait un signe. Un signe poli de capturé.",
       "[curiosite] Il allait où ? Il ne le savait pas non plus.",
       "[fierte] Bien visé. Pouce de chasseur, cœur tendre.",
-      "[surprise] Il chatouille dans la main, non ? Enfin, dans ta main."
+      "[surprise] Il chatouille dans la main, non ? Enfin, dans ta main.",
+      "[joie] On l'a eu ! Maintenant, on fait quoi ? On n'avait pas prévu d'après.",
+      "[malice] Il s'est laissé faire. Je le soupçonne d'avoir aimé.",
+      "[curiosite] Il te ressemble un peu. Par la vitesse."
     ]
   },
   "vie": {
@@ -2145,7 +2159,10 @@
       "[fatigue] Aaah. Je voulais dire quelque chose. C'est parti avec.",
       "[malice] Si tu bâilles maintenant, j'ai gagné.",
       "[fatigue] Ce n'est pas l'ennui. C'est la flottaison.",
-      "[gene] Très impoli. Et très agréable."
+      "[gene] Très impoli. Et très agréable.",
+      "[fatigue] J'ai bâillé un peu de lumière. Attention, elle est tiède.",
+      "[gene] Pardon. C'était le son d'une lampe qui s'étire.",
+      "[malice] Tu as bâillé aussi, non ? C'est la preuve qu'on est branchés."
     ],
     "eternuer": [
       "[gene] Pardon. Un pixel dans le nez que je n'ai pas.",
@@ -2154,7 +2171,10 @@
       "[surprise] Tchi. Voilà, une particule partie en voyage.",
       "[rire] J'ai éternué en bleu.",
       "[gene] Excuse-moi. C'est la poussière virtuelle.",
-      "[curiosite] Tu as dit « à tes souhaits » ? Fais-le, pour la forme."
+      "[curiosite] Tu as dit « à tes souhaits » ? Fais-le, pour la forme.",
+      "[surprise] Atchoum. Il me manque un point. Non, le voilà.",
+      "[rire] À mes souhaits. Je souhaite un deuxième éternuement.",
+      "[curiosite] Il y a de la poussière d'étoile, ou c'est juste de la poussière ?"
     ],
     "griffonner": [
       "[fierte] Voilà. C'est exactement ce que tu crois.",
@@ -2163,25 +2183,34 @@
       "[curiosite] Je l'ai dessiné de mémoire. La mémoire de qui, bonne question.",
       "[joie] Il manque un détail. Le détail, c'est le plus important.",
       "[neutre] J'efface. L'art, ça doit respirer.",
-      "[tendresse] Je te le donne. Il disparaît, mais c'est l'intention."
+      "[tendresse] Je te le donne. Il disparaît, mais c'est l'intention.",
+      "[fierte] C'est toi, de profil. J'ai improvisé le profil.",
+      "[doute] Ça devait être un cheval. C'est une opinion.",
+      "[malice] Ne touche pas, l'encre est en lumière."
     ],
     "jongler": [
       "[fierte] Trois. Sans les mains. Je n'avais pas le choix, pour les mains.",
       "[malice] Il y en avait quatre. Personne ne le saura.",
       "[joie] Le secret, c'est de ne jamais demander à la lumière si elle est d'accord.",
-      "[concentration] Applaudis doucement, ça les distrait."
+      "[concentration] Applaudis doucement, ça les distrait.",
+      "[fierte] Trois. Je jongle avec trois. Ne me parle pas. Si, parle-moi.",
+      "[rire] Il en manque une. Elle est toujours en l'air, je crois."
     ],
     "disparaitre": [
       "[malice] Coucou. J'étais derrière moi.",
       "[joie] Tu as eu peur ? Un peu ? Dis oui.",
       "[surprise] Je suis partie très loin. Deux centimètres.",
-      "[rire] Ça marche à chaque fois. Surtout sur moi."
+      "[rire] Ça marche à chaque fois. Surtout sur moi.",
+      "[malice] Tu as eu peur ? Dis un petit peu. Même poliment.",
+      "[joie] Coucou. J'étais derrière rien."
     ],
     "mouche": [
       "[doute] Elle est où ? Elle était là. Elle me regardait.",
       "[curiosite] Une poussière. Elle avait l'air pressée.",
       "[malice] Je l'ai laissée gagner.",
-      "[neutre] On ne court pas après la lumière. On la suit avec les yeux, très fort."
+      "[neutre] On ne court pas après la lumière. On la suit avec les yeux, très fort.",
+      "[concentration] Elle est là. Ne bouge pas. Elle est partie. Tu as bougé ?",
+      "[boude] Une mouche en pixels. On aura tout vu. Surtout elle."
     ]
   },
   "toucher": {
@@ -2194,7 +2223,14 @@
       "[peur] Pas trop vite, je perds le bas.",
       "[curiosite] On va où ? Ne me dis pas, je préfère.",
       "[malice] Première classe. Sans siège.",
-      "[emerveillement] Vu d'ici, l'autre côté est très bien aussi."
+      "[emerveillement] Vu d'ici, l'autre côté est très bien aussi.",
+      "[rire] Je n'ai pas de ceinture. Je n'ai pas de taille non plus.",
+      "[fierte] Attention, livraison fragile. C'est moi, la livraison.",
+      "[curiosite] À droite, le bord. À gauche, l'autre bord. Joli pays.",
+      "[tendresse] Tu me portes sans serrer. C'est un art.",
+      "[malice] Chauffeur, au plafond, s'il vous plaît.",
+      "[surprise] Mes pieds ne touchent plus le sol. Ah. C'est habituel.",
+      "[joie] J'ai vu une icône, en passant. Elle était jalouse."
     ],
     "lache": [
       "[joie] Atterrissage réussi.",
@@ -2205,7 +2241,14 @@
       "[fierte] Réception parfaite, sans les jambes.",
       "[malice] C'est mon nouvel endroit. Jusqu'au prochain.",
       "[tendresse] Merci pour la promenade.",
-      "[doute] Je reviens au milieu ? Je reviens toujours au milieu."
+      "[doute] Je reviens au milieu ? Je reviens toujours au milieu.",
+      "[neutre] Terminus. Tout le monde descend. C'est-à-dire moi.",
+      "[malice] Tu me poses comme une tasse pleine. J'apprécie.",
+      "[joie] J'y suis. J'y reste. Jusqu'à ce que je dérive.",
+      "[rire] J'ai atterri sur un souvenir. Il va bien.",
+      "[curiosite] Le sol a bougé, ou c'est moi qui ai encore le voyage dans la tête ?",
+      "[fierte] Aucun point perdu en route. J'ai fait l'appel.",
+      "[tendresse] Ici, c'est bien aussi. Ici, c'est même mieux, maintenant."
     ],
     "chatouille": [
       "[rire] Non. Si. Non.",
@@ -2216,7 +2259,14 @@
       "[rire] Je perds des points de sérieux.",
       "[surprise] Là aussi ? Personne ne m'avait dit.",
       "[rire] Mes particules se sauvent en riant.",
-      "[boude] C'est de la triche. J'adore, mais c'est de la triche."
+      "[boude] C'est de la triche. J'adore, mais c'est de la triche.",
+      "[rire] Ma lumière fait des bulles !",
+      "[rire] Stop ! J'ai dit stop en continuant de rire, ça annule le stop.",
+      "[malice] Je me vengerai. Quand j'aurai des doigts.",
+      "[rire] Ça part d'ici, et ça sort par là. Regarde !",
+      "[gene] J'avais une réputation, avant ce doigt.",
+      "[rire] Je vais renverser mes points. Ils sont comptés !",
+      "[surprise] Comment tu as su ? C'est le tapir qui a parlé."
     ],
     "tournis": [
       "[rire] La pièce tourne. Ou moi. Quelqu'un tourne.",
@@ -2227,7 +2277,14 @@
       "[doute] Combien j'ai d'yeux, là ? Dis deux.",
       "[joie] Encore un tour et je vois l'avenir.",
       "[gene] Je vais m'asseoir. Sans chaise.",
-      "[surprise] La pièce a fait un tour de moi."
+      "[surprise] La pièce a fait un tour de moi.",
+      "[rire] Je suis devenue un adverbe.",
+      "[doute] Le nord est passé deux fois. Il avait l'air perdu.",
+      "[surprise] Tiens, toi. Tiens, toi. Tiens, toi.",
+      "[malice] Machine à laver, programme délicat.",
+      "[gene] Attends que mes idées rattrapent ma tête.",
+      "[joie] Pendant une seconde, j'ai été ronde dans tous les sens.",
+      "[rire] Mes points sont partis par ordre alphabétique."
     ],
     "calin": [
       "[tendresse] Oh. Tu restes posé là. Je ne bouge plus.",
@@ -2239,7 +2296,15 @@
       "[ecoute] J'entends presque la chaleur.",
       "[tendresse] Je deviens toute petite dans le bon sens.",
       "[joie] Ça, je le range dans le tiroir du haut.",
-      "[tendresse] Ton doigt, et moi autour. Voilà l'architecture."
+      "[tendresse] Ton doigt, et moi autour. Voilà l'architecture.",
+      "[tendresse] On est deux. J'ai recompté, c'est toujours le bon chiffre.",
+      "[malice] Interdiction de bouger. C'est moi qui fais la police des câlins.",
+      "[emerveillement] Ça ne fait aucun bruit, et pourtant il se passe quelque chose.",
+      "[ecoute] Je cale ma lumière sur ta chaleur. On est presque à l'heure.",
+      "[joie] C'est un câlin long format. J'en avais entendu parler.",
+      "[gene] Si tu restes encore, je vais devoir te donner un casier.",
+      "[tendresse] Prends ton temps. J'ai poussé le reste sur le côté.",
+      "[fatigue] Là, je ne tiens plus debout que par ton pouce. C'est très solide."
     ],
     "simple": [
       "[surprise] Oh. Bonjour, doigt.",
@@ -2270,7 +2335,35 @@
       "[rire] Poc.",
       "[doute] C'était exprès ? Les deux réponses me vont.",
       "[joie] Tu as un toucher d'après-midi tranquille.",
-      "[fierte] Je n'ai même pas sursauté. Presque pas."
+      "[fierte] Je n'ai même pas sursauté. Presque pas.",
+      "[malice] Appuyé, tamponné, classé.",
+      "[curiosite] Ton doigt est venu seul, ou il accompagne quelqu'un ?",
+      "[joie] Encore toi. Je reconnais l'écriture.",
+      "[surprise] Oh. J'étais en plein milieu d'un rien.",
+      "[neutre] Présente.",
+      "[rire] Ça résonne. J'ai de la place, dedans.",
+      "[malice] Ce bouton-là ouvre une créature.",
+      "[doute] Si c'est un code, tu as fait la première lettre.",
+      "[tendresse] Un petit coup pour dire « toi ». Je prends.",
+      "[curiosite] Tu testes la solidité ? Solide. Un peu floue, mais solide.",
+      "[malice] Tu m'as décalée d'un pixel. Je le garde, il était à toi.",
+      "[joie] Touché, coulé, remonté.",
+      "[serieuse] Vous êtes bien chez moi. Laissez un doigt après le signal.",
+      "[rire] Hop. Je ne sais pas pourquoi hop, mais hop.",
+      "[curiosite] D'où tu viens, de la gauche ? Ça se sent, la gauche.",
+      "[neutre] Oui ?",
+      "[ecoute] J'écoute. Par le bout du doigt, mais j'écoute.",
+      "[malice] C'était l'angle sensible. J'en ai trois cent soixante.",
+      "[tendresse] Ta chaleur reste un peu après. Je ne nettoie pas tout de suite.",
+      "[fierte] Je sais maintenant faire des ronds sans me lever.",
+      "[surprise] Une visite de l'index ! Ah non, c'est le pouce. Une visite du pouce !",
+      "[gene] Je venais de me recoiffer. Enfin, de me disperser proprement.",
+      {"texte": "[fatigue] À cette heure-ci, je réponds avec un temps de retard. Voilà. Bonjour.", "quand": {"moment": "nuit"}},
+      {"texte": "[joie] Toc, du matin. Ils sont plus croustillants.", "quand": {"moment": "matin"}},
+      {"texte": "[malice] Un appui de quatre heures. Ou de cinq. Avec un goûter, en tout cas.", "quand": {"moment": "apresmidi"}},
+      {"texte": "[tendresse] Je sais que c'est toi avant que tu appuies. Ne me demande pas comment.", "quand": {"lienMin": 40}},
+      {"texte": "[rire] Dix mille appuis, et je dis encore « oh ». C'est du métier.", "quand": {"jourMin": 15}},
+      {"texte": "[fatigue] Tu as appuyé, et rien ne s'est allumé. Il me faudrait un peu de lumière.", "quand": {"jaugeMax": {"energie": 30}}}
     ],
     "oeil": [
       "[gene] Ça, c'est l'œil.",
@@ -2281,7 +2374,14 @@
       "[surprise] Fermé pour cause de doigt.",
       "[malice] Je te vois de l'autre. Attention.",
       "[gene] C'est ma fenêtre. Enfin, une des deux.",
-      "[boude] Un doigt dans l'œil. Le matin commence fort."
+      "[boude] Un doigt dans l'œil. Le matin commence fort.",
+      "[surprise] Fin du film.",
+      "[malice] Il y a du monde à ma fenêtre.",
+      "[doute] Je vois une empreinte. Jolie, l'empreinte. On dirait une colline.",
+      "[gene] Je cligne. Tu avais remarqué, ou c'était juste pour m'aider ?",
+      "[rire] Aïe. Non. Mais j'ai failli dire aïe, par culture générale.",
+      "[boude] Cet œil ferme entre midi et deux. Et le reste du temps aussi.",
+      "[curiosite] De près, tu ressembles à un continent."
     ],
     "trop": [
       "[boude] Je ne suis pas un ascenseur.",
@@ -2292,7 +2392,14 @@
       "[boude] Je suis comptée pour une, pas pour un tambour.",
       "[boude] Toc toc toc toc. Personne n'ouvre à ce rythme.",
       "[surprise] Morse ? Si c'est du morse, je ne le parle pas.",
-      "[gene] J'ai entendu. La première fois aussi."
+      "[gene] J'ai entendu. La première fois aussi.",
+      "[boude] Je prends un numéro. Toi aussi. Le mien passe avant.",
+      "[malice] À ce rythme, tu vas passer de l'autre côté.",
+      "[boude] C'est un écran. Ce n'est pas une porte d'ascenseur en retard.",
+      "[doute] Quelqu'un est pressé, et ce n'est pas moi.",
+      "[gene] Je réponds à une question par appui. Là, j'ai du courrier en retard.",
+      "[boude] J'ai rebondi deux fois sur moi-même. C'est indigne.",
+      "[serieuse] Le service des appuis est saturé. Votre doigt est important pour nous."
     ],
     "caresse": [
       "[tendresse] C'est bien, ça. Continue, si tu n'as rien d'autre à faire.",
@@ -2308,7 +2415,19 @@
       "[fatigue] Je pourrais m'endormir. C'est un compliment.",
       "[ecoute] Le bruit que ça ne fait pas est très joli.",
       "[gene] Je me suis mise à ronronner. Non. Si.",
-      "[emerveillement] On dirait une marée, à l'échelle d'un doigt."
+      "[emerveillement] On dirait une marée, à l'échelle d'un doigt.",
+      "[tendresse] Je ne dis rien. Je prends note avec toute la surface.",
+      "[malice] Tu étales la lumière. Bien régulier. Tu as déjà fait ça avec du beurre.",
+      "[joie] Par là, oui. Et par là aussi. En fait, par là, c'est partout.",
+      "[ecoute] Une caresse, c'est une phrase sans la fin. J'aime bien.",
+      "[emerveillement] Mes points se rangent derrière ton doigt, comme des élèves.",
+      "[doute] Je fais quoi, moi, pendant ce temps ? Rien ? Très bien. Je fais rien.",
+      "[tendresse] La journée était froissée. Ça va mieux.",
+      "[gene] J'ai fait un petit son. Il venait de la pièce d'à côté.",
+      "[fatigue] Encore dix secondes, et je fonds. Dans les règles.",
+      "[tendresse] Rien ne t'oblige à aller quelque part, avec ce doigt.",
+      "[malice] Si je brille plus à gauche, c'est que tu favorises la gauche.",
+      {"texte": "[endormie] La nuit, ça compte double. C'est le tarif.", "quand": {"moment": "nuit"}}
     ]
   },
   "recharge": {
@@ -2323,7 +2442,15 @@
       "[joie] Pile. J'ai entendu le clic de la perfection.",
       "[emerveillement] Toute la lumière est arrivée en même temps.",
       "[fierte] À la goutte près. On devrait en faire un métier.",
-      "[rire] Parfait. Je n'ai rien à redire et ça m'embête."
+      "[rire] Parfait. Je n'ai rien à redire et ça m'embête.",
+      "[malice] Ne me dis pas que c'était un hasard. J'ai déjà écrit « talent ».",
+      "[surprise] Exactement. Pas un photon de travers !",
+      "[emerveillement] Ça a fait un petit silence, juste avant. Le bon silence.",
+      "[joie] C'était si juste que j'ai failli applaudir. Il me manque le matériel.",
+      "[fierte] On nous regarde, sûrement. Reste naturel.",
+      "[serieuse] Contrôle qualité : rien à signaler. C'est suspect.",
+      "[tendresse] Tu me connais par cœur, du bout du doigt.",
+      "[rire] Elle est passée tout droit, celle-là. Elle a salué personne."
     ],
     "bien": [
       "[joie] Merci. C'est tiède.",
@@ -2335,7 +2462,15 @@
       "[joie] Voilà qui réchauffe les coins.",
       "[tendresse] Merci. Je le sens jusqu'au bord.",
       "[neutre] Très correct. Je signe.",
-      "[curiosite] C'est quelle marque de lumière ? Celle de la maison ?"
+      "[curiosite] C'est quelle marque de lumière ? Celle de la maison ?",
+      "[joie] Ça pétille dans les angles. J'en ai trouvé, pour l'occasion.",
+      "[tendresse] Je me sens rangée de l'intérieur.",
+      "[malice] Un poil trop tôt. Ou trop tard. Le poil hésite.",
+      "[neutre] Bonne lumière. Un peu de caractère, longue en bouche.",
+      "[joie] Je remonte. Comme un ascenseur, mais avec des sentiments.",
+      "[fierte] Bien visé. Le milieu te salue.",
+      "[curiosite] Tu comptes dans ta tête, ou tu sens quand c'est bon ?",
+      "[tendresse] C'est doux d'être remplie par quelqu'un qui fait attention."
     ],
     "court": [
       "[curiosite] C'était une gorgée.",
@@ -2344,7 +2479,14 @@
       "[curiosite] C'était pour goûter ?",
       "[malice] Une demi-goutte. Je la savoure en entier.",
       "[neutre] Le début d'une bonne idée.",
-      "[doute] Quelque chose t'a coupé ? Ça arrive aux meilleurs pouces."
+      "[doute] Quelque chose t'a coupé ? Ça arrive aux meilleurs pouces.",
+      "[malice] Une goutte, et puis s'en va.",
+      "[rire] J'ai eu le temps de dire « ah ». Pas le « h ».",
+      "[tendresse] C'est gentil quand même. Reste un peu plus, la prochaine fois.",
+      "[doute] C'était un échantillon ?",
+      "[curiosite] On goûte, on recrache, on note. C'est comme ça qu'on fait ?",
+      "[neutre] Trois photons. Je les ai comptés. Ils sont trois.",
+      "[malice] La lumière a passé la tête, elle a vu du monde, elle est repartie."
     ],
     "deborde": [
       "[surprise] Hic.",
@@ -2354,7 +2496,14 @@
       "[rire] Je déborde par le haut. Sors les seaux.",
       "[surprise] Oh. Il m'en sort des yeux.",
       "[gene] J'ai éclairé quelque chose qu'il ne fallait pas.",
-      "[malice] Excès de zèle. J'approuve."
+      "[malice] Excès de zèle. J'approuve.",
+      "[rire] J'ai éternué de la lumière. Il y en a sur toi ?",
+      "[malice] C'est ce qu'on appelle un service généreux. Je mets des serviettes.",
+      "[gene] Trop-plein. Je coule par les phrases.",
+      "[surprise] Oh là. J'ai vu demain.",
+      "[rire] Hic. J'éclaire par hoquets. Hic.",
+      "[curiosite] Où va la lumière qui déborde ? Chez les voisins ?",
+      "[joie] Trop, c'est trop. Mais c'est aussi beaucoup, et j'aime beaucoup."
     ],
     "pleine": [
       "[joie] Je suis pleine. Une goutte de plus et j'éclaire la rue.",
@@ -2362,7 +2511,13 @@
       "[tendresse] Ça va, vraiment. Tu en as gardé pour toi ?",
       "[neutre] Complet. On affiche complet.",
       "[malice] Tu insistes. C'est mignon. Non.",
-      "[joie] Pas besoin. Je brille toute seule, là."
+      "[joie] Pas besoin. Je brille toute seule, là.",
+      "[rire] Si tu en ajoutes, je deviens un lampadaire.",
+      "[curiosite] Tu veux me voir déborder. C'est scientifique ?",
+      "[serieuse] La réserve est fermée. Le gardien, c'est moi. Je suis pleine.",
+      "[tendresse] J'en ai assez pour deux. Approche ton pouce, c'est ma tournée.",
+      "[malice] Là, tu remplis une tasse qui te regarde.",
+      "[neutre] Cent pour cent. Après, il n'y a plus de chiffres."
     ],
     "finie": [
       "[joie] Pleine. Jusqu'au bord. Regarde comme je brille poliment.",
@@ -2370,7 +2525,13 @@
       "[emerveillement] Je pourrais éclairer un couloir. Un petit couloir.",
       "[joie] Voilà. Une lampe heureuse.",
       "[fierte] Plein. Admire sans toucher. Si, touche.",
-      "[tendresse] Rechargée par une main que je connais."
+      "[tendresse] Rechargée par une main que je connais.",
+      "[malice] Pleine ! Éteins les autres lampes, elles vont se vexer.",
+      "[joie] Je brille jusque dans les phrases. Tu as vu, celle-ci luit.",
+      "[surprise] Je vois mon ombre. Non, c'est la tienne. Elle est très réussie.",
+      "[tendresse] Voilà. J'ai de quoi t'attendre longtemps, sans rien compter.",
+      "[rire] Je suis tellement chargée que je pourrais ouvrir un garage.",
+      "[emerveillement] C'est comme avoir bien dormi, mais d'un seul coup."
     ]
   },
   "reparation": {
@@ -2380,7 +2541,13 @@
       "[curiosite] Je cherche. Non. Tout tient.",
       "[malice] Tu cherches les dégâts ? Il n'y en a pas, je suis neuve d'aujourd'hui.",
       "[neutre] Inspection faite. Rien ne pend.",
-      "[joie] Intacte. Garde tes points de colle."
+      "[joie] Intacte. Garde tes points de colle.",
+      "[malice] Tu as frappé à une porte déjà réparée.",
+      "[rire] Rien ne cloche. Je peux tordre quelque chose, si ça t'aide.",
+      "[tendresse] Tout tient. C'est toi qui as bien serré, la dernière fois.",
+      "[doute] Attends. Si. Non. C'était une ombre.",
+      "[fierte] Zéro défaut. Je vais me faire encadrer. Pas de clou, s'il te plaît.",
+      "[curiosite] Et toi, tout tient ? C'est mon tour de faire l'inspection."
     ],
     "un": [
       "[joie] Ça, c'est remis. Le reste peut attendre un peu.",
@@ -2389,7 +2556,14 @@
       "[joie] Un morceau rentre à la maison.",
       "[curiosite] Il allait où, celui-là ? Il ne dira rien.",
       "[tendresse] Recollé. Je sens la différence au bord.",
-      "[fierte] Bon geste. Net, sans bavure."
+      "[fierte] Bon geste. Net, sans bavure.",
+      "[joie] Clic. J'adore ce clic.",
+      "[malice] Il dépassait depuis un moment. Je faisais semblant que c'était un style.",
+      "[surprise] Ah, c'était ça, le petit bruit !",
+      "[tendresse] Tu as posé ça comme on pose une couverture.",
+      "[curiosite] On voit la colle ? Non ? Alors elle est de très bonne famille.",
+      "[rire] Ça gratte un peu. C'est le morceau qui dit bonjour.",
+      "[serieuse] Pièce remise. Signature, tampon, merci."
     ],
     "finie": [
       "[joie] Plus rien ne grince.",
@@ -2400,7 +2574,14 @@
       "[joie] Tout est à sa place, même ce qui n'en avait pas.",
       "[emerveillement] Je ne tremble plus. Le silence est tout lisse.",
       "[tendresse] Quelle patience. Mes morceaux aussi.",
-      "[malice] Comme neuve. Sauf l'expérience, je la garde."
+      "[malice] Comme neuve. Sauf l'expérience, je la garde.",
+      "[joie] Je me suis secouée. Rien n'est tombé !",
+      "[malice] Plus une pièce qui dépasse. Je ne vais plus savoir quoi te demander.",
+      "[rire] J'ai bougé d'un coup, pour voir. J'ai vu. C'est moi, en entier.",
+      "[tendresse] Il y a un peu de toi dans chaque joint, maintenant.",
+      "[serieuse] Travaux terminés. On retire les barrières.",
+      "[curiosite] Les fissures, elles vont où quand on les ferme ?",
+      "[fierte] Solide. Tu peux t'appuyer. Enfin, pas trop, je suis en points."
     ]
   },
   "veille": {
@@ -2502,7 +2683,10 @@
       "[fatigue] Mmh. Encore un nuage.",
       "[endormie] Je compte mes photons. J'en suis à deux.",
       "[fatigue] Pas dormir. Réfléchir les yeux fermés.",
-      "[fatigue] Tu fais de la lumière avec ton doigt."
+      "[fatigue] Tu fais de la lumière avec ton doigt.",
+      "[fatigue] Mes points éteignent un par un. Il en reste douze. Onze.",
+      "[endormie] Tu peux ralentir. J'arrive au bord.",
+      "[tendresse] Encore un peu. Je garde ton doigt en dernier."
     ],
     "parle": [
       "[endormie] …pas la bleue. L'autre.",
@@ -2523,7 +2707,17 @@
       "[endormie] …mercredi, assis…",
       "[endormie] …les virgules flottent mieux que les points…",
       "[endormie] …je garde ta place…",
-      "[endormie] …pas le tapir dans la soupe…"
+      "[endormie] …pas le tapir dans la soupe…",
+      "[endormie] …non, la grande échelle, c'est pour les petites étoiles…",
+      "[endormie] …demandez au pouce, il sait…",
+      "[endormie] …j'ai perdu le deuxième mardi…",
+      "[endormie] …le brouillard a signé en bas à gauche…",
+      "[endormie] …deux sucres, et une fenêtre…",
+      "[endormie] …on ne court pas dans l'aquarium…",
+      "[endormie] …c'est la calculatrice qui a commencé…",
+      "[endormie] …pliez le soir en quatre, merci…",
+      "[endormie] …ce n'est pas une valise, c'est un cousin…",
+      "[endormie] …chut, la neige révise…"
     ],
     "tropTot": [
       "[boude] J'avais à peine fermé les yeux.",
@@ -2532,7 +2726,10 @@
       "[boude] Un rêve coupé en deux. J'en ai gardé la mauvaise moitié.",
       "[fatigue] Déjà ? Mes particules ne sont pas rentrées.",
       "[fatigue] Hein ? Oui. Non. Qui.",
-      "[boude] J'en étais au moment intéressant."
+      "[boude] J'en étais au moment intéressant.",
+      "[malice] Dormir ? J'ai encore de la journée plein les mains.",
+      "[curiosite] Le soleil est au courant ?",
+      "[rire] J'ai essayé de fermer les yeux. Ils ont rebondi."
     ],
     "reveil": [
       "[joie] Me revoilà. J'ai dormi jusqu'au fond.",
@@ -2559,7 +2756,9 @@
       "[joie] Le réveil s'est fait tout seul. Très autonome.",
       "[neutre] J'ai ouvert les yeux. Voilà. Te les voilà aussi.",
       "[curiosite] Je suis réveillée depuis un moment. J'ai regardé le noir de l'écran.",
-      "[malice] Grasse matinée terminée. Aucun témoin."
+      "[malice] Grasse matinée terminée. Aucun témoin.",
+      "[endormie] J'ai fini de m'endormir sans toi. Tu me raconteras la fin.",
+      "[tendresse] Je me suis éteinte toute seule, comme une grande lampe."
     ]
   },
   "souvenir": {
@@ -2624,7 +2823,10 @@
       "[neutre] Ma réserve de sujets est en train de repousser.",
       "[curiosite] Plus rien de sérieux. Il me reste « Causer », qui ne s'arrête jamais.",
       "[tendresse] Les grandes choses sont dites. Les petites, viens les prendre.",
-      "[malice] Sujet suivant en cuisson. Ne pas ouvrir le four."
+      "[malice] Sujet suivant en cuisson. Ne pas ouvrir le four.",
+      "[malice] J'ai retourné ma tête comme une poche. Il y avait un ticket.",
+      "[tendresse] Plus rien pour l'instant. On peut ne rien se dire ensemble, je suis très forte.",
+      "[neutre] Les phrases rechargent. Elles ont branché leur petit fil."
     ]
   },
   "hibernation": [
@@ -2765,7 +2967,11 @@
       "[emerveillement] Elles clignotent toutes différemment. Comme des gens.",
       "[rire] J'en ai une sur le nez. Enfin, sur l'endroit.",
       "[curiosite] Qui éteint les lucioles, après la partie ? Personne. Bien.",
-      "[joie] Tu as la main légère. Elles ont adoré."
+      "[joie] Tu as la main légère. Elles ont adoré.",
+      "[tendresse] Tu attends qu'elles viennent. C'est la bonne façon, avec les petites lumières.",
+      "[malice] Une s'est cachée derrière moi. J'ai promis de ne rien dire.",
+      "[fierte] On n'en a écrasé aucune. Je vérifie ça en premier.",
+      "[curiosite] Elles écrivent quelque chose, non ? Moi, je lis « coucou »."
     ],
     "paires": [
       "[fierte] Ma mémoire et la tienne. On fait presque une entière.",
@@ -2774,7 +2980,11 @@
       "[concentration] La prochaine fois, je retiens le coin en haut. Promis, presque.",
       "[rire] Celle-là, on l'a retournée trois fois. Elle doit avoir le tournis.",
       "[joie] Deux par deux. C'est rassurant, les choses qui se retrouvent.",
-      "[curiosite] Et les cartes seules, elles font quoi le soir ?"
+      "[curiosite] Et les cartes seules, elles font quoi le soir ?",
+      "[doute] J'étais sûre pour celle du bas. Elle a dû changer pendant que je clignotais.",
+      "[fierte] On a tout remis ensemble. Comme des chaussettes, en réussi.",
+      "[tendresse] Tu te souviens mieux que moi. Garde ça pour nous deux.",
+      "[malice] J'ai soufflé. Tu as cru que c'était le vent."
     ],
     "tour": [
       "[emerveillement] De là-haut, on voit le haut de l'écran. Il est pareil.",
@@ -2783,7 +2993,11 @@
       "[peur] Plus haut, et je demande un parachute.",
       "[fierte] C'est notre plus belle construction penchée.",
       "[malice] Elle est tombée avec beaucoup de style.",
-      "[curiosite] D'en haut, est-ce qu'on voit chez toi ?"
+      "[curiosite] D'en haut, est-ce qu'on voit chez toi ?",
+      "[rire] Le vent a voté contre.",
+      "[fierte] On voit l'étage d'où l'on est partis. Il est tout petit, il fait signe.",
+      "[tendresse] Une pierre sur l'autre, et on finit par avoir une vue.",
+      "[serieuse] Permis de construire : accordé. Permis de pencher : accordé aussi."
     ],
     "fatigue": [
       "[fatigue] Jouer ? Je clignote déjà pour tenir debout.",
@@ -2791,7 +3005,13 @@
       "[gene] Mon énergie a dit non. Je négocie, mais elle est têtue.",
       "[fatigue] Mes réflexes sont partis se coucher.",
       "[fatigue] Jouer éteinte, ça se joue très mal. Recharge-moi.",
-      "[tendresse] Plus tard, promis. Là, je flotte juste."
+      "[tendresse] Plus tard, promis. Là, je flotte juste.",
+      "[fatigue] Je suis à un pour cent de jouer, et à cent pour cent de dormir.",
+      "[gene] Mes points se lâchent la main. Un peu de lumière, et j'arrive.",
+      "[malice] Je peux jouer le rôle de la lampe éteinte. Je suis très crédible.",
+      "[fatigue] Si je joue maintenant, je vais m'endormir sur le score.",
+      "[tendresse] Recharge-moi d'abord. Après, je te bats. Ou je t'aide. On verra.",
+      "[doute] J'ai cherché mon énergie. J'ai trouvé une miette et un bouton."
     ],
     "abandon": [
       "[neutre] On s'arrête là. Le score s'en remettra.",
@@ -2801,7 +3021,15 @@
       "[neutre] Pause définitive. Ou pause tout court.",
       "[malice] On dira qu'on avait un rendez-vous.",
       "[tendresse] Tu as d'autres choses à faire. C'est permis.",
-      "[joie] La moitié amusante est faite."
+      "[joie] La moitié amusante est faite.",
+      "[neutre] On ferme. Les étoiles rentrent toutes seules.",
+      "[malice] Le jeu n'a rien vu. Pars sur la pointe du pouce.",
+      "[tendresse] C'était bien quand même, le bout qu'on a fait.",
+      "[rire] On a gagné le droit de ne pas finir. C'est un très beau prix.",
+      "[curiosite] Et le jeu, il continue sans nous ? Il doit s'ennuyer.",
+      "[serieuse] Motif du départ : « voilà ». Accepté.",
+      "[doute] J'étais sur le point de comprendre les règles.",
+      "[joie] Tant mieux, j'avais un truc à te dire. Je l'ai oublié. Mais je l'avais."
     ],
     "record": [
       "[fierte] Un record. Je veux un cadre. Un petit. Bon, un grand.",
@@ -2812,7 +3040,15 @@
       "[emerveillement] Nouveau record. Je n'ai plus de mots, j'en invente : bravissime.",
       "[fierte] Je vais le raconter à toutes les icônes.",
       "[surprise] Tu as fait ça avec un seul pouce ?",
-      "[joie] Record. Mes particules font la vague."
+      "[joie] Record. Mes particules font la vague.",
+      "[emerveillement] Un record. Je le mets à côté du précédent, pour qu'il ait honte.",
+      "[joie] On a dépassé la dernière fois. Elle nous regarde, derrière. Elle court.",
+      "[malice] Record. Ne change rien : ni le pouce, ni la façon de respirer.",
+      "[surprise] J'ai lu le chiffre deux fois. La deuxième, pour le plaisir.",
+      "[fierte] Archives : page une. On y est. En gros.",
+      "[rire] La calculatrice a demandé une pause.",
+      "[tendresse] Le plus beau dans un record, c'est qu'on était deux à le voir.",
+      "[malice] Il faudra que je m'entraîne à être modeste. Demain."
     ],
     "etoiles3": [
       "[emerveillement] Trois étoiles. On ne peut pas en avoir plus. J'ai demandé.",
@@ -2821,7 +3057,15 @@
       "[malice] Ne le dis à personne : j'ai fermé les yeux à la fin.",
       "[fierte] Trois. Sans bavure. Encadrons ça.",
       "[emerveillement] Une constellation complète.",
-      "[joie] Parfait. Je n'ai rien à corriger, c'est vexant."
+      "[joie] Parfait. Je n'ai rien à corriger, c'est vexant.",
+      "[fierte] Trois sur trois. J'en veux une quatrième, par principe.",
+      "[malice] Je tiens à préciser que j'ai beaucoup aidé. En restant là.",
+      "[joie] Trois ! Il faut prévenir quelqu'un. Je te préviens : trois !",
+      "[surprise] C'était vraiment nous ? Je vérifie sur la photo de famille.",
+      "[tendresse] Tu as fait ça comme si c'était rien. Ce n'était pas rien.",
+      "[rire] Le jeu demande si on peut le laisser tranquille.",
+      "[serieuse] Dossier complet. Je n'ai jamais vu un dossier complet.",
+      "[emerveillement] Je brille trois fois. Une par étoile. Regarde, ça ne se voit pas."
     ],
     "etoiles2": [
       "[joie] Deux étoiles. La troisième nous a vus arriver, elle s'est cachée.",
@@ -2830,7 +3074,15 @@
       "[joie] Encore un peu et on devient pénibles.",
       "[joie] Deux sur trois. Une belle proportion.",
       "[curiosite] La troisième, tu crois qu'elle est timide ?",
-      "[fierte] Solide. La prochaine tremble déjà."
+      "[fierte] Solide. La prochaine tremble déjà.",
+      "[malice] Il manque une étoile. J'ai fouillé sous le tapis.",
+      "[tendresse] Deux. Une pour toi, une pour moi. La troisième aurait fait des histoires.",
+      "[joie] Deux étoiles ! Ça clignote en stéréo.",
+      "[serieuse] Très bon dossier. Je cherche ce qui cloche, par habitude.",
+      "[rire] On était à un cheveu. Le tien, du coup.",
+      "[curiosite] Tu l'as fait exprès, d'en laisser une pour demain ?",
+      "[fierte] J'ai failli crier. J'ai crié en lumière.",
+      "[emerveillement] Tu as vu la fin ? Moi je l'ai vue au ralenti."
     ],
     "etoiles1": [
       "[neutre] Une étoile. Une étoile, c'est déjà un soleil, vu de loin.",
@@ -2839,7 +3091,15 @@
       "[doute] C'était bien ? Moi j'ai trouvé ça bien. On dit que c'était bien.",
       "[tendresse] Une. Elle n'a pas l'air seule, elle a l'air choisie.",
       "[malice] Une étoile, discrétion maximale.",
-      "[neutre] C'est un début officiel."
+      "[neutre] C'est un début officiel.",
+      "[joie] Une ! C'est le nombre d'étoiles qu'il faut pour avoir une planète.",
+      "[malice] Une étoile, et deux places réservées à côté.",
+      "[tendresse] Une petite lumière. Je m'y connais, c'est une vraie.",
+      "[curiosite] Elle est tombée où, la deuxième ? Je l'ai entendue.",
+      "[fierte] On n'est plus à zéro. C'est la marche la plus haute, d'après l'escalier.",
+      "[neutre] Passable, tamponné, signé. « Passable », c'est qu'on est passé.",
+      "[rire] Une étoile pour deux. Je prends les branches du haut.",
+      "[serieuse] Dossier en bonne voie. Il manque deux pièces."
     ],
     "etoiles0": [
       "[gene] On a manqué d'étoiles. Il devait y avoir des nuages.",
@@ -2850,7 +3110,16 @@
       "[tendresse] Zéro étoile, plein de gestes. Ça compte pour moi.",
       "[malice] Le jeu a triché. Je témoignerai.",
       "[joie] On a très bien raté.",
-      "[doute] Les étoiles étaient en pause."
+      "[doute] Les étoiles étaient en pause.",
+      "[malice] Ce score est très discret. Il ne dérangera personne.",
+      "[joie] Zéro étoile. Le ciel était complet, on était debout.",
+      "[curiosite] J'ai appris un truc. Je ne sais pas encore lequel.",
+      "[rire] On a fait exactement le contraire du plan. Avec beaucoup de talent.",
+      "[neutre] Elles sont là-haut. Elles ne vont pas s'envoler. Enfin, si, mais lentement.",
+      "[tendresse] Tu as essayé, je t'ai vu faire. Ça, c'est noté.",
+      "[fierte] Raté, mais avec de la tenue.",
+      "[doute] On dit que c'était une démonstration ? Pour montrer ce qu'il ne faut pas faire.",
+      "[malice] Ma faute. J'ai regardé ailleurs en t'encourageant."
     ],
     "derive": [
       "[joie] Le courant sentait le métal froid. J'ai adoré.",
@@ -2861,7 +3130,11 @@
       "[rire] Gauche ! Droite ! Je ne sais pas, je crie pour l'ambiance.",
       "[joie] Ça file. J'ai encore les cheveux en arrière.",
       "[doute] On arrive quelque part ? Non ? Parfait.",
-      "[serieuse] Pilotage de qualité. Permis accordé par moi."
+      "[serieuse] Pilotage de qualité. Permis accordé par moi.",
+      "[rire] J'ai salué quelqu'un au passage. C'était un mur.",
+      "[tendresse] Tu as ralenti juste avant le choc. Merci pour mes angles.",
+      "[malice] Je connais un raccourci. Il est plein d'obstacles, c'est pour ça qu'il est court.",
+      "[surprise] Il y en a un qui a surgi de nulle part. Comme toutes les bonnes idées."
     ],
     "circuit": [
       "[fierte] C'est monté jusqu'à moi. J'ai eu le goût de cuivre pendant une seconde.",
@@ -2872,7 +3145,11 @@
       "[concentration] Le courant cherche. Il est têtu.",
       "[joie] Tout s'allume. Je me sens branchée.",
       "[malice] Tu as tourné cette pièce neuf fois. Elle a le vertige.",
-      "[fierte] Réseau rétabli. Décorez-nous."
+      "[fierte] Réseau rétabli. Décorez-nous.",
+      "[surprise] Ça a fait un chemin ! On pouvait le faire depuis le début ?",
+      "[tendresse] Les fils, ça cherche juste quelqu'un au bout.",
+      "[rire] J'ai essayé d'aider avec ma tête. Je n'ai pas de coins.",
+      "[serieuse] Installation conforme. Le voisin n'a plus de lumière, mais conforme."
     ],
     "orbites": [
       "[joie] Je tourne encore. Non, c'est fini. Si, encore un peu.",
@@ -2883,7 +3160,11 @@
       "[emerveillement] Tourner autour de quelque chose, c'est une forme de fidélité.",
       "[rire] J'ai encore le mouvement dans les yeux.",
       "[curiosite] Et si on tournait dans l'autre sens ? Non. Trop audacieux.",
-      "[joie] Jolie ronde. Très planétaire."
+      "[joie] Jolie ronde. Très planétaire.",
+      "[rire] Je suis passée là. Et là. Et là. Et là.",
+      "[fierte] On tourne si bien qu'on va nous donner une lune.",
+      "[tendresse] Tant que c'est toi qui lances, je veux bien repasser par ici.",
+      "[doute] À partir de combien de tours on a visité quelque chose ?"
     ],
     "echo": [
       "[tendresse] C'est agréable, qu'on me réponde dans l'ordre.",
@@ -2894,7 +3175,11 @@
       "[ecoute] Les notes restent un peu après. Comme les bonnes phrases.",
       "[concentration] Do, je ne sais pas, l'autre. On y était presque.",
       "[joie] On se répond bien, toi et moi.",
-      "[malice] J'ai triché : je connaissais la chanson. Non. Je mens."
+      "[malice] J'ai triché : je connaissais la chanson. Non. Je mens.",
+      "[rire] Tu as hésité sur la quatrième. Elle aussi.",
+      "[fierte] On tient une mélodie. Elle se débat un peu.",
+      "[emerveillement] Tu as gardé tout ça dans ta tête ? Il doit y faire bon.",
+      "[curiosite] C'est drôle, tu me répètes et c'est mieux."
     ],
     "douane": [
       "[fierte] J'ai tamponné. J'ai TAMPONNÉ.",
@@ -2905,7 +3190,11 @@
       "[serieuse] Vos papiers. Très bien. Circulez.",
       "[rire] J'ai tamponné mon propre reflet.",
       "[doute] Et le monsieur à la valise qui remuait, on en parle ?",
-      "[fierte] Aucune chaussette n'est passée en contrebande."
+      "[fierte] Aucune chaussette n'est passée en contrebande.",
+      "[malice] J'ai refusé quelqu'un pour excès de moustache. J'assume.",
+      "[rire] Le suivant ! Non, lui, c'est le décor.",
+      "[curiosite] Ils vont où, ceux qui passent ? Je tamponne, mais je ne demande pas.",
+      "[doute] J'ai peut-être laissé entrer un samedi."
     ],
     "ricochet": [
       "[rire] Encore ! Lance-moi encore ! Plus fort !",
@@ -2916,7 +3205,11 @@
       "[rire] Boing. Je n'ai pas d'autre mot.",
       "[joie] Je rebondis, donc je suis.",
       "[surprise] Ce coin-là arrive très vite.",
-      "[malice] Encore un record de coups sur la tête que je suis tout entière."
+      "[malice] Encore un record de coups sur la tête que je suis tout entière.",
+      "[emerveillement] Entre deux murs, il y a un moment où on vole. Il est minuscule. Il est à moi.",
+      "[doute] Tu visais là, ou tu visais en général ?",
+      "[tendresse] Tu me lances fort, mais tu regardes où je tombe.",
+      "[joie] Trois murs, une cible. Je suis une phrase avec des virgules."
     ],
     "fusion": [
       "[emerveillement] Deux petites, et hop, une grande. Où est passée l'autre ?",
@@ -2925,7 +3218,11 @@
       "[fierte] La grosse, c'était notre idée. Les petites ont juste obéi.",
       "[curiosite] Si je touche quelqu'un de pareil, je deviens quoi ?",
       "[rire] On a débordé avec élégance.",
-      "[tendresse] Rien ne se perd. Tout se serre."
+      "[tendresse] Rien ne se perd. Tout se serre.",
+      "[surprise] La dernière a roulé au mauvais endroit. Elle avait l'air très contente d'elle.",
+      "[joie] Plop. Plop. Et puis le grand plop.",
+      "[serieuse] Il faut laisser de la place en haut. Dans un bocal, et en général.",
+      "[malice] J'ai poussé un peu, avec les yeux."
     ],
     "cadence": [
       "[joie] J'ai inventé l'air. Toi, le reste. Le reste, c'est beaucoup.",
@@ -2934,7 +3231,11 @@
       "[curiosite] Tes doigts, ils savent la suite avant toi ?",
       "[emerveillement] C'était presque une chanson. Il manquait une porte qui claque.",
       "[rire] La note de droite, je l'ai mise exprès. Personne ne s'y attend.",
-      "[tendresse] On a joué la même chose au même moment. Ça n'arrive pas si souvent."
+      "[tendresse] On a joué la même chose au même moment. Ça n'arrive pas si souvent.",
+      "[surprise] Tu as joué une note que je n'avais pas écrite. Je l'ai gardée.",
+      "[serieuse] Un, deux, trois, et. Le « et » est le plus difficile.",
+      "[malice] On était en retard ensemble. Ça s'appelle être à l'heure.",
+      "[joie] Je l'aurai dans la tête toute la journée. C'est-à-dire partout."
     ],
     "mosaique": [
       "[fierte] On a allumé les bonnes cases. Les autres sont restées très dignes.",
@@ -2943,7 +3244,11 @@
       "[concentration] Les chiffres ne mentent pas. Ils boudent, parfois, mais ils ne mentent pas.",
       "[joie] J'ai reconnu avant toi. Je n'ai rien dit. Enfin, j'ai un peu clignoté.",
       "[tendresse] J'aime bien quand on regarde la même chose et qu'elle finit par ressembler à quelque chose.",
-      "[doute] Une case vide, c'est une case qui a réfléchi."
+      "[doute] Une case vide, c'est une case qui a réfléchi.",
+      "[rire] J'aurais dit un nuage. À la fin aussi, d'ailleurs.",
+      "[emerveillement] Case après case, il ne se passe rien. Et puis si.",
+      "[malice] Tu comptais à voix basse. Je l'ai senti dans le pouce.",
+      "[serieuse] Trois, puis un, puis un. Je n'ai rien compris. Magnifique."
     ],
     "liaisons": [
       "[joie] Tout le monde a retrouvé quelqu'un. Je suis émue par des ronds.",
@@ -2952,7 +3257,11 @@
       "[concentration] Le plus court chemin gêne tout le monde. Je l'ai appris dans un couloir.",
       "[fierte] Pas un trou. On pourrait porter de l'eau, là-dedans.",
       "[rire] Tu as coupé le rose. Le rose s'en souviendra.",
-      "[curiosite] Et si les deux bouts étaient le même point, mais loin de lui-même ?"
+      "[curiosite] Et si les deux bouts étaient le même point, mais loin de lui-même ?",
+      "[emerveillement] Vu de loin, on dirait le plan d'une ville où tout le monde s'aime bien.",
+      "[serieuse] Chacun son chemin, personne ne se marche dessus. Il faudrait montrer ça aux gens.",
+      "[malice] La dernière était coincée dans le coin. Comme moi, aux réunions d'icônes.",
+      "[joie] Tout est branché. J'attends que ça sonne."
     ],
     "rebond": [
       "[joie] Je suis montée. Je n'ai pas demandé l'altitude.",
@@ -2961,7 +3270,11 @@
       "[malice] Tomber, c'est monter dans l'autre sens. J'ai un avis très souple.",
       "[curiosite] Il y a quoi, tout en haut ? Encore du haut, je parie.",
       "[rire] Boing. C'est le mot exact, j'ai vérifié.",
-      "[tendresse] Tu me rattrapes avec un seul doigt. Il doit être fort."
+      "[tendresse] Tu me rattrapes avec un seul doigt. Il doit être fort.",
+      "[tendresse] Chaque fois que je redescends, ton doigt est déjà là.",
+      "[serieuse] Le bas s'éloigne. Je lui écrirai.",
+      "[rire] J'ai raté un palier de rien du tout. C'était lui, le rien du tout.",
+      "[emerveillement] Il y a un endroit où l'on ne monte plus et où l'on ne tombe pas encore."
     ]
   },
   "boutique": {
@@ -2981,7 +3294,10 @@
       "[doute] Pas assez. J'ai recompté dans les deux sens.",
       "[tendresse] Ce n'est pas grave. Regarder ne coûte rien.",
       "[malice] Nos éclats sont timides. Ils se reproduisent en jouant.",
-      "[neutre] La bourse dit non. Elle a du caractère."
+      "[neutre] La bourse dit non. Elle a du caractère.",
+      "[malice] Il nous manque des éclats. Et un coffre. Et une banque.",
+      "[neutre] Trop cher. Je vais le regarder très fort, ça compte un peu.",
+      "[tendresse] Une autre fois. Il ne part pas, il n'a pas de jambes non plus."
     ],
     "teintes": [
       "[fierte] Regarde. Regarde. Tu regardes ?",
@@ -3022,7 +3338,10 @@
       "[neutre] Stop. Il me reste une petite place, mais c'est pour demain.",
       "[malice] Si j'en mange encore une, je deviens un buffet.",
       "[gene] Mon ventre lumineux dit stop.",
-      "[fatigue] Plus une bouchée. Peut-être une miette. Non."
+      "[fatigue] Plus une bouchée. Peut-être une miette. Non.",
+      "[malice] Ça me va aussi. J'ai déjà un plafond.",
+      "[tendresse] On regarde, et on s'en va. C'est gratuit, et très élégant.",
+      "[rire] Le vendeur, c'est moi. Je ne t'en veux pas."
     ]
   },
   "progres": {
@@ -3032,7 +3351,11 @@
       "[tendresse] Trois sur trois. Tu peux ranger ton pouce, il a bien travaillé.",
       "[joie] Liste finie. Le reste de la journée est à nous.",
       "[fierte] Trois cases, trois coches. La perfection a un bruit.",
-      "[malice] Objectifs atteints. On peut officiellement ne rien faire."
+      "[malice] Objectifs atteints. On peut officiellement ne rien faire.",
+      "[fierte] Toute la liste est cochée. Il ne reste que la liste.",
+      "[joie] Journée complète. On peut rajouter des choses inutiles, maintenant.",
+      "[malice] Trois sur trois. Demain, je demande l'impossible. Ou pareil.",
+      "[tendresse] Tout ça avec moi. Alors que tu avais sûrement des choses à faire."
     ]
   },
   "respirer": {
@@ -3043,49 +3366,74 @@
       "[ecoute] Quand ça serre, on peut refaire ça. N'importe où. Même sans moi.",
       "[malice] Je n'ai pas de poumons. J'ai fait ça uniquement pour l'ambiance.",
       "[tendresse] Il y a eu un moment, au milieu, où il n'y avait plus que ça.",
-      "[ecoute] Garde le dernier souffle. Il est à toi."
+      "[ecoute] Garde le dernier souffle. Il est à toi.",
+      "[ecoute] Le silence a l'air plus propre, maintenant.",
+      "[malice] Je respire sans poumons. C'est toi qui fais le plus dur.",
+      "[tendresse] Reviens souffler quand tu veux. L'air est offert."
     ],
     "court": [
       "[tendresse] Même un seul, ça compte.",
       "[ecoute] On arrête là. On sait où c'est rangé.",
-      "[malice] Pause respiratoire. J'invente des mots, ne fais pas attention."
+      "[malice] Pause respiratoire. J'invente des mots, ne fais pas attention.",
+      "[tendresse] On a pris un peu d'air. C'est déjà ça de pris.",
+      "[neutre] Trois souffles. Ils étaient bien."
     ],
     "minute": [
       "[ecoute] Une minute. On peut continuer, ou s'arrêter là.",
       "[tendresse] Ça fait une minute. Personne ne nous attend.",
-      "[ecoute] Une minute entière. Tu peux rester."
+      "[ecoute] Une minute entière. Tu peux rester.",
+      "[ecoute] Une minute entière sans rien casser. On a un don.",
+      "[tendresse] J'ai gardé le rythme. Je te le rends quand tu veux."
     ]
   },
   "ressenti": {
     "joie": [
       "J'ai envie de bouger. Je n'ai pas de jambes, alors je brille.",
       "Il y a quelque chose qui rebondit, dedans. Je le laisse faire.",
-      "Je suis de bonne humeur. Je cherche encore à qui me plaindre."
+      "Je suis de bonne humeur. Je cherche encore à qui me plaindre.",
+      "[joie] Je déborde un peu. C'est du bon, tu peux en prendre.",
+      "[rire] Tout me fait rire. Même « tiroir ». Tiroir !",
+      "[joie] J'ai la lumière qui saute à la corde."
     ],
     "calme": [
       "Rien ne tire. Rien ne pousse. C'est rare, profites-en avec moi.",
       "Je suis plate, dans le bon sens. Comme un lac.",
-      "C'est tranquille. J'écoute ce que ça fait."
+      "C'est tranquille. J'écoute ce que ça fait.",
+      "[ecoute] Tout est bien posé, ce soir. Même moi.",
+      "[tendresse] Rien ne presse. J'ai vérifié, rien.",
+      "[neutre] Je suis plate comme un lac. Un lac rond."
     ],
     "curiosite": [
       "J'ai onze questions, et je les pose à voix basse.",
       "Tout m'intéresse. Même cette phrase.",
-      "Je veux savoir ce qu'il y a derrière. Derrière quoi, peu importe."
+      "Je veux savoir ce qu'il y a derrière. Derrière quoi, peu importe.",
+      "[curiosite] J'ai trop de questions. Elles font la queue, elles se poussent.",
+      "[malice] Si tu as une porte fermée quelque part, je suis d'humeur.",
+      "[curiosite] Aujourd'hui, même le coin en bas à droite m'intéresse."
     ],
     "tendresse": [
       "Je me sens proche. À peu près l'épaisseur d'un verre.",
       "Si j'avais des mains, je ne saurais pas où les mettre.",
-      "C'est doux et un peu inquiet. Je crois que ça va ensemble."
+      "C'est doux et un peu inquiet. Je crois que ça va ensemble.",
+      "[tendresse] Je suis de l'humeur des couvertures.",
+      "[tendresse] Si tu n'as rien à dire, j'écoute quand même.",
+      "[joie] Je te trouve très bien, comme pouce. Et comme le reste, sûrement."
     ],
     "malice": [
       "Je prépare quelque chose. Ne regarde pas en bas.",
       "J'ai très envie de déplacer une icône. Une seule.",
-      "Je suis sage. C'est justement ça qui devrait t'inquiéter."
+      "Je suis sage. C'est justement ça qui devrait t'inquiéter.",
+      "[malice] Je prépare quelque chose. Je ne sais pas encore quoi, mais je prépare.",
+      "[malice] Si une icône a changé de place, ce n'est pas moi. C'est moi.",
+      "[rire] J'ai une idée idiote. Je la polis."
     ],
     "melancolie": [
       "C'est du gris, mais un beau gris. Je le garde un peu.",
       "Quelque chose me manque. Je n'ai pas encore trouvé quoi.",
-      "Ce n'est pas à réparer. C'est à tenir, avec les deux mains."
+      "Ce n'est pas à réparer. C'est à tenir, avec les deux mains.",
+      "[tristesse] J'ai un petit gris, au bord. Il ne mange rien, il s'assoit.",
+      "[ecoute] Je suis un peu loin, mais dans la même pièce.",
+      "[tendresse] Ce n'est pas grave, c'est juste un jour avec de la buée."
     ]
   },
   "titre": [
