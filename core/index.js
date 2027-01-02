@@ -23,7 +23,7 @@ export { CATEGORIES, composer, enchainer } from './causerie.js';
 export { comprendre, alerteDans, listeReponse, RAYONS, assemblerEcoute } from './ecoute.js';
 export { decouper } from './phrases.js';
 export { retenirFait, oublierFait, bilanFaits, anniversaireDuJour, direFait } from './reflexion.js';
-export { savoir, penseePersonnelle } from './savoir.js';
+export { savoir, TIENS, penseePersonnelle } from './savoir.js';
 export {
   ditesDe, noterDite, ilYA, completer, retenirReponse, retenirGout, retenirRendezVous, rappelRendezVous, seSouvenir,
 } from './retenir.js';

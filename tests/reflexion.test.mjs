@@ -54,6 +54,22 @@ test('elle retient ce qu’on lui dit de soi, et sait le redire', () => {
   assert.ok(V.bilanFaits(p.e).every((f) => f.titre && f.valeur));
 });
 
+test('un métier rêvé se retient ; « être heureux » n’en est pas un', () => {
+  const p = parler();
+  assert.deepEqual(p.dis('plus tard je veux être vétérinaire').fait, { k: 'metier', v: 'vétérinaire' });
+  assert.equal(p.dis('je veux faire quoi plus tard ?').valeurs.metier, 'vétérinaire');
+  assert.deepEqual(V.bilanFaits(p.e).map((x) => x.titre), ['Plus tard']);
+  for (const t of ['je veux être heureux', 'je veux être seul', 'je veux devenir meilleur', 'je veux être le premier', 'je veux être avec toi', 'je voudrais être ailleurs']) assert.equal(fait(t)?.k, undefined, t);
+});
+
+test('elle a ses préférences, toujours les mêmes, et une réponse pour le reste', () => {
+  for (const quoi of ['ta couleur préférée', 'ton film préféré', 'ton animal préféré', 'ton plat préféré']) assert.match(parler().dis(`c'est quoi ${quoi} ?`).clef, /^tien-(?!autre)/, quoi);
+  assert.equal(parler().dis("c'est quoi ton acteur préféré ?").clef, 'tien-autre');
+  for (const x of V.TIENS) assert.ok(reflexion.reponses[`tien-${x}`]?.length >= 2, x);
+  // « Ma » couleur, c'est la tienne.
+  assert.equal(parler().dis('ma couleur préférée ?').clef, 'inconnu');
+});
+
 test('un nom vient en deux temps : « j’ai un chien », puis « Rex »', () => {
   const p = parler();
   assert.equal(p.dis("j'ai un chien").attend, 'nom');

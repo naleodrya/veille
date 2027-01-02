@@ -60,6 +60,35 @@ test('écrire : fautes, abréviations et langage de tous les jours', () => {
   assert.equal(lis('?!').type, 'incompris');
 });
 
+test('écrire : ce qui tombait à côté tombe juste', () => {
+  const sujets = {
+    'je suis seul': 'seul', 'je suis seule': 'seul', 'mes parents se disputent': 'parents-disputent', 'tu me saoules': 'insulte', 'ma grand-mère est malade': 'maladie-proche', 'mon chat est malade': 'animal-malade',
+    "elle m'a dit non": 'rateau', "j'aime un garçon de ma classe": 'crush', "on s'est moqué de moi": 'moquerie', 'je me trouve pas beau': 'confiance-soi', 'je suis nulle': 'confiance-soi', "j'ai un truc à te dire": 'a-dire',
+    "j'aimerais te voir en vrai": 'voir-en-vrai', "qui t'a créé ?": 'createur', "j'ai raté mon bus": 'trajet', "j'aime bien parler avec toi": 'compliment',
+    't ki toi': 'tu-es-qui', 'tu fé koi': 'tu-fais-quoi', 'jmange une pomme': 'faim', 'jregarde un film': 'film', cv: 'cava',
+  };
+  for (const [phrase, id] of Object.entries(sujets)) assert.equal(lis(phrase).sujet?.id, id, phrase);
+  assert.equal(lis('bah oui').court?.id, 'oui');
+  assert.equal(lis('je sais').type, 'court');
+  // Une vraie envie de boire, elle, garde sa page à elle.
+  assert.equal(lis('je suis saoul').sujet.id, 'alcool');
+});
+
+test('écrire : les questions sur l’app ont une vraie réponse, et mènent au bon endroit', () => {
+  const portes = {
+    'comment on gagne des éclats': 'boutique', "c'est quoi les souvenirs ?": 'carnet', 'je veux changer de couleur': 'boutique', 'comment tu évolues': 'formes', "j'ai peur de perdre ma partie": 'reglages', 'comment couper la musique': 'reglages',
+    "je comprends rien à l'app": 'aide', 'comment te recharger ?': 'soins', 'on va se promener': 'sorties', 'montre-moi ta chambre': 'chambre', 'je peux te prendre en photo ?': 'studio',
+  };
+  const ecran = readFileSync(new URL('../js/ecrire.js', import.meta.url), 'utf8');
+  for (const [phrase, action] of Object.entries(portes)) assert.equal(lis(phrase).sujet?.action, action, phrase);
+  for (const a of new Set(ecoute.sujets.map((s) => s.action).filter(Boolean))) assert.match(ecran, new RegExp(`\\b${a}: ['"]`), `aucun bouton pour « ${a} »`);
+});
+
+test('écrire : une écriture pressée n’efface pas une phrase grave', () => {
+  for (const p of ['jveux mourir', 'jvais me suicider', 'jveu en finir', 'jme fais du mal', 'j veux plus vivre']) assert.ok(lis(p).alerte, p);
+  for (const p of ['jmeurs de faim', 'jmeurs de chaud', 'jrigole', 'jdois finir mon devoir']) assert.equal(lis(p).alerte, null, p);
+});
+
 test('écrire : les phrases qu’elle propose, elle les comprend', () => {
   for (const p of ecoute.idees) assert.notEqual(lis(p).type, 'incompris', p);
 });

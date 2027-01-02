@@ -5,7 +5,7 @@ import { lettres, VIDES, COUPE, decouper, presque, trouver, contient, quandDans 
 import { reflechir } from './reflexion.js';
 
 /** Les rayons de `data/ecoute/` : des thèmes en plus, rangés par famille. */
-export const RAYONS = ['manger', 'ecole', 'loisirs', 'nature', 'quotidien', 'gens', 'coeur', 'monde', 'elle', 'bavardage'];
+export const RAYONS = ['manger', 'ecole', 'loisirs', 'nature', 'quotidien', 'gens', 'coeur', 'monde', 'elle', 'bavardage', 'appli'];
 /** Tout ce qu'elle reconnaît : la base d'abord, puis les rayons. */
 export const assemblerEcoute = (base, rayons, reflexion = null) => ({ ...base, sujets: [...base.sujets, ...rayons.flat()], reflexion });
 
@@ -94,7 +94,7 @@ function goutDans(mots) {
     while (['bien', 'trop', 'beaucoup', 'vraiment', 'surtout', 'du', 'tout'].includes(suite[0]?.n)) suite = suite.slice(1);
     const fin = suite.findIndex((m) => COUPE.has(m.n));
     if (fin >= 0) suite = suite.slice(0, fin);
-    if (!suite.length || suite.length > 5 || ['pas', 'ca', 'toi', 'te', 't', 'l', 'personne', 'etre', 'ta', 'ton', 'tes', 'me', 'm', 'se'].includes(suite[0].n) || !suite.some((m) => !VIDES.has(m.n) && m.n.length > 2)) return null;
+    if (!suite.length || suite.length > 5 || suite.at(-1).n === 'toi' || ['pas', 'ca', 'toi', 'te', 't', 'l', 'personne', 'quelqu', 'etre', 'ta', 'ton', 'tes', 'me', 'm', 'se'].includes(suite[0].n) || !suite.some((m) => !VIDES.has(m.n) && m.n.length > 2) || suite.slice(0, 2).some((m) => ['fille', 'garcon', 'mec', 'meuf', 'gars', 'type'].includes(m.n))) return null;
     const quoi = suite.map((m) => m.o).filter((o, k, t) => o !== t[k - 1]).join(' ').slice(0, 32);
     return { quoi, sens };
   }
@@ -160,7 +160,10 @@ function themeDe(mots, { ecoute, demandes, semaine, question, base }) {
   if (gout && (!s || s.sujet.ton !== 'lourd')) return { ...base, type: 'gout', gout, sujet: s?.sujet ?? null, echo: gout.quoi };
   if (s) return { ...base, type: 'sujet', sujet: s.sujet, echo: s.echo, negation: s.negation };
 
-  const court = ecoute.courts.find((c) => c.cles.some((x) => lettres(x) === mots.map((m) => m.n).join(' ')));
+  // « Bah oui », « ah non » : le premier mot ne change rien au reste.
+  const phrase = mots.map((m) => m.n).join(' ');
+  const nue = phrase.replace(/^((bah|ben|euh|heu|ah|oh|bon|hein|mais|eh|beh) )+/, '');
+  const court = [phrase, nue].map((t) => ecoute.courts.find((c) => c.cles.some((x) => lettres(x) === t))).find(Boolean);
   if (court) return { ...base, type: 'court', court };
   if (/^\d+$/.test(mots.map((m) => m.n).join(''))) return { ...base, type: 'court', court: ecoute.courts.find((c) => c.id === 'nombre'), echo: mots[0].o };
   if (question) return { ...base, type: 'question', sorte: SONDES.find(([, l]) => contient(mots, l))?.[0] ?? 'oui-non' };

@@ -3,7 +3,9 @@
 export const sansAccents = (t) => t.toLowerCase().replaceAll('œ', 'oe').replaceAll('æ', 'ae').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 export const lettres = (t) => sansAccents(t).replace(/[^a-z0-9*]+/g, ' ').trim();
 /** « saluuuut » devient « salut » ; « coool », « col » : l'à-peu-près rattrape le reste. */
-const calmer = (mot) => mot.replace(/([a-z])\1{2,}/g, '$1');
+const calmer = (mot) => mot.replace(/([a-z])\1{2,}/g, '$1').replace(/([aiun])\1$/, '$1');
+/** « jmange », « jregarde » : aucun mot français ne commence comme ça, c'est un « je » pressé. */
+const PRESSE = /^j([bcdfghklmnpqrstvwxz][a-z]{2,})$/;
 
 const VOYELLE = /^[aeiouyh]/;
 /** Mots qui décident si « tes » veut dire « tu es », et « tas » « tu as ». */
@@ -21,6 +23,8 @@ export function decouper(texte, abreviations = {}) {
     const suivant = sansAccents(bruts[i + 1] ?? '');
     const avant = sortie.at(-1)?.n;
     let long = Object.hasOwn(abreviations, mot) ? abreviations[mot] : null;
+    if (!long && PRESSE.test(mot)) long = `je ${mot.slice(1)}`;
+    if (mot === 'cv' && i === 0 && bruts.length < 4) long = 'ca va';
     if (mot === 't' && VOYELLE.test(suivant)) long = null;
     if (mot === 'c' && suivant.startsWith('e')) long = null;
     if (mot === 'g' && !suivant) long = null;

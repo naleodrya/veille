@@ -59,13 +59,17 @@ export const aToi = (qui) => `${PROCHES[qui] && !/^[aeiou]/.test(qui) ? 'ta' : '
 const PREFERES = {
   couleur: 1, film: 0, serie: 1, jeu: 0, 'jeu video': 0, livre: 0, matiere: 1, plat: 0, chanson: 1, groupe: 0, chanteur: 0, chanteuse: 1, artiste: 0, animal: 0, sport: 0, saison: 1, manga: 0, anime: 0, dessert: 0, jour: 0, personnage: 0, fruit: 0, gateau: 0, glace: 1, equipe: 1, joueur: 0, mot: 0, chiffre: 0, nombre: 0, moment: 0, prof: 0, acteur: 0, actrice: 1, youtubeur: 0, streamer: 0, pizza: 1, musique: 1, pays: 0, ville: 1, boisson: 1, fleur: 1, odeur: 1,
 };
-const PREF = Object.keys(PREFERES).sort((a, b) => b.length - a.length).join('|');
+export const PREF = Object.keys(PREFERES).sort((a, b) => b.length - a.length).join('|');
 const PREF_ACCENTS = { serie: 'série', matiere: 'matière', 'jeu video': 'jeu vidéo', gateau: 'gâteau', equipe: 'équipe' };
 const prefere = (quoi) => `${PREFERES[quoi] && !/^[aeiou]/.test(quoi) ? 'ta' : 'ton'} ${PREF_ACCENTS[quoi] ?? quoi} ${PREFERES[quoi] ? 'préférée' : 'préféré'}`;
 
 const ACTIVITES = { foot: 'le foot', football: 'le foot', basket: 'le basket', tennis: 'le tennis', danse: 'la danse', piano: 'le piano', guitare: 'la guitare', batterie: 'la batterie', basse: 'la basse', violon: 'le violon', chant: 'le chant', natation: 'la natation', judo: 'le judo', rugby: 'le rugby', hand: 'le hand', volley: 'le volley', escalade: 'l’escalade', dessin: 'le dessin', theatre: 'le théâtre', equitation: 'l’équitation', skate: 'le skate', velo: 'le vélo', course: 'la course', muscu: 'la muscu', boxe: 'la boxe', karate: 'le karaté', gym: 'la gym', badminton: 'le badminton', couture: 'la couture', photo: 'la photo' };
 const CLASSES = { cp: 'CP', ce1: 'CE1', ce2: 'CE2', cm1: 'CM1', cm2: 'CM2', '6e': 'sixième', '6eme': 'sixième', sixieme: 'sixième', '5e': 'cinquième', '5eme': 'cinquième', cinquieme: 'cinquième', '4e': 'quatrième', '4eme': 'quatrième', quatrieme: 'quatrième', '3e': 'troisième', '3eme': 'troisième', troisieme: 'troisième', seconde: 'seconde', '2nde': 'seconde', '2de': 'seconde', premiere: 'première', '1ere': 'première', terminale: 'terminale', tle: 'terminale', term: 'terminale', licence: 'licence', master: 'master', prepa: 'prépa', bts: 'BTS', fac: 'fac', apprentissage: 'apprentissage', alternance: 'alternance' };
 const CLASSE = Object.keys(CLASSES).join('|');
+
+// Un métier, à sa terminaison ; et les mots qui lui ressemblent sans en être un.
+const METIER = /(eur|euse|ier|iere|iste|ien|ienne|logue|trice|pilote|avocate?|architecte|interprete|prof|professeure?|veto|veterinaire|astronaute|juge|maire|presidente?|chef|cheffe|medecin|sage femme|agent|hacker|streamer|gamer|youtuber|designer|developpeuse?|artisan|marin|clown|poete|notaire|libraire|mannequin|gendarme)$/;
+const PAS_METIER = /^(meilleure?|interieur|exterieur|superieur|dernier|derniere|premier|premiere|entier|entiere|bien|ancien|rien|mien|tien|sien|combien|seule?|leur|ailleurs|majeure?|mineure?)$/;
 
 /* --------------------------------- Les dates -------------------------------- */
 
@@ -143,6 +147,11 @@ function faitDans(p, ctx) {
   if (r) return fait(`prefere:${r[1]}`, court(r.o(2)), 'prefereRetenu', { quoi: prefere(r[1]), valeur: court(r.o(2)) });
   r = p.lire(new RegExp(`^(.+) (?:c est|est) (?:mon|ma) (${PREF}) preferee?$`));
   if (r && r[1].split(' ').length <= 5) return fait(`prefere:${r[2]}`, court(r.o(1)), 'prefereRetenu', { quoi: prefere(r[2]), valeur: court(r.o(1)) });
+  r = p.lire(/(?:^| )(?:je veux|je voudrais|j aimerais|je reve de|je reve d|mon reve c est de|mon reve c est d) (?:devenir|etre) (?:une? )?(.+)$/);
+  if (r) {
+    const [premier] = r[1].split(' ');
+    if (METIER.test(premier) && !PAS_METIER.test(premier)) return fait('metier', court(r.o(1), 3).replace(/^une? /i, ''), 'metierRetenu', { metier: court(r.o(1), 3).replace(/^une? /i, '') }, r[1].split(' ').length <= 4);
+  }
   r = p.lire(new RegExp(`(?:^| )(?:je suis|je rentre|je passe) en (?:classe de )?(${CLASSE})(?: |$)`));
   if (r) return fait('classe', CLASSES[r[1]], 'classeRetenue', { classe: CLASSES[r[1]] }, p.simple.split(' ').length <= 6);
   r = p.lire(new RegExp(`(?:^| )je (?:fais|joue|pratique) (?:du|de la|de l|au|a la|le|la) (${Object.keys(ACTIVITES).join('|')})(?: |$)`));
@@ -171,7 +180,7 @@ export function oublierFait(etat, k) {
 export function direFait(k, v) {
   const [sorte, quoi] = k.split(':');
   const titre = {
-    age: () => 'Ton âge', anniversaire: () => 'Ton anniversaire', ville: () => 'Chez toi', classe: () => 'Ta classe',
+    age: () => 'Ton âge', anniversaire: () => 'Ton anniversaire', ville: () => 'Chez toi', classe: () => 'Ta classe', metier: () => 'Plus tard',
     nom: () => capitale(aToi(quoi)), a: () => 'À la maison', prefere: () => capitale(prefere(quoi)), fait: () => 'Tu fais',
   }[sorte]?.() ?? capitale(quoi ?? sorte);
   const valeur = sorte === 'age' ? `${v} ans` : sorte === 'anniversaire' ? `le ${jourMois(v)}` : sorte === 'a' ? v.replace(/\b(\p{L}+(?: d inde)?)(s?)\b/gu, (t, m, s) => (ACCENTS[m] ? ACCENTS[m] + s : t)) : String(v);
@@ -195,11 +204,16 @@ export const anniversaireDuJour = (e, maintenant) => {
 const memoire = (clef, valeurs, plus = {}) => ({ type: 'memoire', clef, valeurs, ...plus });
 
 /** Une question sur ce qu'elle a retenu : une vraie réponse, ou l'aveu qu'on ne le lui a jamais dit. */
-function rappelDans(p, { etat, maintenant }) {
+function rappelDans(p, { etat, maintenant, question: ctxQuestion }) {
   const f = etat?.retenu.faits ?? {};
   const inconnu = (quoi, plus) => memoire('inconnu', { quoi }, plus);
   let r = p.lire(new RegExp(`(?:comment|nom|prenom|nomme).*(?:^| )(?:mon|ma) (${QUI})(?: |$)`)) ?? p.lire(new RegExp(`^(?:mon|ma) (${QUI}) .*(?:appelle comment|comment il s appelle|c est quoi son nom)`));
   if (r && /appell|nom|comment/.test(p.simple) && !/comment (va|faire|gerer|dire|je|on|calmer|rendre|aider)/.test(p.simple)) {
+    const v = f[`nom:${r[1]}`]?.v;
+    return v ? memoire('nomConnu', { nom: v, qui: aToi(r[1]) }) : inconnu(`le nom de ${aToi(r[1])}`, { qui: r[1], attend: 'nom' });
+  }
+  r = p.lire(new RegExp(`(?:je t ai|je t avais|je t en ai) (?:deja )?(?:parle|dit|raconte).* (?:mon|ma) (${QUI})(?: |$)`));
+  if (r && ctxQuestion) {
     const v = f[`nom:${r[1]}`]?.v;
     return v ? memoire('nomConnu', { nom: v, qui: aToi(r[1]) }) : inconnu(`le nom de ${aToi(r[1])}`, { qui: r[1], attend: 'nom' });
   }
@@ -210,6 +224,7 @@ function rappelDans(p, { etat, maintenant }) {
   if (/(j habite ou|ou j habite|ou est ce que j habite|je vis ou|ou je vis)/.test(p.simple)) return f.ville ? memoire('villeConnue', { ville: f.ville.v }) : inconnu('où tu habites');
   r = p.lire(new RegExp(`(?:mon|ma) (${PREF}) preferee?$`));
   if (r) return f[`prefere:${r[1]}`] ? memoire('prefereConnu', { quoi: prefere(r[1]), valeur: f[`prefere:${r[1]}`].v }) : inconnu(prefere(r[1]));
+  if (/(je veux (faire|etre|devenir) quoi|mon (futur )?metier|quel metier je veux|ce que je veux faire) ?(plus tard)?$/.test(p.simple) && (ctxQuestion || /quoi|quel/.test(p.simple))) return f.metier ? memoire('metierConnu', { metier: f.metier.v }) : inconnu('ce que tu veux faire plus tard');
   if (/(je suis en quelle classe|en quelle classe je suis)/.test(p.simple)) return f.classe ? memoire('classeConnue', { classe: f.classe.v }) : inconnu('ta classe');
   if (/(tu sais quoi (sur|de) moi|(que|ce que|qu est ce que) tu (sais|connais|as retenu|retiens) (sur|de) moi|que sais tu (sur|de) moi|tu as retenu quoi|tu retiens quoi)/.test(p.simple) && etat) {
     const l = bilanFaits(etat);
@@ -227,7 +242,7 @@ function oubliDans(p, { etat, fil }) {
   const r = p.lire(new RegExp(`(?:mon|ma) (${QUI})(?: |$)`));
   const q = p.lire(new RegExp(`(?:mon|ma) (${PREF}) preferee?`));
   const k = q ? [`prefere:${q[1]}`]
-    : /mon age/.test(p.simple) ? ['age'] : /mon anniv/.test(p.simple) ? ['anniversaire'] : /(ma ville|ou j habite|mon adresse)/.test(p.simple) ? ['ville'] : /ma classe/.test(p.simple) ? ['classe']
+    : /mon age/.test(p.simple) ? ['age'] : /mon anniv/.test(p.simple) ? ['anniversaire'] : /(ma ville|ou j habite|mon adresse)/.test(p.simple) ? ['ville'] : /ma classe/.test(p.simple) ? ['classe'] : /(mon metier|ce que je veux faire)/.test(p.simple) ? ['metier']
       : r ? [`nom:${r[1]}`, `a:${r[1]}`] : null;
   if (/mon prenom/.test(p.simple) && etat?.retenu.prenom) return { type: 'oubli', prenom: true, clef: 'oublie', valeurs: { quoi: 'ton prénom' } };
   const connus = k?.filter((x) => f[x]);

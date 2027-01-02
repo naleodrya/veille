@@ -21,6 +21,21 @@ const MAX = 140;
 const SUITES = {
   recits: 'Raconte.', blagues: 'Une blague.', devinettes: 'Une devinette.', vraifaux: 'Vrai ou faux ?', inventions: 'Invente.',
   souviens: 'Dis-moi.', jeux: 'On joue.',
+  boutique: 'Ouvrir la boutique.', carnet: 'Ouvrir le carnet.', formes: 'Voir ses formes.', reglages: 'Ouvrir les réglages.', aide: 'Lire le mode d’emploi.',
+  soins: 'Prendre soin d’elle.', sorties: 'Choisir un lieu.', chambre: 'Voir sa chambre.', studio: 'Prendre une photo.',
+};
+// Un endroit de l'app dont on vient de parler : elle y emmène.
+const PORTES = {
+  jeux: () => ouvrirJeux(),
+  boutique: async () => (await import('./boutique.js')).ouvrirBoutique(),
+  carnet: async () => (await import('./feuilles.js')).ouvrirCarnet(),
+  formes: async () => (await import('./formes.js')).ouvrirFormes(),
+  reglages: async () => (await import('./feuilles.js')).ouvrirReglages(),
+  aide: async () => (await import('./mode-emploi.js')).ouvrirModeEmploi(),
+  soins: async () => (await import('./menus.js')).ouvrirSoins(),
+  sorties: async () => (await import('./sorties.js')).ouvrirSorties(),
+  chambre: async () => (await import('./chambre.js')).ouvrirChambre(),
+  studio: async () => (await import('./studio.js')).ouvrirStudio(),
 };
 
 /* -------------------- Les phrases qu'elle n'a pas comprises ------------------- */
@@ -172,9 +187,9 @@ function proposer(action = null, { suite = false, encore = '' } = {}) {
 async function continuer(action) {
   ranger();
   son.valider();
-  if (action === 'jeux') {
+  if (PORTES[action]) {
     entrerRefuge();
-    ouvrirJeux();
+    await PORTES[action]();
     return;
   }
   if (action === 'souviens') await jouerDiscussion(souvenirDeVous(0) ?? { id: 'retenu:rien', debut: ['[tendresse] Pour l’instant, on se fabrique des souvenirs. Je préviens quand il y en a un de mûr.'] }, { enregistrer: false });

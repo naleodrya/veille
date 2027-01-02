@@ -7,11 +7,15 @@ import { faitsDuJour, pageDuJour } from './journal.js';
 import { bouton } from './plante.js';
 import { numeroJour, dateLocale } from './temps.js';
 import { empreinte, melanger } from './hasard.js';
-import { direFait, joursAvant, aToi } from './reflexion.js';
+import { direFait, joursAvant, aToi, PREF } from './reflexion.js';
 
 const dit = (clef, valeurs = {}) => ({ type: 'savoir', clef, valeurs });
 const simple = (t) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const pluriel = (n, un, plusieurs) => `${n} ${n > 1 ? plusieurs : un}`;
+
+/** Ses préférences à elle : toujours les mêmes, dites autrement. Le reste a une réponse commune. */
+export const TIENS = ['couleur', 'film', 'serie', 'jeu', 'livre', 'matiere', 'plat', 'chanson', 'animal', 'saison', 'jour', 'mot', 'chiffre', 'moment', 'odeur', 'pays', 'dessert', 'sport'];
+const COMME = { 'jeu video': 'jeu', musique: 'chanson', nombre: 'chiffre', manga: 'livre', anime: 'serie', gateau: 'dessert', glace: 'dessert', pizza: 'plat', ville: 'pays', fleur: 'odeur' };
 
 /** Le jeu dont on parle, ou à défaut celui auquel on joue le plus. */
 function jeuDe(t, e, jeux) {
@@ -33,9 +37,14 @@ function journee(page, { journal, jeux }, e) {
 /** Répond à une question sur elle ou sur vous deux, ou null si ce n'en est pas une. */
 export function savoir(t, { etat: e, maintenant, monde = {}, question }) {
   const { jeux = [], formes = [], temps = [], chantiers = [], reves = [], lubies = [] } = monde;
-  const demande = question || /^(dis moi|raconte)/.test(t);
+  const demande = question || /^(dis moi|raconte)/.test(t) || /(^| )(quoi|combien|quand|quelle?)( |$)/.test(t);
   if (!demande) return null;
 
+  const tien = new RegExp(`(?:^| )(?:ton|ta|tes) (${PREF})s? preferee?s?(?: |$)`).exec(t);
+  if (tien) {
+    const quoi = COMME[tien[1]] ?? tien[1];
+    return dit(`tien-${TIENS.includes(quoi) ? quoi : 'autre'}`);
+  }
   if (/((de |d )?quelle humeur|ton humeur|tu te sens (comment|bien)|comment tu te sens|tu ressens quoi|qu est ce que tu ressens|tu es (triste|heureuse|contente|en colere|de bonne humeur|joyeuse|calme|melancolique|bien))/.test(t) && !/si je|quand je/.test(t)) {
     const d = dominante(e);
     return dit(`humeur-${d.cle}`, { humeur: d.mot });
@@ -110,6 +119,7 @@ export function penseePersonnelle(e, maintenant, hasard = 0) {
     if (sorte === 'nom') possibles.push([k, 'penseNom', { nom: x.v, qui: aToi(quoi) }]);
     else if (sorte === 'prefere') possibles.push([k, 'pensePrefere', { quoi: direFait(k, x.v).titre.toLowerCase(), valeur: x.v }]);
     else if (sorte === 'fait') possibles.push([k, 'penseActivite', { quoi: x.v }]);
+    else if (k === 'metier') possibles.push([k, 'penseMetier', { metier: x.v }]);
     else if (k === 'ville') possibles.push([k, 'penseVille', { ville: x.v }]);
     else if (k === 'anniversaire') {
       const n = joursAvant(x.v, maintenant, e.decalage);

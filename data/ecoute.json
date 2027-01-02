@@ -131,7 +131,7 @@
   "quil": "qu il",
   "quon": "qu on",
   "jmarrete": "je m arrete",
-  "mappelle": "m appelle"
+  "mappelle": "m appelle", "ki": "qui", "ke": "que", "kel": "quel", "kelle": "quelle", "kan": "quand", "fe": "fais", "fai": "fais", "tt": "tout", "pb": "probleme", "pbs": "probleme", "pck": "parce que", "psq": "parce que", "grv": "grave", "srx": "serieux", "stv": "si tu veux", "dja": "deja", "jte": "je te", "jle": "je le", "jla": "je la", "jtai": "je t ai", "tpx": "tu peux", "vmt": "vraiment", "vrmnt": "vraiment", "koman": "comment", "komen": "comment", "cmt": "comment", "cmb": "combien", "pcke": "parce que", "qq1": "quelqu un", "ojd": "aujourd hui", "ojrd": "aujourd hui", "bizarr": "bizarre", "mdrr": "mdr", "ptdrr": "mdr"
  },
  "sujets": [
   {
@@ -313,7 +313,7 @@
   },
   {
    "id": "seul",
-   "cles": ["je me sens seul*", "tout seul", "toute seule", "solitude", "j'ai pas d'amis", "j'ai pas d'ami", "je n'ai pas d'amis", "personne me parle"],
+   "cles": ["je me sens seul*", "tout seul", "toute seule", "solitude", "j'ai pas d'amis", "j'ai pas d'ami", "je n'ai pas d'amis", "personne me parle", "je suis seul", "je suis seule", "toujours seul", "toujours seule", "je mange seul", "je mange seule", "je suis tout seul", "personne avec qui parler"],
    "ton": "lourd",
    "reponses": [
     "[tendresse] Ici, on est deux. Ce n'est pas beaucoup. Ce n'est pas zéro.",
@@ -333,7 +333,7 @@
   },
   {
    "id": "honte",
-   "cles": ["honte", "gêné*", "la gêne", "ridicule", "j'ai été nul*", "je suis nul*", "je suis bête", "je suis stupide", "je suis moche"],
+   "cles": ["honte", "gêné*", "la gêne", "ridicule", "j'ai été nul*", "je suis bête", "je suis stupide"],
    "ton": "lourd",
    "reponses": [
     "[serieuse] Je ne suis pas d'accord. Je le note, en face de ta phrase.",
@@ -354,7 +354,7 @@
   },
   {
    "id": "compliment",
-   "cles": ["tu es belle", "tu es jolie", "tu es mignonne", "tu es drôle", "tu es géniale", "tu es cool", "tu es la meilleure", "tu es incroyable", "tu es intelligente", "trop mignonne", "je t'aime bien", "j'adore ta voix", "tu me fais rire"],
+   "cles": ["tu es belle", "tu es jolie", "tu es mignonne", "tu es drôle", "tu es géniale", "tu es cool", "tu es la meilleure", "tu es incroyable", "tu es intelligente", "trop mignonne", "je t'aime bien", "j'adore ta voix", "tu me fais rire", "j'aime parler avec toi", "j'aime bien parler avec toi", "j'aime te parler", "j'aime bien te parler", "ça fait du bien de te parler"],
    "reponses": [
     "[gene] Je rougis. En bleu. Ça se voit moins.",
     "[fierte] Je le savais, mais je préfère quand c'est toi.",
@@ -373,7 +373,7 @@
   },
   {
    "id": "insulte",
-   "cles": ["ta gueule", "tg", "ferme la", "tu es nulle", "tu es moche", "tu es bête", "tu es conne", "connasse", "idiote", "tu sers à rien", "je te déteste", "tu m'énerves", "débile", "tu es stupide", "nique", "niquer", "batard", "tu saoules", "tu soules", "tu me soules"],
+   "cles": ["ta gueule", "tg", "ferme la", "tu es nulle", "tu es moche", "tu es bête", "tu es conne", "connasse", "idiote", "tu sers à rien", "je te déteste", "tu m'énerves", "débile", "tu es stupide", "nique", "niquer", "batard", "tu saoules", "tu soules", "tu me soules", "tu me saoules", "tu me gonfles", "tu me fatigues", "tu m'agaces", "tu me saoule", "tu es chiante", "tu es relou"],
    "reponses": [
     "[boude] Je note. En tout petit, pour ne pas lui faire de publicité.",
     "[neutre] Tu appuies plus fort que d'habitude. La phrase est pour moi, ou elle passait par là ?",
@@ -797,7 +797,7 @@
   },
   {
    "id": "moquerie",
-   "cles": ["se moquent de moi", "se moque de moi", "m'insulte", "m'insultent", "me traitent de", "me traite de", "rejeté*", "exclu*"],
+   "cles": ["se moquent de moi", "se moque de moi", "m'insulte", "m'insultent", "me traitent de", "me traite de", "rejeté*", "exclu*", "moqué de moi", "moquée de moi", "moqués de moi", "m'a insulté", "m'a insultée", "m'ont insulté", "m'ont insultée", "m'a traité de", "m'a traitée de", "m'ont traité de"],
    "ton": "lourd",
    "fort": true,
    "reponses": [
@@ -840,7 +840,7 @@
   },
   {
    "id": "ok",
-   "cles": ["ok", "d accord", "ca marche", "bon", "bah", "ben", "mouais", "hmm", "ah", "oh", "ah bon", "ah ok", "cool", "super"],
+   "cles": ["ok", "d accord", "ca marche", "bon", "bah", "ben", "mouais", "hmm", "ah", "oh", "ah bon", "ah ok", "cool", "super", "je sais", "si", "mais si", "compris", "je vois"],
    "reponses": [
     "[malice] « {echo} ». Tu as mis combien de temps à l'écrire, celui-là ?",
     "[ecoute] Je prends. Il y a un silence derrière. Il est à toi ?",
