@@ -428,6 +428,36 @@
     },
     "versions": [
       {
+        "version": 6,
+        "dit": "J'ai rangé ma voix. J'ai trouvé une mémoire derrière.",
+        "points": [
+          {
+            "titre": "Je ne me coupe plus la parole",
+            "texte": "Mes phrases attendent leur tour. Tu as le temps de les lire, même les longues."
+          },
+          {
+            "titre": "Je retiens ce que tu me dis",
+            "texte": "Un prénom, un âge, un animal, un plat préféré. Carnet, « Journal », « Toi ». Un geste suffit pour que j'oublie."
+          },
+          {
+            "titre": "Je réfléchis un peu mieux",
+            "texte": "Écris-moi un calcul, une date, un « pourquoi ? ». Je suis le fil, et je te demande la suite."
+          },
+          {
+            "titre": "Deux jeux de logique",
+            "texte": "« Mosaïque » : une image à déduire. « Liaisons » : des lumières à relier, sans rien croiser."
+          },
+          {
+            "titre": "Deux duels",
+            "texte": "« Quatre d'affilée » et « Le code ». Je réfléchis pour de vrai. Plus tu gagnes, plus je m'applique."
+          },
+          {
+            "titre": "Et sous le capot",
+            "texte": "Des centaines de phrases neuves. Et les mises à jour pèsent beaucoup moins lourd."
+          }
+        ]
+      },
+      {
         "version": 5,
         "dit": "J'ai changé l'enseigne. Et presque tout ce qu'il y a derrière.",
         "points": [

@@ -4,6 +4,7 @@ import { partie } from './partie.js';
 import { el } from './ecran.js';
 import { h, sortir } from './outils.js';
 import { son } from './son.js';
+import { auCalme } from './regie.js';
 
 export async function surveillerMisesAJour() {
   if (!('serviceWorker' in navigator)) return;
@@ -44,11 +45,12 @@ export async function surveillerMisesAJour() {
 }
 
 let bandeau = null;
-function proposer(nouveau) {
+function proposer(nouveau, essai = 0) {
   if (bandeau?.isConnected) return;
-  // Jamais au milieu d'une partie ou d'une conversation.
-  if (['jeu', 'imprevu', 'discussion', 'arrivee', 'mue', 'souvenir'].includes(app.mode)) {
-    setTimeout(() => proposer(nouveau), 3000);
+  // Jamais au milieu d'une partie ou d'une conversation, ni par-dessus une phrase (sauf si elle parle depuis trop longtemps).
+  const occupee = ['jeu', 'imprevu', 'duel', 'discussion', 'arrivee', 'mue', 'souvenir'].includes(app.mode);
+  if (occupee || (!auCalme(700) && essai < 12)) {
+    setTimeout(() => proposer(nouveau, essai + (occupee ? 0 : 1)), 3000);
     return;
   }
   bandeau = h('button.message', {

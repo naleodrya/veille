@@ -10,9 +10,10 @@ Tout ce qu'elle dit est dans ce dossier. Pas besoin de toucher au code.
 | `loisirs.json` | Ses sorties, sa plante (`fleurs`, `traces`, `plante`), sa chambre |
 | `causerie/*.json` | Causer, dans le menu Parler : récits, questions, devinettes… Elle retient la réponse aux questions, rien d'autre |
 | `ecoute.json` | « Écris-lui » : les mots qu'elle reconnaît (`cles`) et ce qu'elle répond. `alertes` ouvre les numéros d'aide : à modifier avec beaucoup de soin |
-| `ecoute/*.json` | Les autres thèmes d'« Écris-lui », rangés par famille : manger, école, loisirs, nature, quotidien, gens, cœur, monde, elle, bavardage |
+| `ecoute/*.json` | Les autres thèmes d'« Écris-lui », rangés par famille : manger, école, loisirs, nature, quotidien, gens, cœur, monde, elle, bavardage, et l'app elle-même (`appli`) |
+| `reflexion.json` | Ce qu'elle répond quand elle retient, compte, suit le fil ou parle d'elle (`reponses`), ce qu'elle repense de toi (`pensees`), les capitales |
 | `echanges.json` | Comment elle change de sujet, reparle d'une ancienne réponse, parie, réagit à ce qu'on dit de ses pensées |
-| `duels.json` | Contre elle : morpion, mot caché (`mots`), « Je devine » (`questions`, `choses`) |
+| `duels.json` | Contre elle : quatre d'affilée, le code, morpion, mot caché (`mots`), « Je devine » (`questions`, `choses`) |
 | `lubies.json` | Son idée fixe du jour |
 | `absences.json` | Ce qu'on la surprend à faire en revenant |
 | `surprises.json` | Les événements rares, un par semaine environ |
@@ -180,6 +181,6 @@ Dans l'app, Réglages montre ce qu'elle n'a pas compris (la ligne n'apparaît qu
 { "id": "tapir", "cles": ["tapir*", "un tapir"], "reponses": ["[curiosite] « {echo} ». Je le note sous « nez ».", "[malice] Encore un animal dessiné un vendredi."] }
 ```
 
-Écris les mots sans te soucier des accents ni des majuscules. `tapir*` attrape tout ce qui commence ainsi. `{echo}` reprend le mot écrit.
+Écris les mots sans te soucier des accents ni des majuscules. `tapir*` attrape tout ce qui commence ainsi. `{echo}` reprend le mot écrit. `"action"` ajoute un bouton qui mène quelque part : `jeux`, `boutique`, `carnet`, `formes`, `reglages`, `aide`, `soins`, `sorties`, `chambre`, `studio`, ou une rubrique de Causer.
 
 Le vérificateur signale ce qui manque.

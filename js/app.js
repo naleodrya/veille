@@ -48,14 +48,17 @@ export async function dire(chemin, { patience = Infinity, ...options } = {}) {
   if (reste > 0) {
     const { mode } = app;
     const { prise } = parole;
+    // Si quelqu'un d'autre a parlé entre-temps, ce n'est plus son tour : elle se tait, sans effacer la phrase de l'autre.
+    const depasse = () => ici !== attente || app.mode !== mode || app.feuille || parole.prise !== prise;
     while (reste > 0) {
       await new Promise((r) => { setTimeout(r, reste); });
+      if (depasse()) return false;
       reste = resteALire();
     }
     // Entre les deux, un battement de vide : on voit que c'est une autre phrase.
     parole.effacer();
     await new Promise((r) => { setTimeout(r, 420); });
-    if (ici !== attente || app.mode !== mode || app.feuille || parole.prise !== prise) return false;
+    if (depasse()) return false;
   }
   const r = typeof chemin === 'function' ? chemin() : typeof chemin === 'string' ? replique(chemin) : chemin;
   if (!r) return true;

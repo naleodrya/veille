@@ -23,6 +23,9 @@ Créature virtuelle en PWA, pour iPhone (cible : 402×874, iOS 27). Aucun outil 
 - Ce qu'elle ressent passe par `vivre` ou `noterMoment` (`core/moments.js`) : un geste nouveau se déclare dans `REGLAGES.emotions.par`, et dans `REGLAGES.plante.par` s'il nourrit la plante.
 - **Quand ça ne va pas** (`js/presence.js`, `data/presence.json`) : la réponse reste dans `veille:toi`, hors de la partie, jamais exportée. Les textes peuvent être francs et sombres, vrais pour n'importe qui, mais jamais d'allusion déguisée à l'automutilation, aux cicatrices ou à un moyen de se blesser. « Au fond » parle clairement, sans blague, et garde toujours une vraie personne et le 3114 à portée. Rien n'y rapporte d'éclats.
 - **« Écris-lui » n'envoie rien** : pas de réseau, pas d'IA. La détresse se lit avant tout le reste (`alertes`, `data/ecoute.json`) et ne laisse de trace nulle part, ni dans la partie, ni dans `veille:incompris`. Toute clé ajoutée ou retirée là se vérifie dans `tests/paroles.test.mjs`, dans les deux sens (phrases graves, façons de parler).
+- **Une phrase à la fois** (`js/regie.js`). Une réponse à un geste passe par `dire` (elle laisse finir de lire la précédente), ce qui vient d'elle-même par `confier` (il faut un vrai silence), un bandeau par `message`, qui fait la queue. Jamais de `parole.dire` direct au refuge, sauf une scène qui prend l'écran. `tests/regie.test.mjs` et l'étape `accueil` le vérifient.
+- Ce qu'elle retient de la personne (`core/reflexion.js`, `etat.retenu.faits`) se dit au présent, se voit dans le carnet (« Toi ») et s'oublie d'un geste. Rien de ce qui touche à une phrase grave n'y entre : `alertes` passe avant. Ce qu'elle sait d'elle et de la partie est dans `core/savoir.js`, jamais inventé.
+- Une classe CSS courte (`.lumiere`, `.vide`, `.grand`) existe peut-être déjà : chercher d'abord, et ranger tout sous la classe de l'écran.
 - Une réplique se prend avec `piocher(chemin, liste)` : c'est ce qui l'empêche de revenir trop tôt.
 - **Rien ne doit se répéter de la même façon.** Ce qui revient souvent a plusieurs formes, et on n'en ressert aucune trop tôt : `tourDuJour` (`core/lubies.js`) pour un par jour, `autreManiere` (`core/imprevus.js`) pour un geste, `choisirImprevu` pour une scène. Une nouveauté s'ajoute à ces listes plutôt qu'à côté.
 - Un imprévu (`js/imprevus/`, textes dans `data/imprevus.json`) est une fonction `(ctx)`, comme un mini-jeu : tout attend à travers `ctx`, et le quitter ne compte rien. `outils/joueur.mjs` y joue pendant le parcours.
@@ -38,8 +41,8 @@ Créature virtuelle en PWA, pour iPhone (cible : 402×874, iOS 27). Aucun outil 
 ```
 npm test             simulation, code, imports
 npm run verifier     textes : format, longueur, branches, drapeaux, genre
-npm run parcours     joue à l'app dans Chromium (Playwright requis, non installé par le projet) ; `-- causer`, `ecrire`, `duels` à `duels-3`, `retours`, `ecrans`, `monde`, `formes`, `partie`, `soins`, `jeux`, `temps` ou `imprevus-1` à `-6` pour une seule étape ; les lancer toutes en même temps va bien plus vite
-npm run assembler    prépare site/ (ce qui est publié), avec le sw.js rempli
+npm run parcours     joue à l'app dans Chromium (Playwright requis, non installé par le projet) ; `-- accueil`, `causer`, `ecrire`, `duels` à `duels-3`, `retours`, `ecrans`, `monde`, `formes`, `partie`, `soins`, `jeux`, `temps` ou `imprevus-1` à `-6` pour une seule étape ; les lancer toutes en même temps va bien plus vite
+npm run assembler    prépare site/ (ce qui est publié), avec le sw.js rempli et tous les textes réunis dans data/tout.json (js/donnees.js)
 node outils/robots.mjs derive 40   fait jouer des robots à un mini-jeu, pour régler ses paliers
 npm run essai        http://localhost:5173 ; DOSSIER=site npm run essai pour tester le hors-ligne
 ```
@@ -78,4 +81,5 @@ npm run essai        http://localhost:5173 ; DOSSIER=site npm run essai pour tes
 15. Une présence qui se renouvelle : elle ne redit rien (`noterDite`, `core/discussions.js`), « Écris-lui » (`core/ecoute.js`, `js/ecrire.js`, `data/ecoute.json`), mémoire des réponses, goûts et rendez-vous (`core/retenir.js`), Causer en continu, réponses à ses pensées, duels (`core/duels.js`, `js/duels.js`), lubies et surprises (`core/lubies.js`), scènes de retour (`js/absences.js`). **Fait (0.14).**
 16. « Écris-lui » étoffé : 334 thèmes, 3 500 mots, dix rayons (`data/ecoute/`, `RAYONS` dans `core/ecoute.js`). `~clé` : une simple mention, qui cède à tout autre thème. Un mot inconnu juste après une question d'elle est une réponse (`autres.recu`). Un mot n'est que dans un seul thème : le vérificateur et `tests/paroles.test.mjs` y veillent. **Fait (0.15).**
 17. Ne plus s'ennuyer : nouveau nom et nouveau logo (`outils/icones/`), un temps (`js/temps.js`) et un air (`jour`, `js/son.js`) par jour, imprévus (`js/imprevus.js`), chantiers (`js/chantiers.js`), bazar (`js/bazar.js`), cinq gestes par soin (`js/manieres.js`), Fusion, Cadence et Rebond, les jeux autrement, gestes spontanés sans répétition (`js/vie.js`). **Fait (0.16).**
-18. Ensuite : retours d'essai sur le vrai iPhone.
+18. Elle écoute mieux : une phrase à la fois (`js/regie.js`), elle retient, compte et suit le fil (`core/phrases.js`, `reflexion.js`, `savoir.js`), rayon `appli`, Mosaïque et Liaisons, Quatre d'affilée et Le code, 350 répliques, textes en un fichier et mises à jour qui ne reprennent que ce qui change (`sw.js`, `outils/assembler.mjs`). **Fait (0.17).**
+19. Ensuite : retours d'essai sur le vrai iPhone.

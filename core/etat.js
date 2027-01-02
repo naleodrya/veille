@@ -200,7 +200,7 @@ const MIGRATIONS = {
   4(e) {
     if (e.arriveeFinie) e.nouveautes ??= { version: 5 };
   },
-  // 0.17 : elle retient des faits, connaît la partie, et deux jeux et un duel arrivent.
+  // 0.17 : elle retient des faits, connaît la partie, et deux jeux et deux duels arrivent.
   5(e) {
     if (e.arriveeFinie) e.nouveautes ??= { version: 6 };
   },

@@ -77,9 +77,10 @@ try {
       e.derniereVisite = e.dernierCalcul = t - 3 * 36e5;
       e.nouveautes = null;
       sessionStorage.setItem('graine', V.encoder(e, { numero: 999, le: t }));
-      localStorage.setItem('veille:reglages', JSON.stringify({ arrivee: false }));
     });
     await page.addInitScript(() => {
+      // Sans la question d'arrivée : toucher à côté la refermerait, et sa phrase avec. Posé ici, après la remise à zéro du stockage.
+      localStorage.setItem('veille:reglages', JSON.stringify({ arrivee: false }));
       // Chaque texte du refuge, et combien de temps il est resté. « fini » : écrit jusqu'au bout.
       const suivis = new Map();
       globalThis.textes = [];
@@ -118,7 +119,19 @@ try {
     const avant = await page.evaluate(() => document.querySelector('.parole p').textContent);
     const ou = await page.evaluate(() => [veille.app.scene.place.cx, veille.app.scene.place.cy]);
     for (let i = 0; i < 3; i++) { await page.touchscreen.tap(ou[0], ou[1] + 26); await page.waitForTimeout(450); }
-    verifier('accueil : la toucher ne coupe pas sa phrase', await page.evaluate(() => document.querySelector('.parole p')?.textContent) === avant);
+    const apres = await page.evaluate(() => document.querySelector('.parole')?.textContent ?? '');
+    verifier(`accueil : la toucher ne coupe pas sa phrase${apres === avant ? '' : ` (à la place : « ${apres} »)`}`, apres === avant);
+    // Une phrase qui attendait son tour se tait si une scène a pris la parole entre-temps : elle n'efface pas la sienne.
+    const scene = await page.evaluate(async () => {
+      const { dire } = await import(`${location.origin}/js/app.js`);
+      veille.parole.interrompre();
+      veille.parole.dire('Celle-ci se lit d’abord.', { attendre: 3000 });
+      const suivante = dire({ texte: 'Celle-ci attend son tour.', emotion: 'neutre' });
+      await new Promise((r) => { setTimeout(r, 500); });
+      veille.parole.dire('Une scène commence.', { garder: true, dialogue: true });
+      return [await suivante, document.querySelector('.parole p:not(.sort)')?.textContent];
+    });
+    verifier('accueil : une phrase en attente n’efface pas celle d’une scène', scene[0] === false && scene[1] === 'Une scène commence.');
   }
 
   if (etape('causer')) {
@@ -531,7 +544,7 @@ try {
   // Les jeux autrement : chacun, avec une façon différente, jusqu'au résultat.
   if (etape('jeux')) {
     await menu('jouer');
-    verifier('jouer : trois défis et une surprise', await page.locator('.defi').count() === 4 && await page.locator('.carte-jeu').count() === 12);
+    verifier('jouer : trois défis et une surprise', await page.locator('.defi').count() === 4 && await page.locator('.carte-jeu').count() === await page.evaluate(() => veille.donnees.jeux.length) && await page.locator('.contre button').count() === 5);
     await fermer();
     const parties = await page.evaluate(() => veille.donnees.jeux.map((j, i) => { const l = veille.V.variantesPour(j.id); return [j.id, l[(i * 5) % l.length].id]; }));
     for (const [jeu, variante] of parties) {
