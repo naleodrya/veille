@@ -1,4 +1,4 @@
-// Jouer contre elle : quatre d'affilée, morpion, mot caché, « je devine ». Rien à gagner, à part le droit d'en parler.
+// Jouer contre elle : quatre d'affilée, le code, morpion, mot caché, « je devine ». Rien à gagner, à part le droit d'en parler.
 import * as V from '../core/index.js';
 import { app, piocher } from './app.js';
 import { partie } from './partie.js';
@@ -48,7 +48,7 @@ export function jouerDuel(jeu) {
     score.textContent = typo(`Toi ${d.toi} · Elle ${d.elle}`);
   };
   compter();
-  const nouvelle = () => ({ quatre, morpion, mot, devine })[jeu]({
+  const nouvelle = () => ({ quatre, code, morpion, mot, devine })[jeu]({
     /** La partie est finie : elle commente, et on peut recommencer. */
     async finir(issue, valeurs) {
       partie.agir((e) => V.terminerDuel(e, jeu, issue));
@@ -185,6 +185,109 @@ async function quatre({ finir }) {
     await attendre(1100);
     if (ici()) elleJoue();
   } else dit('quatre', 'debut');
+}
+
+/* --------------------------------- Le code -------------------------------- */
+
+// Une couleur et un signe : on les reconnaît sans les couleurs.
+const SIGNES = ['<circle cx="12" cy="12" r="3.400"/>', '<path d="M12 7.200 16.600 15.600H7.400z"/>', '<path d="M7 12h10"/>', '<path d="M8.200 8.200h7.600v7.600H8.200z"/>', '<path d="M12 7v10M7 12h10"/>', '<path d="M8.300 8.300l7.400 7.400M15.700 8.300l-7.400 7.400"/>'];
+const NOMS = ['bleu rond', 'jaune triangle', 'rose trait', 'vert carré', 'violet croix', 'orange croisée'];
+const lumiere = (c, tag = 'i') => {
+  const x = h(`${tag}.pion${c === null ? '.libre' : `.l${c}`}`, { 'aria-label': c === null ? 'vide' : NOMS[c] });
+  if (c !== null) x.innerHTML = `<svg viewBox="0 0 24 24">${SIGNES[c]}</svg>`;
+  return x;
+};
+/** Un essai et ce qu'il apprend : un point plein par lumière bien placée, un cercle par lumière ailleurs. */
+const ligneCode = ({ essai, place, ailleurs }) => h('div.essai', {}, essai.map((c) => lumiere(c)),
+  h('span.indices', { 'aria-label': `${place} à leur place, ${ailleurs} ailleurs` }, Array.from({ length: V.PLACES }, (_, i) => h(`b${i < place ? '.place' : i < place + ailleurs ? '.ailleurs' : ''}`))));
+
+async function code({ finir }) {
+  const force = V.forceDuel(partie.etat.duels.code);
+  const moi = h('div.code-jeu');
+  table.replaceChildren(moi);
+  const ici = () => !fini && moi.isConnected;
+
+  /** Compose quatre lumières avec les six. Renvoie les quatre, ou null si on a quitté. */
+  function composer(titre, bouton) {
+    return new Promise((resoudre) => {
+      const choix = Array(V.PLACES).fill(null);
+      const places = h('div.essai.a-placer');
+      const valider = h('button.verre.plein', { disabled: true, onclick: () => { son.touche(); zone.remove(); resoudre(ici() ? choix : null); } }, typo(bouton));
+      const montrerChoix = () => {
+        places.replaceChildren(...choix.map((c, i) => {
+          const x = lumiere(c, 'button');
+          x.addEventListener('click', () => { if (choix[i] === null) return; son.frole(); choix[i] = null; montrerChoix(); });
+          return x;
+        }));
+        valider.disabled = choix.includes(null);
+      };
+      const palette = h('div.pions', {}, Array.from({ length: V.LUMIERES }, (_, c) => {
+        const x = lumiere(c, 'button');
+        x.addEventListener('click', () => {
+          const i = choix.indexOf(null);
+          if (i < 0) return;
+          son.noeud(c);
+          choix[i] = c;
+          montrerChoix();
+        });
+        return x;
+      }));
+      const zone = h('div.zone-code', {}, titre ? h('div.surtitre', {}, typo(titre)) : null, places, palette, valider);
+      montrerChoix();
+      moi.append(zone);
+      ajusterParole();
+    });
+  }
+
+  // 1. Tu cherches le sien.
+  const secret = Array.from({ length: V.PLACES }, () => Math.floor(Math.random() * V.LUMIERES));
+  const essais = h('div.essais');
+  moi.append(essais);
+  dit('code', 'debut');
+  let toi = 0;
+  let trouve = false;
+  while (!trouve && toi < V.ESSAIS_CODE) {
+    const essai = await composer(`Essai ${toi + 1} sur ${V.ESSAIS_CODE}`, 'J’essaie.');
+    if (!essai || !ici()) return;
+    toi += 1;
+    const r = V.indicesCode(secret, essai);
+    essais.append(ligneCode({ essai, ...r }));
+    trouve = r.place === V.PLACES;
+    if (!trouve && toi < V.ESSAIS_CODE) {
+      son.cran(r.place * 3 + r.ailleurs);
+      if (toi === 1 || Math.random() < 0.4) dit('code', r.place + r.ailleurs >= 3 ? 'proche' : r.place + r.ailleurs ? 'moyen' : 'rien');
+    }
+  }
+  if (trouve) { son.valider(); app.scene.sursaut(0.5); } else { toi += 1; son.bonus(); essais.append(h('div.surtitre', {}, 'C’était'), h('div.essai', {}, secret.map((c) => lumiere(c)))); }
+  await dit('code', trouve ? 'trouve' : 'rate');
+  await attendre(1500);
+  if (!ici()) return;
+
+  // 2. Elle cherche le tien. Elle n'a que les indices : chercherCode ne reçoit jamais le code.
+  essais.replaceChildren();
+  dit('code', 'cache');
+  const tien = await composer('À toi d’en cacher un', 'C’est caché.');
+  if (!tien || !ici()) return;
+  const cache = h('div.essai.cachee', {}, tien.map((c) => lumiere(c)));
+  moi.prepend(cache);
+  dit('code', 'cherche');
+  await attendre(1500);
+  const siens = [];
+  while (siens.at(-1)?.place !== V.PLACES && siens.length < V.ESSAIS_CODE) {
+    app.scene.ressentir('concentration', 1.6);
+    await attendre(900 + Math.random() * 500);
+    if (!ici()) return;
+    const essai = V.chercherCode(siens, Math.random, force);
+    siens.push({ essai, ...V.indicesCode(tien, essai) });
+    essais.append(ligneCode(siens.at(-1)));
+    son.noeud(siens.length);
+  }
+  const elle = siens.at(-1).place === V.PLACES ? siens.length : V.ESSAIS_CODE + 1;
+  const en = (n) => (n > V.ESSAIS_CODE ? 'pas trouvé' : n === 1 ? '1 essai' : `${n} essais`);
+  await attendre(600);
+  if (!ici()) return;
+  moi.append(h('div.surtitre', {}, typo(`Toi : ${en(toi)} · Elle : ${en(elle)}`)));
+  finir(toi < elle ? 'toi' : elle < toi ? 'elle' : 'nul');
 }
 
 /* -------------------------------- Mot caché ------------------------------- */

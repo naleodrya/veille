@@ -36,6 +36,7 @@
 
 /* Contre elle */
 .contre { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 4px; }
+.contre > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 .contre .verre { padding: 10px 4px; font-size: 15px; backdrop-filter: none; -webkit-backdrop-filter: none; }
 .duel { position: absolute; left: 20px; right: 20px; top: var(--duel-haut, 330px); bottom: calc(var(--bas) + 14px); display: flex; flex-direction: column; justify-content: center; gap: 12px; }
 .duel > * { animation: monte .4s var(--douceur) backwards; }
@@ -62,6 +63,29 @@
 .colonne .gagne { background: var(--jeton); box-shadow: 0 0 18px var(--jeton); }
 @keyframes tombe { from { transform: translateY(calc(var(--chute) * -112%)); } }
 
+/* Le code : quatre lumières parmi six, et ce que chaque essai apprend. */
+.code-jeu { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.code-jeu .essais { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.code-jeu .essai { display: flex; align-items: center; gap: 7px; }
+.code-jeu .essais .essai { animation: monte .3s var(--douceur) backwards; }
+.code-jeu .pion { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; color: var(--c, rgba(130, 170, 240, .4)); background: color-mix(in srgb, currentColor 20%, transparent); box-shadow: inset 0 0 0 1.8px currentColor; }
+.code-jeu .pion svg { width: 100%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.code-jeu .l0 { --c: #6fb8ff; } .code-jeu .l1 { --c: #ffd76a; } .code-jeu .l2 { --c: #ff8fd0; } .code-jeu .l3 { --c: #6df2b0; } .code-jeu .l4 { --c: #c39bff; } .code-jeu .l5 { --c: #ff9a62; }
+.code-jeu .indices { display: grid; grid-template-columns: repeat(4, 9px); gap: 5px; margin-left: 9px; }
+.code-jeu .indices b { width: 9px; height: 9px; border-radius: 50%; background: rgba(130, 170, 240, .16); }
+.code-jeu .indices .place { background: #fff; box-shadow: 0 0 8px rgba(190, 230, 255, .9); }
+.code-jeu .indices .ailleurs { background: none; box-shadow: inset 0 0 0 1.8px #fff; }
+.code-jeu .zone-code { display: flex; flex-direction: column; align-items: center; gap: 11px; }
+.code-jeu .a-placer { gap: 12px; }
+.code-jeu .a-placer .pion { width: 48px; height: 48px; }
+.code-jeu .a-placer .libre { box-shadow: inset 0 0 0 1.4px rgba(130, 170, 240, .4); }
+.code-jeu .pions { display: flex; gap: 8px; }
+.code-jeu .pions .pion { width: 46px; height: 46px; background: rgba(10, 20, 48, .75); }
+.code-jeu .pions .pion:active { background: color-mix(in srgb, currentColor 45%, transparent); }
+.code-jeu .zone-code .verre { min-width: 190px; min-height: 46px; }
+.code-jeu .zone-code .verre:disabled { opacity: .35; }
+.code-jeu .cachee { padding: 7px 14px; border-radius: 20px; box-shadow: inset 0 0 0 1px var(--bord); }
+
 .lettres { display: flex; justify-content: center; gap: 5px; }
 .lettres span { width: min(30px, calc((100% - 60px) / var(--n))); height: 38px; border-bottom: 2px solid rgba(130, 180, 255, .55); text-align: center; text-transform: uppercase; font: 500 25px/36px Jura, sans-serif; color: var(--vif); }
 .lettres .ratee { color: #ffb0d4; }
@@ -77,6 +101,14 @@
 .touche.faux { opacity: .22; }
 
 @media (max-height: 720px) {
+  .code-jeu, .code-jeu .zone-code { gap: 7px; }
+  .code-jeu .essais { display: grid; grid-template-columns: auto auto; gap: 6px 26px; }
+  .code-jeu .essais .essai { gap: 4px; }
+  .code-jeu .essais .pion { width: 21px; height: 21px; }
+  .code-jeu .indices { grid-template-columns: repeat(2, 8px); gap: 3px; margin-left: 7px; }
+  .code-jeu .indices b { width: 8px; height: 8px; }
+  .code-jeu .essais > :only-child, .code-jeu .essais .surtitre, .code-jeu .surtitre + .essai { grid-column: 1 / -1; justify-content: center; }
+  .code-jeu :is(.a-placer, .pions) .pion { width: 42px; height: 42px; }
   .ecrire .idee { min-height: 36px; padding: 7px 13px; }
   .duel { gap: 8px; }
   .touche { min-height: 40px; }

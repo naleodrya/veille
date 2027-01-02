@@ -117,6 +117,56 @@ export function coupQuatre(depart, hasard, force = 0.5) {
 /** Elle s'adapte : plus tu gagnes, plus elle réfléchit. Jamais imbattable d'entrée, jamais en train de faire semblant. */
 export const forceDuel = (d = { toi: 0, elle: 0 }) => Math.min(1, Math.max(0.2, 0.42 + (d.toi - d.elle) * 0.13));
 
+/* --------------------------------- Le code --------------------------------- */
+
+export const LUMIERES = 6; // couleurs possibles
+export const PLACES = 4;
+export const ESSAIS_CODE = 8;
+const CODES = Array.from({ length: LUMIERES ** PLACES }, (_, n) => Array.from({ length: PLACES }, (_, i) => Math.floor(n / LUMIERES ** i) % LUMIERES));
+
+/** Ce qu'un essai apprend : « place » lumières au bon endroit, « ailleurs » justes mais mal placées. */
+export function indicesCode(secret, essai) {
+  let place = 0;
+  let communes = 0;
+  for (let i = 0; i < PLACES; i++) if (secret[i] === essai[i]) place += 1;
+  for (let c = 0; c < LUMIERES; c++) communes += Math.min(secret.filter((x) => x === c).length, essai.filter((x) => x === c).length);
+  return { place, ailleurs: communes - place };
+}
+
+/** Les codes encore possibles après ces essais : [{ essai, place, ailleurs }]. */
+export const codesPossibles = (essais) => CODES.filter((c) => essais.every((e) => {
+  const r = indicesCode(c, e.essai);
+  return r.place === e.place && r.ailleurs === e.ailleurs;
+}));
+
+/**
+ * Son prochain essai, d'après les seuls indices : elle ne voit jamais le code.
+ * « force » de 0 à 1 : combien d'indices elle garde en tête, et si elle choisit l'essai qui en apprend le plus.
+ */
+export function chercherCode(essais, hasard, force = 0.5) {
+  const un = (l) => l[Math.floor(hasard() * l.length) % l.length];
+  if (!essais.length) {
+    const a = Math.floor(hasard() * LUMIERES);
+    const b = (a + 1 + Math.floor(hasard() * (LUMIERES - 1))) % LUMIERES;
+    return [a, a, b, b];
+  }
+  // Distraite, elle ne tient compte que des derniers indices, sans jamais refaire le même essai.
+  const garde = force >= 0.7 ? essais.length : 3 + Math.round(force * 2);
+  const deja = new Set(essais.map((e) => e.essai.join()));
+  const possibles = codesPossibles(essais.slice(-garde)).filter((c) => !deja.has(c.join()));
+  if (force < 0.7 || possibles.length < 3) return un(possibles);
+  // Parmi quelques essais, celui qui laissera le moins de codes possibles.
+  let mieux = null;
+  for (let k = 0; k < 24; k++) {
+    const essai = un(possibles);
+    const parts = new Map();
+    for (const c of possibles) { const r = indicesCode(c, essai); const cle = r.place * 10 + r.ailleurs; parts.set(cle, (parts.get(cle) ?? 0) + 1); }
+    const reste = [...parts.values()].reduce((s, n) => s + n * n, 0);
+    if (!mieux || reste < mieux.reste) mieux = { essai, reste };
+  }
+  return mieux.essai;
+}
+
 /* ------------------------------- Le mot à trouver ------------------------------- */
 
 export const ERREURS_MAX = 7;

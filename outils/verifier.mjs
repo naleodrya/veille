@@ -441,7 +441,7 @@ for (const x of surprises) {
   x.lignes?.forEach((t) => verifierLigne(t, `surprises.json › ${x.id}`));
 }
 const duels = remplir(lire('data/duels.json') ?? {});
-for (const [jeu, quoi] of [['quatre', ['debut', 'suite', 'coup', 'pare', 'menace', 'toi', 'elle', 'nul']], ['morpion', ['debut', 'suite', 'coup', 'pare', 'toi', 'elle', 'nul']], ['mot', ['debut', 'bon', 'rate', 'indice', 'toi', 'elle']], ['devine', ['debut', 'propose', 'encore', 'elle', 'toi']]]) {
+for (const [jeu, quoi] of [['quatre', ['debut', 'suite', 'coup', 'pare', 'menace', 'toi', 'elle', 'nul']], ['code', ['debut', 'proche', 'moyen', 'rien', 'trouve', 'rate', 'cache', 'cherche', 'toi', 'elle', 'nul']], ['morpion', ['debut', 'suite', 'coup', 'pare', 'toi', 'elle', 'nul']], ['mot', ['debut', 'bon', 'rate', 'indice', 'toi', 'elle']], ['devine', ['debut', 'propose', 'encore', 'elle', 'toi']]]) {
   if (!duels.jeux?.some((j) => j.id === jeu)) err('duels.json', `« jeux » : il manque ${jeu}`);
   quoi.forEach((q) => listeDe(duels[jeu]?.[q], `duels.json › ${jeu} › ${q}`));
 }

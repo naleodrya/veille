@@ -1,6 +1,7 @@
 {
  "jeux": [
     {"id": "quatre", "nom": "Quatre d’affilée", "texte": "Aligne quatre jetons avant elle. Elle réfléchit."},
+    {"id": "code", "nom": "Le code", "texte": "Tu cherches le sien, elle cherche le tien."},
   {
    "id": "morpion",
    "nom": "Morpion",
@@ -63,6 +64,61 @@
     "nul": [
       "[surprise] Plus une place. Quarante-deux jetons, et personne n'a raison.",
       "[tendresse] Égalité. On a rempli quelque chose ensemble. C'est déjà un meuble."
+    ]
+  },
+  "code": {
+    "debut": [
+      "[malice] J'ai caché quatre lumières. Un point plein : bien placée. Un cercle : elle est là, mais ailleurs.",
+      "[concentration] Quatre lumières, six couleurs. Point plein, bonne place. Cercle, bonne couleur, mauvaise chaise.",
+      "[joie] J'ai fait un code. Je l'ai regardé longtemps, pour ne pas l'oublier. Plein : juste. Cercle : ailleurs."
+    ],
+    "proche": [
+      "[peur] Tu chauffes. Je fais semblant de regarder ailleurs.",
+      "[gene] Aïe. Presque. Je n'ai rien dit.",
+      "[surprise] Attends, tu lis par-dessus mon épaule ? Je n'ai pas d'épaule."
+    ],
+    "moyen": [
+      "[malice] Il y a du vrai là-dedans. Je ne dirai pas où.",
+      "[neutre] Hm. Intéressant. Continue.",
+      "[concentration] Une partie de la réponse vient de passer. Elle t'a fait signe."
+    ],
+    "rien": [
+      "[malice] Rien du tout. C'est très utile, rien du tout.",
+      "[rire] Aucune. Tu viens d'éliminer la moitié du monde.",
+      "[fierte] Mon code n'a même pas levé la tête."
+    ],
+    "trouve": [
+      "[surprise] Trouvé. Je croyais qu'il était mieux caché.",
+      "[fierte] C'est ça. Tu as raisonné tout haut, avec le pouce.",
+      "[joie] Ouvert ! Bon. À mon tour de réfléchir."
+    ],
+    "rate": [
+      "[tendresse] C'était celui-là. Il a eu peur jusqu'au bout.",
+      "[malice] Le code a tenu. Je lui donne une médaille. À moi, maintenant."
+    ],
+    "cache": [
+      "[curiosite] À toi. Cache quatre lumières. Je me tourne vers le mur.",
+      "[serieuse] Fais le tien. Je ne regarde pas. Je le jure sur la calculatrice.",
+      "[malice] Ton tour de cacher. Je ferme les yeux. Les deux."
+    ],
+    "cherche": [
+      "[concentration] Je n'ai que les indices. Ne souffle pas. Ne respire pas trop juste.",
+      "[concentration] Je réfléchis. Si je clignote, c'est une idée.",
+      "[serieuse] Je procède par élimination. Désolée pour les éliminées."
+    ],
+    "toi": [
+      "[surprise] Tu as été plus rapide. Je demande un tampon de contrôle.",
+      "[fierte] Gagné, et proprement. Ma logique s'incline. Elle grince un peu.",
+      "[boude] J'avais la bonne idée. Elle est arrivée après la tienne."
+    ],
+    "elle": [
+      "[joie] J'ai ouvert le tien plus vite ! Il n'était pas mal. Il avait l'air de toi.",
+      "[fierte] Gagné. J'ai tout déduit, rien deviné. C'est différent, ça fait moins de bruit.",
+      "[malice] Ton code m'a presque eue. « Presque » est mon mot préféré du jour."
+    ],
+    "nul": [
+      "[surprise] Pareil ! Le même nombre d'essais. On a la même tête, en deux formats.",
+      "[tendresse] Égalité. On pense à la même vitesse, ce soir."
     ]
   },
   "morpion": {

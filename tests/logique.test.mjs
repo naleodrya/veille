@@ -75,6 +75,32 @@ test('quatre d’affilée : plus forte que le hasard, et plus elle voit loin, mi
   assert.ok(compte(0.2, 0.8, 12) >= 8, 'contre elle-même, distraite');
 });
 
+test('le code : les indices sont justes', () => {
+  assert.deepEqual(V.indicesCode([0, 1, 2, 3], [0, 1, 2, 3]), { place: 4, ailleurs: 0 });
+  assert.deepEqual(V.indicesCode([0, 1, 2, 3], [3, 2, 1, 0]), { place: 0, ailleurs: 4 });
+  assert.deepEqual(V.indicesCode([0, 0, 1, 1], [0, 1, 0, 2]), { place: 1, ailleurs: 2 });
+  assert.deepEqual(V.indicesCode([0, 0, 0, 0], [1, 2, 3, 4]), { place: 0, ailleurs: 0 });
+  assert.equal(V.codesPossibles([]).length, V.LUMIERES ** V.PLACES);
+});
+
+test('le code : elle le trouve avec les seuls indices, mieux quand elle se concentre, et sans se répéter', () => {
+  const chercher = (force, g) => {
+    const h = graine(g);
+    const secret = Array.from({ length: V.PLACES }, () => Math.floor(h() * V.LUMIERES));
+    const essais = [];
+    while (essais.at(-1)?.place !== V.PLACES && essais.length < 20) {
+      const essai = V.chercherCode(essais, h, force);
+      assert.ok(!essais.some((e) => String(e.essai) === String(essai)), 'deux fois le même essai');
+      essais.push({ essai, ...V.indicesCode(secret, essai) });
+    }
+    return essais.length;
+  };
+  const moyenne = (force) => { let s = 0; for (let g = 1; g <= 60; g++) s += chercher(force, g); return s / 60; };
+  const [douce, forte] = [moyenne(0.2), moyenne(1)];
+  assert.ok(forte < 5, `concentrée : ${forte}`);
+  assert.ok(douce > forte + 0.3 && douce < 8, `distraite : ${douce}, concentrée : ${forte}`);
+});
+
 test('quatre d’affilée : elle s’adapte, et reste battable', () => {
   const f = V.forceDuel;
   assert.ok(f() < 0.5);

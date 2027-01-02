@@ -38,7 +38,7 @@ Créature virtuelle en PWA, pour iPhone (cible : 402×874, iOS 27). Aucun outil 
 ```
 npm test             simulation, code, imports
 npm run verifier     textes : format, longueur, branches, drapeaux, genre
-npm run parcours     joue à l'app dans Chromium (Playwright requis, non installé par le projet) ; `-- causer`, `ecrire`, `duels`, `retours`, `ecrans`, `monde`, `formes`, `partie`, `soins`, `jeux`, `temps` ou `imprevus-1` à `-6` pour une seule étape ; les lancer toutes en même temps va bien plus vite
+npm run parcours     joue à l'app dans Chromium (Playwright requis, non installé par le projet) ; `-- causer`, `ecrire`, `duels` à `duels-3`, `retours`, `ecrans`, `monde`, `formes`, `partie`, `soins`, `jeux`, `temps` ou `imprevus-1` à `-6` pour une seule étape ; les lancer toutes en même temps va bien plus vite
 npm run assembler    prépare site/ (ce qui est publié), avec le sw.js rempli
 node outils/robots.mjs derive 40   fait jouer des robots à un mini-jeu, pour régler ses paliers
 npm run essai        http://localhost:5173 ; DOSSIER=site npm run essai pour tester le hors-ligne
