@@ -87,7 +87,7 @@ const ONGLETS = [
 ];
 /** Ces pages n'apparaissent qu'une fois qu'elles ont quelque chose à montrer. */
 const REMPLIE = {
-  reves: (e) => e.carnet.reves.length, bribes: (e) => e.carnet.bribes.length, toi: (e) => e.carnet.notes.length,
+  reves: (e) => e.carnet.reves.length, bribes: (e) => e.carnet.bribes.length, toi: (e) => e.carnet.notes.length + V.bilanFaits(e).length,
   mots: (e) => e.carnet.mots.length, album: (e) => e.photos,
 };
 const pages = {};
@@ -106,7 +106,22 @@ const pageDeNotes = (cle, nom, lire) => ajouterPage({
 });
 const parDate = (liste) => [...liste].sort((a, b) => b.le - a.le);
 const trouver = (liste, id) => liste.find((x) => x.id === id);
-pageDeNotes('toi', 'Toi', (c) => parDate(c.notes).map((n) => [h('p', {}, typo(n.texte)), n.le]));
+// Ce que tu lui as écrit de toi, en clair, et de quoi l'effacer ; puis ce qu'elle a noté, à sa façon.
+ajouterPage({
+  cle: 'toi', nom: 'Toi',
+  rendre(contenu, revenir) {
+    const faits = V.bilanFaits(partie.etat);
+    const notes = parDate(partie.etat.carnet.notes);
+    contenu.replaceChildren(
+      ...(faits.length ? [h('div.surtitre.gauche', {}, 'Ce que tu lui as dit'),
+        h('div.faits', {}, ...faits.map((f) => h('div.fait-dit', {},
+          h('span', {}, h('small', {}, typo(f.titre)), h('strong', {}, typo(f.valeur))),
+          h('button', { type: 'button', 'aria-label': `Oublier : ${f.titre}`, onclick: () => { son.touche(); partie.agir((e) => ({ etat: V.oublierFait(e, f.k) })); revenir(); } }, '×'))))] : []),
+      ...(faits.length && notes.length ? [h('div.surtitre.gauche', {}, 'Ce qu’elle en pense')] : []),
+      ...notes.map((n, i) => h('div.note', { style: `animation-delay:${Math.min(i, 8) * 40}ms` }, h('p', {}, typo(n.texte)), n.le ? h('time', {}, dateTexte(n.le)) : null)),
+      ...(faits.length || notes.length ? [] : [h('div.vide', {}, typo(VIDES.toi))]));
+  },
+});
 pageDeNotes('mots', 'Ses mots', (c) => [...c.mots].sort((a, b) => a.mot.localeCompare(b.mot, 'fr'))
   .map((m) => [h('dl', {}, h('dt', {}, typo(m.mot)), h('p', {}, typo(m.sens)))]));
 pageDeNotes('reves', 'Rêves', (c) => parDate(c.reves).map((r) => [h('p', {}, typo(trouver(donnees.reves, r.id)?.resume ?? 'Un rêve effacé.')), r.le]));

@@ -4,7 +4,7 @@ import { ressentir } from './emotions.js';
 import { numeroJour } from './temps.js';
 import { empreinte } from './hasard.js';
 
-export const VERSION = 5;
+export const VERSION = 6;
 
 export function creerEtat({ maintenant, decalage = 0, graine }) {
   const e = squelette();
@@ -92,7 +92,11 @@ function squelette() {
     // Ce qu'elle a dit dernièrement, par liste, pour ne pas le redire : { chemin: [empreinte, …] }.
     dites: {},
     // Ce qu'elle retient de toi : réponses à ses questions, goûts et rendez-vous écrits, prénom ; ce qu'elle a déjà rappelé.
-    retenu: { reponses: {}, gouts: [], rdv: [], prenom: '', rappels: [], lubie: 0 },
+    // faits : { age, ville, 'nom:chat', 'prefere:couleur'… : { v, j } } ; fete : l'année du dernier anniversaire souhaité ;
+    // dernier : de quoi on parlait la dernière fois { echo, j }, ou null.
+    retenu: { reponses: {}, gouts: [], rdv: [], prenom: '', rappels: [], lubie: 0, faits: {}, fete: 0, dernier: null },
+    // Quand tu viens : elle finit par le remarquer. pensees : le jour où elle a parlé de chaque chose.
+    habitudes: { moments: {}, semaine: {}, jour: 0, pensees: {} },
     duels: {},          // { morpion: { toi, elle, nul } }
     rares: { jour: 0, vus: {} },
     // Le temps qu'il fait chez elle : le dernier jour où elle l'a dit, et ceux avec lesquels on a joué { id: fois }.
@@ -195,6 +199,10 @@ const MIGRATIONS = {
   // 0.16 : un nouveau nom, et chaque jour devient différent. Rien à convertir, une chose à annoncer.
   4(e) {
     if (e.arriveeFinie) e.nouveautes ??= { version: 5 };
+  },
+  // 0.17 : elle retient des faits, connaît la partie, et deux jeux et un duel arrivent.
+  5(e) {
+    if (e.arriveeFinie) e.nouveautes ??= { version: 6 };
   },
 };
 

@@ -54,6 +54,7 @@ const FICHIERS = {
   loisirs: 'data/loisirs.json',
   presence: 'data/presence.json',
   ecoute: 'data/ecoute.json',
+  reflexion: 'data/reflexion.json',
   echanges: 'data/echanges.json',
   lubies: 'data/lubies.json',
   absences: 'data/absences.json',
@@ -62,7 +63,6 @@ const FICHIERS = {
   temps: 'data/temps.json',
   imprevus: 'data/imprevus.json',
   esquisses: 'data/esquisses.json',
-  variantes: [],
   chantiers: 'data/chantiers.json',
   variantes: 'data/variantes.json',
 };
@@ -81,6 +81,6 @@ export async function chargerDonnees() {
   donnees.histoire = histoire;
   donnees.souvenirs = histoire.flatMap((chapitre) => chapitre.souvenirs.map((s) => Object.assign(s, { chapitre, secret: Boolean(chapitre.secret) })));
   noms.forEach((n, i) => { donnees[n] = contenus[i]; });
-  donnees.ecoute = V.assemblerEcoute(donnees.ecoute, themes);
+  donnees.ecoute = V.assemblerEcoute(donnees.ecoute, themes, donnees.reflexion);
   return donnees;
 }

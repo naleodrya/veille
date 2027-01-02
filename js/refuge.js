@@ -194,6 +194,15 @@ let repondre = null;
 let souvenir = null;
 export const surPensee = (r, s) => { repondre = r; souvenir = s; };
 
+/** Une pensée sur la personne : ce qu'elle a retenu, ou les heures où elle la voit. */
+function penserAToi() {
+  const p = V.penseePersonnelle(partie.etat, partie.maintenant, Math.random());
+  const r = p && piocher(`reflexion.${p.clef}`, donnees.reflexion.pensees[p.clef]);
+  if (!r) return null;
+  partie.modifier((e) => { e.habitudes.pensees[p.id] = e.jour.numero; });
+  return { ...r, texte: V.completer(r.texte, p.valeurs) };
+}
+
 /** Exporté pour le parcours automatique. */
 export function penserToutHaut() {
   const d = Math.random();
@@ -216,7 +225,9 @@ export function penserToutHaut() {
     const phrases = partie.etat.bazar.phrases;
     const { chantier } = partie.etat;
     const construit = V.chantierFini(partie.etat) && donnees.chantiers.find((c) => c.id === chantier.actuel);
-    if (d < 0.32 && forme?.pensees?.length) r = piocher(`forme.${forme.id}`, forme.pensees);
+    const toi = d > 0.9 && !grave ? penserAToi() : null;
+    if (toi) r = toi;
+    else if (d < 0.32 && forme?.pensees?.length) r = piocher(`forme.${forme.id}`, forme.pensees);
     else if (d < 0.5 && lubie && !grave) r = piocher(`lubie.${lubie.id}`, lubie.pensees);
     else if (d < 0.7 && temps) r = piocher(`temps.${temps.id}`, temps.pensees);
     else if (d < 0.73 && construit) r = piocher(`chantier.${construit.id}`, construit.pensees);

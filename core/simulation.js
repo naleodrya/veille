@@ -7,6 +7,7 @@ import { copier, recalculerIntegrite, changerJauge, gagnerLien, gagner, journeeV
 import { tirer } from './hasard.js';
 import { calmeAuRepos, dominante } from './emotions.js';
 import { vivre } from './moments.js';
+import { noterVisite } from './savoir.js';
 
 const PAS = REGLAGES.pasMinutes * MINUTE;
 const PAS_H = REGLAGES.pasMinutes / 60;
@@ -127,6 +128,7 @@ export function visiter(etat, maintenant, decalage) {
   const nouveauJour = verifierJour(e, maintenant);
   compterVisite(e);
   noterSoiree(e, maintenant);
+  if (e.arriveeFinie && type !== 'clin') noterVisite(e, maintenant, momentDe(maintenant, e.decalage));
   e.derniereVisite = maintenant;
 
   return {

@@ -1,7 +1,7 @@
 // Démarrage de l'app, boucle d'affichage, allées et venues.
 import * as V from '../core/index.js';
 import horloge from './horloge.js';
-import { app, dire } from './app.js';
+import { app, dire, piocher } from './app.js';
 import { partie } from './partie.js';
 import { chargerDonnees, donnees } from './donnees.js';
 import { charger, proteger, reconnaitreEssai } from './stockage.js';
@@ -132,6 +132,11 @@ async function direBonjour(retour) {
     if (app.mode === 'libre' && !app.feuille) await rappeler();
     return;
   }
+  if (V.anniversaireDuJour(partie.etat, partie.maintenant)) {
+    await attendre(700);
+    await feterAnniversaire();
+    return;
+  }
   if (retour.type === 'clin') {
     app.scene.ressentir('joie', 1.5);
     return;
@@ -141,6 +146,20 @@ async function direBonjour(retour) {
   // Puis, une fois par jour, une question qu'on peut laisser passer.
   await attendre(1600);
   if (peutDemander() && !app.doigtPose) demanderArrivee();
+}
+
+/** Ton anniversaire, si tu le lui as écrit un jour : une fois, et un petit cadeau. */
+async function feterAnniversaire() {
+  const { fete, feteCadeau } = donnees.reflexion.reponses;
+  const { annee } = V.dateLocale(partie.maintenant, partie.etat.decalage);
+  const n = V.REGLAGES.gains.anniversaire;
+  partie.modifier((e) => { e.retenu.fete = annee; e.eclats += n; });
+  partie.garder();
+  app.scene.ressentir('joie', 6);
+  app.scene.geste('ondes');
+  await dire(piocher('reflexion.fete', fete));
+  const r = piocher('reflexion.feteCadeau', feteCadeau);
+  await dire({ ...r, texte: V.completer(r.texte, { n }) });
 }
 
 /* ------------------------------- Boucle ------------------------------- */

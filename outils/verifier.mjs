@@ -344,8 +344,21 @@ const choixDe = (choix, ou) => {
   reponses.forEach((r) => { if (r.length > REPONSE_MAX) err(ou, `réponse trop longue « ${r} »`); listeDe(choix[r], `${ou} › ${r}`); });
 };
 
-const ecoute = remplir(assemblerEcoute(lire('data/ecoute.json') ?? { sujets: [] }, RAYONS.map((r) => lire(`data/ecoute/${r}.json`) ?? [])), ['nom']);
+const ecoute = remplir(assemblerEcoute(lire('data/ecoute.json') ?? { sujets: [] }, RAYONS.map((r) => lire(`data/ecoute/${r}.json`) ?? []), lire('data/reflexion.json')), ['nom']);
 uniques('data/ecoute', ecoute.sujets);
+
+// Ce qu'elle retient et sait faire : chaque phrase, avec des valeurs aussi longues qu'en vrai.
+const SAVOIRS = { qui: 'ton meilleur ami', valeur: 'la tarte au citron', age: '16', date: '12 septembre', dans: 'dans 112 jours', ville: 'à Clermont-Ferrand', classe: 'terminale', calcul: '12 × 7', resultat: '84', face: 'Face', choix: 'la montagne', autre: 'la mer', jours: 'jours', fete: 'la fête de la musique', pays: 'du Japon', envers: 'essuomelpmap', note: '18', ou: ' en physique', humeur: 'dévorée de curiosité', record: '12 400', parties: '24 parties', forme: 'Nébuleuse', chantier: 'un phare de poche', etape: '3', sur: '5', fleurs: '3 fleurs', lubie: 'les cuillères', temps: 'une brume épaisse', jour: 'mercredi', texte: 'Trois parties de Dérive, et un câlin.', faits: 'ton chat (Pixel), ta sœur (Léa), ton âge (16 ans)' };
+const reflexion = lire('data/reflexion.json') ?? {};
+for (const bloc of ['reponses', 'pensees']) {
+  for (const [clef, l] of Object.entries(reflexion[bloc] ?? {})) {
+    const ou = `reflexion.json › ${bloc} › ${clef}`;
+    const plein = JSON.parse(Object.entries({ ...REMPLIS, nom: 'Pixel', quoi: 'ta couleur préférée', ...SAVOIRS }).reduce((t, [k, v]) => t.replaceAll(`{${k}}`, v), JSON.stringify(l)));
+    listeDe(plein, ou);
+    for (const r of plein) if (/\{\w+\}/.test(r)) err(ou, `une valeur inconnue dans « ${r} »`);
+  }
+}
+for (const [pays, v] of Object.entries(reflexion.capitales ?? {})) if (!Array.isArray(v) || v.length !== 2 || pays !== pays.toLowerCase()) err(`reflexion.json › capitales › ${pays}`, 'attendu ["du Japon", "Tokyo"]');
 const clesVues = new Map();
 for (const s of ecoute.sujets) {
   for (const c of s.cles ?? []) {

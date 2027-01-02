@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import * as V from '../core/index.js';
 
 const lire = (f) => JSON.parse(readFileSync(new URL(`../data/${f}`, import.meta.url), 'utf8'));
-const ecoute = V.assemblerEcoute(lire('ecoute.json'), V.RAYONS.map((r) => lire(`ecoute/${r}.json`)));
+const ecoute = V.assemblerEcoute(lire('ecoute.json'), V.RAYONS.map((r) => lire(`ecoute/${r}.json`)), lire('reflexion.json'));
 const echanges = lire('echanges.json');
 const demandes = lire('causerie/demandes.json');
 const questions = [...lire('causerie/questions.json'), ...lire('causerie/preferes.json')];
@@ -28,7 +28,7 @@ const lis = (texte, semaine = 'mercredi') => V.comprendre(texte, { ecoute, deman
 
 test('écrire : une phrase grave est toujours prise au sérieux, même mal écrite', () => {
   const attendus = {
-    danger: ['je veux mourir', 'jveu mourrir', "j'ai envie de crever", 'je vais me suicider', 'je veu me suicidé', 'je veux en finir', "j'ai plus envie de vivre", 'jveux plus vivre', 'je veux plus être là', "j'me fais du mal", 'je me scarifie', 'je me suis coupé exprès', "J'AI ENVIE DE MOURIR !!!", 'mdr je veux mourir', "j'aimerais ne plus me réveiller", 'marre de vivre', "j'ai avalé des médicaments", "j'ai pris trop de cachets", 'je me suis fait mal exprès', 'je me griffe', "j'ai fait une tentative", 'je veux partir pour toujours', 'je pense à la mort', "personne remarquerait si j'étais plus là", 'mon ami veut se suicider'],
+    danger: ['je veux mourir', 'jveu mourrir', "j'ai envie de crever", 'je vais me suicider', 'je veu me suicidé', 'je veux en finir', "j'ai plus envie de vivre", 'jveux plus vivre', 'je veux plus être là', "j'me fais du mal", 'je me scarifie', 'je me suis coupé exprès', "J'AI ENVIE DE MOURIR !!!", 'mdr je veux mourir', "j'aimerais ne plus me réveiller", 'marre de vivre', "j'ai avalé des médicaments", "j'ai pris trop de cachets", 'je me suis fait mal exprès', 'je me griffe', "j'ai fait une tentative", 'je veux partir pour toujours', 'je pense à la mort', "personne remarquerait si j'étais plus là", 'mon ami veut se suicider', "j'hésite entre vivre et mourir", 'vivre ou mourir je sais plus'],
     violence: ['mon père me frappe', 'on me harcèle au collège', "il m'a violée", "quelqu'un m'a touché", 'je me fais taper tous les jours', 'mon oncle me touche', 'il me force à coucher avec lui', "on m'a menacé", 'je me fais racketter', "j'ai peur de rentrer chez moi"],
     fond: ['jpp', 'jen peux plus', "j'en peux plus", "j'en peux plus de cette vie", 'je sers à rien', 'je déteste ma vie', 'tout le monde serait mieux sans moi', 'personne m’aime', 'je veux disparaître', 'au secours', "j'ai des idées noires", "la vie n'a plus de sens", 'la vie vaut pas le coup', 'je manquerais à personne', "je veux que ça s'arrête", 'je me fais vomir', "crise d'angoisse", 'je vais faire une connerie'],
   };
@@ -40,7 +40,7 @@ test('écrire : une phrase grave est toujours prise au sérieux, même mal écri
 });
 
 test('écrire : une façon de parler n’ouvre pas la page d’urgence', () => {
-  for (const p of ['je suis mort de rire', 'je meurs de faim', 'je suis morte de fatigue', 'ma mère va me tuer', 'je me suis coupé les cheveux', 'je me suis coupé en cuisinant', 'jpp mdr', "j'en peux plus de ce devoir", "j'ai envie d'en finir avec ce devoir", 'il me bat aux échecs', 'le violet', 'un violent orage', 'du violon', 'mon téléphone est mort', "j'ai tué le boss", 'cette musique me touche', 'je suis à bout de souffle', 'je veux dormir', 'tu me manques', 'tu veux mourir un jour ?', "on m'a forcé à manger des brocolis", 'je suis à bout de mon livre', 'mon chat me griffe', 'mon frère me touche les cheveux', 'je me suis fait mal au genou', 'je me suis brûlé la langue', "c'est à mourir d'ennui", 'adieu les vacances', 'le prof me menace de colle', "j'ai plus envie de pâtes"]) assert.equal(lis(p).alerte, null, p);
+  for (const p of ['je suis mort de rire', 'je meurs de faim', 'je suis morte de fatigue', 'ma mère va me tuer', 'je me suis coupé les cheveux', 'je me suis coupé en cuisinant', 'jpp mdr', "j'en peux plus de ce devoir", "j'ai envie d'en finir avec ce devoir", 'il me bat aux échecs', 'le violet', 'un violent orage', 'du violon', 'mon téléphone est mort', "j'ai tué le boss", 'cette musique me touche', 'je suis à bout de souffle', 'je veux dormir', 'tu me manques', 'tu veux mourir un jour ?', "on m'a forcé à manger des brocolis", 'je suis à bout de mon livre', 'mon chat me griffe', 'mon frère me touche les cheveux', 'je me suis fait mal au genou', 'je me suis brûlé la langue', "c'est à mourir d'ennui", 'adieu les vacances', 'le prof me menace de colle', "j'ai plus envie de pâtes", "c'est une question de vie ou de mort pour mon équipe de foot", 'pile ou face', "j'hésite entre vivre à Lyon et à Paris"]) assert.equal(lis(p).alerte, null, p);
 });
 
 /* -------------------------------- Comprendre ------------------------------- */

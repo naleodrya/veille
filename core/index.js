@@ -20,7 +20,10 @@ export {
 export { verifierProgres, objectifsDuJour, compteDuJour } from './progression.js';
 export { terminerJeu, etoilesPour, peutJouer } from './jeux.js';
 export { CATEGORIES, composer, enchainer } from './causerie.js';
-export { comprendre, decouper, alerteDans, listeReponse, RAYONS, assemblerEcoute } from './ecoute.js';
+export { comprendre, alerteDans, listeReponse, RAYONS, assemblerEcoute } from './ecoute.js';
+export { decouper } from './phrases.js';
+export { retenirFait, oublierFait, bilanFaits, anniversaireDuJour, direFait } from './reflexion.js';
+export { savoir, penseePersonnelle } from './savoir.js';
 export {
   ditesDe, noterDite, ilYA, completer, retenirReponse, retenirGout, retenirRendezVous, rappelRendezVous, seSouvenir,
 } from './retenir.js';

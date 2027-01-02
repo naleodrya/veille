@@ -152,6 +152,7 @@ export const REGLAGES = {
     evolution: 30,
     souvenir: 12,
     fin: 100,
+    anniversaire: 60,
   },
 
   // Mini-jeux. Les listes vont de 0 à 3 étoiles.

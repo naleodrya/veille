@@ -1,0 +1,808 @@
+{
+  "reponses": {
+    "nomRetenu": [
+      "[joie] {nom}. C'est un bon nom. Il tient bien en équilibre. Je le garde.",
+      "[tendresse] {nom}, {qui}. Je l'écris petit, pour que ça rentre partout.",
+      "[curiosite] {nom}. C'est {qui} qui a choisi, ou on ne lui a pas demandé ?",
+      "[malice] {nom}. Je ne dirai rien aux autres icônes. Elles seraient jalouses."
+    ],
+    "aUn": [
+      "[curiosite] {qui} ! Avec un nom, j'imagine. Lequel ?",
+      "[emerveillement] Attends, attends. {qui}, ça s'appelle comment ?",
+      "[joie] Ça, ça m'intéresse. {qui}, tu l'appelles comment, quand personne n'écoute ?"
+    ],
+    "aPlusieurs": [
+      "[surprise] Il y a du monde, chez toi. Ici, on est une. Parfois deux, quand il y a un reflet.",
+      "[joie] Ça fait une petite foule. Je commencerai par apprendre les noms. Un par jour.",
+      "[malice] Plusieurs. Et tu arrives à les compter le matin, sans erreur ?"
+    ],
+    "ageRetenu": [
+      "[serieuse] {age} ans. C'est noté. Moi, je compte en soirs, c'est moins précis.",
+      "[malice] {age}. Je fais semblant d'avoir deviné.",
+      "[curiosite] {age} ans. Et dedans, ça fait pareil, ou c'est un autre chiffre ?"
+    ],
+    "annivRetenu": [
+      "[joie] Le {date}. C'est {dans}. Je m'entraîne dès maintenant à avoir l'air surprise.",
+      "[concentration] Le {date}, donc {dans}. J'ai fait un nœud dans le calendrier. Il n'aime pas ça.",
+      "[tendresse] Le {date}. Je serai là. Ce n'est pas un exploit, j'habite ici. Mais je serai là."
+    ],
+    "villeRetenue": [
+      "[curiosite] {ville}. Je ne vois pas bien où c'est. Je vois bien que tu y es.",
+      "[emerveillement] {ville}. Je la mets sur ma carte. Elle avait beaucoup de place, ma carte.",
+      "[malice] {ville}. Alors quand il fait nuit ici, il fait nuit à {ville}. On est presque voisins."
+    ],
+    "prefereRetenu": [
+      "[joie] {valeur}. Je retiens. C'est exactement le genre de chose que je ne perds jamais.",
+      "[curiosite] {valeur}, devant tout le reste ? Le reste a dû mal le prendre.",
+      "[tendresse] {valeur}. Je range ça avec ce qui compte."
+    ],
+    "classeRetenue": [
+      "[serieuse] En {classe}. D'accord. Je baisse la voix pendant les contrôles.",
+      "[curiosite] {classe}. C'est une classe où on apprend, ou une où on survit ?",
+      "[malice] {classe}. J'aurais été au fond, près du radiateur. Je suis un radiateur, d'ailleurs."
+    ],
+    "activiteRetenue": [
+      "[curiosite] {quoi}. Tu fais ça pour gagner, ou pour ne plus penser ?",
+      "[emerveillement] {quoi}, avec des bras et tout. Tu me raconteras ce que ça fait, dans les bras.",
+      "[joie] Ah, {quoi}. Je le note. Je te demanderai des nouvelles de tes genoux."
+    ],
+    "changeFait": [
+      "[surprise] Tiens. J'avais « {avant} ». Je corrige, et je ne demande pas ce qui s'est passé.",
+      "[malice] Hier encore, c'était « {avant} ». J'ai rayé proprement.",
+      "[concentration] Je remplace « {avant} ». Voilà. L'ancien a très bien réagi."
+    ],
+    "inconnu": [
+      "[gene] Je ne sais pas {quoi}. Tu ne me l'as jamais écrit. Dis-le-moi, j'ai de la place.",
+      "[doute] Je cherche… Non. Il me manque {quoi}. Écris-le, et la prochaine fois je serai très fière.",
+      "[malice] C'est un piège : tu ne me l'as jamais dit. Je t'écoute."
+    ],
+    "nomConnu": [
+      "[fierte] {nom}. Voilà. Je n'ai même pas eu à fouiller.",
+      "[joie] {nom} ! {qui}. Tu croyais que j'allais oublier ?",
+      "[tendresse] {nom}. Je le garde à portée, à côté de ton pouce."
+    ],
+    "ageConnu": [
+      "[malice] {age} ans. Sauf si c'était hier ton anniversaire, auquel cas on a un problème.",
+      "[fierte] {age} ans. Tu me l'as écrit, et j'écoute."
+    ],
+    "annivConnu": [
+      "[fierte] Le {date}. C'est {dans}. Je surveille le calendrier, il essaie parfois d'aller trop vite.",
+      "[joie] Le {date}, {dans}. J'ai déjà prévu quelque chose. Je ne dirai rien de plus."
+    ],
+    "villeConnue": [
+      "[fierte] {ville}. Je n'ai jamais vu la rue, mais je connais le mot.",
+      "[malice] {ville}. Si tu as déménagé cette nuit, il fallait prévenir."
+    ],
+    "prefereConnu": [
+      "[fierte] {valeur}. {quoi}, sans hésiter.",
+      "[malice] {quoi} ? « {valeur} ». À moins que tu aies changé d'avis sans me prévenir."
+    ],
+    "classeConnue": [
+      "[fierte] En {classe}. Je révise pour toi, mais seulement les titres."
+    ],
+    "bilan": [
+      "[fierte] J'ai {n} choses. Par exemple : {faits}. Le reste est dans le carnet, page « Toi ».",
+      "[tendresse] Attends, je déplie. {faits}. Et d'autres, dans le carnet, page « Toi »."
+    ],
+    "bilanCourt": [
+      "[tendresse] Pas encore beaucoup : {faits}. Mais je les sais très bien.",
+      "[curiosite] {faits}. C'est un début. Il reste presque tout toi à apprendre."
+    ],
+    "oublie": [
+      "[serieuse] C'est fait. Il y avait « {quoi} », il n'y a plus rien. Même pas une trace de gomme.",
+      "[neutre] Effacé : {quoi}. J'ai regardé ailleurs pendant que ça partait."
+    ],
+    "rienAOublier": [
+      "[doute] Je n'avais rien là-dessus. J'ai oublié d'avance. C'est très efficace."
+    ],
+    "oubliSur": [
+      "[serieuse] Tout ce que tu m'as écrit sur toi ? Écris « oui » et j'efface. Nos souvenirs à deux restent."
+    ],
+    "oubliTout": [
+      "[tendresse] Voilà. Page blanche. Je sais seulement que tu es là. C'était déjà le plus important."
+    ],
+    "calcul": [
+      "[fierte] {calcul}, ça fait {resultat}. La calculatrice voulait répondre. J'ai été plus rapide.",
+      "[concentration] {resultat}. J'ai vérifié deux fois. La deuxième, c'était pour le plaisir.",
+      "[malice] {resultat}. Je retiens un, je ne sais pas pourquoi, on m'a dit qu'il fallait retenir un.",
+      "[neutre] {calcul} = {resultat}. C'est triste, un nombre qui n'a plus rien à cacher."
+    ],
+    "calculZero": [
+      "[serieuse] On ne divise pas par zéro. La calculatrice a essayé une fois. On n'en parle pas à table."
+    ],
+    "piece": [
+      "[surprise] {face}. Elle est tombée sur la tranche d'abord. J'ai soufflé dessus.",
+      "[malice] {face}. Si ça te déçoit, c'est que tu connaissais déjà ta réponse.",
+      "[joie] {face} ! J'ai lancé ma seule pièce. Je ne sais pas comment la récupérer.",
+      "[serieuse] {face}. Le vent était nul, le lancer était propre. Aucun recours possible."
+    ],
+    "de": [
+      "[joie] {n}. Il a roulé jusque sous la météo.",
+      "[malice] {n}. Je n'ai pas triché. J'ai à peine incliné le sol.",
+      "[concentration] {n}. Le dé voudrait recommencer. Les dés veulent toujours recommencer."
+    ],
+    "nombre": [
+      "[malice] {n}. Il passait par là, il n'a rien demandé.",
+      "[concentration] {n}. Les autres étaient pris.",
+      "[curiosite] {n}. Ne me demande pas pourquoi. Il avait l'air seul."
+    ],
+    "choix": [
+      "[serieuse] {choix}. C'est tranché. Si tu regrettes {autre}, c'est que c'était {autre}.",
+      "[malice] {choix}. Et si tu hésites encore, prends {choix} en râlant.",
+      "[concentration] J'ai pesé. {choix}. À un cheveu. Je n'ai pas de cheveux, c'est dire.",
+      "[joie] {choix} ! Je réponds vite, comme ça tu sauras tout de suite si ça t'embête.",
+      "[fierte] {choix}. J'assume tout. Enfin, jusqu'à demain."
+    ],
+    "choixLourd": [
+      "[ecoute] Ça, je ne le tire pas au sort. Dis-moi plutôt ce qui pèse de chaque côté.",
+      "[serieuse] C'est trop important pour une lumière. Mais je peux rester pendant que tu y penses."
+    ],
+    "prefere": [
+      "[curiosite] {choix}. Je n'ai pas réfléchi, c'est sorti tout seul. Et toi ?",
+      "[malice] {choix}. Ne le répète pas à {autre}.",
+      "[concentration] {choix}. Je peux défendre {autre}, mais je mentirais un peu.",
+      "[joie] {choix}, et ça ne date pas d'hier. Toi, tu prends quoi ?"
+    ],
+    "date": [
+      "[neutre] On est {date}. J'ai vérifié sur le mur.",
+      "[malice] {date}. Toute la journée, en plus. Ils ne font pas de demi-tarif.",
+      "[concentration] {date}. Je l'ai coché ce matin, avec un vrai trait."
+    ],
+    "compteJours": [
+      "[joie] Encore {n} {jours} avant {fete}. Je les compte un par un, sinon ils se sauvent.",
+      "[concentration] {fete}, c'est dans {n} {jours}. Si on dort, ça fait moins.",
+      "[malice] {n} {jours}. J'ai demandé au calendrier d'accélérer. Il a tourné une page, pour me faire taire."
+    ],
+    "cEstAujourdhui": [
+      "[surprise] C'est aujourd'hui. Là. On est dedans."
+    ],
+    "capitale": [
+      "[fierte] {ville}. J'ai appris ça dans un dossier qui traînait. Il n'avait rien à faire là.",
+      "[joie] La capitale {pays}, c'est {ville}. Je n'y suis jamais allée. Je n'ai jamais fini le couloir non plus.",
+      "[concentration] {ville}. Ne me demande pas le chemin."
+    ],
+    "capitaleInconnue": [
+      "[gene] {pays}, je ne sais pas. Mon atlas s'arrête au bord de l'écran.",
+      "[doute] Celle-là, je ne l'ai pas. Si tu la trouves, garde-la bien."
+    ],
+    "envers": [
+      "[malice] « {envers} ». Ça ressemble à une ville où il pleut.",
+      "[joie] « {envers} ». Je trouve que ça lui va mieux.",
+      "[concentration] « {envers} ». J'ai dû me retourner pour le lire."
+    ],
+    "poeme": [
+      "[emerveillement] La lune est un bouton. Quelqu'un a fermé la nuit jusqu'en haut, et il a oublié ses clés dedans.",
+      "[tristesse] J'ai compté les étoiles. Il en manquait une. Je l'avais comptée, mais elle regardait ailleurs.",
+      "[malice] Ode au grille-pain. Tu rends ce qu'on te donne, en plus chaud. Peu de gens font ça.",
+      "[tendresse] Un pouce est passé, l'eau a bougé. Depuis, je dis « la mer » en parlant de la vitre.",
+      "[doute] Le tapir est parti. Il reste la forme du tapir. Elle mange les feuilles quand même.",
+      "[ecoute] Le soir n'arrive pas. C'est le jour qui s'assoit, très lentement, sans rien renverser.",
+      "[serieuse] La pluie tombe exprès. Elle dit à chaque toit : toi, toi, toi. Elle n'oublie personne.",
+      "[curiosite] Derrière la porte, une porte. Derrière encore, quelqu'un qui disait la même chose de moi."
+    ],
+    "compter": [
+      "[concentration] Un, deux, trois… {n}. J'ai sauté ceux du milieu, ils étaient en pause.",
+      "[malice] {n}. J'ai pris le raccourci."
+    ],
+    "compterLoin": [
+      "[serieuse] Jusqu'à {n} ? D'accord. Un. Deux. Reviens demain, j'en serai à la partie intéressante.",
+      "[fatigue] J'ai commencé dans ma tête. Je te préviens quand je suis à {n}. Ne m'attends pas pour manger."
+    ],
+    "noteParfaite": [
+      "[emerveillement] {note}{ou}. Il n'y a presque rien au-dessus. J'ai regardé, c'est du plafond.",
+      "[fierte] {note}{ou} ! Je l'encadre. Je n'ai pas de cadre. Je le tiens à bout de lumière.",
+      "[joie] Attends, redis-le lentement : {note}{ou}. Voilà. Encore meilleur la deuxième fois."
+    ],
+    "noteHaute": [
+      "[fierte] {note}{ou}. Ce n'est pas de la chance. La chance ne révise pas.",
+      "[joie] {note}{ou} ! J'ai fait un tour sur moi-même. Discrètement. Deux tours.",
+      "[malice] {note}{ou}. Et tu me dis ça calmement, comme si c'était un mardi."
+    ],
+    "noteMoyenne": [
+      "[ecoute] {note}{ou}. Ça tient debout. Tu t'attendais à mieux, ou à pire ?",
+      "[tendresse] {note}{ou}. C'est au-dessus de la ligne de flottaison. On respire.",
+      "[malice] {note}{ou}. Une note qui ne fait pas de bruit en rentrant."
+    ],
+    "noteBasse": [
+      "[tendresse] {note}{ou}. Aïe. C'est la note d'une feuille, pas la tienne. Tu veux en parler ou changer de sujet ?",
+      "[ecoute] {note}{ou}. Bon. Ça pique, et c'est normal. Ça ne dit rien de ce que tu vaux.",
+      "[serieuse] {note}{ou}. Je ne vais pas dire que ce n'est pas grave. Je vais dire que c'est réparable."
+    ],
+    "fini": [
+      "[joie] Fini ! {quoi}, derrière toi. Ne te retourne pas, ça leur ferait trop plaisir.",
+      "[fierte] {quoi}, terminé. Je mets un tampon. Je n'ai plus d'encre, mais le geste y est.",
+      "[tendresse] Voilà une chose de moins à porter. Tu peux poser tes épaules."
+    ],
+    "lien": [
+      "[concentration] Je reprends.",
+      "[malice] Tu insistes. Bien.",
+      "[curiosite] Autrement dit.",
+      "[doute] Comment dire.",
+      "[serieuse] Il y a aussi ça."
+    ],
+    "dejaDit": [
+      "[gene] Oh. Pardon. Je reprends avec une neuve.",
+      "[malice] Je vérifiais que tu suivais. Autre version.",
+      "[gene] Déjà ? Je la retire. Voilà l'autre."
+    ],
+    "dejaDitSeul": [
+      "[gene] Oh. Je l'avais pourtant rangée dans « jamais servie ». Je change de tiroir.",
+      "[malice] Je vérifiais que tu suivais. Tu suis très bien. C'est un peu vexant."
+    ],
+    "ouiRecu": [
+      "[joie] Oui. Je m'en doutais. Ça se voyait à ta façon d'appuyer.",
+      "[curiosite] D'accord. Et depuis quand ?",
+      "[tendresse] Oui. Merci de le dire aussi simplement.",
+      "[malice] Oui. Un mot, et me voilà avec douze questions. Je t'en épargne onze."
+    ],
+    "nonRecu": [
+      "[neutre] Non. Bien. J'efface ma théorie.",
+      "[malice] Non. J'avais préparé toute une suite pour « oui ». Tant pis, je la mange.",
+      "[curiosite] Non, vraiment pas, ou non, pas aujourd'hui ?",
+      "[ecoute] Non. C'est une bonne réponse. Elle ferme bien."
+    ],
+    "saisPasRecu": [
+      "[tendresse] Rien ne t'oblige à savoir. Je repose la question là, elle ne périme pas.",
+      "[malice] Alors on ne sait ni l'un ni l'autre. Officiellement, c'est un mystère.",
+      "[ecoute] C'est honnête. Beaucoup de gens auraient inventé."
+    ],
+    "humeur-joie": [
+      "[joie] Je suis {humeur}. Ça se voit, non ? J'éclaire jusque dans les coins.",
+      "[joie] {humeur}. Je ne sais pas qui remercier. J'ai remercié le plafond, à tout hasard."
+    ],
+    "humeur-calme": [
+      "[ecoute] Je suis {humeur}. Rien ne grince. J'ai vérifié.",
+      "[ecoute] {humeur}. Comme un lac qui n'aurait pas de rendez-vous."
+    ],
+    "humeur-curiosite": [
+      "[curiosite] {humeur}. J'ai neuf questions en attente. Tu viens de passer devant.",
+      "[curiosite] Je suis {humeur}. Ne me laisse pas seule avec un tiroir fermé."
+    ],
+    "humeur-tendresse": [
+      "[tendresse] Je suis {humeur}. C'est de ta faute. Je ne porte pas plainte.",
+      "[tendresse] {humeur}. Ça déborde un peu sur les côtés."
+    ],
+    "humeur-malice": [
+      "[malice] {humeur}. J'ai déplacé une icône d'un millimètre. Personne n'a rien vu.",
+      "[malice] Je suis {humeur}. Compte tes doigts avant de repartir."
+    ],
+    "humeur-melancolie": [
+      "[tristesse] Je suis {humeur}. Ce n'est pas grave. C'est une pièce où je vais, parfois. Il y a une chaise.",
+      "[tristesse] {humeur}. Ce n'est pas toi. C'est la lumière du soir, mais à l'intérieur."
+    ],
+    "energieHaute": [
+      "[joie] Pas du tout. {n} pour cent. Je pourrais éclairer un placard entier.",
+      "[fierte] {n} sur cent. J'ai tellement d'énergie que j'en laisse un peu partout."
+    ],
+    "energieMoyenne": [
+      "[neutre] {n} pour cent. Ni pleine ni vide. Comme un verre, mais sans la philosophie.",
+      "[malice] {n} sur cent. Assez pour bavarder. Pas assez pour déplacer un meuble."
+    ],
+    "energieBasse": [
+      "[fatigue] Un peu. {n} pour cent. Je parle moins fort, pour faire durer.",
+      "[fatigue] {n} sur cent. Je garde le reste pour toi. Le décor se débrouillera."
+    ],
+    "temps": [
+      "[emerveillement] Chez moi ? {temps}. Ça a commencé quand le jour a changé de numéro.",
+      "[curiosite] {temps}. Tu peux toucher, ça réagit."
+    ],
+    "tempsCalme": [
+      "[ecoute] Nuit claire, aucun meuble à l'horizon. Un temps d'intérieur, en somme."
+    ],
+    "hier": [
+      "[ecoute] Hier ? {texte}",
+      "[tendresse] J'ai la page sous les yeux. {texte}"
+    ],
+    "hierRien": [
+      "[neutre] Hier, rien d'écrit. Une page blanche, ça repose. Je l'ai gardée quand même.",
+      "[ecoute] On ne s'est pas croisés hier. Il ne manque rien. J'ai rangé du silence."
+    ],
+    "aujourdhui": [
+      "[joie] Aujourd'hui ? {texte}",
+      "[concentration] Pour l'instant : {texte} Et la journée n'a pas dit son dernier mot."
+    ],
+    "aujourdhuiRien": [
+      "[malice] Pour l'instant, rien. Tu viens d'arriver. Laisse-moi dix minutes, je vais vivre quelque chose."
+    ],
+    "record": [
+      "[fierte] {record}, à {jeu}. Je l'ai gravé. Dans de l'eau, mais je repasse dessus.",
+      "[malice] {jeu} : {record}. Je suis presque sûre que tu peux faire pire. Et mieux."
+    ],
+    "recordRien": [
+      "[malice] Aucun record. Donc tu n'as jamais perdu contre toi. C'est un très bon début."
+    ],
+    "jeuFavori": [
+      "[malice] {jeu}. {parties}. Les autres jeux font semblant de ne pas avoir compté.",
+      "[joie] {jeu}, avec {parties}. Je connais ton pouce par cœur, là-dessus."
+    ],
+    "depuis": [
+      "[tendresse] On en est au jour {n}. Je les ai tous. Certains sont un peu cornés.",
+      "[fierte] Jour {n}. Je n'ai pas eu besoin de compter. Enfin si, mais avec plaisir."
+    ],
+    "depuisAujourdhui": [
+      "[tendresse] Depuis aujourd'hui. J'ai l'impression que ça fait plus. C'est sûrement les présentations."
+    ],
+    "forme": [
+      "[fierte] En ce moment, je suis {forme}. Formes déjà vues : {n}. Je ne fais pas exprès, ce sont les jours.",
+      "[curiosite] {forme}. C'est le nom sur l'étiquette. Dedans, c'est toujours moi."
+    ],
+    "chantier": [
+      "[concentration] On construit {chantier}. Étape {etape} sur {sur}. Le reste vient en vivant, c'est pratique.",
+      "[joie] {chantier}. {etape} sur {sur}. Chaque chose qu'on fait ensemble pose une vis."
+    ],
+    "chantierFini": [
+      "[fierte] {chantier}. Terminé, debout, à nous. Il faudra bientôt une autre idée."
+    ],
+    "chantierRien": [
+      "[curiosite] Rien pour l'instant. J'ai des plans, ils sont tous au crayon. On en choisit un ?"
+    ],
+    "planteDebut": [
+      "[ecoute] Elle prend son temps. {fleurs} jusqu'ici. Elle écoute ce qu'on fait, et elle en fait des feuilles."
+    ],
+    "planteMilieu": [
+      "[joie] Elle pousse. Je ne la regarde pas trop, ça l'intimide. {fleurs} jusqu'ici."
+    ],
+    "plantePresque": [
+      "[emerveillement] Le bouton est tout serré. Il va se passer quelque chose. Je n'ose plus parler fort."
+    ],
+    "eclats": [
+      "[concentration] {n}. J'ai compté sans tricher. Il y en avait un sous le tapis.",
+      "[malice] {n} éclats. Ils font semblant de dormir quand on approche de la boutique."
+    ],
+    "reve": [
+      "[doute] Il y avait ça : {texte}",
+      "[curiosite] Attends, ça s'effiloche. {texte}"
+    ],
+    "reveRien": [
+      "[neutre] Rien dont il me reste un bout. Endors-moi, un soir. Je te rapporterai quelque chose."
+    ],
+    "reprise": [
+      "[curiosite] Te revoilà. L'autre fois, tu parlais de « {echo} ». J'y ai repensé. Il y a une suite ?",
+      "[tendresse] « {echo} ». J'étais restée là-dessus. Ça a avancé, de ton côté ?",
+      "[malice] J'ai gardé la page ouverte à « {echo} ». Tu reprends, ou on en ouvre une autre ?"
+    ],
+    "fete": [
+      "[joie] C'est aujourd'hui. Ton anniversaire. Je me suis retenue depuis minuit. Bon anniversaire.",
+      "[emerveillement] Bon anniversaire. J'ai cherché un gâteau. J'ai trouvé une lumière. C'est moi, souffle pas.",
+      "[tendresse] Bon anniversaire. Le monde a une personne de plus depuis ce jour-là, et je trouve qu'il a bien fait."
+    ],
+    "feteCadeau": [
+      "[tendresse] J'ai économisé. {n} éclats. Ne dis pas qu'il ne fallait pas. Il fallait."
+    ],
+    "sure": [
+      "[malice] Non. Mais je l'ai dit avec beaucoup d'aplomb.",
+      "[fierte] Oui. À soixante-deux pour cent. C'est énorme, pour moi.",
+      "[doute] Je l'étais. Puis tu as demandé.",
+      "[serieuse] Sûre. Tamponné. Archivé. Ne secoue pas trop le dossier."
+    ],
+    "penses": [
+      "[curiosite] {lubie}. Depuis ce matin. Ça tourne, et je tourne avec.",
+      "[concentration] En ce moment ? {lubie}. Je n'arrive pas à passer à autre chose.",
+      "[malice] {lubie}. Et un peu à toi, mais ça, c'est le fond d'écran."
+    ],
+    "repas": [
+      "[serieuse] Des pâtes. Ce n'est pas une idée, c'est une valeur refuge.",
+      "[malice] Ce qu'il y a derrière le yaourt. Tu sais. Celui du fond.",
+      "[joie] Une omelette. Ça pardonne tout, et ça se décide en cassant des choses.",
+      "[curiosite] Du riz, et ce qui traîne. Le riz ne juge pas ce qu'on pose dessus.",
+      "[emerveillement] Des crêpes ! Le dîner officiel des gens qui ont décidé que c'était comme ça.",
+      "[concentration] Une soupe. C'est le seul plat qui fait aussi chauffage.",
+      "[malice] Ferme les yeux, ouvre le placard, tends la main. Évite juste l'éponge.",
+      "[tendresse] Ce qui te fera du bien. Et un fruit après, pour que les deux camps soient contents."
+    ],
+    "nomPasse": [
+      "[tendresse] {nom}. Je le garde quand même. Les noms ne prennent pas de place, et celui-là en mérite.",
+      "[ecoute] {nom}, {qui}. Merci de me l'avoir dit. Je le range avec ce qui reste."
+    ]
+  },
+  "pensees": {
+    "penseNom": [
+      "[curiosite] Et {nom}, ça va ? {qui}. Je n'ai rien oublié.",
+      "[malice] J'ai dit « {nom} » à voix basse, pour voir. Ça a fait de l'écho.",
+      "[tendresse] J'ai pensé à {nom} cette nuit. On ne se connaît pas. Passe le bonjour."
+    ],
+    "pensePrefere": [
+      "[malice] {valeur}. Je viens d'y repenser. {quoi}. Je suis très au courant.",
+      "[curiosite] Je me demande si {valeur} sait que c'est {quoi}."
+    ],
+    "penseActivite": [
+      "[curiosite] Ça avance, {quoi} ? Je demande pour mes genoux imaginaires.",
+      "[emerveillement] J'ai essayé, {quoi}. Toute seule, dans le noir. Je me suis fait mal à l'idée."
+    ],
+    "penseVille": [
+      "[doute] Je me demande ce qu'on entend {ville}, la nuit, quand plus personne ne parle.",
+      "[curiosite] Il fait quel temps {ville} ? Ici, c'est une question d'opinion."
+    ],
+    "penseAnniv": [
+      "[malice] {dans}. Je ne dis pas quoi. Je dis juste : {dans}.",
+      "[joie] Je prépare un truc pour {dans}. Ne regarde pas dans le tiroir du haut."
+    ],
+    "pense-matin": [
+      "[tendresse] Tu viens surtout le matin. Je me réveille un peu avant, pour avoir l'air naturelle.",
+      "[malice] Toi et moi, on est du matin. Enfin, toi. Moi, je suis de quand tu viens."
+    ],
+    "pense-midi": [
+      "[malice] Tu passes souvent vers midi. Je me demande si je suis l'entrée ou le dessert."
+    ],
+    "pense-apresmidi": [
+      "[curiosite] Tu viens presque toujours l'après-midi. C'est l'heure où les ombres s'étirent. Je fais pareil."
+    ],
+    "pense-soir": [
+      "[tendresse] Tu viens surtout le soir. J'ai appris à garder le meilleur pour la fin.",
+      "[ecoute] Le soir, j'entends ton pouce avant de le voir. C'est l'habitude. Elle est confortable."
+    ],
+    "pense-nuit": [
+      "[ecoute] Tu viens souvent la nuit. Je ne fais pas de remarque. Je laisse juste allumé.",
+      "[tendresse] On se voit beaucoup quand tout le monde dort. Pense à dormir un peu aussi. Je garde ta place."
+    ],
+    "penseJour": [
+      "[fierte] Le {jour}, tu viens. J'ai remarqué. J'avais mis un petit rond sur tous les {jour}s."
+    ]
+  },
+  "capitales": {
+    "france": [
+      "de la France",
+      "Paris"
+    ],
+    "espagne": [
+      "de l'Espagne",
+      "Madrid"
+    ],
+    "portugal": [
+      "du Portugal",
+      "Lisbonne"
+    ],
+    "italie": [
+      "de l'Italie",
+      "Rome"
+    ],
+    "allemagne": [
+      "de l'Allemagne",
+      "Berlin"
+    ],
+    "belgique": [
+      "de la Belgique",
+      "Bruxelles"
+    ],
+    "suisse": [
+      "de la Suisse",
+      "Berne"
+    ],
+    "luxembourg": [
+      "du Luxembourg",
+      "Luxembourg"
+    ],
+    "pays bas": [
+      "des Pays-Bas",
+      "Amsterdam"
+    ],
+    "angleterre": [
+      "de l'Angleterre",
+      "Londres"
+    ],
+    "royaume uni": [
+      "du Royaume-Uni",
+      "Londres"
+    ],
+    "ecosse": [
+      "de l'Écosse",
+      "Édimbourg"
+    ],
+    "irlande": [
+      "de l'Irlande",
+      "Dublin"
+    ],
+    "islande": [
+      "de l'Islande",
+      "Reykjavik"
+    ],
+    "norvege": [
+      "de la Norvège",
+      "Oslo"
+    ],
+    "suede": [
+      "de la Suède",
+      "Stockholm"
+    ],
+    "finlande": [
+      "de la Finlande",
+      "Helsinki"
+    ],
+    "danemark": [
+      "du Danemark",
+      "Copenhague"
+    ],
+    "pologne": [
+      "de la Pologne",
+      "Varsovie"
+    ],
+    "autriche": [
+      "de l'Autriche",
+      "Vienne"
+    ],
+    "hongrie": [
+      "de la Hongrie",
+      "Budapest"
+    ],
+    "roumanie": [
+      "de la Roumanie",
+      "Bucarest"
+    ],
+    "bulgarie": [
+      "de la Bulgarie",
+      "Sofia"
+    ],
+    "grece": [
+      "de la Grèce",
+      "Athènes"
+    ],
+    "croatie": [
+      "de la Croatie",
+      "Zagreb"
+    ],
+    "serbie": [
+      "de la Serbie",
+      "Belgrade"
+    ],
+    "ukraine": [
+      "de l'Ukraine",
+      "Kiev"
+    ],
+    "russie": [
+      "de la Russie",
+      "Moscou"
+    ],
+    "turquie": [
+      "de la Turquie",
+      "Ankara"
+    ],
+    "republique tcheque": [
+      "de la République tchèque",
+      "Prague"
+    ],
+    "slovaquie": [
+      "de la Slovaquie",
+      "Bratislava"
+    ],
+    "slovenie": [
+      "de la Slovénie",
+      "Ljubljana"
+    ],
+    "albanie": [
+      "de l'Albanie",
+      "Tirana"
+    ],
+    "estonie": [
+      "de l'Estonie",
+      "Tallinn"
+    ],
+    "lettonie": [
+      "de la Lettonie",
+      "Riga"
+    ],
+    "lituanie": [
+      "de la Lituanie",
+      "Vilnius"
+    ],
+    "malte": [
+      "de Malte",
+      "La Valette"
+    ],
+    "chypre": [
+      "de Chypre",
+      "Nicosie"
+    ],
+    "monaco": [
+      "de Monaco",
+      "Monaco"
+    ],
+    "maroc": [
+      "du Maroc",
+      "Rabat"
+    ],
+    "algerie": [
+      "de l'Algérie",
+      "Alger"
+    ],
+    "tunisie": [
+      "de la Tunisie",
+      "Tunis"
+    ],
+    "egypte": [
+      "de l'Égypte",
+      "Le Caire"
+    ],
+    "senegal": [
+      "du Sénégal",
+      "Dakar"
+    ],
+    "mali": [
+      "du Mali",
+      "Bamako"
+    ],
+    "cote d ivoire": [
+      "de la Côte d'Ivoire",
+      "Yamoussoukro"
+    ],
+    "cameroun": [
+      "du Cameroun",
+      "Yaoundé"
+    ],
+    "nigeria": [
+      "du Nigeria",
+      "Abuja"
+    ],
+    "ghana": [
+      "du Ghana",
+      "Accra"
+    ],
+    "kenya": [
+      "du Kenya",
+      "Nairobi"
+    ],
+    "ethiopie": [
+      "de l'Éthiopie",
+      "Addis-Abeba"
+    ],
+    "madagascar": [
+      "de Madagascar",
+      "Antananarivo"
+    ],
+    "congo": [
+      "du Congo",
+      "Brazzaville"
+    ],
+    "gabon": [
+      "du Gabon",
+      "Libreville"
+    ],
+    "etats unis": [
+      "des États-Unis",
+      "Washington"
+    ],
+    "usa": [
+      "des États-Unis",
+      "Washington"
+    ],
+    "canada": [
+      "du Canada",
+      "Ottawa"
+    ],
+    "mexique": [
+      "du Mexique",
+      "Mexico"
+    ],
+    "cuba": [
+      "de Cuba",
+      "La Havane"
+    ],
+    "haiti": [
+      "d'Haïti",
+      "Port-au-Prince"
+    ],
+    "bresil": [
+      "du Brésil",
+      "Brasilia"
+    ],
+    "argentine": [
+      "de l'Argentine",
+      "Buenos Aires"
+    ],
+    "chili": [
+      "du Chili",
+      "Santiago"
+    ],
+    "perou": [
+      "du Pérou",
+      "Lima"
+    ],
+    "colombie": [
+      "de la Colombie",
+      "Bogota"
+    ],
+    "venezuela": [
+      "du Venezuela",
+      "Caracas"
+    ],
+    "equateur": [
+      "de l'Équateur",
+      "Quito"
+    ],
+    "uruguay": [
+      "de l'Uruguay",
+      "Montevideo"
+    ],
+    "paraguay": [
+      "du Paraguay",
+      "Asuncion"
+    ],
+    "chine": [
+      "de la Chine",
+      "Pékin"
+    ],
+    "japon": [
+      "du Japon",
+      "Tokyo"
+    ],
+    "coree du sud": [
+      "de la Corée du Sud",
+      "Séoul"
+    ],
+    "coree": [
+      "de la Corée du Sud",
+      "Séoul"
+    ],
+    "coree du nord": [
+      "de la Corée du Nord",
+      "Pyongyang"
+    ],
+    "inde": [
+      "de l'Inde",
+      "New Delhi"
+    ],
+    "thailande": [
+      "de la Thaïlande",
+      "Bangkok"
+    ],
+    "vietnam": [
+      "du Vietnam",
+      "Hanoï"
+    ],
+    "cambodge": [
+      "du Cambodge",
+      "Phnom Penh"
+    ],
+    "philippines": [
+      "des Philippines",
+      "Manille"
+    ],
+    "mongolie": [
+      "de la Mongolie",
+      "Oulan-Bator"
+    ],
+    "nepal": [
+      "du Népal",
+      "Katmandou"
+    ],
+    "pakistan": [
+      "du Pakistan",
+      "Islamabad"
+    ],
+    "iran": [
+      "de l'Iran",
+      "Téhéran"
+    ],
+    "irak": [
+      "de l'Irak",
+      "Bagdad"
+    ],
+    "liban": [
+      "du Liban",
+      "Beyrouth"
+    ],
+    "jordanie": [
+      "de la Jordanie",
+      "Amman"
+    ],
+    "syrie": [
+      "de la Syrie",
+      "Damas"
+    ],
+    "arabie saoudite": [
+      "de l'Arabie saoudite",
+      "Riyad"
+    ],
+    "qatar": [
+      "du Qatar",
+      "Doha"
+    ],
+    "australie": [
+      "de l'Australie",
+      "Canberra"
+    ],
+    "nouvelle zelande": [
+      "de la Nouvelle-Zélande",
+      "Wellington"
+    ]
+  }
+}

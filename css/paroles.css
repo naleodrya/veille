@@ -76,3 +76,12 @@
   .ecrire, .fil, .duel { left: 50%; right: auto; width: 440px; margin-left: -220px; }
 }
 .calme .fil, .calme .repondre { animation: none; }
+
+/* « Toi » : ce qu'elle a retenu, une ligne par chose, et de quoi l'effacer. */
+.surtitre.gauche { margin: 4px 0 8px; }
+.faits { margin-bottom: 20px; }
+.fait-dit { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 54px; border-bottom: 1px solid rgba(118, 178, 255, .13); }
+.fait-dit span { min-width: 0; }
+.fait-dit small { display: block; font-size: 14.5px; line-height: 1.3; color: var(--doux); }
+.fait-dit strong { display: block; font: 500 18px/1.3 Jura, sans-serif; color: var(--vif); overflow-wrap: anywhere; }
+.fait-dit button { flex: none; width: 44px; height: 44px; margin-right: -8px; font: 300 26px/1 Jura, sans-serif; color: var(--doux); }

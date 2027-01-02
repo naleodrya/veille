@@ -41,9 +41,11 @@ export function ilYA(jours) {
 }
 
 const remplacer = (texte, valeurs) => Object.entries(valeurs).reduce((t, [k, v]) => t.replaceAll(`{${k}}`, String(v)), texte);
+// Un mot posé au début d'une phrase prend sa majuscule : « Pixel ! Ton chat. »
+const debutDePhrase = (texte, valeurs) => texte.replace(/([.!?]\s+)\{(\p{L}+)\}/gu, (tout, avant, k) => (k in valeurs ? avant + String(valeurs[k]).replace(/^./u, (c) => c.toUpperCase()) : tout));
 const majuscule = (t) => t.replace(/^(\[[a-z]+\]\s*)?(.)/u, (_, e = '', c) => e + c.toUpperCase());
 /** Remplit un gabarit ; la phrase garde sa majuscule, et « Oui ! » ne finit pas par un point de plus. */
-export const completer = (texte, valeurs) => majuscule(remplacer(texte, valeurs)).replace(/([!?…])\. »/g, '$1 »');
+export const completer = (texte, valeurs) => majuscule(remplacer(debutDePhrase(texte, valeurs), valeurs)).replace(/([!?…])\. »/g, '$1 »');
 const ecrire = completer;
 const nue = (question) => lireLigne(question).texte.replace(/^Tu préfères… /, 'Tu préfères ');
 
