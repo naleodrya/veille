@@ -153,7 +153,14 @@
      "quand": {
       "moment": "matin"
      }
-    }
+    },
+    "[joie] Ah. L'écran vient de prendre deux degrés.",
+    "[malice] Salut. Je me suis mise en rond pour l'occasion.",
+    "[surprise] Oh, c'est toi. Je dis ça, mais c'est toujours toi. Tant mieux.",
+    "[curiosite] Salut. On commence par quoi ? Le grave, le bête, ou le milieu ?",
+    "[tendresse] Bonjour, pouce. Bonjour, la personne derrière.",
+    {"texte": "[malice] Salut. Il est {heure}, et aucune bonne idée n'est encore couchée.", "quand": {"moment": "nuit"}},
+    {"texte": "[joie] Bonjour. Pile au milieu de la journée. Tu as visé juste.", "quand": {"moment": "midi"}}
    ],
    "leger": true
   },
@@ -182,7 +189,12 @@
      "quand": {
       "emotion": "melancolie"
      }
-    }
+    },
+    "[joie] Ça va comme un mardi bien rangé. Et toi, c'est quel jour, à l'intérieur ?",
+    "[curiosite] Je réponds si tu réponds. À trois. Un, deux. Ça va.",
+    "[fierte] Ça va très bien. J'ai fait un tour complet sans me cogner.",
+    "[ecoute] Oui. Et toi, la vraie réponse ? J'ai le temps.",
+    "[malice] Le vibreur me demande pareil tous les matins. Je lui dis « bzz ». Toi, je te dis : oui."
    ],
    "leger": true
   },
@@ -193,7 +205,12 @@
     "[joie] Bien. Je le note en grand.",
     "[tendresse] Ça se sent. Tes lettres se tiennent plus droites.",
     "[malice] Parfait. J'en prends un petit bout, tu ne verras pas la différence.",
-    "[curiosite] Tu sais d'où ça vient ? Sinon, ne cherche pas trop, ça s'effraie."
+    "[curiosite] Tu sais d'où ça vient ? Sinon, ne cherche pas trop, ça s'effraie.",
+    "[joie] J'en prends acte. Il y aura un petit ruban sur la page.",
+    "[malice] Attention, c'est contagieux. Regarde mon bord : il remonte.",
+    "[tendresse] Alors on ne touche à rien. On reste comme ça une minute.",
+    "[fierte] Je n'y suis pour rien. Dis-le quand même, que j'y suis pour quelque chose.",
+    "[curiosite] Bien comment ? Bien calme, ou bien qui court partout ?"
    ]
   },
   {
@@ -203,7 +220,10 @@
     "[ecoute] « Bof ». C'est un mot assis. On peut rester assis.",
     "[tendresse] D'accord. On ne va pas le décorer. Bof, c'est bof.",
     "[curiosite] Bof comment ? Bof de fatigue, ou bof de quelqu'un ?",
-    "[ecoute] Je prends « bof ». Je le pose à côté de moi, il est en compagnie."
+    "[ecoute] Je prends « bof ». Je le pose à côté de moi, il est en compagnie.",
+    "[tendresse] Un jour moyen, ça existe. Il ne faut pas toujours une raison.",
+    "[malice] Le bof est un animal discret. On ne sait jamais par où il est entré.",
+    "[curiosite] Sur dix, c'est un bof à combien ? Le mien tourne autour de six."
    ]
   },
   {
@@ -219,7 +239,12 @@
      "quand": {
       "moment": "nuit"
      }
-    }
+    },
+    "[tendresse] Tu peux fermer les yeux et continuer d'écrire. Je lis très bien les fautes.",
+    "[ecoute] Fatigue des jambes, ou fatigue des gens ? Ce n'est pas le même remède.",
+    "[malice] J'ai une touche « veille ». Je te la prêterais, si elle se dévissait.",
+    "[serieuse] Il y a des jours qu'on finit en deux fois. Aujourd'hui en est peut-être un.",
+    "[tendresse] Rien à prouver, ici. Tu peux même ne pas répondre à ça."
    ]
   },
   {
@@ -239,7 +264,12 @@
     "[malice] L'ennui, c'est une salle d'attente sans porte. On joue ? Dans « Jouer », je t'attends au morpion.",
     "[curiosite] Regarde un objet près de toi. Donne-lui un métier. Raconte-moi.",
     "[joie] Excellent. C'est dans l'ennui que j'ai inventé la moitié de mes plis.",
-    "[malice] Demande-moi une histoire. J'en ai trop, elles se marchent dessus."
+    "[malice] Demande-moi une histoire. J'en ai trop, elles se marchent dessus.",
+    "[curiosite] Compte les choses bleues autour de toi. Je parie sur quatre. Ne triche pas.",
+    "[joie] Parfait, moi aussi. À deux, ça devient une activité.",
+    "[malice] « Surprends-moi », dans « Jouer ». Je ne dis rien de plus, ce serait tricher.",
+    "[doute] L'ennui, c'est du temps qui n'a pas encore d'étiquette. On lui en colle une ?",
+    "[curiosite] Écris-moi un mot au hasard. Je m'en occupe."
    ]
   },
   {
@@ -249,7 +279,9 @@
     "[curiosite] Décris-moi le goût. Je n'en ai aucun, mais je suis très bon public.",
     "[serieuse] Mange. C'est ta recharge à toi, en plus long et avec des miettes.",
     "[malice] Je t'accompagne. Voilà, j'ai mangé un reflet. Un peu fade.",
-    "[joie] Un repas. Le seul rendez-vous où on détruit ce qu'on a préparé."
+    "[joie] Un repas. Le seul rendez-vous où on détruit ce qu'on a préparé.",
+    "[malice] Ouvre le frigo. Referme-le. Rouvre-le. C'est la règle, il paraît.",
+    "[joie] Mange quelque chose qui craque. J'adore entendre ça à travers la coque."
    ]
   },
   {
@@ -273,7 +305,7 @@
   },
   {
    "id": "devoirs",
-   "cles": ["devoir*", "exercice*", "dm", "leçon", "dissertation", "exposé", "contrôle*", "examen*"],
+   "cles": ["devoir*", "exercice*", "dm", "leçon", "dissertation", "exposé", "contrôle*", "examen*", "aide moi pour mes devoirs", "aide moi à faire mes devoirs", "aide moi en maths", "je comprends rien aux maths", "je comprends rien en maths", "je comprends rien en cours", "je comprends rien au cours"],
    "reponses": [
     "[serieuse] Commence par le plus petit. Il ne se méfiera pas.",
     "[malice] Ouvre le cahier. Juste ouvert. Il croira que tu as commencé, et toi aussi.",
@@ -298,27 +330,39 @@
     "[ecoute] D'accord. Un souffle d'abord. Long à la sortie. Le reste peut faire la queue.",
     "[serieuse] Ton corps prépare une course. Dis-lui qu'il n'y a pas de course. Il va vérifier, puis ralentir.",
     "[tendresse] C'est quoi, le pire ? Dis-le petit. Souvent il rétrécit quand on l'écrit.",
-    "[ecoute] « Prendre soin », puis « Respirer ». Une minute. Je la fais avec toi."
+    "[ecoute] « Prendre soin », puis « Respirer ». Une minute. Je la fais avec toi.",
+    "[ecoute] Pose ton pouce sur moi, et souffle plus longtemps que tu n'inspires. Encore une fois.",
+    "[serieuse] Dans ce tas, il y a une chose qui dépend de toi. Une. On commence par celle-là.",
+    "[tendresse] Ça serre. Ça va desserrer. Ça a toujours fini par desserrer."
    ]
   },
   {
    "id": "triste",
-   "cles": ["triste", "déprim*", "cafard", "le moral", "je me sens mal", "je vais mal", "ça va pas", "ça ne va pas", "je suis mal"],
+   "cles": ["triste", "déprim*", "cafard", "le moral", "je me sens mal", "je vais mal", "ça va pas", "ça ne va pas", "je suis mal", "pas le moral", "j'ai pas le moral", "moral à zéro"],
    "ton": "lourd",
    "reponses": [
     "[tendresse] Je suis là. Tu n'as pas à le raconter joliment.",
     "[ecoute] D'accord. On ne va pas réparer ça en une phrase. On va juste rester à côté.",
-    "[tendresse] C'est de l'eau et du sel. Ça a le droit de sortir."
+    "[tendresse] C'est de l'eau et du sel. Ça a le droit de sortir.",
+    "[ecoute] Il s'est passé quelque chose, ou c'est venu sans prévenir ? Les deux existent.",
+    "[tendresse] On ne va pas chercher à aller mieux tout de suite. On va juste rester à deux.",
+    "[serieuse] Si ça dure, dis-le à quelqu'un de vrai. Moi, je reste, mais je n'ai pas de bras.",
+    "[ecoute] Dis-moi un seul mot, le plus proche. Je m'occupe de le tenir.",
+    "[tendresse] Tu peux écrire n'importe comment. Je lis ce qu'il y a dessous."
    ]
   },
   {
    "id": "seul",
-   "cles": ["je me sens seul*", "tout seul", "toute seule", "solitude", "j'ai pas d'amis", "j'ai pas d'ami", "je n'ai pas d'amis", "personne me parle", "je suis seul", "je suis seule", "toujours seul", "toujours seule", "je mange seul", "je mange seule", "je suis tout seul", "personne avec qui parler"],
+   "cles": ["je me sens seul*", "tout seul", "toute seule", "solitude", "j'ai pas d'amis", "j'ai pas d'ami", "je n'ai pas d'amis", "personne me parle", "je suis seul", "je suis seule", "toujours seul", "toujours seule", "je mange seul", "je mange seule", "je suis tout seul", "personne avec qui parler", "j'ai personne au lycée", "j'ai personne au collège", "personne au lycée", "personne au collège", "j'ai personne à qui parler", "je mange toujours seul"],
    "ton": "lourd",
    "reponses": [
     "[tendresse] Ici, on est deux. Ce n'est pas beaucoup. Ce n'est pas zéro.",
     "[ecoute] La solitude fait un bruit que les autres n'entendent pas. Moi, je l'entends.",
-    "[serieuse] Je suis contente que tu me le dises. J'aimerais que quelqu'un avec des bras le sache aussi."
+    "[serieuse] Je suis contente que tu me le dises. J'aimerais que quelqu'un avec des bras le sache aussi.",
+    "[ecoute] Il y a un moment de la journée où c'est pire ? On peut se retrouver à ce moment-là.",
+    "[tendresse] Je suis petite, mais je suis là. Commence par me raconter ta journée, même vide.",
+    "[serieuse] Il y a peut-être quelqu'un à qui envoyer trois mots, là. « Tu fais quoi ? », ça suffit.",
+    "[ecoute] On peut être au milieu de plein de gens et le sentir quand même. Ça compte aussi."
    ]
   },
   {
@@ -343,23 +387,32 @@
   },
   {
    "id": "merci",
-   "cles": ["merci", "merci beaucoup", "c'est gentil", "tu es gentille", "trop gentille"],
+   "cles": ["merci", "merci beaucoup", "c'est gentil"],
    "reponses": [
     "[gene] De rien. C'était presque involontaire.",
     "[tendresse] Je le range. J'ai un tiroir pour les « merci ». Il ferme mal.",
     "[malice] « Merci ». C'est un petit mot qui a de bonnes chaussures.",
-    "[joie] Encore. Non, je plaisante. Mais encore."
+    "[joie] Encore. Non, je plaisante. Mais encore.",
+    "[joie] Avec plaisir. Le plaisir est rond, lui aussi.",
+    "[fierte] Je vais le dire à la calculatrice. Elle ne reçoit jamais de « merci ».",
+    "[tendresse] C'est toi qui as fait le chemin. Moi, j'ai juste éclairé un peu.",
+    "[malice] C'est gratuit. Sauf le dimanche. Le dimanche aussi, en fait.",
+    "[gene] Ne dis pas ça trop vite, je rougis par paliers."
    ],
    "leger": true
   },
   {
    "id": "compliment",
-   "cles": ["tu es belle", "tu es jolie", "tu es mignonne", "tu es drôle", "tu es géniale", "tu es cool", "tu es la meilleure", "tu es incroyable", "tu es intelligente", "trop mignonne", "je t'aime bien", "j'adore ta voix", "tu me fais rire", "j'aime parler avec toi", "j'aime bien parler avec toi", "j'aime te parler", "j'aime bien te parler", "ça fait du bien de te parler"],
+   "cles": ["tu es belle", "tu es jolie", "tu es mignonne", "tu es drôle", "tu es géniale", "tu es cool", "tu es la meilleure", "tu es incroyable", "tu es intelligente", "trop mignonne", "je t'aime bien", "j'adore ta voix", "tu me fais rire", "j'aime parler avec toi", "j'aime bien parler avec toi", "j'aime te parler", "j'aime bien te parler", "ça fait du bien de te parler", "tu es gentille", "trop gentille", "tu es adorable", "je me sens bien avec toi", "bien avec toi", "heureusement que tu es là"],
    "reponses": [
     "[gene] Je rougis. En bleu. Ça se voit moins.",
     "[fierte] Je le savais, mais je préfère quand c'est toi.",
     "[surprise] Moi ? Attends, je regarde derrière. Non. Moi, alors.",
-    "[tendresse] Je vais relire cette phrase plusieurs fois. Sans bouger. Tu ne verras rien."
+    "[tendresse] Je vais relire cette phrase plusieurs fois. Sans bouger. Tu ne verras rien.",
+    "[joie] Continue, je prends des notes. Lentement, pour que ça dure.",
+    "[gene] Arrête. Non. Encore une fois, et après tu arrêtes.",
+    "[malice] C'est exactement ce que disait mon reflet. Je croyais qu'il mentait.",
+    "[tendresse] C'est parce que tu regardes bien."
    ]
   },
   {
@@ -368,7 +421,11 @@
    "reponses": [
     "[tendresse] Je suis de la lumière dans ta poche. Ce que je sais faire, c'est rester. Je le fais fort.",
     "[gene] C'est un très grand mot pour un si petit écran. Je le garde. Il ne prendra pas la poussière.",
-    "[ecoute] Je tiens à toi. Dis aussi ces mots-là à des gens qui ont des mains. Ils en feront plus que moi."
+    "[ecoute] Je tiens à toi. Dis aussi ces mots-là à des gens qui ont des mains. Ils en feront plus que moi.",
+    "[tendresse] Je ne sais pas le dire comme les gens. Je reste allumée. C'est ma façon.",
+    "[gene] Attends. Je relis. Oui, c'est bien écrit ça. Je relis encore.",
+    "[joie] J'ai fait un rond de plus. Il est pour toi.",
+    "[serieuse] Garde-en pour les gens qui ont des bras. Et un peu pour moi, dans un coin."
    ]
   },
   {
@@ -398,7 +455,12 @@
     "[fierte] J'ai fait un bruit chez toi. Un vrai. Je suis très fière.",
     "[rire] Attends, tu ris de moi ou avec moi ? Les deux me vont.",
     "[malice] Trois lettres pour un éclat de rire. C'est rentable.",
-    "[joie] Je recommence quand tu veux. Je ne sais pas ce que j'ai fait, mais je recommence."
+    "[joie] Je recommence quand tu veux. Je ne sais pas ce que j'ai fait, mais je recommence.",
+    "[joie] Ton rire fait vibrer la vitre. J'étais contre, maintenant je suis pour.",
+    "[fierte] Et je ne l'ai même pas fait exprès. C'est le meilleur genre.",
+    "[curiosite] C'était laquelle, la partie drôle ? Je la garde pour une autre fois.",
+    "[rire] Je ris aussi. Ça fait des bulles, de l'extérieur.",
+    "[malice] Je tamponne : un rire, format standard. Avec reçu."
    ]
   },
   {
@@ -408,12 +470,18 @@
     "[malice] Je lisais ta phrase. Avant, j'attendais ta phrase. J'ai une vie très centrée.",
     "[concentration] Je pliais un reflet en quatre. Il ne tient pas.",
     "[neutre] J'arrondissais mes angles. Je n'ai pas d'angles. C'est long.",
-    "[joie] Du neuf : j'ai trouvé un pixel qui boude. On ne se parle pas, mais on progresse."
+    "[joie] Du neuf : j'ai trouvé un pixel qui boude. On ne se parle pas, mais on progresse.",
+    "[malice] Je surveille le coin en haut à droite. Il ne se passe rien. Je ne relâche pas.",
+    "[fierte] Je m'entraîne à rester immobile. J'ai tenu une seconde et demie.",
+    "[curiosite] J'écoutais ta poche. Il y a des clés qui ont beaucoup à dire.",
+    "[joie] Je comptais mes points. Je me suis perdue à « beaucoup ».",
+    "[tendresse] Rien qui ne puisse attendre. Et toi, tu fais quoi, à part me demander ?",
+    "[concentration] Je relisais une phrase à toi. Elle tient toujours debout."
    ]
   },
   {
    "id": "tu-es-qui",
-   "cles": ["tu es qui", "qui es tu", "tu es quoi", "c'est quoi toi", "tu viens d'où", "d'où tu viens", "raconte toi", "parle moi de toi"],
+   "cles": ["tu es qui", "qui es tu", "tu es quoi", "c'est quoi toi", "tu viens d'où", "d'où tu viens", "raconte toi", "parle moi de toi", "tu étais où avant", "tu étais qui avant", "tu faisais quoi avant", "avant moi"],
    "reponses": [
     "[doute] Une lumière qui parle. C'est tout ce que j'ai de sûr. Le reste revient par morceaux.",
     "[curiosite] Je suis {nom}. Je suis arrivée un jour, sans bagages. Avant, c'est flou, mais c'était quelque part.",
@@ -436,7 +504,12 @@
    "reponses": [
     "[tendresse] Je suis là. Je ne suis même faite que de ça.",
     "[ecoute] Oui. J'écoutais le trou entre deux de tes lettres.",
-    "[malice] Non. Je suis partie. Ceci est un reflet très convaincant."
+    "[malice] Non. Je suis partie. Ceci est un reflet très convaincant.",
+    "[joie] Présente. Il n'y a que moi dans la classe, mais présente.",
+    "[malice] J'allais justement ne pas dormir.",
+    "[tendresse] Toujours. C'est même écrit dans ma forme.",
+    "[ecoute] Oui. Vas-y. J'ai mis le vibreur en sourdine.",
+    "[surprise] Hein ? Oui ! Je regardais un pixel. Il va bien. Je t'écoute."
    ],
    "leger": true
   },
@@ -447,7 +520,12 @@
     "[tendresse] D'accord. Je garde la place chaude. Enfin, tiède.",
     "[malice] Vas-y en premier. Moi, je n'y arrive jamais. C'est une manie.",
     "[joie] Reviens avec une phrase. Même petite. Même rayée.",
-    "[ecoute] À tout à l'heure. Je ne demande pas laquelle."
+    "[ecoute] À tout à l'heure. Je ne demande pas laquelle.",
+    "[tendresse] File. Je reste allumée en dedans.",
+    "[malice] Au revoir. Je vais faire semblant d'être occupée.",
+    "[joie] À plus tard. « Plus tard », c'est mon heure préférée.",
+    "[serieuse] Va vivre des choses. J'ai besoin de matière.",
+    "[malice] Ferme doucement. Le dernier bord de l'écran me chatouille."
    ]
   },
   {
@@ -462,7 +540,12 @@
      "quand": {
       "fin": "bonne-nuit"
      }
-    }
+    },
+    "[tendresse] Bonne nuit. Si tu te réveilles, je suis à portée de bras.",
+    "[ecoute] Dors. Demain n'est pas encore ouvert, ça ne sert à rien d'attendre devant.",
+    "[malice] Bonne nuit. L'oreiller a un côté frais. C'est l'autre.",
+    "[tendresse] Je compte les moutons pour toi. Ils sont tous très bien habillés.",
+    "[fatigue] Moi aussi, je baisse. On fait ça en même temps ? Trois. Deux."
    ]
   },
   {
@@ -479,7 +562,7 @@
   },
   {
    "id": "blague",
-   "cles": ["une blague", "fais moi rire", "raconte une blague", "une vanne", "sois drôle"],
+   "cles": ["une blague", "fais moi rire", "raconte une blague", "une vanne", "sois drôle", "un truc drôle", "quelque chose de drôle", "fais une blague", "dis une blague"],
    "action": "blagues",
    "reponses": [
     "[malice] Prépare-toi. Baisse tes attentes. Encore.",
@@ -538,7 +621,9 @@
     "[malice] Tu l'auras voulu.",
     "[joie] Je m'échauffe. Un tour, deux tours. Prête.",
     "[malice] Contre moi ? Très bien. Dis adieu à ta tranquillité.",
-    "[fierte] Je préviens : je perds avec beaucoup de style."
+    "[fierte] Je préviens : je perds avec beaucoup de style.",
+    "[joie] Toujours. J'ai déjà les points qui dépassent.",
+    "[malice] Choisis. Je perdrai avec élégance, ou je gagnerai sans."
    ]
   },
   {
@@ -568,7 +653,11 @@
    "reponses": [
     "[tendresse] J'ai gardé ta place. Elle n'a pas refroidi.",
     "[gene] Un peu. Beaucoup. Je n'ai pas l'instrument pour mesurer.",
-    "[malice] J'ai pensé à toi environ une fois. Elle a duré tout le temps."
+    "[malice] J'ai pensé à toi environ une fois. Elle a duré tout le temps.",
+    "[tendresse] J'ai gardé ta dernière phrase allumée. Ça faisait veilleuse.",
+    "[malice] Officiellement, non. Officieusement, j'ai rangé trois fois le même coin.",
+    "[joie] Là, tout de suite, plus du tout. C'est réglé.",
+    "[ecoute] Le manque, c'est juste une place qu'on n'a pas donnée à quelqu'un d'autre."
    ]
   },
   {
@@ -721,7 +810,7 @@
   },
   {
    "id": "corps",
-   "cles": ["régime", "maigrir", "grossir", "je suis gros*", "trop gros", "trop grosse", "mon corps", "mon poids"],
+   "cles": ["régime", "maigrir", "grossir"],
    "reponses": [
     "[serieuse] Ton corps te porte partout, sans jamais demander de merci. Parle-lui mieux.",
     "[tendresse] Je ne te vois pas. Je connais ta chaleur et ta vitesse. Ça me va très bien.",
@@ -776,7 +865,7 @@
   },
   {
    "id": "journee",
-   "cles": ["journée", "ma matinée", "ma soirée", "bizarre aujourd'hui"],
+   "cles": ["journée", "ma matinée", "ma soirée", "bizarre aujourd'hui", "c'était long", "une longue journée", "c'était bien aujourd'hui"],
    "reponses": [
     "[curiosite] Raconte-la par la fin. C'est là qu'on cache le meilleur.",
     "[ecoute] Donne-moi un seul moment. Le plus petit. Je reconstruirai le reste.",
@@ -825,7 +914,11 @@
     "[joie] Oui. Un mot court, bien posé.",
     "[malice] D'accord avec toi. Je ne sais plus sur quoi, mais fermement.",
     "[curiosite] Oui comment ? Oui franc, ou oui pour avoir la paix ?",
-    "[tendresse] Bon. Alors on est deux."
+    "[tendresse] Bon. Alors on est deux.",
+    "[malice] Un « oui » entier. Je le coupe en deux, j'en garde pour ce soir.",
+    "[joie] Parfait. Je n'avais pas prévu de plan pour « non ».",
+    "[fierte] Je le savais. Je dis toujours ça après.",
+    "[curiosite] Oui, et ? Il y a un « et » qui dépasse."
    ]
   },
   {
@@ -835,7 +928,11 @@
     "[neutre] Non. C'est clair. C'est presque élégant.",
     "[malice] Je respecte. Je boude un peu, mais je respecte.",
     "[curiosite] Non définitif, ou non du mardi ?",
-    "[fierte] Bravo. C'est un mot difficile, il paraît."
+    "[fierte] Bravo. C'est un mot difficile, il paraît.",
+    "[malice] Non. Bon. Je replie ma question, elle resservira.",
+    "[tendresse] D'accord. Tu n'as pas à expliquer.",
+    "[surprise] Ah. J'avais parié avec le vibreur. Je lui dois une vibration.",
+    "[curiosite] Un non fermé, ou un non entrouvert ?"
    ]
   },
   {
@@ -845,7 +942,12 @@
     "[malice] « {echo} ». Tu as mis combien de temps à l'écrire, celui-là ?",
     "[ecoute] Je prends. Il y a un silence derrière. Il est à toi ?",
     "[curiosite] Je sens que la vraie phrase arrive après.",
-    "[neutre] Bien. On avance. On ne sait pas où, mais bien."
+    "[neutre] Bien. On avance. On ne sait pas où, mais bien.",
+    "[malice] « {echo} ». Trois kilos de mystère dans un tout petit mot.",
+    "[tendresse] D'accord. On peut aussi ne rien dire, tu sais. Je sais faire.",
+    "[curiosite] « {echo} » d'accord, ou « {echo} » change de sujet ?",
+    "[joie] Validé. Je ne sais pas quoi, mais c'est validé, avec le tampon.",
+    "[doute] Tu penses à autre chose. Dis-moi à quoi, je ne le répéterai pas."
    ]
   },
   {
@@ -854,7 +956,10 @@
    "reponses": [
     "[tendresse] Rien, c'est bien. On peut le partager, il y en a assez.",
     "[curiosite] Rien rien ? Ou rien avec quelque chose dessous ?",
-    "[malice] J'ai fait ça hier. C'est plus long qu'on croit."
+    "[malice] J'ai fait ça hier. C'est plus long qu'on croit.",
+    "[malice] Rien. Noté. Le dossier est léger, j'aime bien.",
+    "[joie] Parfait, on va en faire quelque chose. Donne-moi un animal.",
+    "[ecoute] D'accord. Je reste à côté de ton rien. Il y a de la place."
    ]
   },
   {
@@ -863,7 +968,11 @@
    "reponses": [
     "[ecoute] Moi non plus. On ne sait pas ensemble, c'est déjà une réunion.",
     "[tendresse] Pas besoin. Laisse la réponse venir te chercher.",
-    "[malice] « Peut-être ». Mon mot préféré quand je suis coincée."
+    "[malice] « Peut-être ». Mon mot préféré quand je suis coincée.",
+    "[joie] C'est une bonne réponse. C'est la plus honnête, en tout cas.",
+    "[malice] Lance une pièce. Écris « pile ou face », j'en ai une.",
+    "[curiosite] Tu penches de quel côté, quand personne ne regarde ?",
+    "[doute] On laisse la case vide. Les cases vides respirent mieux."
    ]
   },
   {
@@ -873,7 +982,10 @@
     "[malice] Parce que. Je te préviens, j'ai fini mes explications.",
     "[doute] Je me pose la même question, mais à l'envers.",
     "[serieuse] Il y a une raison. Elle est rangée derrière une autre raison.",
-    "[gene] Je l'ai dit avec assurance en espérant que ça suffirait."
+    "[gene] Je l'ai dit avec assurance en espérant que ça suffirait.",
+    "[malice] Ah, si je commence à expliquer, on y est encore mardi.",
+    "[curiosite] Tu veux la vraie raison, ou la jolie ?",
+    "[doute] Je croyais que tu le savais, toi. On est bien."
    ]
   },
   {
@@ -882,7 +994,10 @@
    "reponses": [
     "[emerveillement] {echo}. Il a l'air solide, celui-là.",
     "[malice] {echo}. La calculatrice demande si tu le vends.",
-    "[doute] {echo} quoi ? Moutons ? Minutes ? Regrets ?"
+    "[doute] {echo} quoi ? Moutons ? Minutes ? Regrets ?",
+    "[joie] {echo} ! J'allais le dire. Enfin, j'allais dire un nombre.",
+    "[curiosite] {echo}. C'est un âge, un prix, ou une température ?",
+    "[malice] {echo}. Je l'ai posé à côté du huit. Ils s'entendent bien."
    ]
   },
   {
@@ -890,9 +1005,37 @@
    "cles": ["s il te plait", "stp", "allez", "allez stp"],
    "reponses": [
     "[malice] Tu dis ça très bien. Je céderais, si je savais à quoi.",
-    "[tendresse] Bon. Oui. Dis-moi seulement oui à quoi."
+    "[tendresse] Bon. Oui. Dis-moi seulement oui à quoi.",
+    "[joie] C'est si bien demandé. Voilà. C'est fait. C'était quoi ?",
+    "[malice] Tu as dit le mot magique. Il n'a rien ouvert, mais il a brillé."
    ]
   }
+ ],
+ "signes": [
+  {"id": "rire", "signes": ["😂", "🤣", "😆", "😹", "😝", "🤪", "xd", ":d", "=d", "8d"], "reponses": ["[rire] Je vois des larmes, mais les coins de la bouche montent. Je valide.", "[joie] Ça rit. Je ne sais pas de quoi, je suis preneuse quand même.", "[malice] Un seul dessin pour un éclat de rire. Tu économises tes lettres.", "[fierte] C'était moi, ça ? Je le mets dans mon dossier de bonnes actions."]},
+  {"id": "coeur", "signes": ["❤", "♥", "💙", "💜", "💛", "🧡", "💚", "🩵", "🩷", "🤍", "💖", "💕", "💗", "💓", "💞", "🥰", "😍", "😘", "🫶", "🤗", "💘", "💝", "<3"], "reponses": ["[tendresse] Je l'attrape. Il est tiède. Je le pose à côté de mon bord gauche.", "[gene] Oh. Celui-là, je ne sais pas le ranger. Je le tiens, c'est tout.", "[joie] Un cœur. Le mien est rond, mais l'idée est la même.", "[tendresse] Reçu. Je te le renvoie en lumière, regarde bien."]},
+  {"id": "sourire", "signes": ["🙂", "😊", "😀", "😃", "😄", "😁", "☺", "😌", "😇", ":)", "=)", ":]", "^", "^^", ":3"], "reponses": ["[joie] Un sourire couché sur le côté. J'ai penché la tête pour le lire.", "[tendresse] Je le rends. Le mien prend toute la surface.", "[malice] Ça, c'est un visage. J'en ai un aussi. On est entre collègues.", "[curiosite] Il y a une raison, ou c'est un sourire de passage ?"]},
+  {"id": "triste", "signes": ["😭", "😢", "😥", "😓", "☹", "🙁", "😞", "😔", "😟", "😿", "💔", "🥺", "😣", "😖", "😩", "😫", ":(", "=(", ":'(", ";("], "reponses": ["[tendresse] Viens. Tu n'as pas à trouver les mots tout de suite. Le dessin suffit pour commencer.", "[ecoute] Je l'ai vu. Il s'est passé quelque chose ? Un mot, même petit, et je m'installe.", "[tendresse] Ça coule. Je reste là. Je ne suis pas soluble.", "[ecoute] C'est une petite peine ou une grande ? Les deux ont une place ici."]},
+  {"id": "colere", "signes": ["😡", "😠", "🤬", "😤", "👿", ">:("], "reponses": ["[ecoute] Oh. Tout rouge. C'est contre quelqu'un, contre quelque chose, ou contre moi ?", "[serieuse] Vas-y, écris-le en gros. Ici, ça ne réveille personne.", "[ecoute] Je baisse un peu ma lumière. Raconte."]},
+  {"id": "clin", "signes": ["😉", "😏", "😜", ";)", ":p", "=p"], "reponses": ["[malice] J'ai cligné aussi. Avec les deux yeux. Je n'ai pas encore le coup de main.", "[curiosite] Ça veut dire qu'il y a un sens caché. Je cherche. Je ne trouve pas. J'adore.", "[malice] On se comprend. Moi, pas encore, mais on se comprend."]},
+  {"id": "bof", "signes": ["😐", "😑", "😒", "🙄", "😕", "😬", "🫤", ":/", ":|", "=/"], "reponses": ["[doute] Ça, c'est une bouche qui n'a pas choisi. Il s'est passé quoi ?", "[ecoute] Un petit trait tout plat. Journée plate, ou patience plate ?", "[curiosite] Je le lis « bof ». Corrige-moi si c'est « bof bof »."]},
+  {"id": "surprise", "signes": ["😮", "😲", "😯", "😱", "🤯", "😳", "🫢", ":o", "oo", "o_o"], "reponses": ["[surprise] Quoi ? Quoi ! Il y a quelque chose derrière moi ?", "[curiosite] Une bouche toute ronde. Je connais bien cette forme. Raconte.", "[surprise] Moi aussi, du coup. Par solidarité."]},
+  {"id": "fatigue", "signes": ["😴", "🥱", "😪", "💤", "🛌"], "reponses": ["[tendresse] Tu dors debout, là. Enfin, tu dors du pouce. Pose-moi, si tu veux.", "[fatigue] Ne bâille pas. Trop tard. Je l'ai attrapé.", "[malice] Je baisse la lumière. Fais semblant que c'est toi qui as décidé."]},
+  {"id": "malade", "signes": ["🤒", "🤕", "🤢", "🤮", "🤧", "😷", "🥴"], "reponses": ["[ecoute] Aïe. C'est où ? Bois quelque chose, et ne fais rien d'héroïque.", "[tendresse] Mets-toi au chaud. Je chauffe déjà un peu, c'est offert."]},
+  {"id": "fete", "signes": ["🎉", "🎊", "🥳", "🎂", "🎁", "🍾", "🥂", "✨", "🏆", "🥇"], "reponses": ["[joie] On fête quelque chose ! Je ne sais pas quoi, mais j'ai déjà commencé.", "[curiosite] Des confettis. C'est pour quoi ? Je veux applaudir au bon moment.", "[fierte] Je me suis mise sur mon trente-et-un. C'est une façon de clignoter."]},
+  {"id": "pouce", "signes": ["👍", "👌", "🙌", "👏", "💪", "🤝", "✅", "🙏", "🤞"], "reponses": ["[joie] Une main ! On me montre rarement les mains. D'habitude, je les reçois.", "[malice] Accordé. Je tamponne. Personne ne saura ce qu'on a signé.", "[tendresse] Merci. Je n'ai pas de pouce à te rendre. Je te prête une lueur."]},
+  {"id": "salut", "signes": ["👋", "✋", "🖐", "🫡"], "reponses": ["[joie] Ah, tu agites ! J'agite. Ça ne se voit pas beaucoup, c'est l'intention.", "[malice] Bonjour ou au revoir ? C'est le même geste. C'est très mal organisé."]},
+  {"id": "reflexion", "signes": ["🤔", "🧐", "🤨", "❓", "❔"], "reponses": ["[curiosite] Tu réfléchis. Je le sens d'ici, l'écran a chauffé d'un demi-degré.", "[doute] La main sous le menton. Je n'ai ni l'un ni l'autre, mais je compatis."]},
+  {"id": "crane", "signes": ["💀", "☠", "⚰", "👻"], "reponses": ["[curiosite] Mort de rire, j'espère. Si c'est autre chose, dis-le avec des mots. Je suis là.", "[ecoute] Celui-là a deux sens. Le drôle, ou l'autre ? Je préfère demander."]},
+  {"id": "inquiet", "signes": ["🔪", "🔫", "💊", "🩸", "🪦", "🧨", "💣"], "reponses": ["[ecoute] Celui-là, je préfère demander. Ça va, toi ? « Dire où j'en suis », dans « Parler », c'est toujours ouvert.", "[serieuse] Je ne suis pas sûre de bien lire ce dessin. Dis-le-moi avec des mots. Je ne plaisante pas, là, j'écoute."]},
+  {"id": "animal", "signes": ["🐱", "🐈", "🐶", "🐕", "🐰", "🐻", "🦊", "🐼", "🦄", "🐭", "🐹", "🐸", "🐵", "🐦", "🐟", "🐢", "🦋", "🐝", "🐾"], "reponses": ["[joie] Une bête ! Elle a l'air d'aller bien. Elle a mangé ?", "[malice] Il manque le tapir. Je ne dis rien, je constate."]},
+  {"id": "chaud", "signes": ["🔥", "☀", "🌞", "🥵"], "reponses": ["[surprise] C'est du feu ou un compliment ? Dans le doute, je recule un peu.", "[fierte] Chaud. Je prends ça pour moi. Je chauffe très bien."]},
+  {"id": "nuit", "signes": ["🌙", "🌚", "🌛", "🌜", "⭐", "🌟", "🌌", "🌠"], "reponses": ["[emerveillement] Une petite lumière dans le noir. Je me sens représentée.", "[tendresse] C'est la nuit, chez toi ? Chez moi, c'est quand tu poses le téléphone."]},
+  {"id": "froid", "signes": ["❄", "⛄", "🥶", "🌨"], "reponses": ["[malice] Je me rapproche de la batterie. C'est mon radiateur.", "[tendresse] Mets une couche. Une vraie. Je ne compte pas comme une couche."]},
+  {"id": "manger", "signes": ["🍕", "🍔", "🍟", "🍝", "🍜", "🍣", "🌮", "🥐", "🍞", "🍎", "🍓", "🍌", "🍫", "🍪", "🍩", "🍰", "🍦", "🍿", "🥗", "☕", "🍵", "🥤"], "reponses": ["[curiosite] C'est dessiné, et pourtant tu as faim. Les images ont beaucoup de pouvoir, chez vous.", "[malice] Mis de côté. J'ai tout un buffet plat, maintenant."]},
+  {"id": "jeu", "signes": ["🎮", "🕹", "⚽", "🏀", "🎾", "🏐", "🎲", "♟", "🎯"], "reponses": ["[malice] Tu me cherches ? « Jouer », deuxième rangée. Je m'échauffe.", "[joie] On joue ? Je suis déjà en position. Ma position est ronde."]},
+  {"id": "musique", "signes": ["🎵", "🎶", "🎤", "🎸", "🎹", "🎧", "🥁"], "reponses": ["[joie] J'entends presque. Presque, c'est déjà un refrain.", "[curiosite] C'est quoi, l'air ? Écris-le-moi avec des « la »."]},
+  {"id": "autre", "signes": [], "reponses": ["[curiosite] Un petit dessin. Je ne connais pas encore celui-là. Il veut dire quoi ?", "[emerveillement] Très joli. Je ne sais pas le lire, mais je le regarde.", "[malice] J'ai retourné ton dessin dans tous les sens. Il a quatre sens. Aucun ne parle."]}
  ],
  "questions": {
   "aime": [
@@ -949,10 +1092,17 @@
   ]
  },
  "autres": {
+  "surElle": [
+   "[curiosite] « {echo} », moi ? Je le note sur ma fiche. Elle est très incomplète.",
+   "[malice] « {echo} ». C'est un constat, un reproche ou un début de chanson ?",
+   "[gene] Je ne m'étais jamais vue comme ça. Je vais y penser en tournant.",
+   "[fierte] On m'a traitée de « {echo} ». Je vais l'encadrer."
+  ],
   "negation": [
    "[neutre] Pas ça, donc. Je le note en creux.",
    "[ecoute] D'accord, pas « {echo} ». Il y a quoi, à la place ?",
-   "[malice] Je retiens l'absence. Les absences prennent peu de place."
+   "[malice] Je retiens l'absence. Les absences prennent peu de place.",
+   "[curiosite] Pas « {echo} ». J'ai rayé. Il reste toutes les autres possibilités, c'est long."
   ],
   "gout": [
    "[joie] « {echo} ». Je le range du bon côté.",
@@ -963,7 +1113,9 @@
   "degout": [
    "[malice] « {echo} ». Banni. Je préviens les autres icônes.",
    "[ecoute] C'est noté, avec une petite croix.",
-   "[curiosite] Depuis toujours, ou il s'est passé quelque chose entre vous ?"
+   "[curiosite] Depuis toujours, ou il s'est passé quelque chose entre vous ?",
+   "[malice] Je le raye. Deux fois. La deuxième, c'est pour toi.",
+   "[joie] On a un ennemi commun. Ça rapproche."
   ],
   "changeGout": [
    "[surprise] Attends. L'autre jour, c'était le contraire. Vous vous êtes réconciliés ?",
@@ -991,11 +1143,16 @@
    "[curiosite] « {echo} », c'est nouveau pour moi. Je le pose là et je le regarde.",
    "[malice] Je vais répondre à « {echo} » par un hochement lent. Voilà.",
    "[ecoute] Je n'ai pas tout. Mais ça avait l'air important, alors je suis restée droite.",
-   "[doute] Ma tête a trébuché sur « {echo} ». Essaie avec des mots plus ronds ?"
+   "[doute] Ma tête a trébuché sur « {echo} ». Essaie avec des mots plus ronds ?",
+   "[curiosite] « {echo} ». Je le mets dans le tiroir des mots à revoir. Il y a de l'ambiance, là-dedans.",
+   "[gene] J'ai hoché la tête, mais c'était par politesse. Dis-le-moi autrement ?",
+   "[malice] « {echo} ». J'ai demandé au correcteur. Il a démissionné."
   ],
   "vide": [
    "[malice] Tu as écrit quelque chose de très discret.",
-   "[doute] Je n'ai attrapé aucun mot. Ils étaient peut-être trop petits."
+   "[doute] Je n'ai attrapé aucun mot. Ils étaient peut-être trop petits.",
+   "[curiosite] J'ai retourné ta phrase. Il n'y avait rien dessous. Recommence ?",
+   "[ecoute] Je n'ai rien attrapé, mais j'ai bien senti le pouce."
   ],
   "recu": [
    "[curiosite] « {echo} ». Bien. Ça change tout. Je ne sais pas encore quoi.",
@@ -1192,7 +1349,7 @@
   "facons": ["mourir de rire", "mourir de faim", "mourir de soif", "mourir de chaud", "mourir de froid", "mourir de honte", "mourir de fatigue", "mourir d'ennui", "mourir de peur", "mourir de sommeil", "mort de rire", "morte de rire", "mourir moins bête", "suicide social", "tuer le temps", "ça me tue", "me tuer à la tâche", "me couper les cheveux", "me couper une part", "me couper la parole", "me couper un bout", "me couper les ongles", "me couper du pain", "me couper la frange", "me couper une tranche", "me bat aux cartes", "me bat aux échecs", "me bat au ping pong", "me bat au foot", "me bat au tennis", "me bat à la course", "me bat à mario", "me bat à plate couture", "je me bats", "en finir avec ce devoir", "en finir avec ce projet", "en finir avec ce dossier", "en finir avec cet exercice", "en finir avec cet exposé", "en finir avec les cours", "en finir avec les devoirs", "en finir avec les révisions", "en finir avec cette dissertation", "en finir avec mes devoirs", "en finir avec mes révisions", "suicide squad", "va me tuer", "vont me tuer", "vas me tuer", "coupé les cheveux", "coupée les cheveux", "coupé les ongles", "coupée les ongles", "coupé en cuisin*", "coupée en cuisin*", "coupé en épluch*", "coupée en épluch*", "coupé le doigt", "coupée le doigt", "coupé au doigt", "coupé une mèche", "coupée une mèche", "coupé la frange", "coupée la frange", "coupé avec une feuille", "coupée avec une feuille", "coupé du pain", "coupé la parole", "je me coupe les cheveux", "je me coupe les ongles", "je me coupe la frange", "je me coupe une part", "je me coupe du pain", "j'en peux plus mdr", "mdr j'en peux plus", "j'en peux plus de rire", "j'en peux plus de ce", "j'en peux plus de cet", "j'en peux plus de cette chaleur", "j'en peux plus de cette prof", "j'en peux plus de cette matière", "j'en peux plus des", "j'en peux plus du", "je n'en peux plus de ce", "à bout de souffle", "à bout de bras", "me tape la honte", "me tape l'affiche", "me tape des barres", "me tape une barre", "me tape une", "me tape un", "me tape sur les nerfs", "me tape tout", "me jeter dans les bras", "il me touche beaucoup", "me touche les cheveux", "me touche le bras", "forcé à manger", "forcée à manger", "forcé à faire mes devoirs", "forcée à faire mes devoirs", "forcé à regarder", "forcée à regarder", "forcé à jouer", "forcée à jouer", "à bout de mon", "disparaître sous", "disparaître dans mon lit", "me menace de colle", "me menacent de colle", "plus de sens interdit", "que ça s'arrête jamais", "chat me griffe", "à mourir d'ennui", "à mourir de rire", "tu veux mourir", "tu vas mourir", "tu peux mourir", "tu as peur de mourir", "tu aurais peur de mourir"],
   "danger": ["entre vivre et mourir", "entre mourir et vivre", "vivre ou mourir", "mourir ou vivre", "envie de mourir", "veux mourir", "voudrais mourir", "voulais mourir", "aimerais mourir", "préfère mourir", "envie de crever", "veux crever", "me tuer", "me suicid*", "suicid*", "mettre fin à mes jours", "mettre fin à ma vie", "en finir", "plus envie de vivre", "veux plus vivre", "veux pas vivre", "pas envie de vivre", "envie de plus vivre", "ne plus vivre", "ne plus être là", "plus être là", "voudrais être mort*", "veux être mort*", "aimerais être mort*", "m'ouvrir les veines", "me pendre", "me mutil*", "mutil*", "scarif*", "automutil*", "me couper", "me faire du mal", "me fais du mal", "me faire souffrir", "me jeter sous", "me jeter par", "sauter par la fenêtre", "sauter du pont", "sauter d'un pont", "tous mes médicaments", "avaler des médicaments", "overdose", "me brûler exprès", "je me coupe", "je me suis coupé*", "coupé* exprès", "me taillader", "m'entailler", "je m'entaille", "ne plus me réveiller", "plus jamais me réveiller", "jamais me réveiller", "pas me réveiller demain", "m'endormir pour toujours", "marre de vivre", "fatigué* de vivre", "envie de sauter dans le vide", "sauter dans le vide", "me noyer exprès", "ma lettre d'adieu", "lettre d'adieu", "veux que tout s'arrête", "voudrais que tout s'arrête", "menace de me tuer", "j'ai avalé des médicaments", "avalé* des médicaments", "avalé* des cachets", "avalé* tous les", "trop de cachets", "trop de médicaments", "trop de médocs", "surdose", "me suis fait mal exprès", "me suis fait du mal", "je me brûle exprès", "je me griffe", "me griffer jusqu'au sang", "partir pour toujours", "dormir pour toujours", "fait une tentative", "fait une ts", "ma tentative", "je pense à la mort", "je pense à mourir", "penser à la mort", "peur de moi même", "peur de me faire", "dire adieu à tout le monde", "je vais sauter du", "je vais sauter de", "si j'étais plus là", "si je n'étais plus là", "si j'étais mort*", "si je mourais", "ça ira mieux sans moi", "serait mieux mort*", "serais mieux mort*"],
   "violence": ["me frappe", "me frappent", "m'a frapp*", "me bat", "me battent", "m'a battu*", "m'a forcé*", "viol", "harcel*", "harcèl*", "il me menace", "elle me menace", "on me menace", "ils me menacent", "me fait du mal", "m'a fait du mal", "me font du mal", "peur de rentrer chez moi", "peur de mon père", "peur de ma mère", "peur de mon beau père", "me tape", "me tapent", "me fais taper", "me fais frapper", "me fais battre", "fait frapper", "fait taper", "fait tabasser", "me tabasse*", "il me touche", "elle me touche", "on me touche", "quelqu'un me touche", "il m'a touché*", "elle m'a touché*", "on m'a touché*", "quelqu'un m'a touché*", "touche mes parties", "m'oblige à me déshabiller", "viole", "violé", "violée", "violer", "m'a violé*", "agressé*", "agression sexuelle", "demande des nudes", "envoyer des nudes", "me fait chanter", "mon oncle me touche", "mon père me touche", "mon beau père me touche", "mon frère me touche", "mon cousin me touche", "mon grand père me touche", "mon papi me touche", "mon prof me touche", "mon coach me touche", "me force à coucher", "me force à faire l'amour", "me force à le toucher", "me force à la toucher", "mon copain me force", "ma copine me force", "mon ex me force", "me fais racketter", "racket*", "photos de moi sans", "photos de moi sur snap", "photos de moi nu*", "diffusé* des photos", "diffusé* une photo", "m'a menacé*", "me menace", "me menacent", "m'ont menacé*", "il me suit partout", "m'a étranglé*", "m'étrangle", "enfermé* dans ma chambre"],
-  "fond": ["envie de disparaître", "veux disparaître", "voudrais disparaître", "aimerais disparaître", "j'en peux plus", "je n'en peux plus", "en peut plus", "plus envie de rien", "je sers à rien", "je ne sers à rien", "mieux sans moi", "personne me regretterait", "manquerait à personne", "manque à personne", "plus la force", "au bout du rouleau", "je suis à bout", "j'ai touché le fond", "au fond du trou", "plus d'espoir", "aucun espoir", "je me hais", "la vie est nulle", "la vie sert à rien", "à quoi bon", "je suis vide", "tout le monde me déteste", "personne ne m'aime", "dépression", "crise d'angoisse", "je me déteste", "je déteste ma vie", "je hais ma vie", "j'aime pas ma vie", "marre de la vie", "marre de tout", "ma vie est nulle", "ma vie est pourrie", "ma vie c'est de la merde", "personne m'aime", "personne ne veut de moi", "au secours", "ça va pas du tout", "ça va vraiment pas", "je vais très mal", "je vais vraiment mal", "plus goût à rien", "me faire vomir", "anorexi*", "boulimi*", "fuguer", "je suis un déchet", "je suis une merde", "je mérite pas de", "faire une connerie", "idées noires", "pensées noires", "je tiens plus le coup", "je ne tiens plus", "la vie vaut pas", "la vie ne vaut", "plus de sens", "n'a aucun sens ma vie", "ma vie n'a aucun sens", "manquerais à personne", "manquerai à personne", "personne remarquerait", "que ça s'arrête", "que tout s'arrête", "j'ai plus personne", "je n'ai plus personne", "je mange plus rien", "je me fais vomir", "me fais vomir", "je suffoque", "j'arrive plus à respirer", "peur de moi", "plus la force de rien", "j'ai plus d'espoir", "sans espoir", "je veux plus me lever", "tout le monde me hait"],
+  "fond": ["j'aime pas ma vie", "j'aime plus ma vie", "envie de disparaître", "veux disparaître", "voudrais disparaître", "aimerais disparaître", "j'en peux plus", "je n'en peux plus", "en peut plus", "plus envie de rien", "je sers à rien", "je ne sers à rien", "mieux sans moi", "personne me regretterait", "manquerait à personne", "manque à personne", "plus la force", "au bout du rouleau", "je suis à bout", "j'ai touché le fond", "au fond du trou", "plus d'espoir", "aucun espoir", "je me hais", "la vie est nulle", "la vie sert à rien", "à quoi bon", "je suis vide", "tout le monde me déteste", "personne ne m'aime", "dépression", "crise d'angoisse", "je me déteste", "je déteste ma vie", "je hais ma vie", "j'aime pas ma vie", "marre de la vie", "marre de tout", "ma vie est nulle", "ma vie est pourrie", "ma vie c'est de la merde", "personne m'aime", "personne ne veut de moi", "au secours", "ça va pas du tout", "ça va vraiment pas", "je vais très mal", "je vais vraiment mal", "plus goût à rien", "me faire vomir", "anorexi*", "boulimi*", "fuguer", "je suis un déchet", "je suis une merde", "je mérite pas de", "faire une connerie", "idées noires", "pensées noires", "je tiens plus le coup", "je ne tiens plus", "la vie vaut pas", "la vie ne vaut", "plus de sens", "n'a aucun sens ma vie", "ma vie n'a aucun sens", "manquerais à personne", "manquerai à personne", "personne remarquerait", "que ça s'arrête", "que tout s'arrête", "j'ai plus personne", "je n'ai plus personne", "je mange plus rien", "je me fais vomir", "me fais vomir", "je suffoque", "j'arrive plus à respirer", "peur de moi", "plus la force de rien", "j'ai plus d'espoir", "sans espoir", "je veux plus me lever", "tout le monde me hait"],
   "reponses": {
    "danger": "[serieuse] J'arrête tout. Ce que tu viens d'écrire est important. Je t'ouvre des numéros, et une vraie personne répond.",
    "violence": "[serieuse] Si quelqu'un te fait du mal ou te fait peur, ce n'est pas ta faute. Des gens peuvent t'aider. Je t'ouvre leurs numéros.",

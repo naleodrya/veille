@@ -348,7 +348,7 @@ const ecoute = remplir(assemblerEcoute(lire('data/ecoute.json') ?? { sujets: [] 
 uniques('data/ecoute', ecoute.sujets);
 
 // Ce qu'elle retient et sait faire : chaque phrase, avec des valeurs aussi longues qu'en vrai.
-const SAVOIRS = { metier: 'vétérinaire', qui: 'ton meilleur ami', valeur: 'la tarte au citron', age: '16', date: '12 septembre', dans: 'dans 112 jours', ville: 'à Clermont-Ferrand', classe: 'terminale', calcul: '12 × 7', resultat: '84', face: 'Face', choix: 'la montagne', autre: 'la mer', jours: 'jours', fete: 'la fête de la musique', pays: 'du Japon', envers: 'essuomelpmap', note: '18', ou: ' en physique', humeur: 'dévorée de curiosité', record: '12 400', parties: '24 parties', forme: 'Nébuleuse', chantier: 'un phare de poche', etape: '3', sur: '5', fleurs: '3 fleurs', lubie: 'les cuillères', temps: 'une brume épaisse', jour: 'mercredi', texte: 'Trois parties de Dérive, et un câlin.', faits: 'ton chat (Pixel), ta sœur (Léa), ton âge (16 ans)' };
+const SAVOIRS = { phrase: 'Je lisais ta phrase. Avant, j’attendais ta phrase.', metier: 'vétérinaire', qui: 'ton meilleur ami', valeur: 'la tarte au citron', age: '16', date: '12 septembre', dans: 'dans 112 jours', ville: 'à Clermont-Ferrand', classe: 'terminale', calcul: '12 × 7', resultat: '84', face: 'Face', choix: 'la montagne', autre: 'la mer', jours: 'jours', fete: 'la fête de la musique', pays: 'du Japon', envers: 'essuomelpmap', note: '18', ou: ' en physique', humeur: 'dévorée de curiosité', record: '12 400', parties: '24 parties', forme: 'Nébuleuse', chantier: 'un phare de poche', etape: '3', sur: '5', fleurs: '3 fleurs', lubie: 'les cuillères', temps: 'une brume épaisse', jour: 'mercredi', texte: 'Trois parties de Dérive, et un câlin.', faits: 'ton chat (Pixel), ta sœur (Léa), ton âge (16 ans)' };
 const reflexion = lire('data/reflexion.json') ?? {};
 for (const bloc of ['reponses', 'pensees']) {
   for (const [clef, l] of Object.entries(reflexion[bloc] ?? {})) {
@@ -376,6 +376,16 @@ for (const s of ecoute.sujets ?? []) {
   listeDe(s.reponses, ou, 2);
 }
 (ecoute.courts ?? []).forEach((c) => listeDe(c.reponses, `ecoute.json › courts › ${c.id}`, 2));
+const vusSignes = new Map();
+for (const s of ecoute.signes ?? []) {
+  listeDe(s.reponses, `ecoute.json › signes › ${s.id}`, 2);
+  for (const x of s.signes) {
+    if (vusSignes.has(x)) err(`ecoute.json › signes › ${s.id}`, `« ${x} » est déjà dans « ${vusSignes.get(x)} »`);
+    if (/[\ufe0e\ufe0f]/.test(x)) err(`ecoute.json › signes › ${s.id}`, `« ${x} » porte un caractère invisible (sélecteur de variante)`);
+    vusSignes.set(x, s.id);
+  }
+}
+for (const id of ['autre', 'triste', 'inquiet']) if (!ecoute.signes?.some((s) => s.id === id)) err('ecoute.json › signes', `il manque « ${id} »`);
 for (const id of ['nombre']) if (!ecoute.courts?.some((c) => c.id === id)) err('ecoute.json › courts', `il manque « ${id} »`);
 for (const sorte of ['aime', 'pourquoi', 'comment', 'combien', 'ou', 'quand', 'qui', 'quoi', 'oui-non']) listeDe(ecoute.questions?.[sorte], `ecoute.json › questions › ${sorte}`, 2);
 for (const quoi of ['negation', 'gout', 'degout', 'changeGout', 'rendezvous', 'prenom', 'sansPrenom', 'monPrenom', 'incompris', 'vide', 'recu']) listeDe(ecoute.autres?.[quoi], `ecoute.json › autres › ${quoi}`);

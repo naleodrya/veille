@@ -54,6 +54,14 @@ test('elle retient ce qu’on lui dit de soi, et sait le redire', () => {
   assert.ok(V.bilanFaits(p.e).every((f) => f.titre && f.valeur));
 });
 
+test('« t’as dit quoi ? » : elle redit sa phrase, mot pour mot', () => {
+  const e = nouvelle();
+  const dis = (texte, dit) => V.comprendre(texte, { ecoute, demandes, semaine: 'mercredi', etat: e, maintenant: T0, monde, fil: { dit, liste: ['a', 'b'] } });
+  for (const t of ["t'as dit quoi ?", 'tu peux répéter ?', "qu'est-ce que t'as dit"]) assert.equal(dis(t, 'Je suis « là ».').valeurs?.phrase, 'Je suis “là”.', t);
+  assert.equal(dis("t'as dit quoi", 'x'.repeat(120)).clef, 'reditSeul');
+  assert.notEqual(V.comprendre("t'as dit quoi ?", { ecoute, demandes, etat: e, maintenant: T0, monde, fil: null }).clef, 'redit');
+});
+
 test('un métier rêvé se retient ; « être heureux » n’en est pas un', () => {
   const p = parler();
   assert.deepEqual(p.dis('plus tard je veux être vétérinaire').fait, { k: 'metier', v: 'vétérinaire' });

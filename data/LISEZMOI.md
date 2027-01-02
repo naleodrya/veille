@@ -183,4 +183,6 @@ Dans l'app, Réglages montre ce qu'elle n'a pas compris (la ligne n'apparaît qu
 
 Écris les mots sans te soucier des accents ni des majuscules. `tapir*` attrape tout ce qui commence ainsi. `{echo}` reprend le mot écrit. `"action"` ajoute un bouton qui mène quelque part : `jeux`, `boutique`, `carnet`, `formes`, `reglages`, `aide`, `soins`, `sorties`, `chambre`, `studio`, ou une rubrique de Causer.
 
+Dans `ecoute.json`, `signes` range les emojis et les smileys par famille (`"signes": ["😂", "xd"]`). Ils ne comptent que si le message n'est fait que de ça.
+
 Le vérificateur signale ce qui manque.

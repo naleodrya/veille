@@ -384,12 +384,15 @@ function finiDans(p) {
 /* ---------------------------------- Le fil --------------------------------- */
 
 const ENCORE = /^(et |mais |ah |oh |oui |ok )?(pourquoi( ca| donc| tu dis ca)?|comment ca|c est a dire|cad|genre|continue|vas y|developpe|explique( moi)?( stp)?|dis m en plus|raconte( moi)?|et alors|et apres|et|la suite|encore|je comprends pas|j ai pas compris|quel rapport|hein|quoi)$/;
+const REDIS = /^(tu (as|avais) dit quoi|tu dis quoi|(qu est ce que|c est quoi ce que|quoi) tu (as|viens de) (dit|dire)|tu peux (me )?(repeter|redire)|repete( stp)?|redis( moi| le)?( stp)?|j ai pas (vu|lu|entendu))( la| deja| avant)?$/;
 const SURE = /^(tu es|t es|vraiment|tu en es|es tu) ?(sur|sure|certaine|serieuse)?( de toi| de ca)?$/;
 const DEJA = /(tu (l )?as deja dit|tu te repetes|tu radotes|deja dit|encore cette phrase|toujours (la )?meme (chose|phrase|reponse)|tu dis toujours)/;
 
 function filDans(p, { fil, attendue }) {
   if (!fil) return null;
   if (DEJA.test(p.simple)) return { type: 'suite', clef: fil.liste ? 'dejaDit' : 'dejaDitSeul', valeurs: {}, refaire: Boolean(fil.liste) };
+  // « T'as dit quoi ? » : sa dernière phrase, mot pour mot.
+  if (fil.dit && REDIS.test(p.simple)) return { type: 'suite', clef: fil.dit.length <= 100 ? 'redit' : 'reditSeul', valeurs: { phrase: fil.dit.replaceAll('« ', '“').replaceAll(' »', '”') } };
   if (ENCORE.test(p.simple) && fil.liste) return { type: 'suite', clef: 'lien', valeurs: {}, refaire: true };
   if (SURE.test(p.simple) && p.simple !== 'tu es') return { type: 'recu', clef: 'sure', valeurs: {} };
   if (!attendue) return null;

@@ -183,6 +183,12 @@ try {
     verifier('écrire : elle comprend une phrase mal écrite', await page.evaluate(() => veille.partie.etat.dites['ecoute.fatigue']?.length === 1) && await page.locator('.parole .toi').textContent() === 'jsuis creve');
     await ecrire('controle de maths demain');
     verifier('écrire : elle retient un rendez-vous', await page.evaluate(() => veille.partie.etat.retenu.rdv[0]?.quoi === 'ton contrôle de maths') && /ontrôle de maths, demain/.test(await dit()));
+    const phrase = async () => { await jusqua(async () => await page.locator('.parole p .l:not(.vu)').count() === 0); return dit(); };
+    await ecrire('😂');
+    const rire = await phrase();
+    verifier('écrire : un emoji seul a sa réponse', await page.evaluate(() => veille.partie.etat.dites['ecoute.signe.rire']?.length === 1) && rire.length > 10);
+    await ecrire("t'as dit quoi ?");
+    verifier('écrire : « t’as dit quoi ? », elle redit sa phrase', (await phrase()).includes(rire.slice(0, 30)));
     await ecrire('<b>zorglub</b> gnagna');
     verifier('écrire : une phrase inconnue est gardée pour plus tard', await page.evaluate(() => JSON.parse(localStorage.getItem('veille:incompris')).length === 1) && await page.locator('.parole b').count() === 0);
     await ecrire('raconte moi une histoire');

@@ -28,6 +28,21 @@ export function alerteDans(mots, alertes) {
 
 /* --------------------------------- Le sujet -------------------------------- */
 
+/**
+ * Un message fait seulement de petits dessins ou d'un smiley : le premier qu'elle connaît, ou « autre ». Sinon null.
+ * Dans une phrase, les mots passent avant : le dessin n'y change rien, surtout pas une alerte.
+ */
+export function signeDans(texte, signes = []) {
+  const nu = texte.toLowerCase().replace(/[\s\u200d\ufe0e\ufe0f]|\ud83c[\udffb-\udfff]/g, '');
+  if (!nu) return null;
+  const visage = nu.replace(/(?<=[:;=x8])[-o](?=[)(\]d/|p3])/g, '').replace(/(.)\1+/gu, '$1');
+  const exact = signes.find((s) => s.signes.includes(visage) || s.signes.includes(nu));
+  if (exact) return exact;
+  if (/[\p{L}\p{N}]/u.test(nu) || !/\p{Extended_Pictographic}/u.test(nu)) return null;
+  for (const c of nu) { const s = signes.find((x) => x.signes.includes(c)); if (s) return s; }
+  return signes.find((s) => s.id === 'autre') ?? null;
+}
+
 /** Le sujet le mieux reconnu : { sujet, echo, negation, force } ou null. */
 function sujetDans(mots, sujets) {
   let mieux = null;
@@ -121,18 +136,24 @@ const SONDES = [['aime', ['tu aimes', 'tu adores', 'tu preferes', 'tu detestes',
  * Comprend une phrase. Renvoie :
  *   alerte  : 'danger' | 'violence' | 'fond' | null. S'il y en a une, rien d'autre n'est lu ni retenu.
  *   type    : ceux de reflexion.js ('fait', 'memoire', 'oubli', 'note', 'talent', 'savoir'), ou
- *             'rendezvous' | 'prenom' | 'demande' | 'sujet' | 'gout' | 'question' | 'court' | 'confie' | 'incompris'
+ *             'rendezvous' | 'prenom' | 'demande' | 'sujet' | 'gout' | 'question' | 'court' | 'signe' | 'surElle' | 'confie' | 'incompris'
  */
 export function comprendre(texte, { ecoute, demandes = [], semaine = 'lundi', ...contexte }) {
   let mots = decouper(texte, ecoute.abreviations);
-  const alerte = alerteDans(mots, ecoute.alertes);
+  // Un visage qui rit vaut « mdr » : « jpp 😂 » se lit comme « jpp mdr ». Le reste n'est jamais adouci.
+  const rire = ecoute.signes?.find((s) => s.id === 'rire');
+  const visages = rire?.signes.filter((x) => /\p{Extended_Pictographic}/u.test(x) && texte.includes(x)) ?? [];
+  const ecrit = visages.length ? decouper(visages.reduce((t, x) => t.replaceAll(x, ' mdr '), texte), ecoute.abreviations) : mots;
+  const alerte = alerteDans(ecrit, ecoute.alertes);
   if (alerte) return { alerte, type: 'alerte' };
   // « En train de » n'est pas un voyage.
+  const signe = signeDans(texte, ecoute.signes);
+  if (signe) return { alerte: null, question: false, echo: null, type: 'signe', signe };
   const i = trouver(mots, 'en train de');
   if (i >= 0) mots = [...mots.slice(0, i), ...mots.slice(i + 3)];
   const question = /\?/.test(texte) || /^(pourquoi|comment|combien|quand|quel|est ce|qui|c est quoi|tu (aimes|sais|as|es|connais|veux|peux|preferes))/.test(mots.map((m) => m.n).join(' '));
   const echo = [...mots].filter((m) => !VIDES.has(m.n) && m.n.length > 2).sort((a, b) => b.n.length - a.n.length)[0]?.o ?? null;
-  const base = { alerte: null, question, echo };
+  const base = { alerte: null, question, echo, demande: /\?/.test(texte) };
   if (!mots.length) return { ...base, type: 'incompris', vide: true };
 
   // Ce qu'elle sait retenir, calculer ou raconter de votre partie passe avant les thèmes.
@@ -143,7 +164,9 @@ export function comprendre(texte, { ecoute, demandes = [], semaine = 'lundi', ..
     const reste = themeDe(mots, { ecoute, demandes, semaine, question, base });
     return ['incompris', 'question'].includes(reste.type) ? { ...base, ...r } : { ...reste, fait: r.fait };
   }
-  return themeDe(mots, { ecoute, demandes, semaine, question, base });
+  const reste = themeDe(mots, { ecoute, demandes, semaine, question, base });
+  // Des mots inconnus, mais ça rit : c'est au rire qu'elle répond.
+  return reste.type === 'incompris' && visages.length ? { ...base, type: 'signe', signe: rire } : reste;
 }
 
 function themeDe(mots, { ecoute, demandes, semaine, question, base }) {
@@ -166,6 +189,8 @@ function themeDe(mots, { ecoute, demandes, semaine, question, base }) {
   const court = [phrase, nue].map((t) => ecoute.courts.find((c) => c.cles.some((x) => lettres(x) === t))).find(Boolean);
   if (court) return { ...base, type: 'court', court };
   if (/^\d+$/.test(mots.map((m) => m.n).join(''))) return { ...base, type: 'court', court: ecoute.courts.find((c) => c.id === 'nombre'), echo: mots[0].o };
+  // « T'es bizarre », sans point d'interrogation : ce n'est pas une question, c'est un avis.
+  if (/^tu es /.test(phrase) && !base.demande && base.echo) return { ...base, type: 'surElle' };
   if (question) return { ...base, type: 'question', sorte: SONDES.find(([, l]) => contient(mots, l))?.[0] ?? 'oui-non' };
   return { ...base, type: 'incompris' };
 }
@@ -183,6 +208,8 @@ export function listeReponse(c, ecoute, { attendue = false } = {}) {
     case 'demande': return [`demande.${c.demande.id}`, c.demande.reponses];
     case 'gout': return c.gout.sens > 0 ? ['ecoute.gout', autres.gout] : ['ecoute.degout', autres.degout];
     case 'court': return [`ecoute.court.${c.court.id}`, c.court.reponses];
+    case 'signe': return [`ecoute.signe.${c.signe.id}`, c.signe.reponses];
+    case 'surElle': return ['ecoute.surElle', autres.surElle];
     case 'question': return [`ecoute.question.${c.sorte}`, ecoute.questions[c.sorte]];
     case 'rendezvous': return ['ecoute.rendezvous', autres.rendezvous];
     case 'prenom': return c.prenom ? ['ecoute.prenom', autres.prenom] : ['ecoute.sansPrenom', autres.sansPrenom];

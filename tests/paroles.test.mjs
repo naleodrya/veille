@@ -84,6 +84,38 @@ test('écrire : les questions sur l’app ont une vraie réponse, et mènent au 
   for (const a of new Set(ecoute.sujets.map((s) => s.action).filter(Boolean))) assert.match(ecran, new RegExp(`\\b${a}: ['"]`), `aucun bouton pour « ${a} »`);
 });
 
+test('écrire : les petits dessins et les smileys se lisent, sans jamais passer devant les mots', () => {
+  const signes = { '😂': 'rire', '😂😂😂': 'rire', xD: 'rire', XDDD: 'rire', ':D': 'rire', '❤️': 'coeur', '<3': 'coeur', '👍🏽': 'pouce', ':)': 'sourire', ':-)': 'sourire', ':))))': 'sourire', '^^': 'sourire', ':(': 'triste', ":'(": 'triste', '😭😭': 'triste', ';)': 'clin', ':p': 'clin', ':/': 'bof', '🪑': 'autre', '🤷‍♀️': 'autre', '🔪': 'inquiet' };
+  for (const [texte, id] of Object.entries(signes)) assert.equal(lis(texte).signe?.id, id, texte);
+  // Dans une phrase, le dessin ne change rien, et n'adoucit jamais une phrase grave.
+  assert.equal(lis('je veux mourir 😂').alerte, 'danger');
+  assert.equal(lis('je suis fatigué 😂').sujet.id, 'fatigue');
+  assert.equal(lis('42').court.id, 'nombre');
+  for (const t of ['?', '...', '!!!', ':', '12/01']) assert.equal(lis(t).type === 'signe', false, t);
+  for (const s of ecoute.signes) assert.ok(s.reponses.length >= 2, s.id);
+});
+
+test('écrire : « jpp 😂 » n’est pas une alerte, mais un visage qui rit n’efface aucune phrase grave', () => {
+  for (const p of ['jpp 😂', "j'en peux plus 🤣", '😂 jpp']) assert.deepEqual([lis(p).alerte, lis(p).signe?.id], [null, 'rire'], p);
+  for (const p of ['jpp', 'jpp 😭', 'je veux mourir 😂😂', 'je sers à rien 😂', "j'aime pas ma vie", "j'aime pas ma vie 😂"]) assert.ok(lis(p).alerte, p);
+  for (const p of ["j'aime pas la vie en ville", "j'aime pas ma vieille veste"]) assert.equal(lis(p).alerte, null, p);
+});
+
+test('écrire : sur le corps et les parents, jamais une plaisanterie', () => {
+  for (const p of ["j'aime pas mon corps", 'je me trouve gros', 'je suis trop maigre', 'mon père est parti', 'ma mère me crie dessus', 'mes parents se disputent']) {
+    const c = lis(p);
+    assert.equal(c.type, 'sujet', p);
+    assert.equal(c.sujet.ton, 'lourd', p);
+    assert.ok(c.sujet.reponses.every((r) => !/^\[(malice|rire|joie|fierte)\]/.test(r)), `${c.sujet.id} : un ton léger`);
+  }
+});
+
+test('écrire : une remarque sur elle n’est pas une question', () => {
+  assert.equal(lis("t'es spectaculaire").type, 'surElle');
+  assert.equal(lis("t'es spectaculaire ?").type, 'question');
+  assert.equal(lis("t'es pas drôle").sujet.id, 'pas-drole');
+});
+
 test('écrire : une écriture pressée n’efface pas une phrase grave', () => {
   for (const p of ['jveux mourir', 'jvais me suicider', 'jveu en finir', 'jme fais du mal', 'j veux plus vivre']) assert.ok(lis(p).alerte, p);
   for (const p of ['jmeurs de faim', 'jmeurs de chaud', 'jrigole', 'jdois finir mon devoir']) assert.equal(lis(p).alerte, null, p);

@@ -249,6 +249,7 @@ async function envoyer(brut) {
   questionPosee = /\?$/.test(dit.texte.trim());
   if (!avant && c.type !== 'recu') fil = { chemin: liste[0], liste: liste[1]?.length > 1 ? liste[1] : null, valeurs };
   fil = { ...fil, attend: c.attend ?? null, qui: c.qui ?? (c.fait?.k.startsWith('nom:') ? c.fait.k.slice(4) : fil?.qui ?? null) };
+  if (!/^redit/.test(c.clef ?? '')) fil.dit = dit.texte;
   retenirSujet(c);
   parole.rappeler(texte);
   proposer(c.negation ? null : c.sujet?.action, { suite: Boolean(fil.liste) && ['sujet', 'demande', 'gout', 'suite'].includes(c.type), encore: RELANCABLES.has(c.clef) ? texte : '' });

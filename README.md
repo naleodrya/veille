@@ -28,7 +28,7 @@ Installe avant de commencer : Safari et l'app installée ne partagent pas la mê
 - Les mêmes jeux, autrement : de nuit, à l’envers, en verre… Près de cent façons de jouer, et trois défis nouveaux par jour.
 - Une idée fixe par jour, des scènes quand tu reviens, et de temps en temps quelque chose de rare.
 - « Causer » : de la conversation sans limite, qui ne pèse pas sur l’histoire. Elle mène, change de sujet, et reparle de ce que tu as répondu.
-- « Écris-lui » : tes propres mots. Elle reconnaît plus de 350 thèmes et près de 3 800 mots ou expressions, retient ce que tu lui dis de toi, compte, suit le fil, et avoue quand elle ne comprend pas. Tout se passe sur le téléphone.
+- « Écris-lui » : tes propres mots. Elle reconnaît près de 380 thèmes, 4 000 mots ou expressions et plus de 200 emojis, retient ce que tu lui dis de toi, compte, suit le fil, et avoue quand elle ne comprend pas. Tout se passe sur le téléphone.
 - Ses pensées à voix haute : on peut y répondre.
 - Contre elle : quatre d’affilée, un code à percer, le morpion, un mot caché, et « Je devine ». Elle réfléchit vraiment, et s’applique quand tu gagnes.
 - Un studio photo, et de quoi la toucher : la porter, la chatouiller, lui donner le tournis.
